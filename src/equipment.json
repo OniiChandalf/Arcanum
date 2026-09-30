@@ -1,0 +1,2234 @@
+[
+  {
+    "id": "gear-gauntlet",
+    "name": "Gauntlet",
+    "kind": "weapon",
+    "proficiency": "simple",
+    "handed": "light",
+    "cost": "2 gp",
+    "damageSmall": "1d2",
+    "damage": "1d3",
+    "critical": "x2",
+    "range": "—",
+    "weight": 1.0,
+    "damageType": "Bludgeoning"
+  },
+  {
+    "id": "gear-unarmed-strike",
+    "name": "Unarmed strike",
+    "kind": "weapon",
+    "proficiency": "simple",
+    "handed": "light",
+    "cost": "—",
+    "damageSmall": "1d2",
+    "damage": "1d3",
+    "critical": "x2",
+    "range": "—",
+    "weight": 0,
+    "damageType": "Bludgeoning"
+  },
+  {
+    "id": "gear-dagger",
+    "name": "Dagger",
+    "kind": "weapon",
+    "proficiency": "simple",
+    "handed": "light",
+    "cost": "2 gp",
+    "damageSmall": "1d3",
+    "damage": "1d4",
+    "critical": "19–20/x2",
+    "range": "10 ft.",
+    "weight": 1.0,
+    "damageType": "Piercing or slashing"
+  },
+  {
+    "id": "gear-dagger-punching",
+    "name": "Dagger, punching",
+    "kind": "weapon",
+    "proficiency": "simple",
+    "handed": "light",
+    "cost": "2 gp",
+    "damageSmall": "1d3",
+    "damage": "1d4",
+    "critical": "x3",
+    "range": "—",
+    "weight": 1.0,
+    "damageType": "Piercing"
+  },
+  {
+    "id": "gear-gauntlet-spiked",
+    "name": "Gauntlet, spiked",
+    "kind": "weapon",
+    "proficiency": "simple",
+    "handed": "light",
+    "cost": "5 gp",
+    "damageSmall": "1d3",
+    "damage": "1d4",
+    "critical": "x2",
+    "range": "—",
+    "weight": 1.0,
+    "damageType": "Piercing"
+  },
+  {
+    "id": "gear-mace-light",
+    "name": "Mace, light",
+    "kind": "weapon",
+    "proficiency": "simple",
+    "handed": "light",
+    "cost": "5 gp",
+    "damageSmall": "1d4",
+    "damage": "1d6",
+    "critical": "x2",
+    "range": "—",
+    "weight": 4.0,
+    "damageType": "Bludgeoning"
+  },
+  {
+    "id": "gear-sickle",
+    "name": "Sickle",
+    "kind": "weapon",
+    "proficiency": "simple",
+    "handed": "light",
+    "cost": "6 gp",
+    "damageSmall": "1d4",
+    "damage": "1d6",
+    "critical": "x2",
+    "range": "—",
+    "weight": 2.0,
+    "damageType": "Slashing"
+  },
+  {
+    "id": "gear-club",
+    "name": "Club",
+    "kind": "weapon",
+    "proficiency": "simple",
+    "handed": "one-handed",
+    "cost": "—",
+    "damageSmall": "1d4",
+    "damage": "1d6",
+    "critical": "x2",
+    "range": "10 ft.",
+    "weight": 3.0,
+    "damageType": "Bludgeoning"
+  },
+  {
+    "id": "gear-mace-heavy",
+    "name": "Mace, heavy",
+    "kind": "weapon",
+    "proficiency": "simple",
+    "handed": "one-handed",
+    "cost": "12 gp",
+    "damageSmall": "1d6",
+    "damage": "1d8",
+    "critical": "x2",
+    "range": "—",
+    "weight": 8.0,
+    "damageType": "Bludgeoning"
+  },
+  {
+    "id": "gear-morningstar",
+    "name": "Morningstar",
+    "kind": "weapon",
+    "proficiency": "simple",
+    "handed": "one-handed",
+    "cost": "8 gp",
+    "damageSmall": "1d6",
+    "damage": "1d8",
+    "critical": "x2",
+    "range": "—",
+    "weight": 6.0,
+    "damageType": "Bludgeoning and piercing"
+  },
+  {
+    "id": "gear-shortspear",
+    "name": "Shortspear",
+    "kind": "weapon",
+    "proficiency": "simple",
+    "handed": "one-handed",
+    "cost": "1 gp",
+    "damageSmall": "1d4",
+    "damage": "1d6",
+    "critical": "x2",
+    "range": "20 ft.",
+    "weight": 3.0,
+    "damageType": "Piercing"
+  },
+  {
+    "id": "gear-longspear",
+    "name": "Longspear",
+    "kind": "weapon",
+    "proficiency": "simple",
+    "handed": "two-handed",
+    "cost": "5 gp",
+    "damageSmall": "1d6",
+    "damage": "1d8",
+    "critical": "x3",
+    "range": "—",
+    "weight": 9.0,
+    "damageType": "Piercing"
+  },
+  {
+    "id": "gear-quarterstaff",
+    "name": "Quarterstaff",
+    "kind": "weapon",
+    "proficiency": "simple",
+    "handed": "two-handed",
+    "cost": "—",
+    "damageSmall": "1d4/1d4",
+    "damage": "1d6/1d6",
+    "critical": "x2",
+    "range": "—",
+    "weight": 4.0,
+    "damageType": "Bludgeoning"
+  },
+  {
+    "id": "gear-spear",
+    "name": "Spear",
+    "kind": "weapon",
+    "proficiency": "simple",
+    "handed": "two-handed",
+    "cost": "2 gp",
+    "damageSmall": "1d6",
+    "damage": "1d8",
+    "critical": "x3",
+    "range": "20 ft.",
+    "weight": 6.0,
+    "damageType": "Piercing"
+  },
+  {
+    "id": "gear-crossbow-heavy",
+    "name": "Crossbow, heavy",
+    "kind": "weapon",
+    "proficiency": "simple",
+    "handed": "ranged",
+    "cost": "50 gp",
+    "damageSmall": "1d8",
+    "damage": "1d10",
+    "critical": "19–20/x2",
+    "range": "120 ft.",
+    "weight": 8.0,
+    "damageType": "Piercing"
+  },
+  {
+    "id": "gear-crossbow-light",
+    "name": "Crossbow, light",
+    "kind": "weapon",
+    "proficiency": "simple",
+    "handed": "ranged",
+    "cost": "35 gp",
+    "damageSmall": "1d6",
+    "damage": "1d8",
+    "critical": "19–20/x2",
+    "range": "80 ft.",
+    "weight": 4.0,
+    "damageType": "Piercing"
+  },
+  {
+    "id": "gear-dart",
+    "name": "Dart",
+    "kind": "weapon",
+    "proficiency": "simple",
+    "handed": "ranged",
+    "cost": "5 sp",
+    "damageSmall": "1d3",
+    "damage": "1d4",
+    "critical": "x2",
+    "range": "20 ft.",
+    "weight": 1.0,
+    "damageType": "Piercing"
+  },
+  {
+    "id": "gear-javelin",
+    "name": "Javelin",
+    "kind": "weapon",
+    "proficiency": "simple",
+    "handed": "ranged",
+    "cost": "1 gp",
+    "damageSmall": "1d4",
+    "damage": "1d6",
+    "critical": "x2",
+    "range": "30 ft.",
+    "weight": 2.0,
+    "damageType": "Piercing"
+  },
+  {
+    "id": "gear-sling",
+    "name": "Sling",
+    "kind": "weapon",
+    "proficiency": "simple",
+    "handed": "ranged",
+    "cost": "—",
+    "damageSmall": "1d3",
+    "damage": "1d4",
+    "critical": "x2",
+    "range": "50 ft.",
+    "weight": 0.0,
+    "damageType": "Bludgeoning"
+  },
+  {
+    "id": "gear-axe-throwing",
+    "name": "Axe, throwing",
+    "kind": "weapon",
+    "proficiency": "martial",
+    "handed": "light",
+    "cost": "8 gp",
+    "damageSmall": "1d4",
+    "damage": "1d6",
+    "critical": "x2",
+    "range": "10 ft.",
+    "weight": 2.0,
+    "damageType": "Slashing"
+  },
+  {
+    "id": "gear-hammer-light",
+    "name": "Hammer, light",
+    "kind": "weapon",
+    "proficiency": "martial",
+    "handed": "light",
+    "cost": "1 gp",
+    "damageSmall": "1d3",
+    "damage": "1d4",
+    "critical": "x2",
+    "range": "20 ft.",
+    "weight": 2.0,
+    "damageType": "Bludgeoning"
+  },
+  {
+    "id": "gear-handaxe",
+    "name": "Handaxe",
+    "kind": "weapon",
+    "proficiency": "martial",
+    "handed": "light",
+    "cost": "6 gp",
+    "damageSmall": "1d4",
+    "damage": "1d6",
+    "critical": "x3",
+    "range": "—",
+    "weight": 3.0,
+    "damageType": "Slashing"
+  },
+  {
+    "id": "gear-kukri",
+    "name": "Kukri",
+    "kind": "weapon",
+    "proficiency": "martial",
+    "handed": "light",
+    "cost": "8 gp",
+    "damageSmall": "1d3",
+    "damage": "1d4",
+    "critical": "18–20/x2",
+    "range": "—",
+    "weight": 2.0,
+    "damageType": "Slashing"
+  },
+  {
+    "id": "gear-pick-light",
+    "name": "Pick, light",
+    "kind": "weapon",
+    "proficiency": "martial",
+    "handed": "light",
+    "cost": "4 gp",
+    "damageSmall": "1d3",
+    "damage": "1d4",
+    "critical": "x4",
+    "range": "—",
+    "weight": 3.0,
+    "damageType": "Piercing"
+  },
+  {
+    "id": "gear-sap",
+    "name": "Sap",
+    "kind": "weapon",
+    "proficiency": "martial",
+    "handed": "light",
+    "cost": "1 gp",
+    "damageSmall": "1d4",
+    "damage": "1d6",
+    "critical": "x2",
+    "range": "—",
+    "weight": 2.0,
+    "damageType": "Bludgeoning"
+  },
+  {
+    "id": "gear-shield-light",
+    "name": "Shield, light",
+    "kind": "weapon",
+    "proficiency": "martial",
+    "handed": "light",
+    "cost": "special",
+    "damageSmall": "1d2",
+    "damage": "1d3",
+    "critical": "x2",
+    "range": "—",
+    "weight": 0,
+    "damageType": "Bludgeoning"
+  },
+  {
+    "id": "gear-spiked-armor",
+    "name": "Spiked armor",
+    "kind": "weapon",
+    "proficiency": "martial",
+    "handed": "light",
+    "cost": "special",
+    "damageSmall": "1d4",
+    "damage": "1d6",
+    "critical": "x2",
+    "range": "—",
+    "weight": 0,
+    "damageType": "Piercing"
+  },
+  {
+    "id": "gear-spiked-shield-light",
+    "name": "Spiked shield, light",
+    "kind": "weapon",
+    "proficiency": "martial",
+    "handed": "light",
+    "cost": "special",
+    "damageSmall": "1d3",
+    "damage": "1d4",
+    "critical": "x2",
+    "range": "—",
+    "weight": 0,
+    "damageType": "Piercing"
+  },
+  {
+    "id": "gear-sword-short",
+    "name": "Sword, short",
+    "kind": "weapon",
+    "proficiency": "martial",
+    "handed": "light",
+    "cost": "10 gp",
+    "damageSmall": "1d4",
+    "damage": "1d6",
+    "critical": "19–20/x2",
+    "range": "—",
+    "weight": 2.0,
+    "damageType": "Piercing"
+  },
+  {
+    "id": "gear-battleaxe",
+    "name": "Battleaxe",
+    "kind": "weapon",
+    "proficiency": "martial",
+    "handed": "one-handed",
+    "cost": "10 gp",
+    "damageSmall": "1d6",
+    "damage": "1d8",
+    "critical": "x3",
+    "range": "—",
+    "weight": 6.0,
+    "damageType": "Slashing"
+  },
+  {
+    "id": "gear-flail",
+    "name": "Flail",
+    "kind": "weapon",
+    "proficiency": "martial",
+    "handed": "one-handed",
+    "cost": "8 gp",
+    "damageSmall": "1d6",
+    "damage": "1d8",
+    "critical": "x2",
+    "range": "—",
+    "weight": 5.0,
+    "damageType": "Bludgeoning"
+  },
+  {
+    "id": "gear-longsword",
+    "name": "Longsword",
+    "kind": "weapon",
+    "proficiency": "martial",
+    "handed": "one-handed",
+    "cost": "15 gp",
+    "damageSmall": "1d6",
+    "damage": "1d8",
+    "critical": "19–20/x2",
+    "range": "—",
+    "weight": 4.0,
+    "damageType": "Slashing"
+  },
+  {
+    "id": "gear-pick-heavy",
+    "name": "Pick, heavy",
+    "kind": "weapon",
+    "proficiency": "martial",
+    "handed": "one-handed",
+    "cost": "8 gp",
+    "damageSmall": "1d4",
+    "damage": "1d6",
+    "critical": "x4",
+    "range": "—",
+    "weight": 6.0,
+    "damageType": "Piercing"
+  },
+  {
+    "id": "gear-rapier",
+    "name": "Rapier",
+    "kind": "weapon",
+    "proficiency": "martial",
+    "handed": "one-handed",
+    "cost": "20 gp",
+    "damageSmall": "1d4",
+    "damage": "1d6",
+    "critical": "18–20/x2",
+    "range": "—",
+    "weight": 2.0,
+    "damageType": "Piercing"
+  },
+  {
+    "id": "gear-scimitar",
+    "name": "Scimitar",
+    "kind": "weapon",
+    "proficiency": "martial",
+    "handed": "one-handed",
+    "cost": "15 gp",
+    "damageSmall": "1d4",
+    "damage": "1d6",
+    "critical": "18–20/x2",
+    "range": "—",
+    "weight": 4.0,
+    "damageType": "Slashing"
+  },
+  {
+    "id": "gear-shield-heavy",
+    "name": "Shield, heavy",
+    "kind": "weapon",
+    "proficiency": "martial",
+    "handed": "one-handed",
+    "cost": "special",
+    "damageSmall": "1d3",
+    "damage": "1d4",
+    "critical": "x2",
+    "range": "—",
+    "weight": 0,
+    "damageType": "Bludgeoning"
+  },
+  {
+    "id": "gear-spiked-shield-heavy",
+    "name": "Spiked shield, heavy",
+    "kind": "weapon",
+    "proficiency": "martial",
+    "handed": "one-handed",
+    "cost": "special",
+    "damageSmall": "1d4",
+    "damage": "1d6",
+    "critical": "x2",
+    "range": "—",
+    "weight": 0,
+    "damageType": "Piercing"
+  },
+  {
+    "id": "gear-trident",
+    "name": "Trident",
+    "kind": "weapon",
+    "proficiency": "martial",
+    "handed": "one-handed",
+    "cost": "15 gp",
+    "damageSmall": "1d6",
+    "damage": "1d8",
+    "critical": "x2",
+    "range": "10 ft.",
+    "weight": 4.0,
+    "damageType": "Piercing"
+  },
+  {
+    "id": "gear-warhammer",
+    "name": "Warhammer",
+    "kind": "weapon",
+    "proficiency": "martial",
+    "handed": "one-handed",
+    "cost": "12 gp",
+    "damageSmall": "1d6",
+    "damage": "1d8",
+    "critical": "x3",
+    "range": "—",
+    "weight": 5.0,
+    "damageType": "Bludgeoning"
+  },
+  {
+    "id": "gear-falchion",
+    "name": "Falchion",
+    "kind": "weapon",
+    "proficiency": "martial",
+    "handed": "two-handed",
+    "cost": "75 gp",
+    "damageSmall": "1d6",
+    "damage": "2d4",
+    "critical": "18–20/x2",
+    "range": "—",
+    "weight": 8.0,
+    "damageType": "Slashing"
+  },
+  {
+    "id": "gear-glaive",
+    "name": "Glaive",
+    "kind": "weapon",
+    "proficiency": "martial",
+    "handed": "two-handed",
+    "cost": "8 gp",
+    "damageSmall": "1d8",
+    "damage": "1d10",
+    "critical": "x3",
+    "range": "—",
+    "weight": 10.0,
+    "damageType": "Slashing"
+  },
+  {
+    "id": "gear-greataxe",
+    "name": "Greataxe",
+    "kind": "weapon",
+    "proficiency": "martial",
+    "handed": "two-handed",
+    "cost": "20 gp",
+    "damageSmall": "1d10",
+    "damage": "1d12",
+    "critical": "x3",
+    "range": "—",
+    "weight": 12.0,
+    "damageType": "Slashing"
+  },
+  {
+    "id": "gear-greatclub",
+    "name": "Greatclub",
+    "kind": "weapon",
+    "proficiency": "martial",
+    "handed": "two-handed",
+    "cost": "5 gp",
+    "damageSmall": "1d8",
+    "damage": "1d10",
+    "critical": "x2",
+    "range": "—",
+    "weight": 8.0,
+    "damageType": "Bludgeoning"
+  },
+  {
+    "id": "gear-flail-heavy",
+    "name": "Flail, heavy",
+    "kind": "weapon",
+    "proficiency": "martial",
+    "handed": "two-handed",
+    "cost": "15 gp",
+    "damageSmall": "1d8",
+    "damage": "1d10",
+    "critical": "19–20/x2",
+    "range": "—",
+    "weight": 10.0,
+    "damageType": "Bludgeoning"
+  },
+  {
+    "id": "gear-greatsword",
+    "name": "Greatsword",
+    "kind": "weapon",
+    "proficiency": "martial",
+    "handed": "two-handed",
+    "cost": "50 gp",
+    "damageSmall": "1d10",
+    "damage": "2d6",
+    "critical": "19–20/x2",
+    "range": "—",
+    "weight": 8.0,
+    "damageType": "Slashing"
+  },
+  {
+    "id": "gear-guisarme",
+    "name": "Guisarme",
+    "kind": "weapon",
+    "proficiency": "martial",
+    "handed": "two-handed",
+    "cost": "9 gp",
+    "damageSmall": "1d6",
+    "damage": "2d4",
+    "critical": "x3",
+    "range": "—",
+    "weight": 12.0,
+    "damageType": "Slashing"
+  },
+  {
+    "id": "gear-halberd",
+    "name": "Halberd",
+    "kind": "weapon",
+    "proficiency": "martial",
+    "handed": "two-handed",
+    "cost": "10 gp",
+    "damageSmall": "1d8",
+    "damage": "1d10",
+    "critical": "x3",
+    "range": "—",
+    "weight": 12.0,
+    "damageType": "Piercing or slashing"
+  },
+  {
+    "id": "gear-lance",
+    "name": "Lance",
+    "kind": "weapon",
+    "proficiency": "martial",
+    "handed": "two-handed",
+    "cost": "10 gp",
+    "damageSmall": "1d6",
+    "damage": "1d8",
+    "critical": "x3",
+    "range": "—",
+    "weight": 10.0,
+    "damageType": "Piercing"
+  },
+  {
+    "id": "gear-ranseur",
+    "name": "Ranseur",
+    "kind": "weapon",
+    "proficiency": "martial",
+    "handed": "two-handed",
+    "cost": "10 gp",
+    "damageSmall": "1d6",
+    "damage": "2d4",
+    "critical": "x3",
+    "range": "—",
+    "weight": 12.0,
+    "damageType": "Piercing"
+  },
+  {
+    "id": "gear-scythe",
+    "name": "Scythe",
+    "kind": "weapon",
+    "proficiency": "martial",
+    "handed": "two-handed",
+    "cost": "18 gp",
+    "damageSmall": "1d6",
+    "damage": "2d4",
+    "critical": "x4",
+    "range": "—",
+    "weight": 10.0,
+    "damageType": "Piercing or slashing"
+  },
+  {
+    "id": "gear-longbow",
+    "name": "Longbow",
+    "kind": "weapon",
+    "proficiency": "martial",
+    "handed": "ranged",
+    "cost": "75 gp",
+    "damageSmall": "1d6",
+    "damage": "1d8",
+    "critical": "x3",
+    "range": "100 ft.",
+    "weight": 3.0,
+    "damageType": "Piercing"
+  },
+  {
+    "id": "gear-longbow-composite",
+    "name": "Longbow, composite",
+    "kind": "weapon",
+    "proficiency": "martial",
+    "handed": "ranged",
+    "cost": "100 gp",
+    "damageSmall": "1d6",
+    "damage": "1d8",
+    "critical": "x3",
+    "range": "110 ft.",
+    "weight": 3.0,
+    "damageType": "Piercing"
+  },
+  {
+    "id": "gear-shortbow",
+    "name": "Shortbow",
+    "kind": "weapon",
+    "proficiency": "martial",
+    "handed": "ranged",
+    "cost": "30 gp",
+    "damageSmall": "1d4",
+    "damage": "1d6",
+    "critical": "x3",
+    "range": "60 ft.",
+    "weight": 2.0,
+    "damageType": "Piercing"
+  },
+  {
+    "id": "gear-shortbow-composite",
+    "name": "Shortbow, composite",
+    "kind": "weapon",
+    "proficiency": "martial",
+    "handed": "ranged",
+    "cost": "75 gp",
+    "damageSmall": "1d4",
+    "damage": "1d6",
+    "critical": "x3",
+    "range": "70 ft.",
+    "weight": 2.0,
+    "damageType": "Piercing"
+  },
+  {
+    "id": "gear-kama",
+    "name": "Kama",
+    "kind": "weapon",
+    "proficiency": "exotic",
+    "handed": "light",
+    "cost": "2 gp",
+    "damageSmall": "1d4",
+    "damage": "1d6",
+    "critical": "x2",
+    "range": "—",
+    "weight": 2.0,
+    "damageType": "Slashing"
+  },
+  {
+    "id": "gear-nunchaku",
+    "name": "Nunchaku",
+    "kind": "weapon",
+    "proficiency": "exotic",
+    "handed": "light",
+    "cost": "2 gp",
+    "damageSmall": "1d4",
+    "damage": "1d6",
+    "critical": "x2",
+    "range": "—",
+    "weight": 2.0,
+    "damageType": "Bludgeoning"
+  },
+  {
+    "id": "gear-sai",
+    "name": "Sai",
+    "kind": "weapon",
+    "proficiency": "exotic",
+    "handed": "light",
+    "cost": "1 gp",
+    "damageSmall": "1d3",
+    "damage": "1d4",
+    "critical": "x2",
+    "range": "10 ft.",
+    "weight": 1.0,
+    "damageType": "Bludgeoning"
+  },
+  {
+    "id": "gear-siangham",
+    "name": "Siangham",
+    "kind": "weapon",
+    "proficiency": "exotic",
+    "handed": "light",
+    "cost": "3 gp",
+    "damageSmall": "1d4",
+    "damage": "1d6",
+    "critical": "x2",
+    "range": "—",
+    "weight": 1.0,
+    "damageType": "Piercing"
+  },
+  {
+    "id": "gear-sword-bastard",
+    "name": "Sword, bastard",
+    "kind": "weapon",
+    "proficiency": "exotic",
+    "handed": "one-handed",
+    "cost": "35 gp",
+    "damageSmall": "1d8",
+    "damage": "1d10",
+    "critical": "19–20/x2",
+    "range": "—",
+    "weight": 6.0,
+    "damageType": "Slashing"
+  },
+  {
+    "id": "gear-waraxe-dwarven",
+    "name": "Waraxe, dwarven",
+    "kind": "weapon",
+    "proficiency": "exotic",
+    "handed": "one-handed",
+    "cost": "30 gp",
+    "damageSmall": "1d8",
+    "damage": "1d10",
+    "critical": "x3",
+    "range": "—",
+    "weight": 8.0,
+    "damageType": "Slashing"
+  },
+  {
+    "id": "gear-whip",
+    "name": "Whip",
+    "kind": "weapon",
+    "proficiency": "exotic",
+    "handed": "one-handed",
+    "cost": "1 gp",
+    "damageSmall": "1d2",
+    "damage": "1d3",
+    "critical": "x2",
+    "range": "",
+    "weight": 2.0,
+    "damageType": "Slashing"
+  },
+  {
+    "id": "gear-axe-orc-double",
+    "name": "Axe, orc double",
+    "kind": "weapon",
+    "proficiency": "exotic",
+    "handed": "two-handed",
+    "cost": "60 gp",
+    "damageSmall": "1d6/1d6",
+    "damage": "1d8/1d8",
+    "critical": "x3",
+    "range": "—",
+    "weight": 15.0,
+    "damageType": "Slashing"
+  },
+  {
+    "id": "gear-chain-spiked",
+    "name": "Chain, spiked",
+    "kind": "weapon",
+    "proficiency": "exotic",
+    "handed": "two-handed",
+    "cost": "25 gp",
+    "damageSmall": "1d6",
+    "damage": "2d4",
+    "critical": "x2",
+    "range": "—",
+    "weight": 10.0,
+    "damageType": "Piercing"
+  },
+  {
+    "id": "gear-flail-dire",
+    "name": "Flail, dire",
+    "kind": "weapon",
+    "proficiency": "exotic",
+    "handed": "two-handed",
+    "cost": "90 gp",
+    "damageSmall": "1d6/1d6",
+    "damage": "1d8/1d8",
+    "critical": "x2",
+    "range": "—",
+    "weight": 10.0,
+    "damageType": "Bludgeoning"
+  },
+  {
+    "id": "gear-hammer-gnome-hooked",
+    "name": "Hammer, gnome hooked",
+    "kind": "weapon",
+    "proficiency": "exotic",
+    "handed": "two-handed",
+    "cost": "20 gp",
+    "damageSmall": "1d6/1d4",
+    "damage": "1d8/1d6",
+    "critical": "x3/x4",
+    "range": "—",
+    "weight": 6.0,
+    "damageType": "Bludgeoning and piercing"
+  },
+  {
+    "id": "gear-sword-two-bladed",
+    "name": "Sword, two-bladed",
+    "kind": "weapon",
+    "proficiency": "exotic",
+    "handed": "two-handed",
+    "cost": "100 gp",
+    "damageSmall": "1d6/1d6",
+    "damage": "1d8/1d8",
+    "critical": "19–20/x2",
+    "range": "—",
+    "weight": 10.0,
+    "damageType": "Slashing"
+  },
+  {
+    "id": "gear-urgrosh-dwarven",
+    "name": "Urgrosh, dwarven",
+    "kind": "weapon",
+    "proficiency": "exotic",
+    "handed": "two-handed",
+    "cost": "50 gp",
+    "damageSmall": "1d6/1d4",
+    "damage": "1d8/1d6",
+    "critical": "x3",
+    "range": "—",
+    "weight": 12.0,
+    "damageType": "Slashing or piercing"
+  },
+  {
+    "id": "gear-bolas",
+    "name": "Bolas",
+    "kind": "weapon",
+    "proficiency": "exotic",
+    "handed": "ranged",
+    "cost": "5 gp",
+    "damageSmall": "1d3",
+    "damage": "1d4",
+    "critical": "x2",
+    "range": "10 ft.",
+    "weight": 2.0,
+    "damageType": "Bludgeoning"
+  },
+  {
+    "id": "gear-crossbow-hand",
+    "name": "Crossbow, hand",
+    "kind": "weapon",
+    "proficiency": "exotic",
+    "handed": "ranged",
+    "cost": "100 gp",
+    "damageSmall": "1d3",
+    "damage": "1d4",
+    "critical": "19–20/x2",
+    "range": "30 ft.",
+    "weight": 2.0,
+    "damageType": "Piercing"
+  },
+  {
+    "id": "gear-crossbow-repeating-heavy",
+    "name": "Crossbow, repeating heavy",
+    "kind": "weapon",
+    "proficiency": "exotic",
+    "handed": "ranged",
+    "cost": "400 gp",
+    "damageSmall": "1d8",
+    "damage": "1d10",
+    "critical": "19–20/x2",
+    "range": "120 ft.",
+    "weight": 12.0,
+    "damageType": "Piercing"
+  },
+  {
+    "id": "gear-crossbow-repeating-light",
+    "name": "Crossbow, repeating light",
+    "kind": "weapon",
+    "proficiency": "exotic",
+    "handed": "ranged",
+    "cost": "250 gp",
+    "damageSmall": "1d6",
+    "damage": "1d8",
+    "critical": "19–20/x2",
+    "range": "80 ft.",
+    "weight": 6.0,
+    "damageType": "Piercing"
+  },
+  {
+    "id": "gear-shuriken-5",
+    "name": "Shuriken (5)",
+    "kind": "weapon",
+    "proficiency": "exotic",
+    "handed": "ranged",
+    "cost": "1 gp",
+    "damageSmall": "1",
+    "damage": "1d2",
+    "critical": "x2",
+    "range": "10 ft.",
+    "weight": 1.0,
+    "damageType": "Piercing"
+  },
+  {
+    "id": "gear-padded",
+    "name": "Padded",
+    "kind": "armor",
+    "category": "light",
+    "cost": "5 gp",
+    "armor": 1,
+    "maxDex": 8,
+    "acp": 0,
+    "asf": 5,
+    "weight": 10.0
+  },
+  {
+    "id": "gear-leather",
+    "name": "Leather",
+    "kind": "armor",
+    "category": "light",
+    "cost": "10 gp",
+    "armor": 2,
+    "maxDex": 6,
+    "acp": 0,
+    "asf": 10,
+    "weight": 15.0
+  },
+  {
+    "id": "gear-studded-leather",
+    "name": "Studded leather",
+    "kind": "armor",
+    "category": "light",
+    "cost": "25 gp",
+    "armor": 3,
+    "maxDex": 5,
+    "acp": -1,
+    "asf": 15,
+    "weight": 20.0
+  },
+  {
+    "id": "gear-chain-shirt",
+    "name": "Chain shirt",
+    "kind": "armor",
+    "category": "light",
+    "cost": "100 gp",
+    "armor": 4,
+    "maxDex": 4,
+    "acp": -2,
+    "asf": 20,
+    "weight": 25.0
+  },
+  {
+    "id": "gear-hide",
+    "name": "Hide",
+    "kind": "armor",
+    "category": "medium",
+    "cost": "15 gp",
+    "armor": 3,
+    "maxDex": 4,
+    "acp": -3,
+    "asf": 20,
+    "weight": 25.0
+  },
+  {
+    "id": "gear-scale-mail",
+    "name": "Scale mail",
+    "kind": "armor",
+    "category": "medium",
+    "cost": "50 gp",
+    "armor": 4,
+    "maxDex": 3,
+    "acp": -4,
+    "asf": 25,
+    "weight": 30.0
+  },
+  {
+    "id": "gear-chainmail",
+    "name": "Chainmail",
+    "kind": "armor",
+    "category": "medium",
+    "cost": "150 gp",
+    "armor": 5,
+    "maxDex": 2,
+    "acp": -5,
+    "asf": 30,
+    "weight": 40.0
+  },
+  {
+    "id": "gear-breastplate",
+    "name": "Breastplate",
+    "kind": "armor",
+    "category": "medium",
+    "cost": "200 gp",
+    "armor": 5,
+    "maxDex": 3,
+    "acp": -4,
+    "asf": 25,
+    "weight": 30.0
+  },
+  {
+    "id": "gear-splint-mail",
+    "name": "Splint mail",
+    "kind": "armor",
+    "category": "heavy",
+    "cost": "200 gp",
+    "armor": 6,
+    "maxDex": 0,
+    "acp": -7,
+    "asf": 40,
+    "weight": 45.0
+  },
+  {
+    "id": "gear-banded-mail",
+    "name": "Banded mail",
+    "kind": "armor",
+    "category": "heavy",
+    "cost": "250 gp",
+    "armor": 6,
+    "maxDex": 1,
+    "acp": -6,
+    "asf": 35,
+    "weight": 35.0
+  },
+  {
+    "id": "gear-half-plate",
+    "name": "Half-plate",
+    "kind": "armor",
+    "category": "heavy",
+    "cost": "600 gp",
+    "armor": 7,
+    "maxDex": 0,
+    "acp": -7,
+    "asf": 40,
+    "weight": 50.0
+  },
+  {
+    "id": "gear-full-plate",
+    "name": "Full plate",
+    "kind": "armor",
+    "category": "heavy",
+    "cost": "1,500 gp",
+    "armor": 8,
+    "maxDex": 1,
+    "acp": -6,
+    "asf": 35,
+    "weight": 50.0
+  },
+  {
+    "id": "gear-buckler",
+    "name": "Buckler",
+    "kind": "shield",
+    "category": "shield",
+    "cost": "15 gp",
+    "armor": 1,
+    "maxDex": null,
+    "acp": -1,
+    "asf": 5,
+    "weight": 5.0
+  },
+  {
+    "id": "gear-shield-light-wooden",
+    "name": "Shield, light wooden",
+    "kind": "shield",
+    "category": "shield",
+    "cost": "3 gp",
+    "armor": 1,
+    "maxDex": null,
+    "acp": -1,
+    "asf": 5,
+    "weight": 5.0
+  },
+  {
+    "id": "gear-shield-light-steel",
+    "name": "Shield, light steel",
+    "kind": "shield",
+    "category": "shield",
+    "cost": "9 gp",
+    "armor": 1,
+    "maxDex": null,
+    "acp": -1,
+    "asf": 5,
+    "weight": 6.0
+  },
+  {
+    "id": "gear-shield-heavy-wooden",
+    "name": "Shield, heavy wooden",
+    "kind": "shield",
+    "category": "shield",
+    "cost": "7 gp",
+    "armor": 2,
+    "maxDex": null,
+    "acp": -2,
+    "asf": 15,
+    "weight": 10.0
+  },
+  {
+    "id": "gear-shield-heavy-steel",
+    "name": "Shield, heavy steel",
+    "kind": "shield",
+    "category": "shield",
+    "cost": "20 gp",
+    "armor": 2,
+    "maxDex": null,
+    "acp": -2,
+    "asf": 15,
+    "weight": 15.0
+  },
+  {
+    "id": "gear-shield-tower",
+    "name": "Shield, tower",
+    "kind": "shield",
+    "category": "shield",
+    "cost": "30 gp",
+    "armor": 4,
+    "maxDex": 2,
+    "acp": -10,
+    "asf": 50,
+    "weight": 45.0
+  },
+  {
+    "id": "gear-backpack-empty",
+    "name": "Backpack (empty)",
+    "kind": "gear",
+    "cost": "2 gp",
+    "weight": 2.0
+  },
+  {
+    "id": "gear-barrel-empty",
+    "name": "Barrel (empty)",
+    "kind": "gear",
+    "cost": "2 gp",
+    "weight": 30.0
+  },
+  {
+    "id": "gear-basket-empty",
+    "name": "Basket (empty)",
+    "kind": "gear",
+    "cost": "4 sp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-bedroll",
+    "name": "Bedroll",
+    "kind": "gear",
+    "cost": "1 sp",
+    "weight": 5.0
+  },
+  {
+    "id": "gear-bell",
+    "name": "Bell",
+    "kind": "gear",
+    "cost": "1 gp",
+    "weight": 0
+  },
+  {
+    "id": "gear-blanket-winter",
+    "name": "Blanket, winter",
+    "kind": "gear",
+    "cost": "5 sp",
+    "weight": 3.0
+  },
+  {
+    "id": "gear-block-and-tackle",
+    "name": "Block and tackle",
+    "kind": "gear",
+    "cost": "5 gp",
+    "weight": 5.0
+  },
+  {
+    "id": "gear-bottle-wine-glass",
+    "name": "Bottle, wine, glass",
+    "kind": "gear",
+    "cost": "2 gp",
+    "weight": 0
+  },
+  {
+    "id": "gear-bucket-empty",
+    "name": "Bucket (empty)",
+    "kind": "gear",
+    "cost": "5 sp",
+    "weight": 2.0
+  },
+  {
+    "id": "gear-caltrops",
+    "name": "Caltrops",
+    "kind": "gear",
+    "cost": "1 gp",
+    "weight": 2.0
+  },
+  {
+    "id": "gear-candle",
+    "name": "Candle",
+    "kind": "gear",
+    "cost": "1 cp",
+    "weight": 0
+  },
+  {
+    "id": "gear-canvas-sq-yd",
+    "name": "Canvas (sq. yd.)",
+    "kind": "gear",
+    "cost": "1 sp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-case-map-or-scroll",
+    "name": "Case, map or scroll",
+    "kind": "gear",
+    "cost": "1 gp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-chain-10-ft",
+    "name": "Chain (10 ft.)",
+    "kind": "gear",
+    "cost": "30 gp",
+    "weight": 2.0
+  },
+  {
+    "id": "gear-chalk-1-piece",
+    "name": "Chalk, 1 piece",
+    "kind": "gear",
+    "cost": "1 cp",
+    "weight": 0
+  },
+  {
+    "id": "gear-chest-empty",
+    "name": "Chest (empty)",
+    "kind": "gear",
+    "cost": "2 gp",
+    "weight": 25.0
+  },
+  {
+    "id": "gear-crowbar",
+    "name": "Crowbar",
+    "kind": "gear",
+    "cost": "2 gp",
+    "weight": 5.0
+  },
+  {
+    "id": "gear-firewood-per-day",
+    "name": "Firewood (per day)",
+    "kind": "gear",
+    "cost": "1 cp",
+    "weight": 20.0
+  },
+  {
+    "id": "gear-fishhook",
+    "name": "Fishhook",
+    "kind": "gear",
+    "cost": "1 sp",
+    "weight": 0
+  },
+  {
+    "id": "gear-fishing-net-25-sq-ft",
+    "name": "Fishing net, 25 sq. ft.",
+    "kind": "gear",
+    "cost": "4 gp",
+    "weight": 5.0
+  },
+  {
+    "id": "gear-flask-empty",
+    "name": "Flask (empty)",
+    "kind": "gear",
+    "cost": "3 cp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-flint-and-steel",
+    "name": "Flint and steel",
+    "kind": "gear",
+    "cost": "1 gp",
+    "weight": 0
+  },
+  {
+    "id": "gear-grappling-hook",
+    "name": "Grappling hook",
+    "kind": "gear",
+    "cost": "1 gp",
+    "weight": 4.0
+  },
+  {
+    "id": "gear-hammer",
+    "name": "Hammer",
+    "kind": "gear",
+    "cost": "5 sp",
+    "weight": 2.0
+  },
+  {
+    "id": "gear-ink-1-oz-vial",
+    "name": "Ink (1 oz. vial)",
+    "kind": "gear",
+    "cost": "8 gp",
+    "weight": 0
+  },
+  {
+    "id": "gear-inkpen",
+    "name": "Inkpen",
+    "kind": "gear",
+    "cost": "1 sp",
+    "weight": 0
+  },
+  {
+    "id": "gear-jug-clay",
+    "name": "Jug, clay",
+    "kind": "gear",
+    "cost": "3 cp",
+    "weight": 9.0
+  },
+  {
+    "id": "gear-ladder-10-foot",
+    "name": "Ladder, 10-foot",
+    "kind": "gear",
+    "cost": "5 cp",
+    "weight": 20.0
+  },
+  {
+    "id": "gear-lamp-common",
+    "name": "Lamp, common",
+    "kind": "gear",
+    "cost": "1 sp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-lantern-bullseye",
+    "name": "Lantern, bullseye",
+    "kind": "gear",
+    "cost": "12 gp",
+    "weight": 3.0
+  },
+  {
+    "id": "gear-lantern-hooded",
+    "name": "Lantern, hooded",
+    "kind": "gear",
+    "cost": "7 gp",
+    "weight": 2.0
+  },
+  {
+    "id": "gear-very-simple",
+    "name": "Very simple",
+    "kind": "gear",
+    "cost": "20 gp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-average",
+    "name": "Average",
+    "kind": "gear",
+    "cost": "40 gp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-good",
+    "name": "Good",
+    "kind": "gear",
+    "cost": "5 sp",
+    "weight": 0
+  },
+  {
+    "id": "gear-amazing",
+    "name": "Amazing",
+    "kind": "gear",
+    "cost": "150 gp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-manacles",
+    "name": "Manacles",
+    "kind": "gear",
+    "cost": "15 gp",
+    "weight": 2.0
+  },
+  {
+    "id": "gear-manacles-masterwork",
+    "name": "Manacles, masterwork",
+    "kind": "gear",
+    "cost": "50 gp",
+    "weight": 2.0
+  },
+  {
+    "id": "gear-mirror-small-steel",
+    "name": "Mirror, small steel",
+    "kind": "gear",
+    "cost": "10 gp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-mug-tankard-clay",
+    "name": "Mug/Tankard, clay",
+    "kind": "gear",
+    "cost": "2 cp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-oil-1-pint-flask",
+    "name": "Oil (1-pint flask)",
+    "kind": "gear",
+    "cost": "1 sp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-paper-sheet",
+    "name": "Paper (sheet)",
+    "kind": "gear",
+    "cost": "4 sp",
+    "weight": 0
+  },
+  {
+    "id": "gear-parchment-sheet",
+    "name": "Parchment (sheet)",
+    "kind": "gear",
+    "cost": "2 sp",
+    "weight": 0
+  },
+  {
+    "id": "gear-pick-miner-s",
+    "name": "Pick, miner’s",
+    "kind": "gear",
+    "cost": "3 gp",
+    "weight": 10.0
+  },
+  {
+    "id": "gear-pitcher-clay",
+    "name": "Pitcher, clay",
+    "kind": "gear",
+    "cost": "2 cp",
+    "weight": 5.0
+  },
+  {
+    "id": "gear-piton",
+    "name": "Piton",
+    "kind": "gear",
+    "cost": "1 sp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-pole-10-foot",
+    "name": "Pole, 10-foot",
+    "kind": "gear",
+    "cost": "2 sp",
+    "weight": 8.0
+  },
+  {
+    "id": "gear-pot-iron",
+    "name": "Pot, iron",
+    "kind": "gear",
+    "cost": "5 sp",
+    "weight": 10.0
+  },
+  {
+    "id": "gear-pouch-belt-empty",
+    "name": "Pouch, belt (empty)",
+    "kind": "gear",
+    "cost": "1 gp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-ram-portable",
+    "name": "Ram, portable",
+    "kind": "gear",
+    "cost": "10 gp",
+    "weight": 20.0
+  },
+  {
+    "id": "gear-rations-trail-per-day",
+    "name": "Rations, trail (per day)",
+    "kind": "gear",
+    "cost": "5 sp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-rope-hempen-50-ft",
+    "name": "Rope, hempen (50 ft.)",
+    "kind": "gear",
+    "cost": "1 gp",
+    "weight": 10.0
+  },
+  {
+    "id": "gear-rope-silk-50-ft",
+    "name": "Rope, silk (50 ft.)",
+    "kind": "gear",
+    "cost": "10 gp",
+    "weight": 5.0
+  },
+  {
+    "id": "gear-sack-empty",
+    "name": "Sack (empty)",
+    "kind": "gear",
+    "cost": "1 sp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-sealing-wax",
+    "name": "Sealing wax",
+    "kind": "gear",
+    "cost": "1 gp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-sewing-needle",
+    "name": "Sewing needle",
+    "kind": "gear",
+    "cost": "5 sp",
+    "weight": 0
+  },
+  {
+    "id": "gear-signal-whistle",
+    "name": "Signal whistle",
+    "kind": "gear",
+    "cost": "8 sp",
+    "weight": 0
+  },
+  {
+    "id": "gear-signet-ring",
+    "name": "Signet ring",
+    "kind": "gear",
+    "cost": "5 gp",
+    "weight": 0
+  },
+  {
+    "id": "gear-sledge",
+    "name": "Sledge",
+    "kind": "gear",
+    "cost": "1 gp",
+    "weight": 10.0
+  },
+  {
+    "id": "gear-soap-per-lb",
+    "name": "Soap (per lb.)",
+    "kind": "gear",
+    "cost": "5 sp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-spade-or-shovel",
+    "name": "Spade or shovel",
+    "kind": "gear",
+    "cost": "2 gp",
+    "weight": 8.0
+  },
+  {
+    "id": "gear-spyglass",
+    "name": "Spyglass",
+    "kind": "gear",
+    "cost": "1,000 gp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-tent",
+    "name": "Tent",
+    "kind": "gear",
+    "cost": "10 gp",
+    "weight": 20.0
+  },
+  {
+    "id": "gear-torch",
+    "name": "Torch",
+    "kind": "gear",
+    "cost": "1 cp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-vial-ink-or-potion",
+    "name": "Vial, ink or potion",
+    "kind": "gear",
+    "cost": "1 gp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-waterskin",
+    "name": "Waterskin",
+    "kind": "gear",
+    "cost": "1 gp",
+    "weight": 4.0
+  },
+  {
+    "id": "gear-whetstone",
+    "name": "Whetstone",
+    "kind": "gear",
+    "cost": "2 cp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-acid-flask",
+    "name": "Acid (flask)",
+    "kind": "gear",
+    "cost": "10 gp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-alchemist-s-fire-flask",
+    "name": "Alchemist’s fire (flask)",
+    "kind": "gear",
+    "cost": "20 gp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-antitoxin-vial",
+    "name": "Antitoxin (vial)",
+    "kind": "gear",
+    "cost": "50 gp",
+    "weight": 0
+  },
+  {
+    "id": "gear-everburning-torch",
+    "name": "Everburning torch",
+    "kind": "gear",
+    "cost": "110 gp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-holy-water-flask",
+    "name": "Holy water (flask)",
+    "kind": "gear",
+    "cost": "25 gp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-smokestick",
+    "name": "Smokestick",
+    "kind": "gear",
+    "cost": "20 gp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-sunrod",
+    "name": "Sunrod",
+    "kind": "gear",
+    "cost": "2 gp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-tanglefoot-bag",
+    "name": "Tanglefoot bag",
+    "kind": "gear",
+    "cost": "50 gp",
+    "weight": 4.0
+  },
+  {
+    "id": "gear-thunderstone",
+    "name": "Thunderstone",
+    "kind": "gear",
+    "cost": "30 gp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-tindertwig",
+    "name": "Tindertwig",
+    "kind": "gear",
+    "cost": "1 gp",
+    "weight": 0
+  },
+  {
+    "id": "gear-alchemist-s-lab",
+    "name": "Alchemist’s lab",
+    "kind": "gear",
+    "cost": "500 gp",
+    "weight": 40.0
+  },
+  {
+    "id": "gear-artisan-s-tools",
+    "name": "Artisan’s tools",
+    "kind": "gear",
+    "cost": "5 gp",
+    "weight": 5.0
+  },
+  {
+    "id": "gear-artisan-s-tools-masterwork",
+    "name": "Artisan’s tools, masterwork",
+    "kind": "gear",
+    "cost": "55 gp",
+    "weight": 5.0
+  },
+  {
+    "id": "gear-climber-s-kit",
+    "name": "Climber’s kit",
+    "kind": "gear",
+    "cost": "80 gp",
+    "weight": 5.0
+  },
+  {
+    "id": "gear-disguise-kit",
+    "name": "Disguise kit",
+    "kind": "gear",
+    "cost": "50 gp",
+    "weight": 8.0
+  },
+  {
+    "id": "gear-healer-s-kit",
+    "name": "Healer’s kit",
+    "kind": "gear",
+    "cost": "50 gp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-holy-symbol-wooden",
+    "name": "Holy symbol, wooden",
+    "kind": "gear",
+    "cost": "1 gp",
+    "weight": 0
+  },
+  {
+    "id": "gear-holy-symbol-silver",
+    "name": "Holy symbol, silver",
+    "kind": "gear",
+    "cost": "25 gp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-hourglass",
+    "name": "Hourglass",
+    "kind": "gear",
+    "cost": "25 gp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-magnifying-glass",
+    "name": "Magnifying glass",
+    "kind": "gear",
+    "cost": "100 gp",
+    "weight": 0
+  },
+  {
+    "id": "gear-musical-instrument-common",
+    "name": "Musical instrument, common",
+    "kind": "gear",
+    "cost": "5 gp",
+    "weight": 3.0
+  },
+  {
+    "id": "gear-musical-instrument-masterwork",
+    "name": "Musical instrument, masterwork",
+    "kind": "gear",
+    "cost": "100 gp",
+    "weight": 3.0
+  },
+  {
+    "id": "gear-scale-merchant-s",
+    "name": "Scale, merchant’s",
+    "kind": "gear",
+    "cost": "2 gp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-spell-component-pouch",
+    "name": "Spell component pouch",
+    "kind": "gear",
+    "cost": "5 gp",
+    "weight": 2.0
+  },
+  {
+    "id": "gear-spellbook-wizard-s-blank",
+    "name": "Spellbook, wizard’s (blank)",
+    "kind": "gear",
+    "cost": "15 gp",
+    "weight": 3.0
+  },
+  {
+    "id": "gear-thieves-tools",
+    "name": "Thieves’ tools",
+    "kind": "gear",
+    "cost": "30 gp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-thieves-tools-masterwork",
+    "name": "Thieves’ tools, masterwork",
+    "kind": "gear",
+    "cost": "100 gp",
+    "weight": 2.0
+  },
+  {
+    "id": "gear-tool-masterwork",
+    "name": "Tool, masterwork",
+    "kind": "gear",
+    "cost": "50 gp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-water-clock",
+    "name": "Water clock",
+    "kind": "gear",
+    "cost": "1,000 gp",
+    "weight": 200.0
+  },
+  {
+    "id": "gear-artisan-s-outfit",
+    "name": "Artisan’s outfit",
+    "kind": "gear",
+    "cost": "1 gp",
+    "weight": 4.0
+  },
+  {
+    "id": "gear-cleric-s-vestments",
+    "name": "Cleric’s vestments",
+    "kind": "gear",
+    "cost": "5 gp",
+    "weight": 6.0
+  },
+  {
+    "id": "gear-cold-weather-outfit",
+    "name": "Cold weather outfit",
+    "kind": "gear",
+    "cost": "8 gp",
+    "weight": 7.0
+  },
+  {
+    "id": "gear-courtier-s-outfit",
+    "name": "Courtier’s outfit",
+    "kind": "gear",
+    "cost": "30 gp",
+    "weight": 6.0
+  },
+  {
+    "id": "gear-entertainer-s-outfit",
+    "name": "Entertainer’s outfit",
+    "kind": "gear",
+    "cost": "3 gp",
+    "weight": 4.0
+  },
+  {
+    "id": "gear-explorer-s-outfit",
+    "name": "Explorer’s outfit",
+    "kind": "gear",
+    "cost": "10 gp",
+    "weight": 8.0
+  },
+  {
+    "id": "gear-monk-s-outfit",
+    "name": "Monk’s outfit",
+    "kind": "gear",
+    "cost": "5 gp",
+    "weight": 2.0
+  },
+  {
+    "id": "gear-noble-s-outfit",
+    "name": "Noble’s outfit",
+    "kind": "gear",
+    "cost": "75 gp",
+    "weight": 10.0
+  },
+  {
+    "id": "gear-peasant-s-outfit",
+    "name": "Peasant’s outfit",
+    "kind": "gear",
+    "cost": "1 sp",
+    "weight": 2.0
+  },
+  {
+    "id": "gear-royal-outfit",
+    "name": "Royal outfit",
+    "kind": "gear",
+    "cost": "200 gp",
+    "weight": 15.0
+  },
+  {
+    "id": "gear-scholar-s-outfit",
+    "name": "Scholar’s outfit",
+    "kind": "gear",
+    "cost": "5 gp",
+    "weight": 6.0
+  },
+  {
+    "id": "gear-traveler-s-outfit",
+    "name": "Traveler’s outfit",
+    "kind": "gear",
+    "cost": "1 gp",
+    "weight": 5.0
+  },
+  {
+    "id": "gear-gallon",
+    "name": "Gallon",
+    "kind": "gear",
+    "cost": "2 sp",
+    "weight": 8.0
+  },
+  {
+    "id": "gear-mug",
+    "name": "Mug",
+    "kind": "gear",
+    "cost": "4 cp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-banquet-per-person",
+    "name": "Banquet (per person)",
+    "kind": "gear",
+    "cost": "10 gp",
+    "weight": 0
+  },
+  {
+    "id": "gear-bread-per-loaf",
+    "name": "Bread, per loaf",
+    "kind": "gear",
+    "cost": "2 cp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-cheese-hunk-of",
+    "name": "Cheese, hunk of",
+    "kind": "gear",
+    "cost": "1 sp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-common",
+    "name": "Common",
+    "kind": "gear",
+    "cost": "3 sp",
+    "weight": 0
+  },
+  {
+    "id": "gear-poor",
+    "name": "Poor",
+    "kind": "gear",
+    "cost": "1 sp",
+    "weight": 0
+  },
+  {
+    "id": "gear-meat-chunk-of",
+    "name": "Meat, chunk of",
+    "kind": "gear",
+    "cost": "3 sp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-common-pitcher",
+    "name": "Common (pitcher)",
+    "kind": "gear",
+    "cost": "2 sp",
+    "weight": 6.0
+  },
+  {
+    "id": "gear-fine-bottle",
+    "name": "Fine (bottle)",
+    "kind": "gear",
+    "cost": "10 gp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-bit-and-bridle",
+    "name": "Bit and bridle",
+    "kind": "gear",
+    "cost": "2 gp",
+    "weight": 1.0
+  },
+  {
+    "id": "gear-dog-guard",
+    "name": "Dog, guard",
+    "kind": "gear",
+    "cost": "25 gp",
+    "weight": 0
+  },
+  {
+    "id": "gear-dog-riding",
+    "name": "Dog, riding",
+    "kind": "gear",
+    "cost": "150 gp",
+    "weight": 0
+  },
+  {
+    "id": "gear-donkey-or-mule",
+    "name": "Donkey or mule",
+    "kind": "gear",
+    "cost": "8 gp",
+    "weight": 0
+  },
+  {
+    "id": "gear-feed-per-day",
+    "name": "Feed (per day)",
+    "kind": "gear",
+    "cost": "5 cp",
+    "weight": 10.0
+  },
+  {
+    "id": "gear-horse-heavy",
+    "name": "Horse, heavy",
+    "kind": "gear",
+    "cost": "200 gp",
+    "weight": 0
+  },
+  {
+    "id": "gear-horse-light",
+    "name": "Horse, light",
+    "kind": "gear",
+    "cost": "75 gp",
+    "weight": 0
+  },
+  {
+    "id": "gear-pony",
+    "name": "Pony",
+    "kind": "gear",
+    "cost": "30 gp",
+    "weight": 0
+  },
+  {
+    "id": "gear-warhorse-heavy",
+    "name": "Warhorse, heavy",
+    "kind": "gear",
+    "cost": "400 gp",
+    "weight": 0
+  },
+  {
+    "id": "gear-warhorse-light",
+    "name": "Warhorse, light",
+    "kind": "gear",
+    "cost": "150 gp",
+    "weight": 0
+  },
+  {
+    "id": "gear-warpony",
+    "name": "Warpony",
+    "kind": "gear",
+    "cost": "100 gp",
+    "weight": 0
+  },
+  {
+    "id": "gear-military",
+    "name": "Military",
+    "kind": "gear",
+    "cost": "60 gp",
+    "weight": 40.0
+  },
+  {
+    "id": "gear-pack",
+    "name": "Pack",
+    "kind": "gear",
+    "cost": "15 gp",
+    "weight": 20.0
+  },
+  {
+    "id": "gear-riding",
+    "name": "Riding",
+    "kind": "gear",
+    "cost": "30 gp",
+    "weight": 30.0
+  },
+  {
+    "id": "gear-saddlebags",
+    "name": "Saddlebags",
+    "kind": "gear",
+    "cost": "4 gp",
+    "weight": 8.0
+  },
+  {
+    "id": "gear-stabling-per-day",
+    "name": "Stabling (per day)",
+    "kind": "gear",
+    "cost": "5 sp",
+    "weight": 0
+  },
+  {
+    "id": "gear-carriage",
+    "name": "Carriage",
+    "kind": "gear",
+    "cost": "100 gp",
+    "weight": 600.0
+  },
+  {
+    "id": "gear-cart",
+    "name": "Cart",
+    "kind": "gear",
+    "cost": "15 gp",
+    "weight": 200.0
+  },
+  {
+    "id": "gear-galley",
+    "name": "Galley",
+    "kind": "gear",
+    "cost": "30,000 gp",
+    "weight": 0
+  },
+  {
+    "id": "gear-keelboat",
+    "name": "Keelboat",
+    "kind": "gear",
+    "cost": "3,000 gp",
+    "weight": 0
+  },
+  {
+    "id": "gear-longship",
+    "name": "Longship",
+    "kind": "gear",
+    "cost": "10,000 gp",
+    "weight": 0
+  },
+  {
+    "id": "gear-rowboat",
+    "name": "Rowboat",
+    "kind": "gear",
+    "cost": "50 gp",
+    "weight": 100.0
+  },
+  {
+    "id": "gear-oar",
+    "name": "Oar",
+    "kind": "gear",
+    "cost": "2 gp",
+    "weight": 10.0
+  },
+  {
+    "id": "gear-sailing-ship",
+    "name": "Sailing ship",
+    "kind": "gear",
+    "cost": "10,000 gp",
+    "weight": 0
+  },
+  {
+    "id": "gear-sled",
+    "name": "Sled",
+    "kind": "gear",
+    "cost": "20 gp",
+    "weight": 300.0
+  },
+  {
+    "id": "gear-wagon",
+    "name": "Wagon",
+    "kind": "gear",
+    "cost": "35 gp",
+    "weight": 400.0
+  },
+  {
+    "id": "gear-warship",
+    "name": "Warship",
+    "kind": "gear",
+    "cost": "25,000 gp",
+    "weight": 0
+  }
+]

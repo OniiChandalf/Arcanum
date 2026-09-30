@@ -1,0 +1,6591 @@
+{
+  "barbarian": {
+    "id": "barbarian",
+    "name": "Barbarian",
+    "hitDie": 12,
+    "skillPoints": 4,
+    "rows": [
+      {
+        "level": 1,
+        "bab": 1,
+        "fort": 2,
+        "ref": 0,
+        "will": 0,
+        "special": "Fast movement, illiteracy, rage 1/day",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 2,
+        "bab": 2,
+        "fort": 3,
+        "ref": 0,
+        "will": 0,
+        "special": "Uncanny dodge",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 3,
+        "bab": 3,
+        "fort": 3,
+        "ref": 1,
+        "will": 1,
+        "special": "Trap sense +1",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 4,
+        "bab": 4,
+        "fort": 4,
+        "ref": 1,
+        "will": 1,
+        "special": "Rage 2/day",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 5,
+        "bab": 5,
+        "fort": 4,
+        "ref": 1,
+        "will": 1,
+        "special": "Improved uncanny dodge",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 6,
+        "bab": 6,
+        "fort": 5,
+        "ref": 2,
+        "will": 2,
+        "special": "Trap sense +2",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 7,
+        "bab": 7,
+        "fort": 5,
+        "ref": 2,
+        "will": 2,
+        "special": "Damage reduction 1/—",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 8,
+        "bab": 8,
+        "fort": 6,
+        "ref": 2,
+        "will": 2,
+        "special": "Rage 3/day",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 9,
+        "bab": 9,
+        "fort": 6,
+        "ref": 3,
+        "will": 3,
+        "special": "Trap sense +3",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 10,
+        "bab": 10,
+        "fort": 7,
+        "ref": 3,
+        "will": 3,
+        "special": "Damage reduction 2/—",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 11,
+        "bab": 11,
+        "fort": 7,
+        "ref": 3,
+        "will": 3,
+        "special": "Greater rage",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 12,
+        "bab": 12,
+        "fort": 8,
+        "ref": 4,
+        "will": 4,
+        "special": "Rage 4/day, trap sense +4",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 13,
+        "bab": 13,
+        "fort": 8,
+        "ref": 4,
+        "will": 4,
+        "special": "Damage reduction 3/—",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 14,
+        "bab": 14,
+        "fort": 9,
+        "ref": 4,
+        "will": 4,
+        "special": "Indomitable will",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 15,
+        "bab": 15,
+        "fort": 9,
+        "ref": 5,
+        "will": 5,
+        "special": "Trap sense +5",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 16,
+        "bab": 16,
+        "fort": 10,
+        "ref": 5,
+        "will": 5,
+        "special": "Damage reduction 4/—, rage 5/day",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 17,
+        "bab": 17,
+        "fort": 10,
+        "ref": 5,
+        "will": 5,
+        "special": "Tireless rage",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 18,
+        "bab": 18,
+        "fort": 11,
+        "ref": 6,
+        "will": 6,
+        "special": "Trap sense +6",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 19,
+        "bab": 19,
+        "fort": 11,
+        "ref": 6,
+        "will": 6,
+        "special": "Damage reduction 5/—",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 20,
+        "bab": 20,
+        "fort": 12,
+        "ref": 6,
+        "will": 6,
+        "special": "Mighty rage, rage 6/day",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      }
+    ],
+    "core": true,
+    "classSkillsText": "Climb (Str), Craft (Int), Handle Animal (Cha), Intimidate (Cha), Jump (Str), Listen (Wis), Ride (Dex), Survival (Wis), and Swim (Str). ",
+    "referenceId": "class-barbarian"
+  },
+  "bard": {
+    "id": "bard",
+    "name": "Bard",
+    "hitDie": 6,
+    "skillPoints": 6,
+    "rows": [
+      {
+        "level": 1,
+        "bab": 0,
+        "fort": 0,
+        "ref": 2,
+        "will": 2,
+        "special": "Bardic music, bardic knowledge, countersong, fascinate, inspire courage +1",
+        "slots": [
+          2,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 2,
+        "bab": 1,
+        "fort": 0,
+        "ref": 3,
+        "will": 3,
+        "special": "",
+        "slots": [
+          3,
+          0,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 3,
+        "bab": 2,
+        "fort": 1,
+        "ref": 3,
+        "will": 3,
+        "special": "Inspire competence",
+        "slots": [
+          3,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 4,
+        "bab": 3,
+        "fort": 1,
+        "ref": 4,
+        "will": 4,
+        "special": "",
+        "slots": [
+          3,
+          2,
+          0,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 5,
+        "bab": 3,
+        "fort": 1,
+        "ref": 4,
+        "will": 4,
+        "special": "",
+        "slots": [
+          3,
+          3,
+          1,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 6,
+        "bab": 4,
+        "fort": 2,
+        "ref": 5,
+        "will": 5,
+        "special": "Suggestion",
+        "slots": [
+          3,
+          3,
+          2,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 7,
+        "bab": 5,
+        "fort": 2,
+        "ref": 5,
+        "will": 5,
+        "special": "",
+        "slots": [
+          3,
+          3,
+          2,
+          0,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 8,
+        "bab": 6,
+        "fort": 2,
+        "ref": 6,
+        "will": 6,
+        "special": "Inspire courage +2",
+        "slots": [
+          3,
+          3,
+          3,
+          1,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 9,
+        "bab": 6,
+        "fort": 3,
+        "ref": 6,
+        "will": 6,
+        "special": "Inspire greatness",
+        "slots": [
+          3,
+          3,
+          3,
+          2,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 10,
+        "bab": 7,
+        "fort": 3,
+        "ref": 7,
+        "will": 7,
+        "special": "",
+        "slots": [
+          3,
+          3,
+          3,
+          2,
+          0,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 11,
+        "bab": 8,
+        "fort": 3,
+        "ref": 7,
+        "will": 7,
+        "special": "",
+        "slots": [
+          3,
+          3,
+          3,
+          3,
+          1,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 12,
+        "bab": 9,
+        "fort": 4,
+        "ref": 8,
+        "will": 8,
+        "special": "Song of freedom",
+        "slots": [
+          3,
+          3,
+          3,
+          3,
+          2,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 13,
+        "bab": 9,
+        "fort": 4,
+        "ref": 8,
+        "will": 8,
+        "special": "",
+        "slots": [
+          3,
+          3,
+          3,
+          3,
+          2,
+          0,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 14,
+        "bab": 10,
+        "fort": 4,
+        "ref": 9,
+        "will": 9,
+        "special": "Inspire courage +3",
+        "slots": [
+          4,
+          3,
+          3,
+          3,
+          3,
+          1,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 15,
+        "bab": 11,
+        "fort": 5,
+        "ref": 9,
+        "will": 9,
+        "special": "Inspire heroics",
+        "slots": [
+          4,
+          4,
+          3,
+          3,
+          3,
+          2,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 16,
+        "bab": 12,
+        "fort": 5,
+        "ref": 10,
+        "will": 10,
+        "special": "",
+        "slots": [
+          4,
+          4,
+          4,
+          3,
+          3,
+          2,
+          0
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 17,
+        "bab": 12,
+        "fort": 5,
+        "ref": 10,
+        "will": 10,
+        "special": "",
+        "slots": [
+          4,
+          4,
+          4,
+          4,
+          3,
+          3,
+          1
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 18,
+        "bab": 13,
+        "fort": 6,
+        "ref": 11,
+        "will": 11,
+        "special": "Mass suggestion",
+        "slots": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          3,
+          2
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 19,
+        "bab": 14,
+        "fort": 6,
+        "ref": 11,
+        "will": 11,
+        "special": "",
+        "slots": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 20,
+        "bab": 15,
+        "fort": 6,
+        "ref": 12,
+        "will": 12,
+        "special": "Inspire courage +4",
+        "slots": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "advance": false,
+        "dualAdvance": false
+      }
+    ],
+    "core": true,
+    "classSkillsText": "Appraise (Int), Balance (Dex), Bluff (Cha), Climb (Str), Concentration (Con), Craft (Int), Decipher Script (Int), Diplomacy (Cha), Disguise (Cha), Escape Artist (Dex), Gather Information (Cha), Hide (Dex), Jump (Str), Knowledge (all skills, taken individually) (Int), Listen (Wis), Move Silently (Dex), Perform (Cha), Profession (Wis), Sense Motive (Wis), Sleight of Hand (Dex), Speak Language (n/a), Spellcraft (Int), Swim (Str), Tumble (Dex), and Use Magic Device (Cha). ",
+    "referenceId": "class-bard",
+    "known": [
+      [
+        4,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        5,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        6,
+        3,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        6,
+        3,
+        2,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        6,
+        4,
+        3,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        6,
+        4,
+        3,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        6,
+        4,
+        4,
+        2,
+        null,
+        null,
+        null
+      ],
+      [
+        6,
+        4,
+        4,
+        3,
+        null,
+        null,
+        null
+      ],
+      [
+        6,
+        4,
+        4,
+        3,
+        null,
+        null,
+        null
+      ],
+      [
+        6,
+        4,
+        4,
+        4,
+        2,
+        null,
+        null
+      ],
+      [
+        6,
+        4,
+        4,
+        4,
+        3,
+        null,
+        null
+      ],
+      [
+        6,
+        4,
+        4,
+        4,
+        3,
+        null,
+        null
+      ],
+      [
+        6,
+        4,
+        4,
+        4,
+        4,
+        2,
+        null
+      ],
+      [
+        6,
+        4,
+        4,
+        4,
+        4,
+        3,
+        null
+      ],
+      [
+        6,
+        4,
+        4,
+        4,
+        4,
+        3,
+        null
+      ],
+      [
+        6,
+        5,
+        4,
+        4,
+        4,
+        4,
+        2
+      ],
+      [
+        6,
+        5,
+        5,
+        4,
+        4,
+        4,
+        3
+      ],
+      [
+        6,
+        5,
+        5,
+        5,
+        4,
+        4,
+        3
+      ],
+      [
+        6,
+        5,
+        5,
+        5,
+        5,
+        4,
+        4
+      ],
+      [
+        6,
+        5,
+        5,
+        5,
+        5,
+        5,
+        4
+      ]
+    ]
+  },
+  "cleric": {
+    "id": "cleric",
+    "name": "Cleric",
+    "hitDie": 8,
+    "skillPoints": 2,
+    "rows": [
+      {
+        "level": 1,
+        "bab": 0,
+        "fort": 2,
+        "ref": 0,
+        "will": 2,
+        "special": "Turn or rebuke undead",
+        "slots": [
+          3,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 2,
+        "bab": 1,
+        "fort": 3,
+        "ref": 0,
+        "will": 3,
+        "special": "",
+        "slots": [
+          4,
+          2,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 3,
+        "bab": 2,
+        "fort": 3,
+        "ref": 1,
+        "will": 3,
+        "special": "",
+        "slots": [
+          4,
+          2,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 4,
+        "bab": 3,
+        "fort": 4,
+        "ref": 1,
+        "will": 4,
+        "special": "",
+        "slots": [
+          5,
+          3,
+          2,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 5,
+        "bab": 3,
+        "fort": 4,
+        "ref": 1,
+        "will": 4,
+        "special": "",
+        "slots": [
+          5,
+          3,
+          2,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 6,
+        "bab": 4,
+        "fort": 5,
+        "ref": 2,
+        "will": 5,
+        "special": "",
+        "slots": [
+          5,
+          3,
+          3,
+          2,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 7,
+        "bab": 5,
+        "fort": 5,
+        "ref": 2,
+        "will": 5,
+        "special": "",
+        "slots": [
+          6,
+          4,
+          3,
+          2,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 8,
+        "bab": 6,
+        "fort": 6,
+        "ref": 2,
+        "will": 6,
+        "special": "",
+        "slots": [
+          6,
+          4,
+          3,
+          3,
+          2,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 9,
+        "bab": 6,
+        "fort": 6,
+        "ref": 3,
+        "will": 6,
+        "special": "",
+        "slots": [
+          6,
+          4,
+          4,
+          3,
+          2,
+          1,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 10,
+        "bab": 7,
+        "fort": 7,
+        "ref": 3,
+        "will": 7,
+        "special": "",
+        "slots": [
+          6,
+          4,
+          4,
+          3,
+          3,
+          2,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 11,
+        "bab": 8,
+        "fort": 7,
+        "ref": 3,
+        "will": 7,
+        "special": "",
+        "slots": [
+          6,
+          5,
+          4,
+          4,
+          3,
+          2,
+          1,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 12,
+        "bab": 9,
+        "fort": 8,
+        "ref": 4,
+        "will": 8,
+        "special": "",
+        "slots": [
+          6,
+          5,
+          4,
+          4,
+          3,
+          3,
+          2,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 13,
+        "bab": 9,
+        "fort": 8,
+        "ref": 4,
+        "will": 8,
+        "special": "",
+        "slots": [
+          6,
+          5,
+          5,
+          4,
+          4,
+          3,
+          2,
+          1,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 14,
+        "bab": 10,
+        "fort": 9,
+        "ref": 4,
+        "will": 9,
+        "special": "",
+        "slots": [
+          6,
+          5,
+          5,
+          4,
+          4,
+          3,
+          3,
+          2,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 15,
+        "bab": 11,
+        "fort": 9,
+        "ref": 5,
+        "will": 9,
+        "special": "",
+        "slots": [
+          6,
+          5,
+          5,
+          5,
+          4,
+          4,
+          3,
+          2,
+          1,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 16,
+        "bab": 12,
+        "fort": 10,
+        "ref": 5,
+        "will": 10,
+        "special": "",
+        "slots": [
+          6,
+          5,
+          5,
+          5,
+          4,
+          4,
+          3,
+          3,
+          2,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 17,
+        "bab": 12,
+        "fort": 10,
+        "ref": 5,
+        "will": 10,
+        "special": "",
+        "slots": [
+          6,
+          5,
+          5,
+          5,
+          5,
+          4,
+          4,
+          3,
+          2,
+          1
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 18,
+        "bab": 13,
+        "fort": 11,
+        "ref": 6,
+        "will": 11,
+        "special": "",
+        "slots": [
+          6,
+          5,
+          5,
+          5,
+          5,
+          4,
+          4,
+          3,
+          3,
+          2
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 19,
+        "bab": 14,
+        "fort": 11,
+        "ref": 6,
+        "will": 11,
+        "special": "",
+        "slots": [
+          6,
+          5,
+          5,
+          5,
+          5,
+          5,
+          4,
+          4,
+          3,
+          3
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 20,
+        "bab": 15,
+        "fort": 12,
+        "ref": 6,
+        "will": 12,
+        "special": "",
+        "slots": [
+          6,
+          5,
+          5,
+          5,
+          5,
+          5,
+          4,
+          4,
+          4,
+          4
+        ],
+        "advance": false,
+        "dualAdvance": false
+      }
+    ],
+    "core": true,
+    "classSkillsText": "Concentration (Con), Craft (Int), Diplomacy (Cha), Heal (Wis), Knowledge (arcana) (Int), Knowledge (history) (Int), Knowledge (religion) (Int), Knowledge (the planes) (Int), Profession (Wis), and Spellcraft (Int). ",
+    "referenceId": "class-cleric"
+  },
+  "druid": {
+    "id": "druid",
+    "name": "Druid",
+    "hitDie": 8,
+    "skillPoints": 4,
+    "rows": [
+      {
+        "level": 1,
+        "bab": 0,
+        "fort": 2,
+        "ref": 0,
+        "will": 2,
+        "special": "Animal companion, nature sense, wild empathy",
+        "slots": [
+          3,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 2,
+        "bab": 1,
+        "fort": 3,
+        "ref": 0,
+        "will": 3,
+        "special": "Woodland stride",
+        "slots": [
+          4,
+          2,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 3,
+        "bab": 2,
+        "fort": 3,
+        "ref": 1,
+        "will": 3,
+        "special": "Trackless step",
+        "slots": [
+          4,
+          2,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 4,
+        "bab": 3,
+        "fort": 4,
+        "ref": 1,
+        "will": 4,
+        "special": "Resist nature’s lure",
+        "slots": [
+          5,
+          3,
+          2,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 5,
+        "bab": 3,
+        "fort": 4,
+        "ref": 1,
+        "will": 4,
+        "special": "Wild shape (1/day)",
+        "slots": [
+          5,
+          3,
+          2,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 6,
+        "bab": 4,
+        "fort": 5,
+        "ref": 2,
+        "will": 5,
+        "special": "Wild shape (2/day)",
+        "slots": [
+          5,
+          3,
+          3,
+          2,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 7,
+        "bab": 5,
+        "fort": 5,
+        "ref": 2,
+        "will": 5,
+        "special": "Wild shape (3/day)",
+        "slots": [
+          6,
+          4,
+          3,
+          2,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 8,
+        "bab": 6,
+        "fort": 6,
+        "ref": 2,
+        "will": 6,
+        "special": "Wild shape (Large)",
+        "slots": [
+          6,
+          4,
+          3,
+          3,
+          2,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 9,
+        "bab": 6,
+        "fort": 6,
+        "ref": 3,
+        "will": 6,
+        "special": "Venom immunity",
+        "slots": [
+          6,
+          4,
+          4,
+          3,
+          2,
+          1,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 10,
+        "bab": 7,
+        "fort": 7,
+        "ref": 3,
+        "will": 7,
+        "special": "Wild shape (4/day)",
+        "slots": [
+          6,
+          4,
+          4,
+          3,
+          3,
+          2,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 11,
+        "bab": 8,
+        "fort": 7,
+        "ref": 3,
+        "will": 7,
+        "special": "Wild shape (Tiny)",
+        "slots": [
+          6,
+          5,
+          4,
+          4,
+          3,
+          2,
+          1,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 12,
+        "bab": 9,
+        "fort": 8,
+        "ref": 4,
+        "will": 8,
+        "special": "Wild shape (plant)",
+        "slots": [
+          6,
+          5,
+          4,
+          4,
+          3,
+          3,
+          2,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 13,
+        "bab": 9,
+        "fort": 8,
+        "ref": 4,
+        "will": 8,
+        "special": "A thousand faces",
+        "slots": [
+          6,
+          5,
+          5,
+          4,
+          4,
+          3,
+          2,
+          1,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 14,
+        "bab": 10,
+        "fort": 9,
+        "ref": 4,
+        "will": 9,
+        "special": "Wild shape (5/day)",
+        "slots": [
+          6,
+          5,
+          5,
+          4,
+          4,
+          3,
+          3,
+          2,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 15,
+        "bab": 11,
+        "fort": 9,
+        "ref": 5,
+        "will": 9,
+        "special": "Timeless body, wild shape (Huge)",
+        "slots": [
+          6,
+          5,
+          5,
+          5,
+          4,
+          4,
+          3,
+          2,
+          1,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 16,
+        "bab": 12,
+        "fort": 10,
+        "ref": 5,
+        "will": 10,
+        "special": "Wild shape (elemental 1/day)",
+        "slots": [
+          6,
+          5,
+          5,
+          5,
+          4,
+          4,
+          3,
+          3,
+          2,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 17,
+        "bab": 12,
+        "fort": 10,
+        "ref": 5,
+        "will": 10,
+        "special": "",
+        "slots": [
+          6,
+          5,
+          5,
+          5,
+          5,
+          4,
+          4,
+          3,
+          2,
+          1
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 18,
+        "bab": 13,
+        "fort": 11,
+        "ref": 6,
+        "will": 11,
+        "special": "Wild shape (6/day, elemental 2/day)",
+        "slots": [
+          6,
+          5,
+          5,
+          5,
+          5,
+          4,
+          4,
+          3,
+          3,
+          2
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 19,
+        "bab": 14,
+        "fort": 11,
+        "ref": 6,
+        "will": 11,
+        "special": "",
+        "slots": [
+          6,
+          5,
+          5,
+          5,
+          5,
+          5,
+          4,
+          4,
+          3,
+          3
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 20,
+        "bab": 15,
+        "fort": 12,
+        "ref": 6,
+        "will": 12,
+        "special": "Wild shape (elemental 3/day, Huge elemental)",
+        "slots": [
+          6,
+          5,
+          5,
+          5,
+          5,
+          5,
+          4,
+          4,
+          4,
+          4
+        ],
+        "advance": false,
+        "dualAdvance": false
+      }
+    ],
+    "core": true,
+    "classSkillsText": "Concentration (Con), Craft (Int), Diplomacy (Cha), Handle Animal (Cha), Heal (Wis), Knowledge (nature) (Int), Listen (Wis), Profession (Wis), Ride (Dex), Spellcraft (Int), Spot (Wis), Survival (Wis), and Swim (Str). ",
+    "referenceId": "class-druid"
+  },
+  "fighter": {
+    "id": "fighter",
+    "name": "Fighter",
+    "hitDie": 10,
+    "skillPoints": 2,
+    "rows": [
+      {
+        "level": 1,
+        "bab": 1,
+        "fort": 2,
+        "ref": 0,
+        "will": 0,
+        "special": "Bonus feat",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 2,
+        "bab": 2,
+        "fort": 3,
+        "ref": 0,
+        "will": 0,
+        "special": "Bonus feat",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 3,
+        "bab": 3,
+        "fort": 3,
+        "ref": 1,
+        "will": 1,
+        "special": "",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 4,
+        "bab": 4,
+        "fort": 4,
+        "ref": 1,
+        "will": 1,
+        "special": "Bonus feat",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 5,
+        "bab": 5,
+        "fort": 4,
+        "ref": 1,
+        "will": 1,
+        "special": "",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 6,
+        "bab": 6,
+        "fort": 5,
+        "ref": 2,
+        "will": 2,
+        "special": "Bonus feat",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 7,
+        "bab": 7,
+        "fort": 5,
+        "ref": 2,
+        "will": 2,
+        "special": "",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 8,
+        "bab": 8,
+        "fort": 6,
+        "ref": 2,
+        "will": 2,
+        "special": "Bonus feat",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 9,
+        "bab": 9,
+        "fort": 6,
+        "ref": 3,
+        "will": 3,
+        "special": "",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 10,
+        "bab": 10,
+        "fort": 7,
+        "ref": 3,
+        "will": 3,
+        "special": "Bonus feat",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 11,
+        "bab": 11,
+        "fort": 7,
+        "ref": 3,
+        "will": 3,
+        "special": "",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 12,
+        "bab": 12,
+        "fort": 8,
+        "ref": 4,
+        "will": 4,
+        "special": "Bonus feat",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 13,
+        "bab": 13,
+        "fort": 8,
+        "ref": 4,
+        "will": 4,
+        "special": "",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 14,
+        "bab": 14,
+        "fort": 9,
+        "ref": 4,
+        "will": 4,
+        "special": "Bonus feat",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 15,
+        "bab": 15,
+        "fort": 9,
+        "ref": 5,
+        "will": 5,
+        "special": "",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 16,
+        "bab": 16,
+        "fort": 10,
+        "ref": 5,
+        "will": 5,
+        "special": "Bonus feat",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 17,
+        "bab": 17,
+        "fort": 10,
+        "ref": 5,
+        "will": 5,
+        "special": "",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 18,
+        "bab": 18,
+        "fort": 11,
+        "ref": 6,
+        "will": 6,
+        "special": "Bonus feat",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 19,
+        "bab": 19,
+        "fort": 11,
+        "ref": 6,
+        "will": 6,
+        "special": "",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 20,
+        "bab": 20,
+        "fort": 12,
+        "ref": 6,
+        "will": 6,
+        "special": "Bonus feat",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      }
+    ],
+    "core": true,
+    "classSkillsText": "Climb (Str), Craft (Int), Handle Animal (Cha), Intimidate (Cha), Jump (Str), Ride (Dex), and Swim (Str). ",
+    "referenceId": "class-fighter"
+  },
+  "monk": {
+    "id": "monk",
+    "name": "Monk",
+    "hitDie": 8,
+    "skillPoints": 4,
+    "rows": [
+      {
+        "level": 1,
+        "bab": 0,
+        "fort": 2,
+        "ref": 2,
+        "will": 2,
+        "special": "Bonus feat, flurry of blows, unarmed strike",
+        "slots": [
+          -2,
+          1,
+          0,
+          0
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 2,
+        "bab": 1,
+        "fort": 3,
+        "ref": 3,
+        "will": 3,
+        "special": "Bonus feat, evasion",
+        "slots": [
+          -1,
+          1,
+          0,
+          0
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 3,
+        "bab": 2,
+        "fort": 3,
+        "ref": 3,
+        "will": 3,
+        "special": "Still mind",
+        "slots": [
+          0,
+          1,
+          0,
+          10
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 4,
+        "bab": 3,
+        "fort": 4,
+        "ref": 4,
+        "will": 4,
+        "special": "Ki strike (magic), slow fall 20 ft.",
+        "slots": [
+          1,
+          1,
+          0,
+          10
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 5,
+        "bab": 3,
+        "fort": 4,
+        "ref": 4,
+        "will": 4,
+        "special": "Purity of body",
+        "slots": [
+          2,
+          1,
+          1,
+          10
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 6,
+        "bab": 4,
+        "fort": 5,
+        "ref": 5,
+        "will": 5,
+        "special": "Bonus feat, slow fall 30 ft.",
+        "slots": [
+          3,
+          1,
+          1,
+          20
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 7,
+        "bab": 5,
+        "fort": 5,
+        "ref": 5,
+        "will": 5,
+        "special": "Wholeness of body",
+        "slots": [
+          4,
+          1,
+          1,
+          20
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 8,
+        "bab": 6,
+        "fort": 6,
+        "ref": 6,
+        "will": 6,
+        "special": "Slow fall 40 ft.",
+        "slots": [
+          5,
+          1,
+          1,
+          20
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 9,
+        "bab": 6,
+        "fort": 6,
+        "ref": 6,
+        "will": 6,
+        "special": "Improved evasion",
+        "slots": [
+          6,
+          1,
+          1,
+          30
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 10,
+        "bab": 7,
+        "fort": 7,
+        "ref": 7,
+        "will": 7,
+        "special": "Ki strike (lawful), slow fall 50 ft.",
+        "slots": [
+          7,
+          1,
+          2,
+          30
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 11,
+        "bab": 8,
+        "fort": 7,
+        "ref": 7,
+        "will": 7,
+        "special": "Diamond body, greater flurry",
+        "slots": [
+          8,
+          1,
+          2,
+          30
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 12,
+        "bab": 9,
+        "fort": 8,
+        "ref": 8,
+        "will": 8,
+        "special": "Abundant step, slow fall 60 ft.",
+        "slots": [
+          9,
+          2,
+          2,
+          40
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 13,
+        "bab": 9,
+        "fort": 8,
+        "ref": 8,
+        "will": 8,
+        "special": "Diamond soul",
+        "slots": [
+          9,
+          2,
+          2,
+          40
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 14,
+        "bab": 10,
+        "fort": 9,
+        "ref": 9,
+        "will": 9,
+        "special": "Slow fall 70 ft.",
+        "slots": [
+          10,
+          2,
+          2,
+          40
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 15,
+        "bab": 11,
+        "fort": 9,
+        "ref": 9,
+        "will": 9,
+        "special": "Quivering palm",
+        "slots": [
+          11,
+          2,
+          3,
+          50
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 16,
+        "bab": 12,
+        "fort": 10,
+        "ref": 10,
+        "will": 10,
+        "special": "Ki strike (adamantine), slow fall 80 ft.",
+        "slots": [
+          12,
+          2,
+          3,
+          50
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 17,
+        "bab": 12,
+        "fort": 10,
+        "ref": 10,
+        "will": 10,
+        "special": "Timeless body, tongue of the sun and moon",
+        "slots": [
+          12,
+          2,
+          3,
+          50
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 18,
+        "bab": 13,
+        "fort": 11,
+        "ref": 11,
+        "will": 11,
+        "special": "Slow fall 90 ft.",
+        "slots": [
+          13,
+          2,
+          3,
+          60
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 19,
+        "bab": 14,
+        "fort": 11,
+        "ref": 11,
+        "will": 11,
+        "special": "Empty body",
+        "slots": [
+          14,
+          2,
+          3,
+          60
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 20,
+        "bab": 15,
+        "fort": 12,
+        "ref": 12,
+        "will": 12,
+        "special": "Perfect self, slow fall any distance",
+        "slots": [
+          15,
+          2,
+          4,
+          60
+        ],
+        "advance": false,
+        "dualAdvance": false
+      }
+    ],
+    "core": true,
+    "classSkillsText": "Balance (Dex), Climb (Str), Concentration (Con), Craft (Int), Diplomacy (Cha), Escape Artist (Dex), Hide (Dex), Jump (Str), Knowledge (arcana) (Int), Knowledge (religion) (Int), Listen (Wis), Move Silently (Dex), Perform (Cha), Profession (Wis), Sense Motive (Wis), Spot (Wis), Swim (Str), and Tumble (Dex). ",
+    "referenceId": "class-monk"
+  },
+  "paladin": {
+    "id": "paladin",
+    "name": "Paladin",
+    "hitDie": 10,
+    "skillPoints": 2,
+    "rows": [
+      {
+        "level": 1,
+        "bab": 1,
+        "fort": 2,
+        "ref": 0,
+        "will": 0,
+        "special": "Aura of good, detect evil , smite evil 1/day",
+        "slots": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 2,
+        "bab": 2,
+        "fort": 3,
+        "ref": 0,
+        "will": 0,
+        "special": "Divine grace, lay on hands",
+        "slots": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 3,
+        "bab": 3,
+        "fort": 3,
+        "ref": 1,
+        "will": 1,
+        "special": "Aura of courage, divine health",
+        "slots": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 4,
+        "bab": 4,
+        "fort": 4,
+        "ref": 1,
+        "will": 1,
+        "special": "Turn undead",
+        "slots": [
+          0,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 5,
+        "bab": 5,
+        "fort": 4,
+        "ref": 1,
+        "will": 1,
+        "special": "Smite evil 2/day, special mount",
+        "slots": [
+          0,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 6,
+        "bab": 6,
+        "fort": 5,
+        "ref": 2,
+        "will": 2,
+        "special": "Remove disease 1/week",
+        "slots": [
+          1,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 7,
+        "bab": 7,
+        "fort": 5,
+        "ref": 2,
+        "will": 2,
+        "special": "",
+        "slots": [
+          1,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 8,
+        "bab": 8,
+        "fort": 6,
+        "ref": 2,
+        "will": 2,
+        "special": "",
+        "slots": [
+          1,
+          0,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 9,
+        "bab": 9,
+        "fort": 6,
+        "ref": 3,
+        "will": 3,
+        "special": "Remove disease 2/week",
+        "slots": [
+          1,
+          0,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 10,
+        "bab": 10,
+        "fort": 7,
+        "ref": 3,
+        "will": 3,
+        "special": "Smite evil 3/day",
+        "slots": [
+          1,
+          1,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 11,
+        "bab": 11,
+        "fort": 7,
+        "ref": 3,
+        "will": 3,
+        "special": "",
+        "slots": [
+          1,
+          1,
+          0,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 12,
+        "bab": 12,
+        "fort": 8,
+        "ref": 4,
+        "will": 4,
+        "special": "Remove disease 3/week",
+        "slots": [
+          1,
+          1,
+          1,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 13,
+        "bab": 13,
+        "fort": 8,
+        "ref": 4,
+        "will": 4,
+        "special": "",
+        "slots": [
+          1,
+          1,
+          1,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 14,
+        "bab": 14,
+        "fort": 9,
+        "ref": 4,
+        "will": 4,
+        "special": "",
+        "slots": [
+          2,
+          1,
+          1,
+          0
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 15,
+        "bab": 15,
+        "fort": 9,
+        "ref": 5,
+        "will": 5,
+        "special": "Remove disease 4/week, smite evil 4/day",
+        "slots": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 16,
+        "bab": 16,
+        "fort": 10,
+        "ref": 5,
+        "will": 5,
+        "special": "",
+        "slots": [
+          2,
+          2,
+          1,
+          1
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 17,
+        "bab": 17,
+        "fort": 10,
+        "ref": 5,
+        "will": 5,
+        "special": "",
+        "slots": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 18,
+        "bab": 18,
+        "fort": 11,
+        "ref": 6,
+        "will": 6,
+        "special": "Remove disease 5/week",
+        "slots": [
+          3,
+          2,
+          2,
+          1
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 19,
+        "bab": 19,
+        "fort": 11,
+        "ref": 6,
+        "will": 6,
+        "special": "",
+        "slots": [
+          3,
+          3,
+          3,
+          2
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 20,
+        "bab": 20,
+        "fort": 12,
+        "ref": 6,
+        "will": 6,
+        "special": "Smite evil 5/day",
+        "slots": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "advance": false,
+        "dualAdvance": false
+      }
+    ],
+    "core": true,
+    "classSkillsText": "Concentration (Con), Craft (Int), Diplomacy (Cha), Handle Animal (Cha), Heal (Wis), Knowledge (nobility and royalty) (Int), Knowledge (religion) (Int), Profession (Wis), Ride (Dex), and Sense Motive (Wis). ",
+    "referenceId": "class-paladin"
+  },
+  "ranger": {
+    "id": "ranger",
+    "name": "Ranger",
+    "hitDie": 8,
+    "skillPoints": 6,
+    "rows": [
+      {
+        "level": 1,
+        "bab": 1,
+        "fort": 2,
+        "ref": 2,
+        "will": 0,
+        "special": "1st favored enemy, Track, wild empathy",
+        "slots": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 2,
+        "bab": 2,
+        "fort": 3,
+        "ref": 3,
+        "will": 0,
+        "special": "Combat style",
+        "slots": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 3,
+        "bab": 3,
+        "fort": 3,
+        "ref": 3,
+        "will": 1,
+        "special": "Endurance",
+        "slots": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 4,
+        "bab": 4,
+        "fort": 4,
+        "ref": 4,
+        "will": 1,
+        "special": "Animal companion",
+        "slots": [
+          0,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 5,
+        "bab": 5,
+        "fort": 4,
+        "ref": 4,
+        "will": 1,
+        "special": "2nd favored enemy",
+        "slots": [
+          0,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 6,
+        "bab": 6,
+        "fort": 5,
+        "ref": 5,
+        "will": 2,
+        "special": "Improved combat style",
+        "slots": [
+          1,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 7,
+        "bab": 7,
+        "fort": 5,
+        "ref": 5,
+        "will": 2,
+        "special": "Woodland stride",
+        "slots": [
+          1,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 8,
+        "bab": 8,
+        "fort": 6,
+        "ref": 6,
+        "will": 2,
+        "special": "Swift tracker",
+        "slots": [
+          1,
+          0,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 9,
+        "bab": 9,
+        "fort": 6,
+        "ref": 6,
+        "will": 3,
+        "special": "Evasion",
+        "slots": [
+          1,
+          0,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 10,
+        "bab": 10,
+        "fort": 7,
+        "ref": 7,
+        "will": 3,
+        "special": "3rd favored enemy",
+        "slots": [
+          1,
+          1,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 11,
+        "bab": 11,
+        "fort": 7,
+        "ref": 7,
+        "will": 3,
+        "special": "Combat style mastery",
+        "slots": [
+          1,
+          1,
+          0,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 12,
+        "bab": 12,
+        "fort": 8,
+        "ref": 8,
+        "will": 4,
+        "special": "",
+        "slots": [
+          1,
+          1,
+          1,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 13,
+        "bab": 13,
+        "fort": 8,
+        "ref": 8,
+        "will": 4,
+        "special": "Camouflage",
+        "slots": [
+          1,
+          1,
+          1,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 14,
+        "bab": 14,
+        "fort": 9,
+        "ref": 9,
+        "will": 4,
+        "special": "",
+        "slots": [
+          2,
+          1,
+          1,
+          0
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 15,
+        "bab": 15,
+        "fort": 9,
+        "ref": 9,
+        "will": 5,
+        "special": "4th favored enemy",
+        "slots": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 16,
+        "bab": 16,
+        "fort": 10,
+        "ref": 10,
+        "will": 5,
+        "special": "",
+        "slots": [
+          2,
+          2,
+          1,
+          1
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 17,
+        "bab": 17,
+        "fort": 10,
+        "ref": 10,
+        "will": 5,
+        "special": "Hide in plain sight",
+        "slots": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 18,
+        "bab": 18,
+        "fort": 11,
+        "ref": 11,
+        "will": 6,
+        "special": "",
+        "slots": [
+          3,
+          2,
+          2,
+          1
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 19,
+        "bab": 19,
+        "fort": 11,
+        "ref": 11,
+        "will": 6,
+        "special": "",
+        "slots": [
+          3,
+          3,
+          3,
+          2
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 20,
+        "bab": 20,
+        "fort": 12,
+        "ref": 12,
+        "will": 6,
+        "special": "5th favored enemy",
+        "slots": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "advance": false,
+        "dualAdvance": false
+      }
+    ],
+    "core": true,
+    "classSkillsText": "Climb (Str), Concentration (Con), Craft (Int), Handle Animal (Cha), Heal (Wis), Hide (Dex), Jump (Str), Knowledge (dungeoneering) (Int), Knowledge (geography) (Int), Knowledge (nature) (Int), Listen (Wis), Move Silently (Dex), Profession (Wis), Ride (Dex), Search (Int), Spot (Wis), Survival (Wis), Swim (Str), and Use Rope (Dex). ",
+    "referenceId": "class-ranger"
+  },
+  "rogue": {
+    "id": "rogue",
+    "name": "Rogue",
+    "hitDie": 6,
+    "skillPoints": 8,
+    "rows": [
+      {
+        "level": 1,
+        "bab": 0,
+        "fort": 0,
+        "ref": 2,
+        "will": 0,
+        "special": "Sneak attack +1d6, trapfinding",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 2,
+        "bab": 1,
+        "fort": 0,
+        "ref": 3,
+        "will": 0,
+        "special": "Evasion",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 3,
+        "bab": 2,
+        "fort": 1,
+        "ref": 3,
+        "will": 1,
+        "special": "Sneak attack +2d6, trap sense +1",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 4,
+        "bab": 3,
+        "fort": 1,
+        "ref": 4,
+        "will": 1,
+        "special": "Uncanny dodge",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 5,
+        "bab": 3,
+        "fort": 1,
+        "ref": 4,
+        "will": 1,
+        "special": "Sneak attack +3d6",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 6,
+        "bab": 4,
+        "fort": 2,
+        "ref": 5,
+        "will": 2,
+        "special": "Trap sense +2",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 7,
+        "bab": 5,
+        "fort": 2,
+        "ref": 5,
+        "will": 2,
+        "special": "Sneak attack +4d6",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 8,
+        "bab": 6,
+        "fort": 2,
+        "ref": 6,
+        "will": 2,
+        "special": "Improved uncanny dodge",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 9,
+        "bab": 6,
+        "fort": 3,
+        "ref": 6,
+        "will": 3,
+        "special": "Sneak attack +5d6, trap sense +3",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 10,
+        "bab": 7,
+        "fort": 3,
+        "ref": 7,
+        "will": 3,
+        "special": "Special ability",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 11,
+        "bab": 8,
+        "fort": 3,
+        "ref": 7,
+        "will": 3,
+        "special": "Sneak attack +6d6",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 12,
+        "bab": 9,
+        "fort": 4,
+        "ref": 8,
+        "will": 4,
+        "special": "Trap sense +4",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 13,
+        "bab": 9,
+        "fort": 4,
+        "ref": 8,
+        "will": 4,
+        "special": "Sneak attack +7d6, special ability",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 14,
+        "bab": 10,
+        "fort": 4,
+        "ref": 9,
+        "will": 4,
+        "special": "—",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 15,
+        "bab": 11,
+        "fort": 5,
+        "ref": 9,
+        "will": 5,
+        "special": "Sneak attack +8d6, trap sense +5",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 16,
+        "bab": 12,
+        "fort": 5,
+        "ref": 10,
+        "will": 5,
+        "special": "Special ability",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 17,
+        "bab": 12,
+        "fort": 5,
+        "ref": 10,
+        "will": 5,
+        "special": "Sneak attack +9d6",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 18,
+        "bab": 13,
+        "fort": 6,
+        "ref": 11,
+        "will": 6,
+        "special": "Trap sense +6",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 19,
+        "bab": 14,
+        "fort": 6,
+        "ref": 11,
+        "will": 6,
+        "special": "Sneak attack +10d6, special ability",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 20,
+        "bab": 15,
+        "fort": 6,
+        "ref": 12,
+        "will": 6,
+        "special": "—",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      }
+    ],
+    "core": true,
+    "classSkillsText": "Appraise (Int), Balance (Dex), Bluff (Cha), Climb (Str), Craft (Int), Decipher Script (Int), Diplomacy (Cha), Disable Device (Int), Disguise (Cha), Escape Artist (Dex), Forgery (Int), Gather Information (Cha), Hide (Dex), Intimidate (Cha), Jump (Str), Knowledge (local) (Int), Listen (Wis), Move Silently (Dex), Open Lock (Dex), Perform (Cha), Profession (Wis), Search (Int), Sense Motive (Wis), Sleight of Hand (Dex), Spot (Wis), Swim (Str), Tumble (Dex), Use Magic Device (Cha), and Use Rope (Dex). ",
+    "referenceId": "class-rogue"
+  },
+  "sorcerer": {
+    "id": "sorcerer",
+    "name": "Sorcerer",
+    "hitDie": 4,
+    "skillPoints": 2,
+    "rows": [
+      {
+        "level": 1,
+        "bab": 0,
+        "fort": 0,
+        "ref": 0,
+        "will": 2,
+        "special": "Summon familiar",
+        "slots": [
+          5,
+          3,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 2,
+        "bab": 1,
+        "fort": 0,
+        "ref": 0,
+        "will": 3,
+        "special": "",
+        "slots": [
+          6,
+          4,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 3,
+        "bab": 1,
+        "fort": 1,
+        "ref": 1,
+        "will": 3,
+        "special": "",
+        "slots": [
+          6,
+          5,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 4,
+        "bab": 2,
+        "fort": 1,
+        "ref": 1,
+        "will": 4,
+        "special": "",
+        "slots": [
+          6,
+          6,
+          3,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 5,
+        "bab": 2,
+        "fort": 1,
+        "ref": 1,
+        "will": 4,
+        "special": "",
+        "slots": [
+          6,
+          6,
+          4,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 6,
+        "bab": 3,
+        "fort": 2,
+        "ref": 2,
+        "will": 5,
+        "special": "",
+        "slots": [
+          6,
+          6,
+          5,
+          3,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 7,
+        "bab": 3,
+        "fort": 2,
+        "ref": 2,
+        "will": 5,
+        "special": "",
+        "slots": [
+          6,
+          6,
+          6,
+          4,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 8,
+        "bab": 4,
+        "fort": 2,
+        "ref": 2,
+        "will": 6,
+        "special": "",
+        "slots": [
+          6,
+          6,
+          6,
+          5,
+          3,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 9,
+        "bab": 4,
+        "fort": 3,
+        "ref": 3,
+        "will": 6,
+        "special": "",
+        "slots": [
+          6,
+          6,
+          6,
+          6,
+          4,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 10,
+        "bab": 5,
+        "fort": 3,
+        "ref": 3,
+        "will": 7,
+        "special": "",
+        "slots": [
+          6,
+          6,
+          6,
+          6,
+          5,
+          3,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 11,
+        "bab": 5,
+        "fort": 3,
+        "ref": 3,
+        "will": 7,
+        "special": "",
+        "slots": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          4,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 12,
+        "bab": 6,
+        "fort": 4,
+        "ref": 4,
+        "will": 8,
+        "special": "",
+        "slots": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          5,
+          3,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 13,
+        "bab": 6,
+        "fort": 4,
+        "ref": 4,
+        "will": 8,
+        "special": "",
+        "slots": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          4,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 14,
+        "bab": 7,
+        "fort": 4,
+        "ref": 4,
+        "will": 9,
+        "special": "",
+        "slots": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          5,
+          3,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 15,
+        "bab": 7,
+        "fort": 5,
+        "ref": 5,
+        "will": 9,
+        "special": "",
+        "slots": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          4,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 16,
+        "bab": 8,
+        "fort": 5,
+        "ref": 5,
+        "will": 10,
+        "special": "",
+        "slots": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          5,
+          3,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 17,
+        "bab": 8,
+        "fort": 5,
+        "ref": 5,
+        "will": 10,
+        "special": "",
+        "slots": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          4,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 18,
+        "bab": 9,
+        "fort": 6,
+        "ref": 6,
+        "will": 11,
+        "special": "",
+        "slots": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          5,
+          3
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 19,
+        "bab": 9,
+        "fort": 6,
+        "ref": 6,
+        "will": 11,
+        "special": "",
+        "slots": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          4
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 20,
+        "bab": 10,
+        "fort": 6,
+        "ref": 6,
+        "will": 12,
+        "special": "",
+        "slots": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "advance": false,
+        "dualAdvance": false
+      }
+    ],
+    "core": true,
+    "classSkillsText": "Bluff (Cha), Concentration (Con), Craft (Int), Knowledge (arcana) (Int), Profession (Wis), and Spellcraft (Int). ",
+    "referenceId": "class-sorcerer",
+    "known": [
+      [
+        4,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        5,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        5,
+        3,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        6,
+        3,
+        1,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        6,
+        4,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        7,
+        4,
+        2,
+        1,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        7,
+        5,
+        3,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        8,
+        5,
+        3,
+        2,
+        1,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        8,
+        5,
+        4,
+        3,
+        2,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        9,
+        5,
+        4,
+        3,
+        2,
+        1,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        9,
+        5,
+        5,
+        4,
+        3,
+        2,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        9,
+        5,
+        5,
+        4,
+        3,
+        2,
+        1,
+        null,
+        null,
+        null
+      ],
+      [
+        9,
+        5,
+        5,
+        4,
+        4,
+        3,
+        2,
+        null,
+        null,
+        null
+      ],
+      [
+        9,
+        5,
+        5,
+        4,
+        4,
+        3,
+        2,
+        1,
+        null,
+        null
+      ],
+      [
+        9,
+        5,
+        5,
+        4,
+        4,
+        4,
+        3,
+        2,
+        null,
+        null
+      ],
+      [
+        9,
+        5,
+        5,
+        4,
+        4,
+        4,
+        3,
+        2,
+        1,
+        null
+      ],
+      [
+        9,
+        5,
+        5,
+        4,
+        4,
+        4,
+        3,
+        3,
+        2,
+        null
+      ],
+      [
+        9,
+        5,
+        5,
+        4,
+        4,
+        4,
+        3,
+        3,
+        2,
+        1
+      ],
+      [
+        9,
+        5,
+        5,
+        4,
+        4,
+        4,
+        3,
+        3,
+        3,
+        2
+      ],
+      [
+        9,
+        5,
+        5,
+        4,
+        4,
+        4,
+        3,
+        3,
+        3,
+        3
+      ]
+    ]
+  },
+  "wizard": {
+    "id": "wizard",
+    "name": "Wizard",
+    "hitDie": 4,
+    "skillPoints": 2,
+    "rows": [
+      {
+        "level": 1,
+        "bab": 0,
+        "fort": 0,
+        "ref": 0,
+        "will": 2,
+        "special": "Summon familiar, Scribe Scroll",
+        "slots": [
+          3,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 2,
+        "bab": 1,
+        "fort": 0,
+        "ref": 0,
+        "will": 3,
+        "special": "",
+        "slots": [
+          4,
+          2,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 3,
+        "bab": 1,
+        "fort": 1,
+        "ref": 1,
+        "will": 3,
+        "special": "",
+        "slots": [
+          4,
+          2,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 4,
+        "bab": 2,
+        "fort": 1,
+        "ref": 1,
+        "will": 4,
+        "special": "",
+        "slots": [
+          4,
+          3,
+          2,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 5,
+        "bab": 2,
+        "fort": 1,
+        "ref": 1,
+        "will": 4,
+        "special": "Bonus feat",
+        "slots": [
+          4,
+          3,
+          2,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 6,
+        "bab": 3,
+        "fort": 2,
+        "ref": 2,
+        "will": 5,
+        "special": "",
+        "slots": [
+          4,
+          3,
+          3,
+          2,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 7,
+        "bab": 3,
+        "fort": 2,
+        "ref": 2,
+        "will": 5,
+        "special": "",
+        "slots": [
+          4,
+          4,
+          3,
+          2,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 8,
+        "bab": 4,
+        "fort": 2,
+        "ref": 2,
+        "will": 6,
+        "special": "",
+        "slots": [
+          4,
+          4,
+          3,
+          3,
+          2,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 9,
+        "bab": 4,
+        "fort": 3,
+        "ref": 3,
+        "will": 6,
+        "special": "",
+        "slots": [
+          4,
+          4,
+          4,
+          3,
+          2,
+          1,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 10,
+        "bab": 5,
+        "fort": 3,
+        "ref": 3,
+        "will": 7,
+        "special": "Bonus feat",
+        "slots": [
+          4,
+          4,
+          4,
+          3,
+          3,
+          2,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 11,
+        "bab": 5,
+        "fort": 3,
+        "ref": 3,
+        "will": 7,
+        "special": "",
+        "slots": [
+          4,
+          4,
+          4,
+          4,
+          3,
+          2,
+          1,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 12,
+        "bab": 6,
+        "fort": 4,
+        "ref": 4,
+        "will": 8,
+        "special": "",
+        "slots": [
+          4,
+          4,
+          4,
+          4,
+          3,
+          3,
+          2,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 13,
+        "bab": 6,
+        "fort": 4,
+        "ref": 4,
+        "will": 8,
+        "special": "",
+        "slots": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          3,
+          2,
+          1,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 14,
+        "bab": 7,
+        "fort": 4,
+        "ref": 4,
+        "will": 9,
+        "special": "",
+        "slots": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          3,
+          3,
+          2,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 15,
+        "bab": 7,
+        "fort": 5,
+        "ref": 5,
+        "will": 9,
+        "special": "Bonus feat",
+        "slots": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3,
+          2,
+          1,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 16,
+        "bab": 8,
+        "fort": 5,
+        "ref": 5,
+        "will": 10,
+        "special": "",
+        "slots": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3,
+          3,
+          2,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 17,
+        "bab": 8,
+        "fort": 5,
+        "ref": 5,
+        "will": 10,
+        "special": "",
+        "slots": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3,
+          2,
+          1
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 18,
+        "bab": 9,
+        "fort": 6,
+        "ref": 6,
+        "will": 11,
+        "special": "",
+        "slots": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3,
+          3,
+          2
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 19,
+        "bab": 9,
+        "fort": 6,
+        "ref": 6,
+        "will": 11,
+        "special": "",
+        "slots": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3,
+          3
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 20,
+        "bab": 10,
+        "fort": 6,
+        "ref": 6,
+        "will": 12,
+        "special": "Bonus feat",
+        "slots": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "advance": false,
+        "dualAdvance": false
+      }
+    ],
+    "core": true,
+    "classSkillsText": "Concentration (Con), Craft (Int), Decipher Script (Int), Knowledge (all skills, taken individually) (Int), Profession (Wis), and Spellcraft (Int). See Chapter 4: Skills for skill descriptions. ",
+    "referenceId": "class-wizard"
+  },
+  "adept": {
+    "id": "adept",
+    "name": "Adept",
+    "hitDie": 6,
+    "skillPoints": 2,
+    "rows": [
+      {
+        "level": 1,
+        "bab": 0,
+        "fort": 0,
+        "ref": 0,
+        "will": 2,
+        "special": "",
+        "slots": [
+          3,
+          1,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 2,
+        "bab": 1,
+        "fort": 0,
+        "ref": 0,
+        "will": 3,
+        "special": "Summon familiar",
+        "slots": [
+          3,
+          1,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 3,
+        "bab": 1,
+        "fort": 1,
+        "ref": 1,
+        "will": 3,
+        "special": "",
+        "slots": [
+          3,
+          2,
+          null,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 4,
+        "bab": 2,
+        "fort": 1,
+        "ref": 1,
+        "will": 4,
+        "special": "",
+        "slots": [
+          3,
+          2,
+          0,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 5,
+        "bab": 2,
+        "fort": 1,
+        "ref": 1,
+        "will": 4,
+        "special": "",
+        "slots": [
+          3,
+          2,
+          1,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 6,
+        "bab": 3,
+        "fort": 2,
+        "ref": 2,
+        "will": 5,
+        "special": "",
+        "slots": [
+          3,
+          2,
+          1,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 7,
+        "bab": 3,
+        "fort": 2,
+        "ref": 2,
+        "will": 5,
+        "special": "",
+        "slots": [
+          3,
+          3,
+          2,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 8,
+        "bab": 4,
+        "fort": 2,
+        "ref": 2,
+        "will": 6,
+        "special": "",
+        "slots": [
+          3,
+          3,
+          2,
+          0,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 9,
+        "bab": 4,
+        "fort": 3,
+        "ref": 3,
+        "will": 6,
+        "special": "",
+        "slots": [
+          3,
+          3,
+          2,
+          1,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 10,
+        "bab": 5,
+        "fort": 3,
+        "ref": 3,
+        "will": 7,
+        "special": "",
+        "slots": [
+          3,
+          3,
+          2,
+          1,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 11,
+        "bab": 5,
+        "fort": 3,
+        "ref": 3,
+        "will": 7,
+        "special": "",
+        "slots": [
+          3,
+          3,
+          3,
+          2,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 12,
+        "bab": 6,
+        "fort": 4,
+        "ref": 4,
+        "will": 8,
+        "special": "",
+        "slots": [
+          3,
+          3,
+          3,
+          2,
+          0,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 13,
+        "bab": 6,
+        "fort": 4,
+        "ref": 4,
+        "will": 8,
+        "special": "",
+        "slots": [
+          3,
+          3,
+          3,
+          2,
+          1,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 14,
+        "bab": 7,
+        "fort": 4,
+        "ref": 4,
+        "will": 9,
+        "special": "",
+        "slots": [
+          3,
+          3,
+          3,
+          2,
+          1,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 15,
+        "bab": 7,
+        "fort": 5,
+        "ref": 5,
+        "will": 9,
+        "special": "",
+        "slots": [
+          3,
+          3,
+          3,
+          3,
+          2,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 16,
+        "bab": 8,
+        "fort": 5,
+        "ref": 5,
+        "will": 10,
+        "special": "",
+        "slots": [
+          3,
+          3,
+          3,
+          3,
+          2,
+          0
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 17,
+        "bab": 8,
+        "fort": 5,
+        "ref": 5,
+        "will": 10,
+        "special": "",
+        "slots": [
+          3,
+          3,
+          3,
+          3,
+          2,
+          1
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 18,
+        "bab": 9,
+        "fort": 6,
+        "ref": 6,
+        "will": 11,
+        "special": "",
+        "slots": [
+          3,
+          3,
+          3,
+          3,
+          2,
+          1
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 19,
+        "bab": 9,
+        "fort": 6,
+        "ref": 6,
+        "will": 11,
+        "special": "",
+        "slots": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          2
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 20,
+        "bab": 10,
+        "fort": 6,
+        "ref": 6,
+        "will": 12,
+        "special": "",
+        "slots": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          2
+        ],
+        "advance": false,
+        "dualAdvance": false
+      }
+    ],
+    "core": false,
+    "classSkillsText": "Concentration (Con), Craft (Int), Handle Animal (Cha), Heal (Wis), Knowledge (all skills taken individually) (Int), Profession (Wis), Spellcraft (Int), and Survival (Wis). ",
+    "referenceId": "class-adept"
+  },
+  "arcane-archer": {
+    "id": "arcane-archer",
+    "name": "Arcane Archer",
+    "hitDie": 8,
+    "skillPoints": 2,
+    "rows": [
+      {
+        "level": 1,
+        "bab": 1,
+        "fort": 2,
+        "ref": 2,
+        "will": 0,
+        "special": "Enhance arrow +1",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 2,
+        "bab": 2,
+        "fort": 3,
+        "ref": 3,
+        "will": 0,
+        "special": "Imbue arrow",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 3,
+        "bab": 3,
+        "fort": 3,
+        "ref": 3,
+        "will": 1,
+        "special": "Enhance arrow +2",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 4,
+        "bab": 4,
+        "fort": 4,
+        "ref": 4,
+        "will": 1,
+        "special": "Seeker arrow",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 5,
+        "bab": 5,
+        "fort": 4,
+        "ref": 4,
+        "will": 1,
+        "special": "Enhance arrow +3",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 6,
+        "bab": 6,
+        "fort": 5,
+        "ref": 5,
+        "will": 2,
+        "special": "Phase arrow",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 7,
+        "bab": 7,
+        "fort": 5,
+        "ref": 5,
+        "will": 2,
+        "special": "Enhance arrow +4",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 8,
+        "bab": 8,
+        "fort": 6,
+        "ref": 6,
+        "will": 2,
+        "special": "Hail of arrows",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 9,
+        "bab": 9,
+        "fort": 6,
+        "ref": 6,
+        "will": 3,
+        "special": "Enhance arrow +5",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 10,
+        "bab": 10,
+        "fort": 7,
+        "ref": 7,
+        "will": 3,
+        "special": "Arrow of death",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      }
+    ],
+    "core": false,
+    "classSkillsText": "Craft (Int), Hide (Dex). Listen (Wis), Move Silently (Dex), Ride (Dex), Spot (Wis), Survival (Wis), and Use Rope (Dex). ",
+    "referenceId": "class-arcane-archer"
+  },
+  "arcane-trickster": {
+    "id": "arcane-trickster",
+    "name": "Arcane Trickster",
+    "hitDie": 4,
+    "skillPoints": 2,
+    "rows": [
+      {
+        "level": 1,
+        "bab": 0,
+        "fort": 0,
+        "ref": 2,
+        "will": 2,
+        "special": "Ranged legerdemain 1/day",
+        "slots": [
+          1
+        ],
+        "advance": true,
+        "dualAdvance": false
+      },
+      {
+        "level": 2,
+        "bab": 1,
+        "fort": 0,
+        "ref": 3,
+        "will": 3,
+        "special": "Sneak attack +1d6",
+        "slots": [
+          1
+        ],
+        "advance": true,
+        "dualAdvance": false
+      },
+      {
+        "level": 3,
+        "bab": 1,
+        "fort": 1,
+        "ref": 3,
+        "will": 3,
+        "special": "Impromptu sneak attack 1/day",
+        "slots": [
+          1
+        ],
+        "advance": true,
+        "dualAdvance": false
+      },
+      {
+        "level": 4,
+        "bab": 2,
+        "fort": 1,
+        "ref": 4,
+        "will": 4,
+        "special": "Sneak attack +2d6",
+        "slots": [
+          1
+        ],
+        "advance": true,
+        "dualAdvance": false
+      },
+      {
+        "level": 5,
+        "bab": 2,
+        "fort": 1,
+        "ref": 4,
+        "will": 4,
+        "special": "Ranged legerdemain 2/day",
+        "slots": [
+          1
+        ],
+        "advance": true,
+        "dualAdvance": false
+      },
+      {
+        "level": 6,
+        "bab": 3,
+        "fort": 2,
+        "ref": 5,
+        "will": 5,
+        "special": "Sneak attack +3d6",
+        "slots": [
+          1
+        ],
+        "advance": true,
+        "dualAdvance": false
+      },
+      {
+        "level": 7,
+        "bab": 3,
+        "fort": 2,
+        "ref": 5,
+        "will": 5,
+        "special": "Impromptu sneak attack 2/day",
+        "slots": [
+          1
+        ],
+        "advance": true,
+        "dualAdvance": false
+      },
+      {
+        "level": 8,
+        "bab": 4,
+        "fort": 2,
+        "ref": 6,
+        "will": 6,
+        "special": "Sneak attack +4d6",
+        "slots": [
+          1
+        ],
+        "advance": true,
+        "dualAdvance": false
+      },
+      {
+        "level": 9,
+        "bab": 4,
+        "fort": 3,
+        "ref": 6,
+        "will": 6,
+        "special": "Ranged legerdemain 3/day",
+        "slots": [
+          1
+        ],
+        "advance": true,
+        "dualAdvance": false
+      },
+      {
+        "level": 10,
+        "bab": 5,
+        "fort": 3,
+        "ref": 7,
+        "will": 7,
+        "special": "Sneak attack +5d6",
+        "slots": [
+          1
+        ],
+        "advance": true,
+        "dualAdvance": false
+      }
+    ],
+    "core": false,
+    "classSkillsText": "Appraise (Int), Balance (Dex), Bluff (Cha), Climb (Str), Concentration (Con), Craft (Int), Decipher Script (Int), Diplomacy (Cha), Disable Device (Int), Disguise (Cha), Escape Artist (Dex), Gather Information (Cha), Hide (Dex), Jump (Str), Knowledge (all skills taken individually) (Int), Listen (Wis), Move Silently (Dex), Open Lock (Dex), Profession (Wis), Sense Motive (Wis), Search (Int), Sleight of Hand (Dex), Speak Language (Int), Spellcraft (Int), Spot (Wis), Swim (Str), Tumble (Dex), and Use Rope (Dex). ",
+    "referenceId": "class-arcane-trickster"
+  },
+  "archmage": {
+    "id": "archmage",
+    "name": "Archmage",
+    "hitDie": 4,
+    "skillPoints": 2,
+    "rows": [
+      {
+        "level": 1,
+        "bab": 0,
+        "fort": 0,
+        "ref": 0,
+        "will": 2,
+        "special": "High arcana",
+        "slots": [
+          1,
+          null
+        ],
+        "advance": true,
+        "dualAdvance": false
+      },
+      {
+        "level": 2,
+        "bab": 1,
+        "fort": 0,
+        "ref": 0,
+        "will": 3,
+        "special": "High arcana",
+        "slots": [
+          1
+        ],
+        "advance": true,
+        "dualAdvance": false
+      },
+      {
+        "level": 3,
+        "bab": 1,
+        "fort": 1,
+        "ref": 1,
+        "will": 3,
+        "special": "High arcana",
+        "slots": [
+          1
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 4,
+        "bab": 2,
+        "fort": 1,
+        "ref": 1,
+        "will": 4,
+        "special": "High arcana",
+        "slots": [
+          1
+        ],
+        "advance": true,
+        "dualAdvance": false
+      },
+      {
+        "level": 5,
+        "bab": 2,
+        "fort": 1,
+        "ref": 1,
+        "will": 4,
+        "special": "High arcana",
+        "slots": [
+          1
+        ],
+        "advance": true,
+        "dualAdvance": false
+      }
+    ],
+    "core": false,
+    "classSkillsText": "Concentration (Con), Craft (alchemy) (Int), Knowledge (all skills taken individually) (Int), Profession (Wis), Search (Int), and Spellcraft (Int). ",
+    "referenceId": "class-archmage"
+  },
+  "assassin": {
+    "id": "assassin",
+    "name": "Assassin",
+    "hitDie": 6,
+    "skillPoints": 2,
+    "rows": [
+      {
+        "level": 1,
+        "bab": 0,
+        "fort": 0,
+        "ref": 2,
+        "will": 0,
+        "special": "Sneak attack +1d6, death attack, poison use, spells",
+        "slots": [
+          0,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 2,
+        "bab": 1,
+        "fort": 0,
+        "ref": 3,
+        "will": 0,
+        "special": "+1 save against poison, uncanny dodge",
+        "slots": [
+          1,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 3,
+        "bab": 2,
+        "fort": 1,
+        "ref": 3,
+        "will": 1,
+        "special": "Sneak attack +2d6",
+        "slots": [
+          2,
+          0,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 4,
+        "bab": 3,
+        "fort": 1,
+        "ref": 4,
+        "will": 1,
+        "special": "+2 save against poison",
+        "slots": [
+          3,
+          1,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 5,
+        "bab": 3,
+        "fort": 1,
+        "ref": 4,
+        "will": 1,
+        "special": "Improved uncanny dodge, sneak attack +3d6",
+        "slots": [
+          3,
+          2,
+          0,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 6,
+        "bab": 4,
+        "fort": 2,
+        "ref": 5,
+        "will": 2,
+        "special": "+3 save against poison",
+        "slots": [
+          3,
+          3,
+          1,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 7,
+        "bab": 5,
+        "fort": 2,
+        "ref": 5,
+        "will": 2,
+        "special": "Sneak attack +4d6",
+        "slots": [
+          3,
+          3,
+          2,
+          0
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 8,
+        "bab": 6,
+        "fort": 2,
+        "ref": 6,
+        "will": 2,
+        "special": "+4 save against poison, hide in plain sight",
+        "slots": [
+          3,
+          3,
+          3,
+          1
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 9,
+        "bab": 6,
+        "fort": 3,
+        "ref": 6,
+        "will": 3,
+        "special": "Sneak attack +5d6",
+        "slots": [
+          3,
+          3,
+          3,
+          2
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 10,
+        "bab": 7,
+        "fort": 3,
+        "ref": 7,
+        "will": 3,
+        "special": "+5 save against poison",
+        "slots": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "advance": false,
+        "dualAdvance": false
+      }
+    ],
+    "core": false,
+    "classSkillsText": "Balance (Dex), Bluff (Cha), Climb (Str), Craft (Int), Decipher Script (Int), Diplomacy (Cha), Disable Device (Int), Disguise (Cha), Escape Artist (Dex), Forgery (Int), Gather Information (Cha), Hide (Dex), Intimidate (Cha), Jump (Str), Listen (Wis), Move Silently (Dex), Open Lock (Dex), Search (Int), Sense Motive (Wis), Sleight of Hand (Dex), Spot (Wis), Swim (Str), Tumble (Dex), Use Magic Device (Cha), and Use Rope (Dex). ",
+    "referenceId": "class-assassin",
+    "known": [
+      [
+        2,
+        null,
+        null,
+        null
+      ],
+      [
+        3,
+        null,
+        null,
+        null
+      ],
+      [
+        3,
+        2,
+        null,
+        null
+      ],
+      [
+        4,
+        3,
+        null,
+        null
+      ],
+      [
+        4,
+        3,
+        2,
+        null
+      ],
+      [
+        4,
+        4,
+        3,
+        null
+      ],
+      [
+        4,
+        4,
+        3,
+        2
+      ],
+      [
+        4,
+        4,
+        4,
+        3
+      ],
+      [
+        4,
+        4,
+        4,
+        3
+      ],
+      [
+        4,
+        4,
+        4,
+        4
+      ]
+    ]
+  },
+  "blackguard": {
+    "id": "blackguard",
+    "name": "Blackguard",
+    "hitDie": 10,
+    "skillPoints": 2,
+    "rows": [
+      {
+        "level": 1,
+        "bab": 1,
+        "fort": 2,
+        "ref": 0,
+        "will": 0,
+        "special": "Aura of evil, detect good , poison use",
+        "slots": [
+          0,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 2,
+        "bab": 2,
+        "fort": 3,
+        "ref": 0,
+        "will": 0,
+        "special": "Dark blessing, smite good 1/day",
+        "slots": [
+          1,
+          null,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 3,
+        "bab": 3,
+        "fort": 3,
+        "ref": 1,
+        "will": 1,
+        "special": "Command undead, aura of despair",
+        "slots": [
+          1,
+          0,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 4,
+        "bab": 4,
+        "fort": 4,
+        "ref": 1,
+        "will": 1,
+        "special": "Sneak attack +1d6",
+        "slots": [
+          1,
+          1,
+          null,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 5,
+        "bab": 5,
+        "fort": 4,
+        "ref": 1,
+        "will": 1,
+        "special": "Fiendish servant, smite good 2/day",
+        "slots": [
+          1,
+          1,
+          0,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 6,
+        "bab": 6,
+        "fort": 5,
+        "ref": 2,
+        "will": 2,
+        "special": "",
+        "slots": [
+          1,
+          1,
+          1,
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 7,
+        "bab": 7,
+        "fort": 5,
+        "ref": 2,
+        "will": 2,
+        "special": "Sneak attack +2d6",
+        "slots": [
+          2,
+          1,
+          1,
+          0
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 8,
+        "bab": 8,
+        "fort": 6,
+        "ref": 2,
+        "will": 2,
+        "special": "",
+        "slots": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 9,
+        "bab": 9,
+        "fort": 6,
+        "ref": 3,
+        "will": 3,
+        "special": "",
+        "slots": [
+          2,
+          2,
+          1,
+          1
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 10,
+        "bab": 10,
+        "fort": 7,
+        "ref": 3,
+        "will": 3,
+        "special": "Sneak attack +3d6, smite good 3/day",
+        "slots": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "advance": false,
+        "dualAdvance": false
+      }
+    ],
+    "core": false,
+    "classSkillsText": "Concentration (Con), Craft (Int), Diplomacy (Cha), Handle Animal (Cha), Heal (Wis), Hide (Dex), Intimidate (Cha), Knowledge (religion) (Int), Profession (Wis), and Ride (Dex). ",
+    "referenceId": "class-blackguard"
+  },
+  "dragon-disciple": {
+    "id": "dragon-disciple",
+    "name": "Dragon Disciple",
+    "hitDie": 12,
+    "skillPoints": 2,
+    "rows": [
+      {
+        "level": 1,
+        "bab": 0,
+        "fort": 2,
+        "ref": 0,
+        "will": 2,
+        "special": "Natural armor increase (+1)",
+        "slots": [
+          1
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 2,
+        "bab": 1,
+        "fort": 3,
+        "ref": 0,
+        "will": 3,
+        "special": "Ability boost (Str +2), claws and bite",
+        "slots": [
+          1
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 3,
+        "bab": 2,
+        "fort": 3,
+        "ref": 1,
+        "will": 3,
+        "special": "Breath weapon (2d8)",
+        "slots": [
+          0
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 4,
+        "bab": 3,
+        "fort": 4,
+        "ref": 1,
+        "will": 4,
+        "special": "Ability boost (Str +2), natural armor increase (+2)",
+        "slots": [
+          1
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 5,
+        "bab": 3,
+        "fort": 4,
+        "ref": 1,
+        "will": 4,
+        "special": "Blindsense 30 ft.",
+        "slots": [
+          1
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 6,
+        "bab": 4,
+        "fort": 5,
+        "ref": 2,
+        "will": 5,
+        "special": "Ability boost (Con +2)",
+        "slots": [
+          1
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 7,
+        "bab": 5,
+        "fort": 5,
+        "ref": 2,
+        "will": 5,
+        "special": "Breath weapon (4d8), natural armor increase (+3)",
+        "slots": [
+          0
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 8,
+        "bab": 6,
+        "fort": 6,
+        "ref": 2,
+        "will": 6,
+        "special": "Ability boost (Int +2)",
+        "slots": [
+          1
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 9,
+        "bab": 6,
+        "fort": 6,
+        "ref": 3,
+        "will": 6,
+        "special": "Wings",
+        "slots": [
+          1
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 10,
+        "bab": 7,
+        "fort": 7,
+        "ref": 3,
+        "will": 7,
+        "special": "Blindsense 60 ft., dragon apotheosis",
+        "slots": [
+          0
+        ],
+        "advance": false,
+        "dualAdvance": false
+      }
+    ],
+    "core": false,
+    "classSkillsText": "Concentration (Con), Craft (Int), Diplomacy (Cha), Escape Artist (Dex), Gather Information (Cha), Knowledge (all skills, taken individually) (Int) Listen (Wis), Profession (Wis), Search (Int), Speak Language (Int), Spellcraft (Int), and Spot (Wis). ",
+    "referenceId": "class-dragon-disciple"
+  },
+  "duelist": {
+    "id": "duelist",
+    "name": "Duelist",
+    "hitDie": 10,
+    "skillPoints": 2,
+    "rows": [
+      {
+        "level": 1,
+        "bab": 1,
+        "fort": 0,
+        "ref": 2,
+        "will": 0,
+        "special": "Canny defense",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 2,
+        "bab": 2,
+        "fort": 0,
+        "ref": 3,
+        "will": 0,
+        "special": "Improved reaction +2",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 3,
+        "bab": 3,
+        "fort": 1,
+        "ref": 3,
+        "will": 1,
+        "special": "Enhanced mobility",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 4,
+        "bab": 4,
+        "fort": 1,
+        "ref": 4,
+        "will": 1,
+        "special": "Grace",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 5,
+        "bab": 5,
+        "fort": 1,
+        "ref": 4,
+        "will": 1,
+        "special": "Precise strike +1d6",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 6,
+        "bab": 6,
+        "fort": 2,
+        "ref": 5,
+        "will": 2,
+        "special": "Acrobatic charge",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 7,
+        "bab": 7,
+        "fort": 2,
+        "ref": 5,
+        "will": 2,
+        "special": "Elaborate parry",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 8,
+        "bab": 8,
+        "fort": 2,
+        "ref": 6,
+        "will": 2,
+        "special": "Improved reaction +4",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 9,
+        "bab": 9,
+        "fort": 3,
+        "ref": 6,
+        "will": 3,
+        "special": "Deflect Arrows",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 10,
+        "bab": 10,
+        "fort": 3,
+        "ref": 7,
+        "will": 3,
+        "special": "Precise strike +2d6",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      }
+    ],
+    "core": false,
+    "classSkillsText": "Balance (Dex), Bluff (Cha), Escape Artist (Dex), Jump (Str), Listen (Wis), Perform (Cha), Sense Motive (Wis), Spot (Wis), and Tumble (Dex). ",
+    "referenceId": "class-duelist"
+  },
+  "dwarven-defender": {
+    "id": "dwarven-defender",
+    "name": "Dwarven Defender",
+    "hitDie": 12,
+    "skillPoints": 2,
+    "rows": [
+      {
+        "level": 1,
+        "bab": 1,
+        "fort": 2,
+        "ref": 0,
+        "will": 2,
+        "special": "+1",
+        "slots": [
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 2,
+        "bab": 2,
+        "fort": 3,
+        "ref": 0,
+        "will": 3,
+        "special": "+1",
+        "slots": [
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 3,
+        "bab": 3,
+        "fort": 3,
+        "ref": 1,
+        "will": 3,
+        "special": "+1",
+        "slots": [
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 4,
+        "bab": 4,
+        "fort": 4,
+        "ref": 1,
+        "will": 4,
+        "special": "+2",
+        "slots": [
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 5,
+        "bab": 5,
+        "fort": 4,
+        "ref": 1,
+        "will": 4,
+        "special": "+2",
+        "slots": [
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 6,
+        "bab": 6,
+        "fort": 5,
+        "ref": 2,
+        "will": 5,
+        "special": "+2",
+        "slots": [
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 7,
+        "bab": 7,
+        "fort": 5,
+        "ref": 2,
+        "will": 5,
+        "special": "+3",
+        "slots": [
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 8,
+        "bab": 8,
+        "fort": 6,
+        "ref": 2,
+        "will": 6,
+        "special": "+3",
+        "slots": [
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 9,
+        "bab": 9,
+        "fort": 6,
+        "ref": 3,
+        "will": 6,
+        "special": "+3",
+        "slots": [
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 10,
+        "bab": 10,
+        "fort": 7,
+        "ref": 3,
+        "will": 7,
+        "special": "+4",
+        "slots": [
+          null
+        ],
+        "advance": false,
+        "dualAdvance": false
+      }
+    ],
+    "core": false,
+    "classSkillsText": "Craft (Int), Listen (Wis), Sense Motive (Wis), and Spot (Wis). ",
+    "referenceId": "class-dwarven-defender"
+  },
+  "eldritch-knight": {
+    "id": "eldritch-knight",
+    "name": "Eldritch Knight",
+    "hitDie": 6,
+    "skillPoints": 2,
+    "rows": [
+      {
+        "level": 1,
+        "bab": 1,
+        "fort": 2,
+        "ref": 0,
+        "will": 0,
+        "special": "Bonus feat",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 2,
+        "bab": 2,
+        "fort": 3,
+        "ref": 0,
+        "will": 0,
+        "special": "+1 level of existing arcane spellcasting class",
+        "slots": [],
+        "advance": true,
+        "dualAdvance": false
+      },
+      {
+        "level": 3,
+        "bab": 3,
+        "fort": 3,
+        "ref": 1,
+        "will": 1,
+        "special": "+1 level of existing arcane spellcasting class",
+        "slots": [],
+        "advance": true,
+        "dualAdvance": false
+      },
+      {
+        "level": 4,
+        "bab": 4,
+        "fort": 4,
+        "ref": 1,
+        "will": 1,
+        "special": "+1 level of existing arcane spellcasting class",
+        "slots": [],
+        "advance": true,
+        "dualAdvance": false
+      },
+      {
+        "level": 5,
+        "bab": 5,
+        "fort": 4,
+        "ref": 1,
+        "will": 1,
+        "special": "+1 level of existing arcane spellcasting class",
+        "slots": [],
+        "advance": true,
+        "dualAdvance": false
+      },
+      {
+        "level": 6,
+        "bab": 6,
+        "fort": 5,
+        "ref": 2,
+        "will": 2,
+        "special": "+1 level of existing arcane spellcasting class",
+        "slots": [],
+        "advance": true,
+        "dualAdvance": false
+      },
+      {
+        "level": 7,
+        "bab": 7,
+        "fort": 5,
+        "ref": 2,
+        "will": 2,
+        "special": "+1 level of existing arcane spellcasting class",
+        "slots": [],
+        "advance": true,
+        "dualAdvance": false
+      },
+      {
+        "level": 8,
+        "bab": 8,
+        "fort": 6,
+        "ref": 2,
+        "will": 2,
+        "special": "+1 level of existing arcane spellcasting class",
+        "slots": [],
+        "advance": true,
+        "dualAdvance": false
+      },
+      {
+        "level": 9,
+        "bab": 9,
+        "fort": 6,
+        "ref": 3,
+        "will": 3,
+        "special": "+1 level of existing arcane spellcasting class",
+        "slots": [],
+        "advance": true,
+        "dualAdvance": false
+      },
+      {
+        "level": 10,
+        "bab": 10,
+        "fort": 7,
+        "ref": 3,
+        "will": 3,
+        "special": "+1 level of existing arcane spellcasting class",
+        "slots": [],
+        "advance": true,
+        "dualAdvance": false
+      }
+    ],
+    "core": false,
+    "classSkillsText": "Concentration (Con), Craft (Int), Decipher Script (Int), Jump (Str), Knowledge (arcana) (Int), Knowledge (nobility and royalty) (Int), Ride (Dex), Sense Motive (Wis), Spellcraft (Int), and Swim (Str). ",
+    "referenceId": "class-eldritch-knight"
+  },
+  "hierophant": {
+    "id": "hierophant",
+    "name": "Hierophant",
+    "hitDie": 8,
+    "skillPoints": 2,
+    "rows": [
+      {
+        "level": 1,
+        "bab": 0,
+        "fort": 2,
+        "ref": 0,
+        "will": 2,
+        "special": "Special ability",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 2,
+        "bab": 1,
+        "fort": 3,
+        "ref": 0,
+        "will": 3,
+        "special": "Special ability",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 3,
+        "bab": 1,
+        "fort": 3,
+        "ref": 1,
+        "will": 3,
+        "special": "Special ability",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 4,
+        "bab": 2,
+        "fort": 4,
+        "ref": 1,
+        "will": 4,
+        "special": "Special ability",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 5,
+        "bab": 2,
+        "fort": 4,
+        "ref": 1,
+        "will": 4,
+        "special": "Special ability",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      }
+    ],
+    "core": false,
+    "classSkillsText": "Concentration (Con), Craft (Int), Diplomacy (Cha), Heal (Wis), Knowledge (arcana) (Int), Knowledge (religion) (Int), Profession (Wis), and Spellcraft (Int). ",
+    "referenceId": "class-hierophant"
+  },
+  "horizon-walker": {
+    "id": "horizon-walker",
+    "name": "Horizon Walker",
+    "hitDie": 8,
+    "skillPoints": 2,
+    "rows": [
+      {
+        "level": 1,
+        "bab": 1,
+        "fort": 2,
+        "ref": 0,
+        "will": 0,
+        "special": "Terrain mastery",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 2,
+        "bab": 2,
+        "fort": 3,
+        "ref": 0,
+        "will": 0,
+        "special": "Terrain mastery",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 3,
+        "bab": 3,
+        "fort": 3,
+        "ref": 1,
+        "will": 1,
+        "special": "Terrain mastery",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 4,
+        "bab": 4,
+        "fort": 4,
+        "ref": 1,
+        "will": 1,
+        "special": "Terrain mastery",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 5,
+        "bab": 5,
+        "fort": 4,
+        "ref": 1,
+        "will": 1,
+        "special": "Terrain mastery",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 6,
+        "bab": 6,
+        "fort": 5,
+        "ref": 2,
+        "will": 2,
+        "special": "Planar terrain mastery",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 7,
+        "bab": 7,
+        "fort": 5,
+        "ref": 2,
+        "will": 2,
+        "special": "Planar terrain mastery",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 8,
+        "bab": 8,
+        "fort": 6,
+        "ref": 2,
+        "will": 2,
+        "special": "Planar terrain mastery",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 9,
+        "bab": 9,
+        "fort": 6,
+        "ref": 3,
+        "will": 3,
+        "special": "Planar terrain mastery",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 10,
+        "bab": 10,
+        "fort": 7,
+        "ref": 3,
+        "will": 3,
+        "special": "Planar terrain mastery",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      }
+    ],
+    "core": false,
+    "classSkillsText": "Balance (Dex), Climb (Str), Diplomacy (Cha), Handle Animal (Cha), Hide (Dex), Knowledge (geography) (Int), Listen (Wis), Move Silently (Dex), Profession (Wis), Ride (Dex), Speak Language (none), Spot (Wis), and Survival (Wis). ",
+    "referenceId": "class-horizon-walker"
+  },
+  "loremaster": {
+    "id": "loremaster",
+    "name": "Loremaster",
+    "hitDie": 4,
+    "skillPoints": 2,
+    "rows": [
+      {
+        "level": 1,
+        "bab": 0,
+        "fort": 0,
+        "ref": 0,
+        "will": 2,
+        "special": "Secret",
+        "slots": [
+          1
+        ],
+        "advance": true,
+        "dualAdvance": false
+      },
+      {
+        "level": 2,
+        "bab": 1,
+        "fort": 0,
+        "ref": 0,
+        "will": 3,
+        "special": "Lore",
+        "slots": [
+          1
+        ],
+        "advance": true,
+        "dualAdvance": false
+      },
+      {
+        "level": 3,
+        "bab": 1,
+        "fort": 1,
+        "ref": 1,
+        "will": 3,
+        "special": "Secret",
+        "slots": [
+          1
+        ],
+        "advance": true,
+        "dualAdvance": false
+      },
+      {
+        "level": 4,
+        "bab": 2,
+        "fort": 1,
+        "ref": 1,
+        "will": 4,
+        "special": "Bonus language",
+        "slots": [
+          1
+        ],
+        "advance": true,
+        "dualAdvance": false
+      },
+      {
+        "level": 5,
+        "bab": 2,
+        "fort": 1,
+        "ref": 1,
+        "will": 4,
+        "special": "Secret",
+        "slots": [
+          1
+        ],
+        "advance": true,
+        "dualAdvance": false
+      },
+      {
+        "level": 6,
+        "bab": 3,
+        "fort": 2,
+        "ref": 2,
+        "will": 5,
+        "special": "Greater lore",
+        "slots": [
+          1
+        ],
+        "advance": true,
+        "dualAdvance": false
+      },
+      {
+        "level": 7,
+        "bab": 3,
+        "fort": 2,
+        "ref": 2,
+        "will": 5,
+        "special": "Secret",
+        "slots": [
+          1
+        ],
+        "advance": true,
+        "dualAdvance": false
+      },
+      {
+        "level": 8,
+        "bab": 4,
+        "fort": 2,
+        "ref": 2,
+        "will": 6,
+        "special": "Bonus language",
+        "slots": [
+          1
+        ],
+        "advance": true,
+        "dualAdvance": false
+      },
+      {
+        "level": 9,
+        "bab": 4,
+        "fort": 3,
+        "ref": 3,
+        "will": 6,
+        "special": "Secret",
+        "slots": [
+          1
+        ],
+        "advance": true,
+        "dualAdvance": false
+      },
+      {
+        "level": 10,
+        "bab": 5,
+        "fort": 3,
+        "ref": 3,
+        "will": 7,
+        "special": "True lore",
+        "slots": [
+          1
+        ],
+        "advance": true,
+        "dualAdvance": false
+      }
+    ],
+    "core": false,
+    "classSkillsText": "Appraise (Int), Concentration (Con), Craft (alchemy) (Int), Decipher Script (Int), Gather Information (Cha), Handle Animals (Cha), Heal (Wis), Knowledge (all skills taken individually) (Int), Perform (Cha), Profession (Wis), Speak Language, Spellcraft (Int), and Use Magic Device (Cha). ",
+    "referenceId": "class-loremaster"
+  },
+  "mystic-theurge": {
+    "id": "mystic-theurge",
+    "name": "Mystic Theurge",
+    "hitDie": 4,
+    "skillPoints": 2,
+    "rows": [
+      {
+        "level": 1,
+        "bab": 0,
+        "fort": 0,
+        "ref": 0,
+        "will": 2,
+        "special": "+1 level of existing arcane spellcasting class/ +1 level of existing divine spellcasting class",
+        "slots": [],
+        "advance": true,
+        "dualAdvance": true
+      },
+      {
+        "level": 2,
+        "bab": 1,
+        "fort": 0,
+        "ref": 0,
+        "will": 3,
+        "special": "+1 level of existing arcane spellcasting class/ +1 level of existing divine spellcasting class",
+        "slots": [],
+        "advance": true,
+        "dualAdvance": true
+      },
+      {
+        "level": 3,
+        "bab": 1,
+        "fort": 1,
+        "ref": 1,
+        "will": 3,
+        "special": "+1 level of existing arcane spellcasting class/ +1 level of existing divine spellcasting class",
+        "slots": [],
+        "advance": true,
+        "dualAdvance": true
+      },
+      {
+        "level": 4,
+        "bab": 2,
+        "fort": 1,
+        "ref": 1,
+        "will": 4,
+        "special": "+1 level of existing arcane spellcasting class/ +1 level of existing divine spellcasting class",
+        "slots": [],
+        "advance": true,
+        "dualAdvance": true
+      },
+      {
+        "level": 5,
+        "bab": 2,
+        "fort": 1,
+        "ref": 1,
+        "will": 4,
+        "special": "+1 level of existing arcane spellcasting class/ +1 level of existing divine spellcasting class",
+        "slots": [],
+        "advance": true,
+        "dualAdvance": true
+      },
+      {
+        "level": 6,
+        "bab": 3,
+        "fort": 2,
+        "ref": 2,
+        "will": 5,
+        "special": "+1 level of existing arcane spellcasting class/ +1 level of existing divine spellcasting class",
+        "slots": [],
+        "advance": true,
+        "dualAdvance": true
+      },
+      {
+        "level": 7,
+        "bab": 3,
+        "fort": 2,
+        "ref": 2,
+        "will": 5,
+        "special": "+1 level of existing arcane spellcasting class/ +1 level of existing divine spellcasting class",
+        "slots": [],
+        "advance": true,
+        "dualAdvance": true
+      },
+      {
+        "level": 8,
+        "bab": 4,
+        "fort": 2,
+        "ref": 2,
+        "will": 6,
+        "special": "+1 level of existing arcane spellcasting class/ +1 level of existing divine spellcasting class",
+        "slots": [],
+        "advance": true,
+        "dualAdvance": true
+      },
+      {
+        "level": 9,
+        "bab": 4,
+        "fort": 3,
+        "ref": 3,
+        "will": 6,
+        "special": "+1 level of existing arcane spellcasting class/ +1 level of existing divine spellcasting class",
+        "slots": [],
+        "advance": true,
+        "dualAdvance": true
+      },
+      {
+        "level": 10,
+        "bab": 5,
+        "fort": 3,
+        "ref": 3,
+        "will": 7,
+        "special": "+1 level of existing arcane spellcasting class/ +1 level of existing divine spellcasting class",
+        "slots": [],
+        "advance": true,
+        "dualAdvance": true
+      }
+    ],
+    "core": false,
+    "classSkillsText": "Concentration (Con), Craft (Int), Decipher Script (Int), Knowledge (arcana) (Int), Knowledge (religion) (Int), Profession (Wis), Sense Motive (Wis), and Spellcraft (Int). ",
+    "referenceId": "class-mystic-theurge"
+  },
+  "shadowdancer": {
+    "id": "shadowdancer",
+    "name": "Shadowdancer",
+    "hitDie": 8,
+    "skillPoints": 2,
+    "rows": [
+      {
+        "level": 1,
+        "bab": 0,
+        "fort": 0,
+        "ref": 2,
+        "will": 0,
+        "special": "Hide in plain sight",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 2,
+        "bab": 1,
+        "fort": 0,
+        "ref": 3,
+        "will": 0,
+        "special": "Evasion, darkvision, uncanny dodge",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 3,
+        "bab": 2,
+        "fort": 1,
+        "ref": 3,
+        "will": 1,
+        "special": "Shadow illusion , summon shadow",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 4,
+        "bab": 3,
+        "fort": 1,
+        "ref": 4,
+        "will": 1,
+        "special": "Shadow jump 20 ft.",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 5,
+        "bab": 3,
+        "fort": 1,
+        "ref": 4,
+        "will": 1,
+        "special": "Defensive roll, improved uncanny dodge",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 6,
+        "bab": 4,
+        "fort": 2,
+        "ref": 5,
+        "will": 2,
+        "special": "Shadow jump 40 ft., summon shadow",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 7,
+        "bab": 5,
+        "fort": 2,
+        "ref": 5,
+        "will": 2,
+        "special": "Slippery mind",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 8,
+        "bab": 6,
+        "fort": 2,
+        "ref": 6,
+        "will": 2,
+        "special": "Shadow jump 80 ft.",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 9,
+        "bab": 6,
+        "fort": 3,
+        "ref": 6,
+        "will": 3,
+        "special": "Summon shadow",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      },
+      {
+        "level": 10,
+        "bab": 7,
+        "fort": 3,
+        "ref": 7,
+        "will": 3,
+        "special": "Shadow jump 160 ft., improved evasion",
+        "slots": [],
+        "advance": false,
+        "dualAdvance": false
+      }
+    ],
+    "core": false,
+    "classSkillsText": "Balance (Dex), Bluff (Cha), Decipher Script (Int), Diplomacy (Cha), Disguise (Cha), Escape Artist (Dex), Hide (Dex), Jump (Str), Listen (Wis), Move Silently (Dex), Perform (Cha), Profession (Wis), Search (Int), Sleight of Hand (Dex), Spot (Wis), Tumble (Dex), and Use Rope (Dex). ",
+    "referenceId": "class-shadowdancer"
+  },
+  "thaumaturgist": {
+    "id": "thaumaturgist",
+    "name": "Thaumaturgist",
+    "hitDie": 4,
+    "skillPoints": 2,
+    "rows": [
+      {
+        "level": 1,
+        "bab": 0,
+        "fort": 0,
+        "ref": 0,
+        "will": 2,
+        "special": "Improved ally",
+        "slots": [
+          1
+        ],
+        "advance": true,
+        "dualAdvance": false
+      },
+      {
+        "level": 2,
+        "bab": 1,
+        "fort": 0,
+        "ref": 0,
+        "will": 3,
+        "special": "Augment Summoning",
+        "slots": [
+          1
+        ],
+        "advance": true,
+        "dualAdvance": false
+      },
+      {
+        "level": 3,
+        "bab": 1,
+        "fort": 1,
+        "ref": 1,
+        "will": 3,
+        "special": "Extended summoning",
+        "slots": [
+          1
+        ],
+        "advance": true,
+        "dualAdvance": false
+      },
+      {
+        "level": 4,
+        "bab": 2,
+        "fort": 1,
+        "ref": 1,
+        "will": 4,
+        "special": "Contingent conjuration",
+        "slots": [
+          1
+        ],
+        "advance": true,
+        "dualAdvance": false
+      },
+      {
+        "level": 5,
+        "bab": 2,
+        "fort": 1,
+        "ref": 1,
+        "will": 4,
+        "special": "Planar cohort",
+        "slots": [
+          1
+        ],
+        "advance": true,
+        "dualAdvance": false
+      }
+    ],
+    "core": false,
+    "classSkillsText": "Concentration (Con), Craft (Int), Diplomacy (Cha), Knowledge (religion) (Int), Knowledge (the planes) (Int), Profession (Wis), Sense Motive (Wis), Speak Language (none), and Spellcraft (Int). ",
+    "referenceId": "class-thaumaturgist"
+  }
+}

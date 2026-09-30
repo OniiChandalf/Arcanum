@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.deps/
+.sources/
+temp-*.html
+*.tar.gz
+.qa/
+
+.codex/
