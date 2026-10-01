@@ -205,7 +205,7 @@ for item in equipment:
 
 legal=BeautifulSoup((SRC/'basic-rules-and-legal/legal-information.html').read_text(),'html.parser')
 for t in legal.find_all(['script','style','nav']): t.decompose()
-(OUT/'OPEN-GAME-LICENSE.txt').write_text(legal.get_text('\n',strip=True)+'\n\nArcanum 3.5 game rules and compendium content are designated Open Game Content. Original application design and code are not Open Game Content.\n')
+(OUT/'OPEN-GAME-LICENSE.txt').write_text(legal.get_text('\n',strip=True)+'\n\nArcanum 3.5 Revised SRD content is designated Open Game Content. Imported sourcebooks retain their original rights and are not designated Open Game Content by this application. Original application design and code are not Open Game Content.\n')
 (OUT/'compendium.json').write_text(json.dumps(entries,ensure_ascii=False,separators=(',',':')))
 (ROOT/'src').mkdir(exist_ok=True)
 (ROOT/'src/srd-classes.json').write_text(json.dumps(classes,ensure_ascii=False,indent=2))

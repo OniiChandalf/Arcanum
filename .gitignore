@@ -1,4 +1,5 @@
 node_modules/
+__pycache__/
 dist/
 .deps/
 .sources/
@@ -7,3 +8,5 @@ temp-*.html
 .qa/
 
 .codex/
+
+upload/

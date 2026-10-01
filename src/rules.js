@@ -1,11 +1,16 @@
 import srdClasses from './srd-classes.json' with { type: 'json' };
 import equipment from './equipment.json' with { type: 'json' };
+import bookClasses from './book-classes.json' with { type: 'json' };
+import spellLists from './book-spell-lists.json' with { type: 'json' };
+import psionicClasses from './psionic-classes.json' with { type: 'json' };
+import additionalRaces from './book-races.json' with { type: 'json' };
+import {RACE_OPTIONS, WARLOCK_KNOWN, WARLOCK_BLAST, ADEPT_KNOWN, PP_TABLES, swashbucklerLevel} from './book-mechanics.js';
 
 export const ABILITIES = ['str','dex','con','int','wis','cha'];
 export const ABILITY_NAMES = {str:'Strength',dex:'Dexterity',con:'Constitution',int:'Intelligence',wis:'Wisdom',cha:'Charisma'};
 export const CORE_CLASSES = ['barbarian','bard','cleric','druid','fighter','monk','paladin','ranger','rogue','sorcerer','wizard'];
 export const ALIGNMENTS = ['Lawful good','Neutral good','Chaotic good','Lawful neutral','True neutral','Chaotic neutral','Lawful evil','Neutral evil','Chaotic evil'];
-export const RACES = [
+const CORE_RACES = [
   {id:'human',name:'Human',size:'Medium',speed:30,adjust:{},summary:'An extra feat at 1st level and an extra skill point each level.',ref:'race-humans'},
   {id:'dwarf',name:'Dwarf',size:'Medium',speed:20,adjust:{con:2,cha:-2},summary:'Darkvision 60 ft.; steady movement in armor; stonecunning.',ref:'race-dwarves'},
   {id:'elf',name:'Elf',size:'Medium',speed:30,adjust:{dex:2,con:-2},summary:'Low-light vision; +2 Listen, Search, and Spot; immunity to sleep.',ref:'race-elves'},
@@ -14,10 +19,11 @@ export const RACES = [
   {id:'half-orc',name:'Half-Orc',size:'Medium',speed:30,adjust:{str:2,int:-2,cha:-2},summary:'Darkvision 60 ft.; powerful Strength.',ref:'race-half-orcs'},
   {id:'halfling',name:'Halfling',size:'Small',speed:20,adjust:{dex:2,str:-2},summary:'+1 all saves; +2 Climb, Jump, Listen, and Move Silently.',ref:'race-halflings'},
 ];
+export const RACES=[...CORE_RACES,...RACE_OPTIONS,...additionalRaces.filter(r=>![...CORE_RACES,...RACE_OPTIONS].some(known=>known.id===r.id))];
 const skillRows=[
   ['Appraise','int'],['Balance','dex',false,true],['Bluff','cha'],['Climb','str',false,true],['Concentration','con'],['Craft','int'],['Decipher Script','int',true],['Diplomacy','cha'],['Disable Device','int',true],['Disguise','cha'],['Escape Artist','dex',false,true],['Forgery','int'],['Gather Information','cha'],['Handle Animal','cha',true],['Heal','wis'],['Hide','dex',false,true],['Intimidate','cha'],['Jump','str',false,true],
   ...['arcana','architecture and engineering','dungeoneering','geography','history','local','nature','nobility and royalty','religion','the planes'].map(n=>[`Knowledge (${n})`,'int',true]),
-  ['Listen','wis'],['Move Silently','dex',false,true],['Open Lock','dex',true],['Perform','cha'],['Profession','wis',true],['Ride','dex'],['Search','int'],['Sense Motive','wis'],['Sleight of Hand','dex',true,true],['Spellcraft','int',true],['Spot','wis'],['Survival','wis'],['Swim','str',false,true],['Tumble','dex',true,true],['Use Magic Device','cha',true],['Use Rope','dex'],
+  ['Listen','wis'],['Move Silently','dex',false,true],['Open Lock','dex',true],['Perform','cha'],['Profession','wis',true],['Ride','dex'],['Search','int'],['Sense Motive','wis'],['Sleight of Hand','dex',true,true],['Spellcraft','int',true],['Spot','wis'],['Survival','wis'],['Swim','str',false,true],['Tumble','dex',true,true],['Use Magic Device','cha',true],['Use Rope','dex'],['Autohypnosis','wis',true],['Knowledge (psionics)','int',true],['Psicraft','int',true],['Use Psionic Device','cha',true],
 ];
 export const slug = s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 export const SKILLS=skillRows.map(([name,ability,trained=false,armor=false])=>({id:slug(name),name,ability,trained,armor}));
@@ -40,13 +46,36 @@ export const CASTER = {
   cleric:{ability:'wis',mode:'prepared',zero:true},druid:{ability:'wis',mode:'prepared',zero:true},
   bard:{ability:'cha',mode:'spontaneous',zero:true},paladin:{ability:'wis',mode:'prepared',zero:false},ranger:{ability:'wis',mode:'prepared',zero:false},
   assassin:{ability:'int',mode:'spontaneous',zero:false},blackguard:{ability:'wis',mode:'prepared',zero:false},
+  ...Object.fromEntries(Object.entries(bookClasses).filter(([k,c])=>c.caster).map(([k,c])=>[k,c.caster])),
+  'sublime-chord':{ability:'cha',mode:'spontaneous',zero:false,offset:4,list:'sublime-chord',arcane:true},
 };
 export const uid=()=>globalThis.crypto?.randomUUID?.() || 'id-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
 export const mod=score=>Math.floor((score-10)/2);
 export const signed=n=>n>=0?'+'+n:String(n);
 export const POINT_COST={8:0,9:1,10:2,11:3,12:4,13:5,14:6,15:8,16:10,17:13,18:16};
 export const pointCost=a=>ABILITIES.reduce((sum,k)=>sum+(POINT_COST[a[k]]??Infinity),0);
-export const allClasses=custom=>({...srdClasses,...Object.fromEntries((custom||[]).filter(e=>e.kind==='class'&&e.classData).map(e=>[e.id,e.classData]))});
+export const allClasses=custom=>({...bookClasses,...psionicClasses,...srdClasses,...Object.fromEntries((custom||[]).filter(e=>e.kind==='class'&&e.classData).map(e=>[e.id,e.classData]))});
+export const sourceAllowed=(entry,enabled)=>!entry.bookId||!enabled||enabled.includes(entry.bookId);
+export function spellLevel(entry,classId){
+ const explicit=entry.meta?.levels?.[classId];if(explicit!==undefined)return explicit;
+ const c=CASTER[classId],list=c?.list||classId,name=slug(entry.name);
+ if(spellLists[list]?.[name]!==undefined)return spellLists[list][name];
+ if(['cleric','druid'].includes(list))return entry.meta?.levels?.[list];
+ if(list==='spellthief'&&/^(abjuration|divination|enchantment|illusion)/i.test(entry.meta?.School||'')){const lv=entry.meta?.levels?.wizard;return lv>0&&lv<=4?lv:undefined;}
+ if(list==='sublime-chord'){const levels=[entry.meta?.levels?.bard,entry.meta?.levels?.wizard,entry.meta?.levels?.sorcerer].filter(n=>n>=4&&n<=9);return levels.length?Math.min(...levels):undefined;}
+ return undefined;
+}
+export function preferredOptions(entries,kind,enabled){
+ const selected=new Map();
+ const score=e=>e.bookId==='spell-compendium'?100:e.custom?90:e.edition==='3.5'?50:e.source==='Revised 3.5 SRD'?40:e.edition==='3.0'?10:20;
+ for(const e of entries)if(e.kind===kind&&sourceAllowed(e,enabled)){const key=slug(e.name);if(!selected.has(key)||score(e)>score(selected.get(key)))selected.set(key,e);}
+ return [...selected.values()].sort((a,b)=>a.name.localeCompare(b.name));
+}
+export function classListAdditions(ch,entries,classId,enabled,custom=[]){
+ const available=new Set(spellSlots(ch,classId,custom).filter(s=>s.available).map(s=>s.level));
+ const existing=new Set(ch.spells.filter(s=>s.classId===classId).map(s=>slug(entries.find(e=>e.id===s.id)?.name||s.id)));
+ return preferredOptions(entries,'spell',enabled).filter(e=>available.has(spellLevel(e,classId))&&!existing.has(slug(e.name))).map(e=>({id:e.id,classId,level:spellLevel(e,classId),prepared:0,spent:0}));
+}
 export function getClass(id,custom=[]){return allClasses(custom)[id] || srdClasses.fighter;}
 export function classRow(id,level,custom=[]){
   const c=getClass(id,custom);
@@ -73,12 +102,14 @@ export function skillBudget(ch,idx,custom=[]){
   const int=l.intAtLevel??((ch.baseAbilities.int||10)+(raceOf(ch).adjust.int||0));
   return (Math.max(1,getClass(l.classId,custom).skillPoints+mod(int))+(ch.raceId==='human'?1:0))*(idx===0?4:1);
 }
-export function skillSpent(ch,idx,custom=[]){const l=ch.levels[idx];return Object.entries(l.skills||{}).reduce((n,[k,v])=>n+v*(classSkill(l.classId,k,custom)?1:2),0);}
+export function skillCost(ch,classId,skillId,custom=[]){return classSkill(classId,skillId,custom)||hasFeat(ch,'Able Learner')?1:2;}
+export function skillSpent(ch,idx,custom=[]){const l=ch.levels[idx];return Object.entries(l.skills||{}).reduce((n,[k,v])=>n+v*skillCost(ch,l.classId,k,custom),0)+(ch.skillTricks||[]).filter(t=>t.levelBought===idx).length*2;}
 export function featNames(ch){return (ch.feats||[]).map(f=>f.name.toLowerCase());}
-export const hasFeat=(ch,name)=>featNames(ch).includes(name.toLowerCase());
+export const hasFeat=(ch,name)=>featNames(ch).includes(name.toLowerCase())||(name==='Weapon Finesse'&&classLevels(ch).swashbuckler>0)||(name==='Wild Talent'&&(classLevels(ch)['divine-mind']>0||classLevels(ch).soulknife>0))||(name==='Dragontouched'&&classLevels(ch)['dragonfire-adept']>0);
 export function featSlots(ch){
  const lv=ch.levels.length,cls=classLevels(ch),f=cls.fighter||0,w=cls.wizard||0,m=cls.monk||0;
- return {general:1+Math.floor(lv/3)+(ch.raceId==='human'?1:0),fighter:(f?1:0)+Math.floor(f/2),wizard:Math.floor(w/5),monk:(m>=1?1:0)+(m>=2?1:0)+(m>=6?1:0)};
+ const classChoices=Object.entries(cls).filter(([k])=>!CORE_CLASSES.includes(k)&&k!=='scout').reduce((n,[k,v])=>n+(getClass(k).rows||[]).slice(0,v).filter(r=>/bonus (?:metamagic |psionic )?feat/i.test(r.special)).length,0);
+ return {general:1+Math.floor(lv/3)+(ch.raceId==='human'?1:0),fighter:(f?1:0)+Math.floor(f/2),wizard:Math.floor(w/5),monk:(m>=1?1:0)+(m>=2?1:0)+(m>=6?1:0),scout:Math.floor((cls.scout||0)/4),...(Object.entries(cls).some(([k,v])=>!CORE_CLASSES.includes(k)&&k!=='scout')?{class:classChoices}:{} )};
 }
 export const equipCatalog=equipment;
 export function defaultCharacter(){
@@ -94,23 +125,27 @@ export function stackBonuses(items){
  }
  return total+Object.values(typed).reduce((a,b)=>a+b,0);
 }
-function bonus(ch,stat,extra=[]){const stats=Array.isArray(stat)?stat:[stat];return stackBonuses([...(ch.effects||[]).filter(e=>e.active!==false).flatMap(e=>(e.bonuses||[]).filter(b=>stats.includes(b.stat))),...extra]);}
+function allBonuses(ch){return [...(ch.effects||[]).filter(e=>e.active!==false).flatMap(e=>e.bonuses||[]),...(ch.inventory||[]).filter(i=>i.equipped).flatMap(i=>i.bonuses||[])];}
+function bonus(ch,stat,extra=[]){const stats=Array.isArray(stat)?stat:[stat];return stackBonuses([...allBonuses(ch).filter(b=>stats.includes(b.stat)),...extra]);}
 const featSkillPairs={'acrobatic':['jump','tumble'],'agile':['balance','escape-artist'],'alertness':['listen','spot'],'animal affinity':['handle-animal','ride'],'athletic':['climb','swim'],'deceitful':['disguise','forgery'],'deft hands':['sleight-of-hand','use-rope'],'diligent':['appraise','decipher-script'],'investigator':['gather-information','search'],'magical aptitude':['spellcraft','use-magic-device'],'negotiator':['diplomacy','sense-motive'],'nimble fingers':['disable-device','open-lock'],'persuasive':['bluff','intimidate'],'self-sufficient':['heal','survival'],'stealthy':['hide','move-silently']};
 const synergy={'balance':['tumble'],'diplomacy':['bluff','sense-motive','knowledge-nobility-and-royalty'],'gather-information':['knowledge-local'],'intimidate':['bluff'],'jump':['tumble'],'knowledge-nature':['survival'],'ride':['handle-animal'],'sleight-of-hand':['bluff'],'spellcraft':['knowledge-arcana'],'tumble':['jump']};
 export function derive(ch,custom=[]){
- const cls=classLevels(ch),level=ch.levels.length,race=raceOf(ch),cond=new Set(ch.conditions||[]),fear=['shaken','frightened','panicked'].some(c=>cond.has(c)),sick=cond.has('sickened');
+ const cls=classLevels(ch),level=ch.levels.length,race=raceOf(ch),cond=new Set((ch.conditions||[]).filter(c=>race.id!=='warforged'||!['fatigued','exhausted','sickened','nauseated'].includes(c))),fear=['shaken','frightened','panicked'].some(c=>cond.has(c)),sick=cond.has('sickened');
  const abilities={},mods={};
  for(const a of ABILITIES){let p=0;if(['str','dex'].includes(a)){p-=cond.has('exhausted')?6:cond.has('fatigued')?2:0;if(a==='dex'&&cond.has('entangled'))p-=4;}
   abilities[a]=Number(ch.baseAbilities[a])+(race.adjust[a]||0)+bonus(ch,a)+p;mods[a]=mod(abilities[a]);}
- const bab=Object.entries(cls).reduce((n,[k,v])=>n+(classRow(k,v,custom).bab||0),0);
- const armor=(ch.inventory||[]).find(i=>i.kind==='armor'&&i.equipped),shield=(ch.inventory||[]).find(i=>i.kind==='shield'&&i.equipped);
+ const ordinary=classLevels({...ch,levels:ch.levels.slice(0,20)}),epicAttack=Math.ceil(Math.max(0,level-20)/2),epicSave=Math.floor(Math.max(0,level-20)/2);
+ const bab=Object.entries(ordinary).reduce((n,[k,v])=>n+(classRow(k,v,custom).bab||0),0);
+ const worn=(ch.inventory||[]).find(i=>i.kind==='armor'&&i.equipped),body=race.id==='warforged'?(hasFeat(ch,'Adamantine Body')?{armor:8,maxDex:1,acp:-5,asf:35,category:'heavy'}:hasFeat(ch,'Mithral Body')?{armor:5,maxDex:5,acp:-2,asf:15,category:'light'}:hasFeat(ch,'Unarmored Body')?null:{armor:2,maxDex:null,acp:0,asf:5,category:'light'}):null;
+ const armor=body||worn,shield=(ch.inventory||[]).find(i=>i.kind==='shield'&&i.equipped);
  const dexCap=Math.min(armor?.maxDex??Infinity,shield?.maxDex??Infinity),acDex=Math.min(mods.dex,dexCap),loseDex=cond.has('blinded')||cond.has('stunned');
- const size=race.size==='Small'?1:0;
- const dodgeBonus=stackBonuses((ch.effects||[]).filter(e=>e.active!==false).flatMap(e=>(e.bonuses||[]).filter(b=>b.stat==='ac'&&b.type==='dodge')));
- const armorBonus=bonus(ch,'ac',[...(armor?[{value:(armor.armor||0)+(armor.enhancement||0),type:'armor'}]:[]),...(shield?[{value:(shield.armor||0)+(shield.enhancement||0),type:'shield'}]:[])])-(loseDex?dodgeBonus:0);
- const touchBonus=stackBonuses((ch.effects||[]).filter(e=>e.active!==false).flatMap(e=>(e.bonuses||[]).filter(b=>b.stat==='ac'&&!['armor','shield','natural'].includes(b.type)&&!(loseDex&&b.type==='dodge'))));
- const flatBonus=bonus(ch,'ac',[...(armor?[{value:(armor.armor||0)+(armor.enhancement||0),type:'armor'}]:[]),...(shield?[{value:(shield.armor||0)+(shield.enhancement||0),type:'shield'}]:[])] )-stackBonuses((ch.effects||[]).filter(e=>e.active!==false).flatMap(e=>(e.bonuses||[]).filter(b=>b.stat==='ac'&&b.type==='dodge')));
- const monk=cls.monk||0,monkAC=monk&&!armor&&!shield?mods.wis+Math.floor(monk/5):0;
+ const size={Fine:8,Diminutive:4,Tiny:2,Small:1,Medium:0,Large:-1,Huge:-2,Gargantuan:-4,Colossal:-8}[race.size]||0;
+ const dodgeBonus=stackBonuses(allBonuses(ch).filter(b=>b.stat==='ac'&&b.type==='dodge'));
+ const natural=(cls['dragonfire-adept']||0)>=2?cls['dragonfire-adept']>=18?5:cls['dragonfire-adept']>=13?4:cls['dragonfire-adept']>=8?3:2:0;
+ const armorBonus=bonus(ch,'ac',[...(armor?[{value:(armor.armor||0)+(armor.enhancement||0),type:'armor'}]:[]),...(shield?[{value:(shield.armor||0)+(shield.enhancement||0),type:'shield'}]:[]),...(natural?[{value:natural,type:'natural'}]:[])])-(loseDex?dodgeBonus:0);
+ const touchBonus=stackBonuses(allBonuses(ch).filter(b=>b.stat==='ac'&&!['armor','shield','natural'].includes(b.type)&&!(loseDex&&b.type==='dodge')));
+ const flatBonus=bonus(ch,'ac',[...(armor?[{value:(armor.armor||0)+(armor.enhancement||0),type:'armor'}]:[]),...(shield?[{value:(shield.armor||0)+(shield.enhancement||0),type:'shield'}]:[]),...(natural?[{value:natural,type:'natural'}]:[])] )-stackBonuses(allBonuses(ch).filter(b=>b.stat==='ac'&&b.type==='dodge'));
+ const monk=cls.monk||0,ninja=cls.ninja||0,monkAC=!armor&&!shield&&(monk||ninja)?Math.max(...[monk?Math.max(0,mods.wis)+Math.floor(monk/5):null,ninja?Math.max(0,mods.wis)+Math.floor(ninja/5):null].filter(n=>n!==null)):0;
  const acPenalty=(cond.has('blinded')?-2:0)+(cond.has('stunned')?-2:0);
  const dex=loseDex?Math.min(acDex,0):acDex;
  const ac=10+size+dex+armorBonus+monkAC+acPenalty;
@@ -120,11 +155,13 @@ export function derive(ch,custom=[]){
  const flat=10+size+flatDex+flatBonus+monkAC+acPenalty;
  const penalty=(fear?-2:0)+(sick?-2:0);
  const saves={};for(const [save,a,feat] of [['fort','con','Great Fortitude'],['ref','dex','Lightning Reflexes'],['will','wis','Iron Will']]){
-  saves[save]=Object.entries(cls).reduce((n,[k,v])=>n+(classRow(k,v,custom)[save]||0),0)+mods[a]+(race.id==='halfling'?1:0)+(hasFeat(ch,feat)?2:0)+((cls.paladin||0)>=2?Math.max(0,mods.cha):0)+bonus(ch,['saves',save])+penalty;
+  const sw=swashbucklerLevel(ch,cls,hasFeat),grace=save==='ref'&&sw>=2&&!['medium','heavy'].includes(armor?.category)?sw>=20?3:sw>=11?2:1:0;
+  saves[save]=Object.entries(ordinary).reduce((n,[k,v])=>n+(classRow(k,v,custom)[save]||0),0)+epicSave+mods[a]+(race.id==='halfling'?1:0)+(hasFeat(ch,feat)?2:0)+((cls.paladin||0)>=2||(cls['divine-mind']||0)>=4?Math.max(0,mods.cha):0)+bonus(ch,['saves',save],grace?[{value:grace,type:'competence'}]:[])+penalty;
  }
- const hpMax=ch.levels.reduce((n,l)=>n+Math.max(1,(Number(l.hpRoll)||1)+mods.con),0)+(ch.feats||[]).filter(f=>f.name.toLowerCase()==='toughness').length*3+bonus(ch,'hp');
- let speed=race.speed+(cls.barbarian&&!armor?.category?.includes('heavy')?10:0)+(monk&&!armor?Math.floor(monk/3)*10:0);
- if(armor&&['medium','heavy'].includes(armor.category)&&race.id!=='dwarf')speed=speed===20?15:Math.floor(speed*2/3/5)*5;
+ const hpMax=ch.levels.reduce((n,l)=>n+Math.max(1,(Number(l.hpRoll)||1)+mods.con),0)+(ch.feats||[]).filter(f=>f.name.toLowerCase()==='toughness').length*3+(hasFeat(ch,'Improved Toughness')?level:0)+bonus(ch,'hp');
+ let speed=race.speed+bonus(ch,'speed')+(cls.barbarian&&!armor?.category?.includes('heavy')?10:0)+(monk&&!armor?Math.floor(monk/3)*10:0);
+ if(armor&&['medium','heavy'].includes(armor.category)&&!['dwarf','dream-dwarf'].includes(race.id))speed=speed===20?15:Math.floor(speed*2/3/5)*5;
+ if(cls.scout&&!['medium','heavy'].includes(armor?.category))speed+=(cls.scout>=11?20:cls.scout>=3?10:0);
  if(cond.has('exhausted')||cond.has('entangled')||cond.has('blinded'))speed=Math.floor(speed/2);
  const acp=(armor?.acp||0)+(shield?.acp||0);
  const ranks=ranksOf(ch),skills={};
@@ -135,7 +172,8 @@ export function derive(ch,custom=[]){
   if(race.id==='half-elf'){if(['listen','search','spot'].includes(s.id))extra+=1;if(['diplomacy','gather-information'].includes(s.id))extra+=2;}
   if(race.id==='gnome'&&s.id==='listen')extra+=2;
   if(race.id==='halfling'&&['climb','jump','listen','move-silently'].includes(s.id))extra+=2;
-  if(s.id==='hide'&&size)extra+=4;
+  extra+=race.skills?.[s.id]||0;
+  if(s.id==='hide'&&size)extra+=size*4;
   if(s.id==='jump')extra+=speed>30?Math.floor((speed-30)/10)*4:speed<30?-Math.ceil((30-speed)/10)*6:0;
   for(const k of synergy[s.id]||[])if((ranks[k]||0)>=5)extra+=2;
   const armorPenalty=s.armor?(s.id==='swim'?2*acp:acp):0;
@@ -143,22 +181,65 @@ export function derive(ch,custom=[]){
  }
  const casterLevels={};for(const k of Object.keys(cls))if(CASTER[k])casterLevels[k]=cls[k];
  for(const l of ch.levels)for(const target of (Array.isArray(l.advance)?l.advance:l.advance?[l.advance]:[]))if(CASTER[target])casterLevels[target]=(casterLevels[target]||0)+1;
- return {level,cls,race,abilities,mods,bab,ac,touch,flat,saves,hpMax,speed,acp,asf:(armor?.asf||0)+(shield?.asf||0),initiative:mods.dex+(hasFeat(ch,'Improved Initiative')?4:0)+bonus(ch,'initiative')+(fear||sick?penalty:0),skills,ranks,attackPenalty:penalty+(cond.has('entangled')?-2:0),damagePenalty:sick?-2:0,checkPenalty:penalty,size,casterLevels,weight:(ch.inventory||[]).reduce((n,i)=>n+(Number(i.weight)||0)*(Number(i.quantity)||0),0)};
+ return {level,ecl:level+(race.levelAdjustment||0),epicAttack,epicSave,cls,race,abilities,mods,bab,ac,touch,flat,saves,hpMax,speed,acp,asf:(armor?.asf||0)+(shield?.asf||0),initiative:mods.dex+(hasFeat(ch,'Improved Initiative')?4:0)+bonus(ch,'initiative')+(fear||sick?penalty:0),skills,ranks,attackPenalty:penalty+(cond.has('entangled')?-2:0),damagePenalty:sick?-2:0,checkPenalty:penalty,size,casterLevels,weight:(ch.inventory||[]).reduce((n,i)=>n+(Number(i.weight)||0)*(Number(i.quantity)||0),0)};
 }
 export function spellSlots(ch,classId,custom=[]){
  const d=derive(ch,custom),caster=CASTER[classId],lv=d.casterLevels[classId]||0;
  if(!caster||!lv)return [];
- const row=classRow(classId,Math.min(lv,20),custom),slots=row.slots||[],a=d.abilities[caster.ability],m=d.mods[caster.ability],offset=caster.zero?0:1;
- return slots.map((base,i)=>{const sl=i+offset;const available=base!==null&&a>=10+sl;const extra=sl>0&&m>=sl?1+Math.floor((m-sl)/4):0;return {level:sl,max:available?base+extra:0,base:base??0,available,dc:10+sl+m,domain:classId==='cleric'&&sl>0&&available?1:0,specialist:classId==='wizard'&&ch.school&&available?1:0};});
+ const row=classRow(classId,Math.min(lv,20),custom),slots=row.slots||[],a=d.abilities[caster.ability],m=d.mods[caster.ability],dcMod=d.mods[caster.dcAbility||caster.ability],offset=caster.offset??(caster.zero?0:1);
+ return slots.map((base,i)=>{const sl=i+offset;const available=base!==null&&a>=10+sl;const extra=sl>0&&m>=sl?1+Math.floor((m-sl)/4):0;return {level:sl,max:available?base+extra:0,base:base??0,available,dc:10+sl+dcMod,domain:classId==='cleric'&&sl>0&&available?1:0,specialist:classId==='wizard'&&ch.school&&available?1:0};});
 }
-export function casterLevel(ch,classId,custom=[]){const lv=derive(ch,custom).casterLevels[classId]||0;return ['paladin','ranger'].includes(classId)?(lv>=4?Math.floor(lv/2):0):lv;}
-export function weaponProficient(ch,w){
+export function casterLevel(ch,classId,custom=[]){const d=derive(ch,custom),lv=d.casterLevels[classId]||0,base=['paladin','ranger'].includes(classId)||CASTER[classId]?.half?(lv>=4?Math.floor(lv/2):0):lv;return lv&&ch.feats.some(f=>f.name==='Practiced Spellcaster'&&f.choice===classId)?Math.min(d.level,base+4):base;}
+export function invokerStats(ch,classId='warlock',custom=[]){
+ const d=derive(ch,custom);let level=d.cls[classId]||0;
+ for(const l of ch.levels)if((l.advance||[]).includes(classId))level++;
+ const i=Math.min(20,level)-1,adept=classId==='dragonfire-adept';
+ return {level,known:level?(adept?ADEPT_KNOWN:WARLOCK_KNOWN)[i]||0:0,grade:level>=16?'Dark':level>=11?'Greater':level>=6?'Lesser':'Least',damage:(WARLOCK_BLAST[i]||0)+'d6',attack:d.bab+d.epicAttack+d.mods.dex+d.size+d.attackPenalty+bonus(ch,'attacks'),breathDC:10+Math.floor(level/2)+d.mods.con,ability:d.mods.cha};
+}
+export function psionicStats(ch,classId,custom=[]){
+ const d=derive(ch,custom),c=getClass(classId,custom);let level=d.cls[classId]||0;
+ for(const l of ch.levels)if((l.advance||[]).includes(classId))level++;
+ const baseML=classId==='divine-mind'?Math.max(0,level-4):level,ml=baseML&&ch.feats.some(f=>f.name==='Practiced Manifester'&&f.choice===classId)?Math.min(d.level,baseML+4):baseML,ability=c.psionic?.ability||'wis';
+ const base=c.rows?.[Math.min(20,level)-1]?.powerPoints??(classId==='divine-mind'?PP_TABLES.divineMind:PP_TABLES[classId])?.[Math.min(20,level)-1]??0;
+ const permanentMod=mod(ch.baseAbilities[ability]+(raceOf(ch).adjust[ability]||0));
+ const bonusPoints=Math.floor(Math.max(0,permanentMod)*baseML/2);
+ const maxLevel=c.rows?.[Math.min(20,level)-1]?.maxPowerLevel??Math.min(classId==='lurk'?6:9,classId==='lurk'?Math.ceil(level/3):Math.ceil(ml/2));
+ return {level,manifesterLevel:ml,ability,base,bonus:bonusPoints,total:base+bonusPoints+(classId==='divine-mind'?2:0),maxLevel,known:c.rows?.[Math.min(20,level)-1]?.powersKnown??(classId==='ardent'?level+1:level)};
+}
+export function advancementChoices(ch,classId,row,slot=0,custom=[]){
+ const d=derive(ch,custom),all=[...Object.keys(d.casterLevels),...powerPointPool(ch,custom).classes,...['warlock','dragonfire-adept'].filter(k=>invokerStats(ch,k,custom).level)],arcane=k=>CASTER[k]?.arcane||['wizard','sorcerer','bard','assassin'].includes(k);
+ if(row.advanceKind==='arcaneDual')return all.filter(k=>CASTER[k]&&arcane(k)&&CASTER[k].mode===(slot?'spontaneous':'prepared'));
+ if(['arcaneInvoker','divineInvoker'].includes(row.advanceKind))return all.filter(k=>slot?['warlock','dragonfire-adept'].includes(k):CASTER[k]&&(row.advanceKind==='arcaneInvoker'?arcane(k):!arcane(k)));
+ if(row.advanceKind==='manifesting')return all.filter(k=>getClass(k,custom).psionic);
+ if(row.advanceKind==='invoker')return all.filter(k=>['warlock','dragonfire-adept'].includes(k));
+ if(row.advanceKind==='psionicDual')return all.filter(k=>slot?getClass(k,custom).psionic:CASTER[k]&&arcane(k));
+ if(row.dualAdvance)return all.filter(k=>CASTER[k]&&(slot?!arcane(k):arcane(k)));
+ if(classId==='ultimate-magus'){const eligible=all.filter(k=>CASTER[k]&&arcane(k)),lowest=Math.min(...eligible.map(k=>casterLevel(ch,k,custom)));return eligible.filter(k=>casterLevel(ch,k,custom)===lowest);}
+ return all;
+}
+export function powerPointPool(ch,custom=[]){
+ const cls=classLevels(ch),classes=Object.keys(cls).filter(k=>getClass(k,custom).psionic),talents=ch.feats.filter(f=>f.name==='Psionic Talent').length,calculated=classes.reduce((n,k)=>n+psionicStats(ch,k,custom).total,0)+(ch.raceId==='kalashtar'?ch.levels.length:0)+(hasFeat(ch,'Wild Talent')&&!cls['divine-mind']?2:0)+talents*(talents+3)/2;
+ return {classes,calculated,max:ch.powerPointMax??calculated,used:ch.powerPointsUsed||0,remaining:Math.max(0,(ch.powerPointMax??calculated)-(ch.powerPointsUsed||0))};
+}
+export function precisionDamage(ch,custom=[]){
+ const cls=classLevels(ch),rogue=(cls.rogue||0)+(hasFeat(ch,'Daring Outlaw')?(cls.swashbuckler||0):0),scout=(cls.scout||0)+(hasFeat(ch,'Swift Hunter')?(cls.ranger||0):0)+(hasFeat(ch,'Swift Ambusher')?(cls.rogue||0):0);
+ return {sneak:rogue?Math.ceil(rogue/2):0,sudden:cls.ninja?Math.ceil(cls.ninja/2):0,skirmish:scout?Math.ceil(scout/4):0,skirmishAC:scout>=3?Math.floor((scout+1)/4):0};
+}
+export function arcaneFailure(ch,classId,custom=[]){
+ const d=derive(ch,custom),armor=ch.inventory.find(i=>i.equipped&&i.kind==='armor'),shield=ch.inventory.find(i=>i.equipped&&i.kind==='shield'),lv=d.cls[classId]||0;
+ const ignoresArmor=['bard','beguiler','spellthief','warmage','duskblade'].includes(classId)&&(!armor||armor.category==='light'||classId==='warmage'&&lv>=8&&armor.category==='medium'||classId==='duskblade'&&lv>=4&&armor.category==='medium');
+ const ignoresShield=classId==='warmage'&&(!shield||shield.name.toLowerCase().includes('light'))||classId==='duskblade'&&(!shield||shield.name.toLowerCase().includes('light')||lv>=7&&!shield.name.toLowerCase().includes('tower'));
+ if(ch.raceId==='warforged')return d.asf;
+ return (ignoresArmor?0:armor?.asf||0)+(ignoresShield?0:shield?.asf||0);
+}
+export function weaponProficient(ch,w,custom=[]){
  const cls=classLevels(ch),name=w.name.toLowerCase();
  if(w.proficient===true)return true;
  if(cls.monk&&/^(kama|nunchaku|sai|shuriken|siangham)$/.test(name))return true;
  const familiar=(ch.raceId==='dwarf'&&/^(waraxe, dwarven|urgrosh, dwarven)$/.test(name))||(ch.raceId==='gnome'&&name==='hammer, gnome hooked');
  if(w.proficiency==='exotic'&&!familiar)return ch.feats.some(f=>f.name==='Exotic Weapon Proficiency'&&f.choice===w.id);
  if(['fighter','barbarian','paladin','ranger'].some(k=>cls[k]))return true;
+ if(Object.keys(cls).some(k=>getClass(k,custom).proficiencies==='martial' || w.proficiency==='simple'&&getClass(k,custom).proficiencies==='simple'))return true;
  if(w.proficiency==='simple'&&(['cleric','sorcerer','bard','rogue'].some(k=>cls[k])||hasFeat(ch,'Simple Weapon Proficiency')))return true;
  if(cls.wizard&&/^(club|dagger|crossbow, (heavy|light)|quarterstaff)$/.test(name))return true;
  if(cls.druid&&/^(club|dagger|dart|quarterstaff|scimitar|sickle|shortspear|sling|spear)$/.test(name))return true;
@@ -169,15 +250,16 @@ export function weaponProficient(ch,w){
  return ch.feats.some(f=>f.name==='Martial Weapon Proficiency'&&f.choice===w.id)||w.proficient===true;
 }
 export function weaponStats(ch,w,custom=[]){
- const d=derive(ch,custom),ranged=w.handed==='ranged',thrown=ranged&&!/bow|crossbow|sling/.test(w.name.toLowerCase()),finesse=!ranged&&hasFeat(ch,'Weapon Finesse')&&(w.handed==='light'||/rapier|whip|chain, spiked/i.test(w.name));
+ const d=derive(ch,custom),ranged=w.handed==='ranged',thrown=ranged&&!/bow|crossbow|sling/.test(w.name.toLowerCase()),finesse=!ranged&&(hasFeat(ch,'Weapon Finesse')||d.cls.swashbuckler)&&(w.handed==='light'||/rapier|whip|chain, spiked/i.test(w.name));
  const focus=ch.feats.filter(f=>['Weapon Focus','Greater Weapon Focus'].includes(f.name)&&f.choice===w.id).length;
  const spec=ch.feats.filter(f=>['Weapon Specialization','Greater Weapon Specialization'].includes(f.name)&&f.choice===w.id).length*2;
- const proficient=weaponProficient(ch,w);
- const attack=d.bab+(ranged||finesse?d.mods.dex:d.mods.str)+d.size+(w.enhancement||0)+(w.masterwork&&!w.enhancement?1:0)+focus+bonus(ch,'attacks')+d.attackPenalty+(proficient?0:-4)+(ch.conditions.includes('prone')&&!ranged?-4:0);
+ const proficient=weaponProficient(ch,w,custom);
+ const attack=d.bab+d.epicAttack+(ranged||finesse?d.mods.dex:d.mods.str)+d.size+(w.enhancement||0)+(w.masterwork&&!w.enhancement?1:0)+focus+bonus(ch,'attacks')+d.attackPenalty+(proficient?0:-4)+(ch.conditions.includes('prone')&&!ranged?-4:0);
  let strength=ranged?(thrown?d.mods.str:/crossbow/.test(w.name.toLowerCase())?0:/sling/.test(w.name.toLowerCase())?d.mods.str:Math.min(d.mods.str,0)):w.handed==='two-handed'&&d.mods.str>0?Math.floor(d.mods.str*1.5):d.mods.str;
- const dmgMod=strength+(w.enhancement||0)+spec+bonus(ch,'damage')+d.damagePenalty;
+ const insightful=!ch.precisionSuppressed&&!ranged&&(d.cls.swashbuckler||0)>=3&&(w.handed==='light'||/rapier|whip|chain, spiked/i.test(w.name))&&!ch.inventory.some(i=>i.equipped&&i.kind==='armor'&&['medium','heavy'].includes(i.category))?Math.max(0,d.mods.int):0;
+ const dmgMod=strength+(w.enhancement||0)+spec+bonus(ch,'damage')+d.damagePenalty+insightful;
  const damage=String(d.race.size==='Small'?w.damageSmall||w.damage:w.damage||'1d3').split('/')[0];
- return {attack,iterative:Array.from({length:Math.max(1,Math.ceil(d.bab/5))},(_,i)=>attack-i*5),damage:damage+(dmgMod?signed(dmgMod):''),damageMod:dmgMod,proficient,ranged};
+ return {attack,iterative:Array.from({length:Math.max(1,Math.min(4,Math.ceil(d.bab/5)))},(_,i)=>attack-i*5),damage:damage+(dmgMod?signed(dmgMod):''),damageMod:dmgMod,insightful,proficient,ranged};
 }
 export function rollDice(expression,rng=Math.random){
  const normalized=String(expression).replace(/\s/g,'').toLowerCase();
@@ -206,16 +288,21 @@ export function validation(ch,custom=[]){
  if(cl.monk&&!al.startsWith('lawful'))warnings.push('Monk requires lawful alignment.');
  if((cl.barbarian||cl.bard)&&al.startsWith('lawful'))warnings.push('Bard and barbarian require nonlawful alignment.');
  if(cl.druid&&!al.includes('neutral'))warnings.push('Druid alignment must include a neutral component.');
+ if((ch.skillTricks||[]).length>Math.floor(ch.levels.length/2)+(hasFeat(ch,'Cool Headed')?2:0)+(hasFeat(ch,'Freerunner')?2:0)+(hasFeat(ch,'Sweet Talker')?2:0))warnings.push('Skill trick count exceeds half your character level; review bonus tricks with your DM.');
+ if(raceOf(ch).levelAdjustment)warnings.push(`Race has level adjustment +${raceOf(ch).levelAdjustment}: effective character level ${ch.levels.length+raceOf(ch).levelAdjustment}.`);
+ for(const k of Object.keys(cl))if(getClass(k,custom).edition==='3.0')warnings.push(`${getClass(k,custom).name} uses a 3.0 source; review conversion rules.`);
  return warnings;
 }
 export function validateImport(data,custom=[]){
- if(!data||typeof data!=='object'||!Array.isArray(data.levels)||data.levels.length<1||data.levels.length>20)throw new Error('This is not an Arcanum 3.5 character file.');
+ if(!data||typeof data!=='object'||!Array.isArray(data.levels)||data.levels.length<1||data.levels.length>50)throw new Error('This is not an Arcanum 3.5 character file.');
  if(typeof data.name!=='string'||data.name.length>120||!data.baseAbilities||ABILITIES.some(k=>!Number.isFinite(data.baseAbilities[k])||data.baseAbilities[k]<1||data.baseAbilities[k]>100))throw new Error('Invalid character attributes.');
  const classes=allClasses(custom),skillIds=new Set(SKILLS.map(s=>s.id));
- for(const l of data.levels){if(!l||typeof l.classId!=='string'||!Object.hasOwn(classes,l.classId)||!Number.isFinite(l.hpRoll)||l.hpRoll<1||l.hpRoll>100)throw new Error('Invalid or unavailable class level. Import its custom class definition too.');if(l.skills&&(typeof l.skills!=='object'||Array.isArray(l.skills)))throw new Error('Invalid skill data.');for(const [k,v] of Object.entries(l.skills||{}))if(!skillIds.has(k)||!Number.isFinite(v)||v<0||v>30)throw new Error('Invalid skill ranks.');if(l.advance&&(!Array.isArray(l.advance)||l.advance.some(k=>!CASTER[k])))throw new Error('Invalid spellcasting advancement.');}
- for(const k of ['feats','inventory','spells','conditions','effects','trackers'])if(data[k]&&(!Array.isArray(data[k])||data[k].length>2000||data[k].some(v=>!v)))throw new Error('Invalid '+k+' data.');
+ for(const l of data.levels){if(!l||typeof l.classId!=='string'||!Object.hasOwn(classes,l.classId)||!Number.isFinite(l.hpRoll)||l.hpRoll<1||l.hpRoll>100)throw new Error('Invalid or unavailable class level. Import its custom class definition too.');if(l.skills&&(typeof l.skills!=='object'||Array.isArray(l.skills)))throw new Error('Invalid skill data.');for(const [k,v] of Object.entries(l.skills||{}))if(!skillIds.has(k)||!Number.isFinite(v)||v<0||v>100)throw new Error('Invalid skill ranks.');if(l.advance&&(!Array.isArray(l.advance)||l.advance.some(k=>!CASTER[k]&&!classes[k]?.psionic&&!['warlock','dragonfire-adept'].includes(k))))throw new Error('Invalid casting or manifesting advancement.');}
+ for(const k of ['feats','inventory','spells','powers','conditions','effects','trackers','bookFeatures','skillTricks'])if(data[k]&&(!Array.isArray(data[k])||data[k].length>2000||data[k].some(v=>!v)))throw new Error('Invalid '+k+' data.');
  const safe={...defaultCharacter(),...data};
  if(safe.feats.some(f=>typeof f.name!=='string'||typeof f.id!=='string')||safe.inventory.some(i=>typeof i.name!=='string'||typeof i.kind!=='string'||!Number.isFinite(i.quantity)||i.quantity<0)||safe.spells.some(s=>typeof s.id!=='string'||!CASTER[s.classId]||!Number.isInteger(s.level)||s.level<0||s.level>9)||safe.conditions.some(c=>typeof c!=='string')||safe.effects.some(e=>typeof e.name!=='string'||!Array.isArray(e.bonuses)||e.bonuses.some(b=>!b||typeof b.stat!=='string'||!Number.isFinite(b.value)))||safe.trackers.some(t=>typeof t.name!=='string'||!Number.isFinite(t.max)||!Number.isFinite(t.used)))throw new Error('Invalid character content.');
  if(typeof safe.alignment!=='string'||typeof safe.notes!=='string'||typeof safe.appearance!=='string'||!Number.isFinite(safe.hp)||!Number.isFinite(safe.tempHp)||!Number.isFinite(safe.gold)||!safe.slotUsed||typeof safe.slotUsed!=='object'||Array.isArray(safe.slotUsed))throw new Error('Invalid character sheet values.');
+ if(safe.powers?.some(p=>typeof p.id!=='string'||typeof p.classId!=='string'||!Number.isFinite(p.level)||p.level<0||p.level>9)||safe.powerPointsUsed!==undefined&&(!Number.isFinite(safe.powerPointsUsed)||safe.powerPointsUsed<0)||safe.powerPointMax!==undefined&&safe.powerPointMax!==null&&(!Number.isFinite(safe.powerPointMax)||safe.powerPointMax<0))throw new Error('Invalid psionic content.');
+ if(safe.skillTricks?.some(t=>typeof t.id!=='string'||typeof t.name!=='string'||!Number.isInteger(t.levelBought)||t.levelBought<0||t.levelBought>=safe.levels.length)||safe.bookFeatures?.some(t=>typeof t.id!=='string'||typeof t.name!=='string'))throw new Error('Invalid sourcebook options.');
  return {...safe,id:uid(),updatedAt:Date.now()};
 }

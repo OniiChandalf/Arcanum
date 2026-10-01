@@ -93,4 +93,4 @@ System Reference Document Copyright 2000-2003, Wizards of the Coast, Inc.; Autho
       Reid, James Wyatt, based on original material by E. Gary Gygax and Dave Arneson.
 END OF LICENSE
 
-Arcanum 3.5 game rules and compendium content are designated Open Game Content. Original application design and code are not Open Game Content.
+Arcanum 3.5 Revised SRD content is designated Open Game Content. Imported sourcebooks retain their original rights and are not designated Open Game Content by this application. Original application design and code are not Open Game Content.

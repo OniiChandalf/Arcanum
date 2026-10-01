@@ -1,28 +1,34 @@
 # Arcanum 3.5
 
-A browser character companion for the Revised 3.5 rules, inspired by the character-building and reference workflow of D&D Beyond.
+A private browser character companion inspired by D&D Beyond, built for D&D 3.5 and the supplied rulebook collection. It works alongside Roll20, Discord, and RPGSounds.
 
 ## Play
 
-Create a character from the collection screen, or select **Try an example** to explore a fifth-level wizard. The sheet has Combat, Spells, Skills, Features, Inventory, and Notes tabs. Changes save automatically in the current browser.
+Create a character or try the fifth-level example wizard. Combat, Spells & powers, Skills, Features & feats, Inventory, and Notes save in the current browser. Export a character or a complete backup to transfer it between devices.
 
-- Build characters with the seven core races and eleven core classes, an elite array, point buy, editable rolls, or manual ability scores.
-- Allocate skills at each level with class and cross-class costs, historical Intelligence, and multiclass rank limits.
-- Choose general and class bonus feats, equip items, apply typed effects, track conditions and resources, and roll from the sheet.
-- Prepare and expend spells, or use shared slots for spontaneous casters. Spell slots, bonus spells, minimum ability scores, and save DCs use the 3.5 rules.
-- Advance characters through level 20, including multiclass and SRD prestige-class progression.
-- Search the SRD compendium and open full reference text. Add custom spells, feats, equipment, classes, or rules.
-- Export individual characters or a complete backup, import them as new copies, print a sheet, and copy rolls for Discord.
+Sourcebooks contains all 35 uploaded PDFs as 34 distinct sources: the two copies of Races of Stone are combined. Search the extracted text of all 7,144 pages, navigate printed and PDF page numbers, and open a rule's source page from the sheet. Scanned books use OCR; artwork and the original page layout are not reproduced. The three supplied indexes provide references; an index does not supply the full rules of other books it mentions.
 
-This app works alongside a virtual tabletop and voice chat. It has no shared accounts, cloud character database, live party synchronization, or automatic Roll20/Discord connection. Export backups to transfer characters between devices. Clearing browser storage removes local saves.
+Enable or disable books to control builder and picker options. Disabling a source preserves existing character choices. Spell pickers prefer Spell Compendium revisions, while older descriptions remain searchable. Arms and Equipment Guide, Monsters of Faerûn, Savage Species, and Epic Level Handbook are marked as 3.0 sources for conversion review.
 
-## Rules coverage
+## Character mechanics
 
-The reference includes the openly licensed Revised 3.5 SRD. Non-SRD sourcebooks are not preloaded. Game content and licensing are recorded in `public/OPEN-GAME-LICENSE.txt`.
+- Core and sourcebook races; ability changes, size, speed, selected racial skills, level adjustment, and Warforged body feats and natural-healing restrictions.
+- Core, additional base, and prestige classes with extracted hit dice, skills, BAB, saves, features, and available casting tables. Manually checked repairs cover Dragonfire Adept, Incantatrix, and Eldritch Disciple.
+- Historical skill budgets, multiclass and cross-class rank limits, Able Learner costs, and skill tricks purchased with two skill points.
+- Prepared, spontaneous, and retrieved spell resources, bonus slots, minimum ability scores, separate DC abilities, multiclass casting advancement, and one-click addition of available whole-class spell lists.
+- Warlock and Dragonfire Adept invocation grades and counts, at-will damage rolls, breath DC, and source-linked invocation choices.
+- Psion, Psychic Warrior, Wilder, War Mind, Ardent, Lurk, and Divine Mind powers and shared power-point pools, discipline choices, learned-power limits, augmentation spending, racial points, and manual pool overrides.
+- Source-linked feats, domains, mantles, variants, templates, monsters, equipment, and magic items. Equipped item bonuses obey typed stacking where an unconditional bonus could be extracted.
+- Healing Belt, Anklet of Translocation, and Belt of Battle charge tracking; Healing Belt dice rolls; daily resets, HP, conditions, effects, resources, and rolls copied for Discord.
+- Selected class/feat combinations, Swashbuckler finesse and insightful strike, conditional precision-damage rolls, and epic attack/save bonuses after character level 20.
 
-Automated calculations include ability and racial modifiers, class-table BAB and saves, HP, armor defenses, skill ranks and common synergies, regular spell slots, selected feat bonuses, weapon attacks, and typed effects. Many rules still require a DM ruling or manual tracking: feat and prestige-class prerequisites, alignment consequences, domains, wizard opposition schools, domain/specialist spell slots, metamagic, spontaneous conversion, known-spell limits, encumbrance, class-specific attack modes, critical threats, composite bows, double and two-weapon combat, ammunition, conditional racial bonuses, and target-dependent modifiers. Use notes, effects, resource trackers, and the linked reference text for these.
+Reference availability, selectable choices, and automatic calculations are different coverage levels. The application does not automatically enforce every prerequisite or resolve every situational rule. Domains and specialist slots, advanced learning and school restrictions, metamagic, retrieved/known-spell limits, mantle powers and auras, racial Hit Dice and monster classes, shapeshifting, flight/load interactions, equipment slot conflicts, encounter-dependent bonuses, and many class/feat/item effects require source review and manual effects or trackers. Divine Mind's printed low-level point table conflicts with its prose; the sheet documents its table-based calculation and offers an override. See `RULES-COVERAGE.md` for per-book imports.
 
-Custom classes support standard BAB and save progressions, hit dice, skills, and advancement of an existing spellcasting class. Irregular or new independent spellcasting progressions are not automatically defined by the custom-class form.
+Characters and custom content have no server database, account sync, shared party state, or automatic Roll20/Discord connection. Clearing browser storage removes local saves. Existing saves retain their format and entry identifiers.
+
+## Sources and rights
+
+The Revised 3.5 SRD, including psionics, is covered by `public/OPEN-GAME-LICENSE.txt`. Uploaded sourcebooks retain their respective owners' rights and are not designated Open Game Content. The site remains owner-private. Uploaded PDFs, credentials, OCR caches, and temporary QA files are excluded from the source repository and deployment.
 
 ## Development
 
@@ -33,6 +39,14 @@ npm test
 npm run build
 ```
 
-React and Vite provide the interface. `src/rules.js` contains the rules model; the mathematical checks are in `tests/rules.test.js`. All game data is bundled with the application.
+React and Vite provide the interface. `src/rules.js` holds sheet calculations, `src/book-mechanics.js` contains curated additions, and `src/book-panels.jsx` and `src/books.jsx` provide sourcebook workflows. The 40 mathematical, import, and source-integrity tests run with Node's test runner. Browser QA covers character creation, levels, spells, powers, charges, export/import, source controls, reference pages, and mobile layouts.
 
-To regenerate the reference data, clone `https://github.com/olimot/srd-v3.5.git` into `.sources/srd`, install Beautiful Soup 4 in the Python environment, and run `python scripts/build-compendium.py`. The extractor keeps document content, removes scripts and unsafe markup, derives class tables and equipment mechanics, and preserves the Open Game License.
+The import pipeline uses the provided PDFs in `upload/`, PyMuPDF, Tesseract OCR, and Beautiful Soup for the SRD transcription. Regenerate uploaded content with:
+
+```sh
+python scripts/extract-books.py
+python scripts/build-books.py
+python scripts/enrich-books.py
+```
+
+The extractor caches page text and geometry in `.qa/books-v2`. Rebuild before enrichment: enrichment adds verified repairs, spell lists, race definitions, and psionic resource columns. `scripts/build-compendium.py` reads `.sources/srd` (the olimot/srd-v3.5 transcription); run `scripts/add-psionic-srd.py` afterward to add the psionic SRD records and class tables. Only generated text, option indexes, and mechanical data are deployed.
