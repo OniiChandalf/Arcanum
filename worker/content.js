@@ -34,8 +34,8 @@ export function createContentHandler({pdfs=[],assets={},embedded={}}){
   async fetch(request,env){
    const url=new URL(request.url),path=url.pathname;
    try{
-    // Sites gates this private app. A separate secret limits file writes even
-    // when additional players are granted read access later.
+    // File imports always require their separate administrative secret.
+    // The shared table password authorizes reads, never file replacement.
     if(path==='/api/content-import'){
      if(request.method!=='PUT')return plain('Method not allowed.',405,{allow:'PUT'});
      if(!env.BOOK_IMPORT_TOKEN||request.headers.get('x-book-import-token')!==env.BOOK_IMPORT_TOKEN)return plain('Forbidden.',403);

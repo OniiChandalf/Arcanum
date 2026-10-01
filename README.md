@@ -1,12 +1,12 @@
 # Arcanum 3.5
 
-A private browser character companion inspired by D&D Beyond, built for D&D 3.5 and the supplied rulebook collection. It works alongside Roll20, Discord, and RPGSounds.
+A password-protected browser character companion inspired by D&D Beyond, built for D&D 3.5 and the supplied rulebook collection. It works alongside Roll20, Discord, and RPGSounds.
 
 ## Play
 
 Create a character or try the fifth-level example wizard. Combat, Spells & powers, Skills, Features & feats, Inventory, and Notes save in the current browser. Export a character or a complete backup to transfer it between devices.
 
-Sourcebooks offers all 37 original uploaded PDFs as 36 distinct book references, including the alternate Races of Stone copy. PDFs retain their original bytes, artwork, tables, and layout, with in-app reading, page navigation, new-tab access, and downloads. The 34 indexed sources also retain searchable extracted text across 7,144 pages. Miniatures Handbook and Kobold Quarterly 1 are PDF-only references for now; their options are not yet indexed. The supplied indexes refer to other books and do not supply the full rules of those books.
+Sourcebooks can be sorted by title (both directions), edition, page count (both directions), or enabled books first. The choice is remembered on the current device and also orders page-search results. Sourcebooks offers all 37 original uploaded PDFs as 36 distinct book references, including the alternate Races of Stone copy. PDFs retain their original bytes, artwork, tables, and layout, with in-app reading, page navigation, new-tab access, and downloads. The 34 indexed sources also retain searchable extracted text across 7,144 pages. Miniatures Handbook and Kobold Quarterly 1 are PDF-only references for now; their options are not yet indexed. The supplied indexes refer to other books and do not supply the full rules of those books.
 
 Enable or disable books to control builder and picker options. Disabling a source preserves existing character choices. Spell pickers prefer Spell Compendium revisions, while older descriptions remain searchable. Arms and Equipment Guide, Monsters of Faerûn, Savage Species, and Epic Level Handbook are marked as 3.0 sources for conversion review.
 
@@ -29,7 +29,7 @@ Characters and custom content have no server database, account sync, shared part
 
 ## Sources and rights
 
-The Revised 3.5 SRD, including psionics, is covered by `public/OPEN-GAME-LICENSE.txt`. Uploaded sourcebooks retain their respective owners' rights and are not designated Open Game Content. The site remains owner-private. Original PDF bytes are stored privately in the Site’s R2 binding and served through the same Site access policy. Only their metadata and checksums enter source control. Credentials, OCR caches, and temporary QA files are excluded from source control and deployment.
+The Revised 3.5 SRD, including psionics, is covered by `public/OPEN-GAME-LICENSE.txt`. Uploaded sourcebooks retain their respective owners' rights and are not designated Open Game Content. Player access uses a shared table password; the link does not require individual email invitations or a ChatGPT account. A server-side gate protects the application, its scripts and reference data, and all original PDF reads and downloads. Original PDF bytes are stored privately in the Site’s R2 binding. Only their metadata and checksums enter source control. Credentials, OCR caches, and temporary QA files are excluded from source control and deployment.
 
 ## Development
 
@@ -40,7 +40,7 @@ npm test
 npm run build
 ```
 
-React and Vite provide the interface. `src/rules.js` holds sheet calculations, `src/book-mechanics.js` contains curated additions, and `src/book-panels.jsx` and `src/books.jsx` provide sourcebook workflows. The 51 mathematical, import, HTTP, and source-integrity tests run with Node's test runner. The current DOM form checks cover multiclass creation, historical Intelligence, whole-build allocation, class hit dice, editing an existing character, level-up, all 37 PDF download links, PDF/text switching, and page navigation. Browser visual testing was unavailable for this update.
+React and Vite provide the interface. `src/rules.js` holds sheet calculations, `src/book-mechanics.js` contains curated additions, and `src/book-panels.jsx` and `src/books.jsx` provide sourcebook workflows. The mathematical, import, HTTP, access-control, and source-integrity tests run with Node's test runner. The current DOM form checks cover multiclass creation, historical Intelligence, whole-build allocation, class hit dice, editing an existing character, level-up, all 37 PDF download links, PDF/text switching, and page navigation. Browser visual testing was unavailable for this update.
 
 The import pipeline uses the provided PDFs in `upload/`, PyMuPDF, Tesseract OCR, and Beautiful Soup for the SRD transcription. Regenerate uploaded content with:
 
@@ -50,4 +50,4 @@ python scripts/build-books.py
 python scripts/enrich-books.py
 ```
 
-The extractor caches page text and geometry in `.qa/books-v2`. Rebuild before enrichment: enrichment adds verified repairs, spell lists, race definitions, and psionic resource columns. `scripts/build-compendium.py` reads `.sources/srd` (the olimot/srd-v3.5 transcription); run `scripts/add-psionic-srd.py` afterward to add the psionic SRD records and class tables. `npm run build` compiles the React app and creates a Cloudflare-compatible Worker. The Worker embeds the frontend, serves PDFs and indexed reference data from R2 (`BOOKS`), and restricts content imports with the secret `BOOK_IMPORT_TOKEN`. `scripts/build-worker.mjs` prepares `.qa/reference-upload` from the exact built public data. After publishing, `scripts/import-rulebooks.py` accepts deployment access and import credentials on hidden stdin, imports reference data before PDFs, and verifies sizes, SHA-256 checksums, and PDF byte ranges. The original files are not re-encoded. Keep the Site’s existing audience when publishing.
+The extractor caches page text and geometry in `.qa/books-v2`. Rebuild before enrichment: enrichment adds verified repairs, spell lists, race definitions, and psionic resource columns. `scripts/build-compendium.py` reads `.sources/srd` (the olimot/srd-v3.5 transcription); run `scripts/add-psionic-srd.py` afterward to add the psionic SRD records and class tables. `npm run build` compiles the React app and creates a Cloudflare-compatible Worker. The Worker embeds the frontend, serves PDFs and indexed reference data from R2 (`BOOKS`), and restricts content imports with the secret `BOOK_IMPORT_TOKEN`. `scripts/build-worker.mjs` prepares `.qa/reference-upload` from the exact built public data. After publishing, `scripts/import-rulebooks.py` accepts deployment access and import credentials on hidden stdin, imports reference data before PDFs, and verifies sizes, SHA-256 checksums, and PDF byte ranges. The original files are not re-encoded. The Worker requires the secret runtime values `SITE_ACCESS_PASSWORD` and `SITE_SESSION_KEY`, and fails closed if either is missing. Password verification and signed seven-day sessions happen on the server; cookies are Secure, HttpOnly, SameSite=Lax, and bound to this host. Changing either secret invalidates existing sessions. `Leave table` clears the cookie without deleting local character data. The content-import endpoint retains its separate `BOOK_IMPORT_TOKEN` authorization and is never unlocked by the player password. Public Sites access lets players reach the password screen; it does not bypass the Worker gate. Keep this protection active before enabling link access.

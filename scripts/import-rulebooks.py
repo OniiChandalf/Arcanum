@@ -16,7 +16,9 @@ if sys.stdin.isatty():
 print('Ready for private import JSON on stdin (input is hidden).', flush=True)
 config = json.loads(sys.stdin.readline())
 origin = config['url'].rstrip('/')
-headers = {'OAI-Sites-Authorization': 'Bearer ' + config['bypass_token']}
+headers = {}
+if config.get('bypass_token'):
+    headers['OAI-Sites-Authorization'] = 'Bearer ' + config['bypass_token']
 source = Path(config['pdf_directory'])
 pdfs = json.loads(Path('src/book-pdfs.json').read_text())
 assets = json.loads(Path('.qa/reference-upload/manifest.json').read_text())
@@ -28,6 +30,14 @@ jobs += [(pdf['id'], source / pdf['filename'], pdf, '/api/pdfs/' + pdf['id'] + '
 def request(method, path, **kwargs):
     return requests.request(method, origin + path, headers={**headers, **kwargs.pop('headers', {})},
                             timeout=(20, 180), allow_redirects=False, **kwargs)
+
+if config.get('site_password'):
+    login = request('POST', '/access', headers={'origin': origin},
+                    data={'password': config['site_password'], 'next': '/'})
+    cookie = login.headers.get('set-cookie', '').split(';', 1)[0]
+    if login.status_code != 303 or not cookie.startswith('__Host-arcanum-access='):
+        raise RuntimeError('Table password authentication failed.')
+    headers['cookie'] = cookie
 
 def upload(job):
     key, file, meta, read_path = job
