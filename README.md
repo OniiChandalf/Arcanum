@@ -6,7 +6,7 @@ A private browser character companion inspired by D&D Beyond, built for D&D 3.5 
 
 Create a character or try the fifth-level example wizard. Combat, Spells & powers, Skills, Features & feats, Inventory, and Notes save in the current browser. Export a character or a complete backup to transfer it between devices.
 
-Sourcebooks contains all 35 uploaded PDFs as 34 distinct sources: the two copies of Races of Stone are combined. Search the extracted text of all 7,144 pages, navigate printed and PDF page numbers, and open a rule's source page from the sheet. Scanned books use OCR; artwork and the original page layout are not reproduced. The three supplied indexes provide references; an index does not supply the full rules of other books it mentions.
+Sourcebooks offers all 37 original uploaded PDFs as 36 distinct book references, including the alternate Races of Stone copy. PDFs retain their original bytes, artwork, tables, and layout, with in-app reading, page navigation, new-tab access, and downloads. The 34 indexed sources also retain searchable extracted text across 7,144 pages. Miniatures Handbook and Kobold Quarterly 1 are PDF-only references for now; their options are not yet indexed. The supplied indexes refer to other books and do not supply the full rules of those books.
 
 Enable or disable books to control builder and picker options. Disabling a source preserves existing character choices. Spell pickers prefer Spell Compendium revisions, while older descriptions remain searchable. Arms and Equipment Guide, Monsters of Faerûn, Savage Species, and Epic Level Handbook are marked as 3.0 sources for conversion review.
 
@@ -14,7 +14,8 @@ Enable or disable books to control builder and picker options. Disabling a sourc
 
 - Core and sourcebook races; ability changes, size, speed, selected racial skills, level adjustment, and Warforged body feats and natural-healing restrictions.
 - Core, additional base, and prestige classes with extracted hit dice, skills, BAB, saves, features, and available casting tables. Manually checked repairs cover Dragonfire Adept, Incantatrix, and Eldritch Disciple.
-- Historical skill budgets, multiclass and cross-class rank limits, Able Learner costs, and skill tricks purchased with two skill points.
+- Ordered multiclass and prestige-class choices during creation and class-history editing on existing sheets. Hit dice and casting advancement follow each selected class.
+- Lifetime skill-point totals, a per-level ledger, whole-build or individual-level allocation, historical Intelligence, cross-class costs, and rank limits at every intermediate level. A human Fighter 6 at INT 12 earns 36 points: 16 at first level and 4 at each later level. Able Learner costs and two-point skill tricks are retained.
 - Prepared, spontaneous, and retrieved spell resources, bonus slots, minimum ability scores, separate DC abilities, multiclass casting advancement, and one-click addition of available whole-class spell lists.
 - Warlock and Dragonfire Adept invocation grades and counts, at-will damage rolls, breath DC, and source-linked invocation choices.
 - Psion, Psychic Warrior, Wilder, War Mind, Ardent, Lurk, and Divine Mind powers and shared power-point pools, discipline choices, learned-power limits, augmentation spending, racial points, and manual pool overrides.
@@ -28,7 +29,7 @@ Characters and custom content have no server database, account sync, shared part
 
 ## Sources and rights
 
-The Revised 3.5 SRD, including psionics, is covered by `public/OPEN-GAME-LICENSE.txt`. Uploaded sourcebooks retain their respective owners' rights and are not designated Open Game Content. The site remains owner-private. Uploaded PDFs, credentials, OCR caches, and temporary QA files are excluded from the source repository and deployment.
+The Revised 3.5 SRD, including psionics, is covered by `public/OPEN-GAME-LICENSE.txt`. Uploaded sourcebooks retain their respective owners' rights and are not designated Open Game Content. The site remains owner-private. Original PDF bytes are stored privately in the Site’s R2 binding and served through the same Site access policy. Only their metadata and checksums enter source control. Credentials, OCR caches, and temporary QA files are excluded from source control and deployment.
 
 ## Development
 
@@ -39,7 +40,7 @@ npm test
 npm run build
 ```
 
-React and Vite provide the interface. `src/rules.js` holds sheet calculations, `src/book-mechanics.js` contains curated additions, and `src/book-panels.jsx` and `src/books.jsx` provide sourcebook workflows. The 40 mathematical, import, and source-integrity tests run with Node's test runner. Browser QA covers character creation, levels, spells, powers, charges, export/import, source controls, reference pages, and mobile layouts.
+React and Vite provide the interface. `src/rules.js` holds sheet calculations, `src/book-mechanics.js` contains curated additions, and `src/book-panels.jsx` and `src/books.jsx` provide sourcebook workflows. The 51 mathematical, import, HTTP, and source-integrity tests run with Node's test runner. The current DOM form checks cover multiclass creation, historical Intelligence, whole-build allocation, class hit dice, editing an existing character, level-up, all 37 PDF download links, PDF/text switching, and page navigation. Browser visual testing was unavailable for this update.
 
 The import pipeline uses the provided PDFs in `upload/`, PyMuPDF, Tesseract OCR, and Beautiful Soup for the SRD transcription. Regenerate uploaded content with:
 
@@ -49,4 +50,4 @@ python scripts/build-books.py
 python scripts/enrich-books.py
 ```
 
-The extractor caches page text and geometry in `.qa/books-v2`. Rebuild before enrichment: enrichment adds verified repairs, spell lists, race definitions, and psionic resource columns. `scripts/build-compendium.py` reads `.sources/srd` (the olimot/srd-v3.5 transcription); run `scripts/add-psionic-srd.py` afterward to add the psionic SRD records and class tables. Only generated text, option indexes, and mechanical data are deployed.
+The extractor caches page text and geometry in `.qa/books-v2`. Rebuild before enrichment: enrichment adds verified repairs, spell lists, race definitions, and psionic resource columns. `scripts/build-compendium.py` reads `.sources/srd` (the olimot/srd-v3.5 transcription); run `scripts/add-psionic-srd.py` afterward to add the psionic SRD records and class tables. `npm run build` compiles the React app and creates a Cloudflare-compatible Worker. The Worker embeds the frontend, serves PDFs and indexed reference data from R2 (`BOOKS`), and restricts content imports with the secret `BOOK_IMPORT_TOKEN`. `scripts/build-worker.mjs` prepares `.qa/reference-upload` from the exact built public data. After publishing, `scripts/import-rulebooks.py` accepts deployment access and import credentials on hidden stdin, imports reference data before PDFs, and verifies sizes, SHA-256 checksums, and PDF byte ranges. The original files are not re-encoded. Keep the Site’s existing audience when publishing.

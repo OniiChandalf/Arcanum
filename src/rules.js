@@ -99,11 +99,53 @@ export function maxRank(ch,skillId,custom=[]){return (ch.levels.some(l=>classSki
 export function maxRankAtLevel(ch,skillId,idx,custom=[]){return maxRank({...ch,levels:ch.levels.slice(0,idx+1)},skillId,custom);}
 export function skillBudget(ch,idx,custom=[]){
   const l=ch.levels[idx];
+  if(!l)return 0;
   const int=l.intAtLevel??((ch.baseAbilities.int||10)+(raceOf(ch).adjust.int||0));
   return (Math.max(1,getClass(l.classId,custom).skillPoints+mod(int))+(ch.raceId==='human'?1:0))*(idx===0?4:1);
 }
 export function skillCost(ch,classId,skillId,custom=[]){return classSkill(classId,skillId,custom)||hasFeat(ch,'Able Learner')?1:2;}
 export function skillSpent(ch,idx,custom=[]){const l=ch.levels[idx];return Object.entries(l.skills||{}).reduce((n,[k,v])=>n+v*skillCost(ch,l.classId,k,custom),0)+(ch.skillTricks||[]).filter(t=>t.levelBought===idx).length*2;}
+export function skillSummary(ch,custom=[]){
+ const levels=ch.levels.map((l,i)=>({level:i+1,classId:l.classId,intelligence:l.intAtLevel??(ch.baseAbilities.int+(raceOf(ch).adjust.int||0)),earned:skillBudget(ch,i,custom),spent:skillSpent(ch,i,custom)}));
+ const earned=levels.reduce((n,l)=>n+l.earned,0),spent=levels.reduce((n,l)=>n+l.spent,0);
+ return {earned,spent,remaining:earned-spent,levels};
+}
+// An edit to an earlier purchase must be legal at every later level, too.
+export function canBuySkill(ch,idx,skillId,custom=[]){
+ const l=ch.levels[idx];
+ if(!l||!SKILLS.some(s=>s.id===skillId)||skillSpent(ch,idx,custom)+1>skillBudget(ch,idx,custom))return false;
+ const increment=1/skillCost(ch,l.classId,skillId,custom);
+ return ch.levels.slice(idx).every((_,offset)=>{
+  const i=idx+offset,ranks=ranksOf({...ch,levels:ch.levels.slice(0,i+1)});
+  return (ranks[skillId]||0)+increment<=maxRankAtLevel(ch,skillId,i,custom);
+ });
+}
+export function skillPurchaseLevel(ch,skillId,custom=[]){
+ // Prefer full ranks, then the earliest level with an available point.
+ return ch.levels.map((l,i)=>i).filter(i=>canBuySkill(ch,i,skillId,custom))
+  .sort((a,b)=>skillCost(ch,ch.levels[a].classId,skillId,custom)-skillCost(ch,ch.levels[b].classId,skillId,custom)||a-b)[0]??-1;
+}
+export function adjustSkillPurchase(ch,skillId,direction,idx=null,custom=[]){
+ if(idx===null)idx=direction>0?skillPurchaseLevel(ch,skillId,custom):ch.levels.findLastIndex(l=>(l.skills?.[skillId]||0)>0);
+ const l=ch.levels[idx];
+ if(!l||(direction>0&&!canBuySkill(ch,idx,skillId,custom))||(direction<0&&!(l.skills?.[skillId]>0)))return ch;
+ const ranks=Math.max(0,(l.skills?.[skillId]||0)+(direction>0?1:-1)/skillCost(ch,l.classId,skillId,custom));
+ return {...ch,levels:ch.levels.map((v,i)=>i===idx?{...v,skills:{...v.skills,[skillId]:ranks}}:v)};
+}
+export function distributeSkillPoints(ch,idx=null,custom=[]){
+ let next=ch;
+ const indices=idx===null?ch.levels.map((_,i)=>i):[idx];
+ for(const i of indices){
+  const skills=SKILLS.filter(s=>classSkill(next.levels[i].classId,s.id,custom));
+  for(let round=0;round<250;round++){
+   let changed=false;
+   for(const s of skills){const updated=adjustSkillPurchase(next,s.id,1,i,custom);if(updated!==next){next=updated;changed=true;}}
+   if(!changed)break;
+  }
+ }
+ return next;
+}
+export function classLevelLimit(id,custom=[]){const c=getClass(id,custom);return CORE_CLASSES.includes(id)?50:c.maxLevel||c.rows?.length||20;}
 export function featNames(ch){return (ch.feats||[]).map(f=>f.name.toLowerCase());}
 export const hasFeat=(ch,name)=>featNames(ch).includes(name.toLowerCase())||(name==='Weapon Finesse'&&classLevels(ch).swashbuckler>0)||(name==='Wild Talent'&&(classLevels(ch)['divine-mind']>0||classLevels(ch).soulknife>0))||(name==='Dragontouched'&&classLevels(ch)['dragonfire-adept']>0);
 export function featSlots(ch){
@@ -284,6 +326,11 @@ export function validation(ch,custom=[]){
  for(let i=0;i<ch.levels.length;i++){const free=skillBudget(ch,i,custom)-skillSpent(ch,i,custom);if(free>0)warnings.push(`Level ${i+1}: ${free} unspent skill points.`);if(free<0)warnings.push(`Level ${i+1}: ${-free} skill points over budget.`);for(const [s,n] of Object.entries(ranksOf({...ch,levels:ch.levels.slice(0,i+1)})))if(n>maxRankAtLevel(ch,s,i,custom)&&!exceeded.has(s)){warnings.push(`Level ${i+1}: ${SKILLS.find(x=>x.id===s)?.name||s} ranks exceed maximum.`);exceeded.add(s);}}
  const slots=featSlots(ch);for(const [type,count] of Object.entries(slots)){const have=ch.feats.filter(f=>(f.bonusFrom||'general')===type).length;if(have<count)warnings.push(`${count-have} ${type} feat choice${count-have===1?'':'s'} remaining.`);if(have>count)warnings.push(`${have-count} additional ${type} feat${have-count===1?'':'s'}; confirm with your DM.`);}
  const al=ch.alignment.toLowerCase(),cl=classLevels(ch);
+ for(const [id,count] of Object.entries(cl))if(count>classLevelLimit(id,custom))warnings.push(`${getClass(id,custom).name} exceeds its available class progression.`);
+ for(let i=0;i<ch.levels.length;i++){
+  const l=ch.levels[i],before={...ch,levels:ch.levels.slice(0,i)},classLevel=(classLevels(before)[l.classId]||0)+1,row=classRow(l.classId,classLevel,custom);
+  if(row.advance)for(let slot=0;slot<(row.dualAdvance?2:1);slot++)if(!advancementChoices(before,l.classId,row,slot,custom).includes(l.advance?.[slot]))warnings.push(`Level ${i+1}: choose an eligible class for casting or manifesting advancement.`);
+ }
  if(cl.paladin&&al!=='lawful good')warnings.push('Paladin requires lawful good alignment.');
  if(cl.monk&&!al.startsWith('lawful'))warnings.push('Monk requires lawful alignment.');
  if((cl.barbarian||cl.bard)&&al.startsWith('lawful'))warnings.push('Bard and barbarian require nonlawful alignment.');

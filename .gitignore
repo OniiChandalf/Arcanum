@@ -10,3 +10,7 @@ temp-*.html
 .codex/
 
 upload/
+
+.env
+.env.local
+.sites-runtime/

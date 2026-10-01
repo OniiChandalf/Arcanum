@@ -1,0 +1,335 @@
+[
+  {
+    "id": "book-of-exalted-deeds",
+    "bookId": "book-of-exalted-deeds",
+    "title": "Book of Exalted Deeds",
+    "filename": "Book of Exalted Deeds.pdf",
+    "size": 4965581,
+    "pages": 197,
+    "sha256": "206dde568f8ebf07acfb823d7b6985cbf40abdf915b1c46c8515e72924e0d60c"
+  },
+  {
+    "id": "complete-adventurer",
+    "bookId": "complete-adventurer",
+    "title": "Complete Adventurer",
+    "filename": "Complete Adventurer [OEF].pdf",
+    "size": 21196586,
+    "pages": 204,
+    "sha256": "157a5bdb3c12fd891dbe23969e89ddde26f6e5d3dfaa1774d716ff95eab43ca4"
+  },
+  {
+    "id": "complete-arcane",
+    "bookId": "complete-arcane",
+    "title": "Complete Arcane",
+    "filename": "Complete Arcane [OEF].pdf",
+    "size": 6454613,
+    "pages": 207,
+    "sha256": "a8c81b356ef53895745d09314f17558982640f1c35821c016dceddd7e3a2e15a"
+  },
+  {
+    "id": "complete-champion",
+    "bookId": "complete-champion",
+    "title": "Complete Champion",
+    "filename": "Complete Champion [OEF].pdf",
+    "size": 17826192,
+    "pages": 162,
+    "sha256": "9dd44263aa89d855820a4f408a883fba4cb05abe55a00f677d1d4b8d94138f51"
+  },
+  {
+    "id": "complete-divine",
+    "bookId": "complete-divine",
+    "title": "Complete Divine",
+    "filename": "Complete Divine [OEF].pdf",
+    "size": 7988816,
+    "pages": 204,
+    "sha256": "b458841c18bf22555467dfab04df47efe8f1ea85e795da367fc3b2e859898634"
+  },
+  {
+    "id": "complete-mage",
+    "bookId": "complete-mage",
+    "title": "Complete Mage",
+    "filename": "Complete Mage [OEF].pdf",
+    "size": 48794620,
+    "pages": 159,
+    "sha256": "706c2da2f1d83e9d481b99cfea24b540e659803395aa98e02d97a3fe3cdd77c4"
+  },
+  {
+    "id": "complete-psionic",
+    "bookId": "complete-psionic",
+    "title": "Complete Psionic",
+    "filename": "Complete Psionic [OEF].pdf",
+    "size": 3362916,
+    "pages": 158,
+    "sha256": "72c16fdae1d337f55a7b735c7061b5b6481aafbca1386722a4bc4ed7b3944ef6"
+  },
+  {
+    "id": "complete-scoundrel",
+    "bookId": "complete-scoundrel",
+    "title": "Complete Scoundrel",
+    "filename": "Complete Scoundrel [OEF].pdf",
+    "size": 18764562,
+    "pages": 158,
+    "sha256": "45c98fbbef3df806c3d6e26e304ff641ec906402c940ff7eb60b5202cc3bd9a2"
+  },
+  {
+    "id": "complete-warrior",
+    "bookId": "complete-warrior",
+    "title": "Complete Warrior",
+    "filename": "Complete Warrior-OEF.pdf",
+    "size": 6488303,
+    "pages": 171,
+    "sha256": "cf464e05ffcfee1d6b16440dec0b3f7e4ea9ffdea5bfa0cc3b929a8ccfcfb082"
+  },
+  {
+    "id": "arms-and-equipment-guide",
+    "bookId": "arms-and-equipment-guide",
+    "title": "Arms and Equipment Guide",
+    "filename": "D&D 3.5 Arms And Equipment Guide.pdf",
+    "size": 3157458,
+    "pages": 161,
+    "sha256": "baf06b7d1f935341660c64c5a109ade29c31e39e24b552c37686c94392167e4e"
+  },
+  {
+    "id": "monsters-of-faer-n",
+    "bookId": "monsters-of-faer-n",
+    "title": "Monsters of Faerûn",
+    "filename": "D&D 3.5 Forgotten Realms - Monsters of Faerûn.pdf",
+    "size": 29282929,
+    "pages": 98,
+    "sha256": "0d347a8602140237bd74c56514c36dbd4724c30f5cb4820d556ec5e1b3561744"
+  },
+  {
+    "id": "full-spell-index",
+    "bookId": "full-spell-index",
+    "title": "Full Spell Index",
+    "filename": "DnD3.5 Full Spell Index.pdf",
+    "size": 620804,
+    "pages": 55,
+    "sha256": "15f5235a54c768a3a4e3bc25f0cb0ee830c207fc512de0c149a4a965c8b260f6"
+  },
+  {
+    "id": "prestige-class-index",
+    "bookId": "prestige-class-index",
+    "title": "Prestige Class Index",
+    "filename": "DnD3.5Index-Classes-Prestige.pdf",
+    "size": 1153627,
+    "pages": 137,
+    "sha256": "f76af39ac5ed95b73b779949425d461792c4c74f13a750dac23ac4d3a3cefded"
+  },
+  {
+    "id": "dragon-magic",
+    "bookId": "dragon-magic",
+    "title": "Dragon Magic",
+    "filename": "Dragon Magic.pdf",
+    "size": 52715994,
+    "pages": 158,
+    "sha256": "b324603a57e714555054309187c6fd0908eed2604049fc11ac2d4a22a92cd142"
+  },
+  {
+    "id": "dungeon-master-s-guide-ii",
+    "bookId": "dungeon-master-s-guide-ii",
+    "title": "Dungeon Master's Guide II",
+    "filename": "Dungeon Master's Guide II [OEF].pdf",
+    "size": 12488944,
+    "pages": 286,
+    "sha256": "5f83710926a700eb0717a078a77e3ff58ee9f146324c96552707e9000713a324"
+  },
+  {
+    "id": "dungeon-master-s-guide",
+    "bookId": "dungeon-master-s-guide",
+    "title": "Dungeon Master's Guide",
+    "filename": "Dungeon Master_s Guide I [OEF].pdf",
+    "size": 20488491,
+    "pages": 332,
+    "sha256": "c9eb62e85fc9b873f0060c73aa867d22c3858a925a5a144762687a1298f43eab"
+  },
+  {
+    "id": "eberron-campaign-setting",
+    "bookId": "eberron-campaign-setting",
+    "title": "Eberron Campaign Setting",
+    "filename": "Eberron - Campaign Setting.pdf",
+    "size": 20550955,
+    "pages": 326,
+    "sha256": "1d1d1c83e7bba94f7e3e8967def180f564d339dedbd8e85b1abcc6bf48a98922"
+  },
+  {
+    "id": "feat-index",
+    "bookId": "feat-index",
+    "title": "Feat Index",
+    "filename": "Index-Feats.pdf",
+    "size": 1085362,
+    "pages": 102,
+    "sha256": "83aa058c46c5de7b9aca8a042c53ab9f6fb5bcbf6a85787b3f6e7a3451522f6b"
+  },
+  {
+    "id": "kobold-quarterly-1",
+    "bookId": "kobold-quarterly-1",
+    "title": "Kobold Quarterly 1",
+    "filename": "Kobold_Quarterly_1.pdf",
+    "size": 8406189,
+    "pages": 34,
+    "sha256": "eaaa132b6fe27f28034a50bc14652070ea2c5851ab431a813cb16bc0666a05c9"
+  },
+  {
+    "id": "magic-item-compendium",
+    "bookId": "magic-item-compendium",
+    "title": "Magic Item Compendium",
+    "filename": "MagicItemCompendium.pdf",
+    "size": 34883873,
+    "pages": 297,
+    "sha256": "c0d0be9c825a78616ebc262e172fc6e62e8124383e7cc7bfe4c728b97e53bdea"
+  },
+  {
+    "id": "miniatures-handbook",
+    "bookId": "miniatures-handbook",
+    "title": "Miniatures Handbook",
+    "filename": "Miniatures Handbook [OEF].pdf",
+    "size": 7113741,
+    "pages": 193,
+    "sha256": "4335ea93b7e40bd6c9fcc7fc6193694707c64fd4f57fa10fc3f96f4f8506f345"
+  },
+  {
+    "id": "monster-manual",
+    "bookId": "monster-manual",
+    "title": "Monster Manual",
+    "filename": "Monster Manual I [OEF].pdf",
+    "size": 12952148,
+    "pages": 334,
+    "sha256": "a8ba647aa66635a5cb1237fe8016418f95d677546dbab92cc3555b2406123ed6"
+  },
+  {
+    "id": "player-s-guide-to-faer-n",
+    "bookId": "player-s-guide-to-faer-n",
+    "title": "Player's Guide to Faerûn",
+    "filename": "Player's Guide To Faerun.pdf",
+    "size": 51540582,
+    "pages": 204,
+    "sha256": "206fb26719c49bd37742265cb24bbaeba8895c4de6357d890aac8930d38c0165"
+  },
+  {
+    "id": "player-s-handbook",
+    "bookId": "player-s-handbook",
+    "title": "Player's Handbook",
+    "filename": "Player_s Handbook [OEF].pdf",
+    "size": 8964157,
+    "pages": 330,
+    "sha256": "37babc167165ea776c720b0af651d0a5a1f84da9f7df810bd8b6eb669c473861"
+  },
+  {
+    "id": "player-s-handbook-ii",
+    "bookId": "player-s-handbook-ii",
+    "title": "Player's Handbook II",
+    "filename": "Players Handbook II [OEF].pdf",
+    "size": 20453677,
+    "pages": 222,
+    "sha256": "cb1d6bc5560767e35e2768a46d99f58add188f413d20a553422eba5c14b4a40c"
+  },
+  {
+    "id": "races-of-destiny",
+    "bookId": "races-of-destiny",
+    "title": "Races of Destiny",
+    "filename": "Races of Destiny [OEF].pdf",
+    "size": 9276875,
+    "pages": 201,
+    "sha256": "af935f74a25d964a5edb1f3dea550f63e7640f71389fc4a9fed4205077b81d96"
+  },
+  {
+    "id": "races-of-eberron",
+    "bookId": "races-of-eberron",
+    "title": "Races of Eberron",
+    "filename": "Races of Eberron .pdf",
+    "size": 82922881,
+    "pages": 191,
+    "sha256": "c0ea532ccd12c6523cc37d83b1316f276a54d5452ee887d0ff02e4341487ee1b"
+  },
+  {
+    "id": "races-of-stone",
+    "bookId": "races-of-stone",
+    "title": "Races of Stone",
+    "filename": "Races of Stone [OEF].pdf",
+    "size": 8134019,
+    "pages": 211,
+    "sha256": "8d2ad39355cd78978ad5a0ea6fc4a8b2b46fbbe14c88da3d6b743b3abf4f77a1"
+  },
+  {
+    "id": "races-of-stone-alternate",
+    "bookId": "races-of-stone",
+    "title": "Races of Stone",
+    "filename": "Races of Stone.pdf",
+    "size": 8162629,
+    "pages": 211,
+    "sha256": "116ee9b23da70166a7c726a51bd2c1b0087882d92a8a1376088f9ce256a5992c"
+  },
+  {
+    "id": "races-of-the-dragon",
+    "bookId": "races-of-the-dragon",
+    "title": "Races of the Dragon",
+    "filename": "Races of the Dragon [OEF].pdf",
+    "size": 5273339,
+    "pages": 166,
+    "sha256": "a09c91e4dec8ad871931baf7e70c05de26a9483c290da25ef2f1d3afe6fd4d19"
+  },
+  {
+    "id": "races-of-the-wild",
+    "bookId": "races-of-the-wild",
+    "title": "Races of the Wild",
+    "filename": "Races of the Wild.pdf",
+    "size": 14112344,
+    "pages": 194,
+    "sha256": "94f7d20e70bad210ac991e02e8946dcceaeb97868c9fd1f7fe77de959784fe48"
+  },
+  {
+    "id": "rules-compendium",
+    "bookId": "rules-compendium",
+    "title": "Rules Compendium",
+    "filename": "Rules Compendium.pdf",
+    "size": 30637427,
+    "pages": 162,
+    "sha256": "9c77639e490c87c0c11cd2fd09dd51dd32cbbe239645c8567bba4ce23f17e024"
+  },
+  {
+    "id": "savage-species",
+    "bookId": "savage-species",
+    "title": "Savage Species",
+    "filename": "Savage Species.pdf",
+    "size": 4680292,
+    "pages": 224,
+    "sha256": "b6d303e5ee51bba62e177631caf5eef6a10606ca74168ed81906710f30146359"
+  },
+  {
+    "id": "spell-compendium",
+    "bookId": "spell-compendium",
+    "title": "Spell Compendium",
+    "filename": "Spell Compendium.pdf",
+    "size": 6991025,
+    "pages": 286,
+    "sha256": "9fecbc9334f1f12e904d71133e37f1c0f55741709622aeefb6909f8ff3c9dc95"
+  },
+  {
+    "id": "stormwrack",
+    "bookId": "stormwrack",
+    "title": "Stormwrack",
+    "filename": "Stormwrack.pdf",
+    "size": 8804378,
+    "pages": 222,
+    "sha256": "53d29c7c6ed20da69c3ddd8474c64c88a59b572834e0bfc56900cf422e9d2511"
+  },
+  {
+    "id": "draconomicon",
+    "bookId": "draconomicon",
+    "title": "Draconomicon",
+    "filename": "draconomicon.pdf",
+    "size": 8547095,
+    "pages": 305,
+    "sha256": "96425e48b8ba6dd35d63afb65131f0185915269b228a6126b8db34102c46f71e"
+  },
+  {
+    "id": "epic-level-handbook",
+    "bookId": "epic-level-handbook",
+    "title": "Epic Level Handbook",
+    "filename": "epic_level_handbook.pdf",
+    "size": 48190222,
+    "pages": 320,
+    "sha256": "ede225e556c6845dd020d57428883d1e6b4f688c9baec8bc2c572850eb26ebf0"
+  }
+]

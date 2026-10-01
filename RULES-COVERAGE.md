@@ -48,3 +48,7 @@ Class rows use the source table rather than fractional-BAB or fractional-save ho
 Spell pickers prefer Spell Compendium versions when enabled. Whole-list casters can add spells at available levels; existing older spell records survive source changes. Features, domains, mantles, templates, and conditional effects remain source-linked. See the README for the calculation scope and manual tracking requirements.
 
 All original PDF page text is available, including pages with no automatically extracted named entry. Source access is owner-private; imported books retain their owners’ rights. Only the separately identified SRD is designated Open Game Content.
+
+## Original PDFs
+
+All 37 uploaded PDFs are available as 36 distinct book references. The alternate Races of Stone copy is downloadable separately. All 34 indexed sources listed above have their original PDF alongside the searchable text. Miniatures Handbook and Kobold Quarterly 1 are available as original PDFs; their options are not yet indexed or mechanically parsed. PDFs are stored privately with verified original SHA-256 checksums and support browser byte-range reading.
