@@ -1,3 +1,4 @@
+import {resolveFloorModifier,floorModifierErrors,applyAbilityFloors} from './ability-floors.js';
 import {evaluateModifiers} from './modifiers.js';
 export const ABILITY_KEYS=['str','dex','con','int','wis','cha'];
 const zeroDescriptions={str:'Cannot move; helpless',dex:'Cannot move; helpless',con:'Dead',int:'Unconscious and helpless',wis:'Unconscious and helpless',cha:'Unconscious and helpless'};
@@ -28,15 +29,15 @@ export function evaluateAbilities(ch,{racial={},conditions=[],context={}}={}){
    if(tired)intrinsic.push({stat:a,type:'untyped',source:tired,sourceId:'condition:'+tired,value:tired==='exhausted'?-6:-2,sourceRef:{bookId:'player-s-handbook',pdfPage:308}});
    if(a==='dex'&&conditions.includes('entangled'))intrinsic.push({stat:a,type:'untyped',source:'Entangled',sourceId:'condition:entangled',value:-4,sourceRef:{bookId:'player-s-handbook',pdfPage:308}});
   }
-  const modifiers=[...intrinsic,...rows.filter(m=>m.stat===a)].map(m=>m.type==='inherent'&&m.value>5?{...m,value:5,enteredValue:m.value,reason:'Inherent bonus limited to +5 (PHB 10)'}:m);
+  const modifiers=[...intrinsic,...rows.filter(m=>m.stat===a)].map(m=>m.abilityRuleId?(floorModifierErrors(m).length?{...m,invalidFloor:floorModifierErrors(m).join(' ')}:resolveFloorModifier(m)):m).map(m=>m.type==='inherent'&&m.value>5?{...m,value:5,enteredValue:m.value,reason:'Inherent bonus limited to +5 (PHB 10)'}:m);
   const base=Number(ch.baseAbilities[a])+(racial[a]||0);
-  const evaluate=list=>evaluateModifiers(list,{base,stat:a,conditions,context,applicability:m=>m.abilityChange&&m.abilityChange!=='modifier'?'Unsupported loss metadata; record actual damage/drain in the loss ledger':''});
-  const trace=evaluate(modifiers),losses=(ch.abilityLosses||[]).filter(l=>l?.ability===a).map((l,i)=>({id:'loss:'+i,source:l.source,type:l.kind,value:-l.amount,applied:!abilityLossErrors(l).length,reason:abilityLossErrors(l).length?'Invalid loss; review required':l.kind==='damage'?'Cumulative ability damage; recover manually (DMG 289)':'Cumulative ability drain; magical restoration required (DMG 289)',sourceRef:{bookId:'dungeon-master-s-guide',pdfPage:289}}));
-  const loss=losses.filter(l=>l.applied).reduce((n,l)=>n+l.value,0),rawScore=trace.total+loss;
+  const evaluate=list=>evaluateModifiers(list,{base,stat:a,conditions,context,applicability:m=>m.invalidFloor?m.invalidFloor:m.abilityChange&&m.abilityChange!=='modifier'?'Unsupported loss metadata; record actual damage/drain in the loss ledger':''});
+  const initial=evaluate(modifiers),losses=(ch.abilityLosses||[]).filter(l=>l?.ability===a).map((l,i)=>({id:'loss:'+i,source:l.source,type:l.kind,value:-l.amount,applied:!abilityLossErrors(l).length,reason:abilityLossErrors(l).length?'Invalid loss; review required':l.kind==='damage'?'Cumulative ability damage; recover manually (DMG 289)':'Cumulative ability drain; magical restoration required (DMG 289)',sourceRef:{bookId:'dungeon-master-s-guide',pdfPage:289}}));
+  const loss=losses.filter(l=>l.applied).reduce((n,l)=>n+l.value,0),trace=applyAbilityFloors(initial,loss,losses),rawScore=trace.total+loss;
   scores[a]=Math.max(0,rawScore);mods[a]=Math.floor((scores[a]-10)/2);
-  spellScores[a]=Math.max(0,evaluate(modifiers.filter(m=>!(m.value>0&&m.bonusSpells===false))).total+loss);
+  spellScores[a]=Math.max(0,applyAbilityFloors(evaluate(modifiers.filter(m=>!(m.value>0&&m.bonusSpells===false))),loss,losses).total+loss);
   traces[a]={...trace,total:scores[a],rawScore,modifierSubtotal:trace.total,loss:loss===0?0:-loss,abilityModifier:mods[a],modifiers:[...trace.modifiers,...losses],racial:racial[a]||0,permanentBase:Number(ch.baseAbilities[a])};
   if(scores[a]===0)zeroStates.push({ability:a,description:zeroDescriptions[a],sourceRef:{bookId:'dungeon-master-s-guide',pdfPage:a==='str'||a==='dex'||a==='con'?289:290}});
  }
- return {scores,mods,traces,spellScores,zeroStates};
+ return {scores,mods,traces,spellScores,zeroStates,floorReviews:Object.values(traces).flatMap(t=>[...t.floorReviews,...t.modifiers.filter(m=>m.invalidFloor).map(m=>m.invalidFloor)])};
 }

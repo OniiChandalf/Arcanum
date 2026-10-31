@@ -81,7 +81,7 @@
   ],
   "limitations": [
     "No automatic duration/healing clock, disease/poison application, restoration spell resolution or damage/drain immunities",
-    "No ability replacement/polymorph, nonabilities, spell-specific floor (such as Ray of Enfeeblement minimum 1), or complex order-dependent interactions",
+    "No ability replacement/polymorph or nonabilities. Source-specific floors are supported only by registered rules in ability-floors.json; complex order-dependent interactions require review",
     "Zero states are reported; automated character rolls withheld, manual dice retained; full helpless/paralysis/death combat adjudication unsupported",
     "Bonus-spell exceptions require explicit metadata; no inference from effect names; 24-hour item/preparation rules unsupported",
     "Historical skill points and legacy psionic-point rules are unchanged",

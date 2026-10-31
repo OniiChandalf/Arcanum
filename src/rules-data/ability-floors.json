@@ -1,0 +1,62 @@
+{
+  "id": "core.source-ability-floors",
+  "rules": {
+    "ray-of-enfeeblement": {
+      "name": "Ray of Enfeeblement",
+      "ability": "str",
+      "modifierType": "untyped",
+      "sourceId": "spell:ray-of-enfeeblement",
+      "penalty": {
+        "dieSides": 6,
+        "casterLevelDivisor": 2,
+        "maximumLevelContribution": 5,
+        "maximumResolved": 11
+      },
+      "restriction": {
+        "operation": "limit-source-penalty",
+        "minimumScore": 1
+      },
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 269
+      }
+    }
+  },
+  "source": {
+    "bookId": "player-s-handbook",
+    "pages": [
+      {
+        "pdfPage": 269,
+        "sha256": "2304210a167f613623e7751400a9dbbc9d7dcb8cdd98d26f1d4667252caf79f2"
+      },
+      {
+        "pdfPage": 171,
+        "sha256": "d68378efe36cae51517b9ca777c2cbe288ad31d1aee6c71e62e493d057399c66"
+      },
+      {
+        "pdfPage": 172,
+        "sha256": "567d510c86cd3d53b6818ecdec44a85f51dc9492c72b74a546927a5cc99af5d3"
+      }
+    ]
+  },
+  "errata": {
+    "archiveURL": "https://media.wizards.com/2014/downloads/dnd/3ECollectedErrata.ZIP",
+    "member": "PHBErrata02172006.pdf",
+    "sha256": "ec2e9cd645226f74547b3c83017c22b1a567ff0766c76ac8edce56dd067c1d82",
+    "review": "No Ray of Enfeeblement correction in the available official 2006 PHB errata"
+  },
+  "interactionPolicy": {
+    "status": "explicit adjudication boundary, not a claimed general RAW ordering rule",
+    "choices": [
+      "floor-before-independent-reductions",
+      "floor-after-independent-reductions"
+    ],
+    "description": "When independent negative modifiers or actual loss coexist, require the DM to declare the evaluation order. Before allows later independent reductions below 1. After caps this source against the already reduced score and never raises an already lower score. Mixed historical sequences require manual adjudication."
+  },
+  "limitations": [
+    "No hit, saving throw, spell resistance, immunity, duration or expiration resolution",
+    "Resolved unmodified spell penalties only: explicit -1 through -11, or confirmed d6 result 1..6 and caster level 1..1000",
+    "No inferred rule from legacy effect names; no metamagic or score replacement",
+    "Multiple distinct floor sources require review; only Ray of Enfeeblement is registered"
+  ]
+}
