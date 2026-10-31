@@ -6,6 +6,7 @@ export function modifierInputErrors(b,conditionIds=[]){
   if(!AC_TYPES.includes(b.type))errors.push('Choose a supported AC bonus type.');
   for(const key of ['source','sourceId','circumstanceId'])if(b[key]!==undefined&&(typeof b[key]!=='string'||b[key].length>120))errors.push('Source fields must be text of at most 120 characters.');
   if(b.condition&&!conditionIds.includes(b.condition))errors.push('Choose an available character condition.');
+  for(const [key,values] of [['acAttack',['any','melee','ranged']],['acTouch',['any','normal','touch']],['acFlat',['any','yes','no']]])if(b[key]!==undefined&&!values.includes(b[key]))errors.push('Choose a supported attack context.');
   if(b.active!==undefined&&typeof b.active!=='boolean')errors.push('Invalid enabled state.');
  }
  return errors;

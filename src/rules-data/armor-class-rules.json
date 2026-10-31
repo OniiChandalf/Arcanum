@@ -29,6 +29,14 @@
       {
         "pdfPage": 203,
         "extractedPageSha256": "0d4013677c07b94fe2253e1ff31368669c42747bf96ec6d0ef6567fa77b6c5d8"
+      },
+      {
+        "pdfPage": 26,
+        "extractedPageSha256": "c159de662ea39df78b13daf002cf59f347732962e3c0b01c62d784a89ef2c61a"
+      },
+      {
+        "pdfPage": 151,
+        "extractedPageSha256": "24ba132a669c97251fe3b3f900cbfe73afc37fce9644cadd92fd5f6acf55b718"
       }
     ]
   },
@@ -39,7 +47,10 @@
     "Dexterity denial removes positive Dexterity and dodge bonuses; retain penalties",
     "highest typed bonus; worst typed penalty; distinct untyped sources stack",
     "dodge, circumstance and racial exceptions; same-source effects do not stack",
-    "natural armor enhancement stacks with natural armor but not itself"
+    "natural armor enhancement stacks with natural armor but not itself",
+    "Explicit attack kind, touch and flat-footed flags combine independently in a read-only context",
+    "Prone defender: \u22124 vs melee, +4 vs ranged (PHB 151); no unspecified-kind adjustment",
+    "Uncanny dodge retains Dex vs flat-footed/invisible attacker; immobilization still denies Dex (PHB 26)"
   ],
   "limitations": [
     "No automatic duration tracking",
@@ -49,6 +60,8 @@
     "Generic legacy enhancement AC modifiers are not guessed to mean natural armor enhancement"
   ],
   "tests": [
-    "tests/armor-class.test.js"
+    "tests/armor-class.test.js",
+    "tests/ac-context.test.js",
+    "tests/ac-context-ui.test.js"
   ]
 }

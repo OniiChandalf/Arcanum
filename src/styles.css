@@ -45,3 +45,5 @@
 
 .modifier-list .ac-modifier-fields{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;padding:12px;background:var(--paper,#fafaf6);border-radius:6px}.modifier-list .notice{grid-column:1/-1}.ac-inspector{overflow-wrap:anywhere}
 .defense-box{position:relative}.ac-inspector[open]{position:absolute;top:calc(100% - 30px);left:0;z-index:25;width:min(340px,80vw);max-width:none;max-height:360px;padding:12px;background:#fff;border:1px solid #d9dcd5;border-radius:6px;box-shadow:0 8px 24px #172b3526}.ac-inspector[open] section{margin-top:12px}
+.ac-inspector select{width:100%;margin:6px 0 12px}.ac-inspector .checkbox-label{margin:8px 0}.ac-inspector p{margin:10px 0}.ac-inspector[open]{box-sizing:border-box;width:min(340px,calc(100vw - 32px))}
+@media(max-width:700px){.ac-inspector[open]{position:fixed;left:16px;top:20vh;max-height:65vh;width:calc(100vw - 32px)}}
