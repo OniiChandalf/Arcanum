@@ -5,6 +5,8 @@ import spellLists from './book-spell-lists.json' with { type: 'json' };
 import psionicClasses from './psionic-classes.json' with { type: 'json' };
 import additionalRaces from './book-races.json' with { type: 'json' };
 import {RACE_OPTIONS, WARLOCK_KNOWN, WARLOCK_BLAST, ADEPT_KNOWN, PP_TABLES, swashbucklerLevel} from './book-mechanics.js';
+import {evaluateFeatRule,ruleForFeat} from './engine/feat-rules.js';
+import {unmetRequirements} from './engine/prerequisites.js';
 
 export const ABILITIES = ['str','dex','con','int','wis','cha'];
 export const ABILITY_NAMES = {str:'Strength',dex:'Dexterity',con:'Constitution',int:'Intelligence',wis:'Wisdom',cha:'Charisma'};
@@ -310,7 +312,12 @@ export function rollDice(expression,rng=Math.random){
  for(let term of terms){const sign=term.startsWith('-')?-1:1;term=term.replace(/^[-+]/,'');if(term.includes('d')){const [ns,ds]=term.split('d'),n=Number(ns||1),s=Number(ds);if(n<1||s<2||s>1000||(diceCount+=n)>100)throw new Error('Use 1–100 dice with 2–1000 sides.');const rolls=Array.from({length:n},()=>Math.floor(rng()*s)+1);total+=sign*rolls.reduce((a,b)=>a+b,0);detail.push({sign,rolls,sides:s});}else{const value=Number(term);total+=sign*value;detail.push({sign,value});}}
  return {expression:normalized,total,detail};
 }
+export function featPrerequisiteReport(ch,entry,custom=[]){
+ const d=derive(ch,custom);
+ return evaluateFeatRule(entry,{abilities:d.abilities,bab:d.bab,feats:ch.feats});
+}
 export function featProblems(ch,entry,custom=[]){
+ if(ruleForFeat(entry))return unmetRequirements(featPrerequisiteReport(ch,entry,custom).trace);
  const text=entry.meta?.Prerequisite||entry.meta?.Prerequisites||'',d=derive(ch,custom),problems=[];
  const abbr={Str:'str',Dex:'dex',Con:'con',Int:'int',Wis:'wis',Cha:'cha'};
  for(const [,a,v] of text.matchAll(/\b(Str|Dex|Con|Int|Wis|Cha)\s+(\d+)/g))if(d.abilities[abbr[a]]<Number(v))problems.push(a+' '+v);

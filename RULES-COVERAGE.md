@@ -1,6 +1,6 @@
 # Sourcebook coverage
 
-The 35 uploaded PDFs provide 34 distinct sources, 7,144 searchable pages, and 1,117 pages transcribed with OCR. The duplicate Races of Stone is combined. The imported catalog contains 15,017 sourcebook entries plus the Revised 3.5 SRD.
+The 35 indexed PDFs provide 34 distinct indexed sources (37 originals / 36 references are available in total), 7,144 searchable pages, and 1,117 pages transcribed with OCR. The duplicate Races of Stone is combined. The imported catalog contains 15,017 sourcebook entries plus the Revised 3.5 SRD.
 
 Coverage labels have specific meanings: **reference** opens extracted rule text and source pages; **selectable** adds the option to a character; **progression** calculates a class’s tabulated HP, skill budget, BAB, saves, and supported casting or manifesting advancement. These labels do not promise every special effect or prerequisite is automated.
 
@@ -47,7 +47,7 @@ Class rows use the source table rather than fractional-BAB or fractional-save ho
 
 Spell pickers prefer Spell Compendium versions when enabled. Whole-list casters can add spells at available levels; existing older spell records survive source changes. Features, domains, mantles, templates, and conditional effects remain source-linked. See the README for the calculation scope and manual tracking requirements.
 
-All original PDF page text is available, including pages with no automatically extracted named entry. Source access is owner-private; imported books retain their owners’ rights. Only the separately identified SRD is designated Open Game Content.
+All original PDF page text is available, including pages with no automatically extracted named entry. Source access is password-protected; imported books retain their owners’ rights. Only the separately identified SRD is designated Open Game Content.
 
 ## Original PDFs
 

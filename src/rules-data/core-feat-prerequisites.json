@@ -1,0 +1,538 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "core.feat.augment-summoning.prerequisites",
+    "name": "Augment Summoning",
+    "kind": "feat-prerequisites",
+    "entryIds": [
+      "feat-augment-summoning",
+      "player-s-handbook-feat-augment-summoning"
+    ],
+    "ruleSet": "dnd-3.5",
+    "authority": "official",
+    "scope": "prerequisites-only",
+    "phases": [
+      "selection"
+    ],
+    "source": {
+      "bookId": "player-s-handbook",
+      "title": "Player's Handbook",
+      "edition": "3.5",
+      "pdfId": "player-s-handbook",
+      "pdfPage": 89,
+      "printedPage": 89,
+      "section": "Augment Summoning",
+      "pdfSha256": "37babc167165ea776c720b0af651d0a5a1f84da9f7df810bd8b6eb669c473861",
+      "extractedPageSha256": "ab8e62dd42215efc050bb4eb356e71f93785408fb275e85a17a6c7d01a607cab",
+      "reviewedOn": "2026-10-30",
+      "reviewMethod": "Original PDF prerequisite text and rendered excerpt; full PDF checksum matched"
+    },
+    "requirements": {
+      "op": "all",
+      "children": [
+        {
+          "op": "feat",
+          "name": "Spell Focus",
+          "ids": [
+            "feat-spell-focus",
+            "player-s-handbook-feat-spell-focus"
+          ],
+          "choice": "Conjuration"
+        }
+      ]
+    },
+    "dependencies": [
+      "feat-spell-focus"
+    ],
+    "exceptions": [],
+    "effects": [],
+    "limitations": [
+      "Feat benefit automation and continued-use rules are outside this record.",
+      "Selection snapshot only; legacy feat acquisition history is unavailable."
+    ],
+    "verification": {
+      "extracted": true,
+      "structurallyValidated": true,
+      "sourceVerified": true,
+      "mechanicallyImplemented": true,
+      "automaticallyTested": true,
+      "integrated": true
+    },
+    "tests": [
+      "tests/prerequisites.test.js",
+      "tests/prerequisite-integration.test.js"
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "core.feat.cleave.prerequisites",
+    "name": "Cleave",
+    "kind": "feat-prerequisites",
+    "entryIds": [
+      "feat-cleave",
+      "player-s-handbook-feat-cleave"
+    ],
+    "ruleSet": "dnd-3.5",
+    "authority": "official",
+    "scope": "prerequisites-only",
+    "phases": [
+      "selection"
+    ],
+    "source": {
+      "bookId": "player-s-handbook",
+      "title": "Player's Handbook",
+      "edition": "3.5",
+      "pdfId": "player-s-handbook",
+      "pdfPage": 92,
+      "printedPage": 92,
+      "section": "Cleave",
+      "pdfSha256": "37babc167165ea776c720b0af651d0a5a1f84da9f7df810bd8b6eb669c473861",
+      "extractedPageSha256": "c5487f0ca7be775c00e3c6a1234558f48857cfecd1dd9f2163994659beeff819",
+      "reviewedOn": "2026-10-30",
+      "reviewMethod": "Original PDF prerequisite text and rendered excerpt; full PDF checksum matched"
+    },
+    "requirements": {
+      "op": "all",
+      "children": [
+        {
+          "op": "ability",
+          "ability": "str",
+          "minimum": 13
+        },
+        {
+          "op": "feat",
+          "name": "Power Attack",
+          "ids": [
+            "feat-power-attack",
+            "player-s-handbook-feat-power-attack"
+          ]
+        }
+      ]
+    },
+    "dependencies": [
+      "feat-power-attack"
+    ],
+    "exceptions": [],
+    "effects": [],
+    "limitations": [
+      "Feat benefit automation and continued-use rules are outside this record.",
+      "Selection snapshot only; legacy feat acquisition history is unavailable."
+    ],
+    "verification": {
+      "extracted": true,
+      "structurallyValidated": true,
+      "sourceVerified": true,
+      "mechanicallyImplemented": true,
+      "automaticallyTested": true,
+      "integrated": true
+    },
+    "tests": [
+      "tests/prerequisites.test.js",
+      "tests/prerequisite-integration.test.js"
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "core.feat.combat-expertise.prerequisites",
+    "name": "Combat Expertise",
+    "kind": "feat-prerequisites",
+    "entryIds": [
+      "feat-combat-expertise",
+      "player-s-handbook-feat-combat-expertise"
+    ],
+    "ruleSet": "dnd-3.5",
+    "authority": "official",
+    "scope": "prerequisites-only",
+    "phases": [
+      "selection"
+    ],
+    "source": {
+      "bookId": "player-s-handbook",
+      "title": "Player's Handbook",
+      "edition": "3.5",
+      "pdfId": "player-s-handbook",
+      "pdfPage": 92,
+      "printedPage": 92,
+      "section": "Combat Expertise",
+      "pdfSha256": "37babc167165ea776c720b0af651d0a5a1f84da9f7df810bd8b6eb669c473861",
+      "extractedPageSha256": "c5487f0ca7be775c00e3c6a1234558f48857cfecd1dd9f2163994659beeff819",
+      "reviewedOn": "2026-10-30",
+      "reviewMethod": "Original PDF prerequisite text and rendered excerpt; full PDF checksum matched"
+    },
+    "requirements": {
+      "op": "all",
+      "children": [
+        {
+          "op": "ability",
+          "ability": "int",
+          "minimum": 13
+        }
+      ]
+    },
+    "dependencies": [],
+    "exceptions": [],
+    "effects": [],
+    "limitations": [
+      "Feat benefit automation and continued-use rules are outside this record.",
+      "Selection snapshot only; legacy feat acquisition history is unavailable."
+    ],
+    "verification": {
+      "extracted": true,
+      "structurallyValidated": true,
+      "sourceVerified": true,
+      "mechanicallyImplemented": true,
+      "automaticallyTested": true,
+      "integrated": true
+    },
+    "tests": [
+      "tests/prerequisites.test.js",
+      "tests/prerequisite-integration.test.js"
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "core.feat.dodge.prerequisites",
+    "name": "Dodge",
+    "kind": "feat-prerequisites",
+    "entryIds": [
+      "feat-dodge",
+      "player-s-handbook-feat-dodge"
+    ],
+    "ruleSet": "dnd-3.5",
+    "authority": "official",
+    "scope": "prerequisites-only",
+    "phases": [
+      "selection"
+    ],
+    "source": {
+      "bookId": "player-s-handbook",
+      "title": "Player's Handbook",
+      "edition": "3.5",
+      "pdfId": "player-s-handbook",
+      "pdfPage": 93,
+      "printedPage": 93,
+      "section": "Dodge",
+      "pdfSha256": "37babc167165ea776c720b0af651d0a5a1f84da9f7df810bd8b6eb669c473861",
+      "extractedPageSha256": "8c4375e0667ab3888614bf832908daf0cbdd0fbbfba7d2e194d686a09822fc6a",
+      "reviewedOn": "2026-10-30",
+      "reviewMethod": "Original PDF prerequisite text and rendered excerpt; full PDF checksum matched"
+    },
+    "requirements": {
+      "op": "all",
+      "children": [
+        {
+          "op": "ability",
+          "ability": "dex",
+          "minimum": 13
+        }
+      ]
+    },
+    "dependencies": [],
+    "exceptions": [],
+    "effects": [],
+    "limitations": [
+      "Feat benefit automation and continued-use rules are outside this record.",
+      "Selection snapshot only; legacy feat acquisition history is unavailable."
+    ],
+    "verification": {
+      "extracted": true,
+      "structurallyValidated": true,
+      "sourceVerified": true,
+      "mechanicallyImplemented": true,
+      "automaticallyTested": true,
+      "integrated": true
+    },
+    "tests": [
+      "tests/prerequisites.test.js",
+      "tests/prerequisite-integration.test.js"
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "core.feat.great-cleave.prerequisites",
+    "name": "Great Cleave",
+    "kind": "feat-prerequisites",
+    "entryIds": [
+      "feat-great-cleave",
+      "player-s-handbook-feat-great-cleave"
+    ],
+    "ruleSet": "dnd-3.5",
+    "authority": "official",
+    "scope": "prerequisites-only",
+    "phases": [
+      "selection"
+    ],
+    "source": {
+      "bookId": "player-s-handbook",
+      "title": "Player's Handbook",
+      "edition": "3.5",
+      "pdfId": "player-s-handbook",
+      "pdfPage": 94,
+      "printedPage": 94,
+      "section": "Great Cleave",
+      "pdfSha256": "37babc167165ea776c720b0af651d0a5a1f84da9f7df810bd8b6eb669c473861",
+      "extractedPageSha256": "12c8a8034ee7e36499576a0f1b5375f75b30ef493674054a800de3cfd916f63c",
+      "reviewedOn": "2026-10-30",
+      "reviewMethod": "Original PDF prerequisite text and rendered excerpt; full PDF checksum matched"
+    },
+    "requirements": {
+      "op": "all",
+      "children": [
+        {
+          "op": "ability",
+          "ability": "str",
+          "minimum": 13
+        },
+        {
+          "op": "feat",
+          "name": "Cleave",
+          "ids": [
+            "feat-cleave",
+            "player-s-handbook-feat-cleave"
+          ]
+        },
+        {
+          "op": "feat",
+          "name": "Power Attack",
+          "ids": [
+            "feat-power-attack",
+            "player-s-handbook-feat-power-attack"
+          ]
+        },
+        {
+          "op": "bab",
+          "minimum": 4
+        }
+      ]
+    },
+    "dependencies": [
+      "feat-cleave",
+      "feat-power-attack"
+    ],
+    "exceptions": [],
+    "effects": [],
+    "limitations": [
+      "Feat benefit automation and continued-use rules are outside this record.",
+      "Selection snapshot only; legacy feat acquisition history is unavailable."
+    ],
+    "verification": {
+      "extracted": true,
+      "structurallyValidated": true,
+      "sourceVerified": true,
+      "mechanicallyImplemented": true,
+      "automaticallyTested": true,
+      "integrated": true
+    },
+    "tests": [
+      "tests/prerequisites.test.js",
+      "tests/prerequisite-integration.test.js"
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "core.feat.mobility.prerequisites",
+    "name": "Mobility",
+    "kind": "feat-prerequisites",
+    "entryIds": [
+      "feat-mobility",
+      "player-s-handbook-feat-mobility"
+    ],
+    "ruleSet": "dnd-3.5",
+    "authority": "official",
+    "scope": "prerequisites-only",
+    "phases": [
+      "selection"
+    ],
+    "source": {
+      "bookId": "player-s-handbook",
+      "title": "Player's Handbook",
+      "edition": "3.5",
+      "pdfId": "player-s-handbook",
+      "pdfPage": 98,
+      "printedPage": 98,
+      "section": "Mobility",
+      "pdfSha256": "37babc167165ea776c720b0af651d0a5a1f84da9f7df810bd8b6eb669c473861",
+      "extractedPageSha256": "a1453ccbe59bc489ee72beab11fadb26efbacda13be6c79bb3c096648d34a310",
+      "reviewedOn": "2026-10-30",
+      "reviewMethod": "Original PDF prerequisite text and rendered excerpt; full PDF checksum matched"
+    },
+    "requirements": {
+      "op": "all",
+      "children": [
+        {
+          "op": "ability",
+          "ability": "dex",
+          "minimum": 13
+        },
+        {
+          "op": "feat",
+          "name": "Dodge",
+          "ids": [
+            "feat-dodge",
+            "player-s-handbook-feat-dodge"
+          ]
+        }
+      ]
+    },
+    "dependencies": [
+      "feat-dodge"
+    ],
+    "exceptions": [],
+    "effects": [],
+    "limitations": [
+      "Feat benefit automation and continued-use rules are outside this record.",
+      "Selection snapshot only; legacy feat acquisition history is unavailable."
+    ],
+    "verification": {
+      "extracted": true,
+      "structurallyValidated": true,
+      "sourceVerified": true,
+      "mechanicallyImplemented": true,
+      "automaticallyTested": true,
+      "integrated": true
+    },
+    "tests": [
+      "tests/prerequisites.test.js",
+      "tests/prerequisite-integration.test.js"
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "core.feat.power-attack.prerequisites",
+    "name": "Power Attack",
+    "kind": "feat-prerequisites",
+    "entryIds": [
+      "feat-power-attack",
+      "player-s-handbook-feat-power-attack"
+    ],
+    "ruleSet": "dnd-3.5",
+    "authority": "official",
+    "scope": "prerequisites-only",
+    "phases": [
+      "selection"
+    ],
+    "source": {
+      "bookId": "player-s-handbook",
+      "title": "Player's Handbook",
+      "edition": "3.5",
+      "pdfId": "player-s-handbook",
+      "pdfPage": 98,
+      "printedPage": 98,
+      "section": "Power Attack",
+      "pdfSha256": "37babc167165ea776c720b0af651d0a5a1f84da9f7df810bd8b6eb669c473861",
+      "extractedPageSha256": "a1453ccbe59bc489ee72beab11fadb26efbacda13be6c79bb3c096648d34a310",
+      "reviewedOn": "2026-10-30",
+      "reviewMethod": "Original PDF prerequisite text and rendered excerpt; full PDF checksum matched"
+    },
+    "requirements": {
+      "op": "all",
+      "children": [
+        {
+          "op": "ability",
+          "ability": "str",
+          "minimum": 13
+        }
+      ]
+    },
+    "dependencies": [],
+    "exceptions": [],
+    "effects": [],
+    "limitations": [
+      "Feat benefit automation and continued-use rules are outside this record.",
+      "Selection snapshot only; legacy feat acquisition history is unavailable."
+    ],
+    "verification": {
+      "extracted": true,
+      "structurallyValidated": true,
+      "sourceVerified": true,
+      "mechanicallyImplemented": true,
+      "automaticallyTested": true,
+      "integrated": true
+    },
+    "tests": [
+      "tests/prerequisites.test.js",
+      "tests/prerequisite-integration.test.js"
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "core.feat.spring-attack.prerequisites",
+    "name": "Spring Attack",
+    "kind": "feat-prerequisites",
+    "entryIds": [
+      "feat-spring-attack",
+      "player-s-handbook-feat-spring-attack"
+    ],
+    "ruleSet": "dnd-3.5",
+    "authority": "official",
+    "scope": "prerequisites-only",
+    "phases": [
+      "selection"
+    ],
+    "source": {
+      "bookId": "player-s-handbook",
+      "title": "Player's Handbook",
+      "edition": "3.5",
+      "pdfId": "player-s-handbook",
+      "pdfPage": 100,
+      "printedPage": 100,
+      "section": "Spring Attack",
+      "pdfSha256": "37babc167165ea776c720b0af651d0a5a1f84da9f7df810bd8b6eb669c473861",
+      "extractedPageSha256": "bda6b0d8eb05cea3831de4e1ba142a567acd928b01de8e433caebfaa85479e60",
+      "reviewedOn": "2026-10-30",
+      "reviewMethod": "Original PDF prerequisite text and rendered excerpt; full PDF checksum matched"
+    },
+    "requirements": {
+      "op": "all",
+      "children": [
+        {
+          "op": "ability",
+          "ability": "dex",
+          "minimum": 13
+        },
+        {
+          "op": "feat",
+          "name": "Dodge",
+          "ids": [
+            "feat-dodge",
+            "player-s-handbook-feat-dodge"
+          ]
+        },
+        {
+          "op": "feat",
+          "name": "Mobility",
+          "ids": [
+            "feat-mobility",
+            "player-s-handbook-feat-mobility"
+          ]
+        },
+        {
+          "op": "bab",
+          "minimum": 4
+        }
+      ]
+    },
+    "dependencies": [
+      "feat-dodge",
+      "feat-mobility"
+    ],
+    "exceptions": [],
+    "effects": [],
+    "limitations": [
+      "Feat benefit automation and continued-use rules are outside this record.",
+      "Selection snapshot only; legacy feat acquisition history is unavailable."
+    ],
+    "verification": {
+      "extracted": true,
+      "structurallyValidated": true,
+      "sourceVerified": true,
+      "mechanicallyImplemented": true,
+      "automaticallyTested": true,
+      "integrated": true
+    },
+    "tests": [
+      "tests/prerequisites.test.js",
+      "tests/prerequisite-integration.test.js"
+    ]
+  }
+]
