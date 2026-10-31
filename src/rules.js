@@ -1,3 +1,4 @@
+import {collectAttackModifiers,evaluateAttack} from './engine/attacks.js';
 import {immunityCandidates} from './engine/save-rolls.js';
 import {collectSaveModifiers,evaluateSavingThrows} from './engine/saving-throws.js';
 import {calculateArmorClass} from './engine/armor-class.js';
@@ -311,12 +312,25 @@ export function weaponStats(ch,w,custom=[]){
  const focus=ch.feats.filter(f=>['Weapon Focus','Greater Weapon Focus'].includes(f.name)&&f.choice===w.id).length;
  const spec=ch.feats.filter(f=>['Weapon Specialization','Greater Weapon Specialization'].includes(f.name)&&f.choice===w.id).length*2;
  const proficient=weaponProficient(ch,w,custom);
- const attack=d.bab+d.epicAttack+(ranged||finesse?d.mods.dex:d.mods.str)+d.size+(w.enhancement||0)+(w.masterwork&&!w.enhancement?1:0)+focus+bonus(ch,'attacks')+d.attackPenalty+(proficient?0:-4)+(ch.conditions.includes('prone')&&!ranged?-4:0);
+ const row=(source,sourceId,value,type='untyped',component)=>({stat:'attacks',source,sourceId,value,type,component});
+ const modifiers=[row('Base attack bonus','attack:bab',d.bab,'untyped','bab'),row(ranged?'Dexterity':finesse?'Dexterity (Weapon Finesse)':'Strength','attack:ability',ranged||finesse?d.mods.dex:d.mods.str,'untyped','ability'),row('Size','attack:size',d.size,'untyped','size'),...collectAttackModifiers(ch)];
+ if(ch.raceId==='halfling'&&ranged&&(thrown||/sling/i.test(w.name)))modifiers.push(row('Halfling thrown/sling bonus (PHB 20)','race:halfling:ranged',1,'racial'));
+ if(d.epicAttack)modifiers.push(row('Epic attack progression','attack:epic',d.epicAttack));
+ if(w.enhancement)modifiers.push(row(w.name+' enhancement','weapon:enhancement',w.enhancement,'enhancement'));
+ if(w.masterwork)modifiers.push(row(w.name+' masterwork','weapon:masterwork',1,'enhancement'));
+ if(focus)modifiers.push(row('Weapon Focus / Greater Weapon Focus','feat:weapon-focus',focus));
+ if(d.attackPenalty)modifiers.push(row('Active attack condition penalties','condition:attack',d.attackPenalty));
+ if(!proficient)modifiers.push(row('Nonproficient weapon','weapon:nonproficient',-4));
+ if(ch.conditions.includes('prone')&&!ranged)modifiers.push(row('Prone melee penalty (PHB 151)','condition:prone',-4));
+ const shield=ch.inventory.find(i=>i.equipped&&i.kind==='shield');
+ if(finesse&&shield?.acp)modifiers.push(row('Weapon Finesse shield penalty (PHB 102)','finesse:shield',shield.acp));
+ const attackEvaluation={bab:d.bab,ranged,modifiers,conditions:[...ch.conditions]};
+ const attackTrace=evaluateAttack(attackEvaluation),attack=attackTrace.total;
  let strength=ranged?(thrown?d.mods.str:/crossbow/.test(w.name.toLowerCase())?0:/sling/.test(w.name.toLowerCase())?d.mods.str:Math.min(d.mods.str,0)):w.handed==='two-handed'&&d.mods.str>0?Math.floor(d.mods.str*1.5):d.mods.str;
  const insightful=!ch.precisionSuppressed&&!ranged&&(d.cls.swashbuckler||0)>=3&&(w.handed==='light'||/rapier|whip|chain, spiked/i.test(w.name))&&!ch.inventory.some(i=>i.equipped&&i.kind==='armor'&&['medium','heavy'].includes(i.category))?Math.max(0,d.mods.int):0;
  const dmgMod=strength+(w.enhancement||0)+spec+bonus(ch,'damage')+d.damagePenalty+insightful;
  const damage=String(d.race.size==='Small'?w.damageSmall||w.damage:w.damage||'1d3').split('/')[0];
- return {attack,iterative:Array.from({length:Math.max(1,Math.min(4,Math.ceil(d.bab/5)))},(_,i)=>attack-i*5),damage:damage+(dmgMod?signed(dmgMod):''),damageMod:dmgMod,insightful,proficient,ranged};
+ return {attack,attackEvaluation,attackTrace,iterative:Array.from({length:Math.max(1,Math.min(4,Math.ceil(d.bab/5)))},(_,i)=>attack-i*5),damage:damage+(dmgMod?signed(dmgMod):''),damageMod:dmgMod,insightful,proficient,ranged};
 }
 export function rollDice(expression,rng=Math.random){
  const normalized=String(expression).replace(/\s/g,'').toLowerCase();
@@ -367,7 +381,7 @@ export function validateImport(data,custom=[]){
  for(const l of data.levels){if(!l||typeof l.classId!=='string'||!Object.hasOwn(classes,l.classId)||!Number.isFinite(l.hpRoll)||l.hpRoll<1||l.hpRoll>100)throw new Error('Invalid or unavailable class level. Import its custom class definition too.');if(l.skills&&(typeof l.skills!=='object'||Array.isArray(l.skills)))throw new Error('Invalid skill data.');for(const [k,v] of Object.entries(l.skills||{}))if(!skillIds.has(k)||!Number.isFinite(v)||v<0||v>100)throw new Error('Invalid skill ranks.');if(l.advance&&(!Array.isArray(l.advance)||l.advance.some(k=>!CASTER[k]&&!classes[k]?.psionic&&!['warlock','dragonfire-adept'].includes(k))))throw new Error('Invalid casting or manifesting advancement.');}
  for(const k of ['feats','inventory','spells','powers','conditions','effects','trackers','bookFeatures','skillTricks'])if(data[k]&&(!Array.isArray(data[k])||data[k].length>2000||data[k].some(v=>!v)))throw new Error('Invalid '+k+' data.');
  const safe={...defaultCharacter(),...data};
- if(safe.feats.some(f=>typeof f.name!=='string'||typeof f.id!=='string')||safe.inventory.some(i=>typeof i.name!=='string'||typeof i.kind!=='string'||!Number.isFinite(i.quantity)||i.quantity<0)||safe.spells.some(s=>typeof s.id!=='string'||!CASTER[s.classId]||!Number.isInteger(s.level)||s.level<0||s.level>9)||safe.conditions.some(c=>typeof c!=='string')||safe.effects.some(e=>typeof e.name!=='string'||!Array.isArray(e.bonuses)||e.bonuses.some(b=>!b||typeof b.stat!=='string'||!Number.isFinite(b.value)||(['ac','saves','fort','ref','will'].includes(b.stat)&&(['source','sourceId','circumstanceId','condition','acAttack','acTouch','acFlat','saveAgainst'].some(k=>b[k]!==undefined&&(typeof b[k]!=='string'||b[k].length>120))||(b.active!==undefined&&typeof b.active!=='boolean')))))||safe.trackers.some(t=>typeof t.name!=='string'||!Number.isFinite(t.max)||!Number.isFinite(t.used)))throw new Error('Invalid character content.');
+ if(safe.feats.some(f=>typeof f.name!=='string'||typeof f.id!=='string')||safe.inventory.some(i=>typeof i.name!=='string'||typeof i.kind!=='string'||!Number.isFinite(i.quantity)||i.quantity<0)||safe.spells.some(s=>typeof s.id!=='string'||!CASTER[s.classId]||!Number.isInteger(s.level)||s.level<0||s.level>9)||safe.conditions.some(c=>typeof c!=='string')||safe.effects.some(e=>typeof e.name!=='string'||!Array.isArray(e.bonuses)||e.bonuses.some(b=>!b||typeof b.stat!=='string'||!Number.isFinite(b.value)||(['ac','saves','fort','ref','will','attacks'].includes(b.stat)&&(['source','sourceId','circumstanceId','condition','acAttack','acTouch','acFlat','saveAgainst','attackApplies','attackDuring'].some(k=>b[k]!==undefined&&(typeof b[k]!=='string'||b[k].length>120))||(b.active!==undefined&&typeof b.active!=='boolean')))))||safe.trackers.some(t=>typeof t.name!=='string'||!Number.isFinite(t.max)||!Number.isFinite(t.used)))throw new Error('Invalid character content.');
  if(typeof safe.alignment!=='string'||typeof safe.notes!=='string'||typeof safe.appearance!=='string'||!Number.isFinite(safe.hp)||!Number.isFinite(safe.tempHp)||!Number.isFinite(safe.gold)||!safe.slotUsed||typeof safe.slotUsed!=='object'||Array.isArray(safe.slotUsed))throw new Error('Invalid character sheet values.');
  if(safe.powers?.some(p=>typeof p.id!=='string'||typeof p.classId!=='string'||!Number.isFinite(p.level)||p.level<0||p.level>9)||safe.powerPointsUsed!==undefined&&(!Number.isFinite(safe.powerPointsUsed)||safe.powerPointsUsed<0)||safe.powerPointMax!==undefined&&safe.powerPointMax!==null&&(!Number.isFinite(safe.powerPointMax)||safe.powerPointMax<0))throw new Error('Invalid psionic content.');
  if(safe.skillTricks?.some(t=>typeof t.id!=='string'||typeof t.name!=='string'||!Number.isInteger(t.levelBought)||t.levelBought<0||t.levelBought>=safe.levels.length)||safe.bookFeatures?.some(t=>typeof t.id!=='string'||typeof t.name!=='string'))throw new Error('Invalid sourcebook options.');

@@ -1,0 +1,59 @@
+{
+  "id": "core.attack-rolls",
+  "source": {
+    "bookId": "player-s-handbook",
+    "pages": [
+      {
+        "pdfPage": 20,
+        "sha256": "fde03f96819ffeaa0c4fc0576daecd80e5edf45f73336f8a9ff5850899199e34"
+      },
+      {
+        "pdfPage": 22,
+        "sha256": "d524695ed950ee3d45e6df8a28dca4093659bce52302304831faa96baba3289f"
+      },
+      {
+        "pdfPage": 102,
+        "sha256": "7fb1159fcdd1c6ae58d4df8ff80662f49ed2f6c2ca92798dcd691994b931288d"
+      },
+      {
+        "pdfPage": 122,
+        "sha256": "5e754faeb3caf243af396f5f79e4b725caa9f12223d67c41bc4f5a165ea09507"
+      },
+      {
+        "pdfPage": 134,
+        "sha256": "9539939b3950f5153bd947e9b1bcac2e0dc53626dd3318c7d23f518e7559de42"
+      },
+      {
+        "pdfPage": 137,
+        "sha256": "278dd188e633b2f8c5b82a8f308cd9ede4b963809c48967e273acb30dc1e0ec7"
+      },
+      {
+        "pdfPage": 151,
+        "sha256": "24ba132a669c97251fe3b3f900cbfe73afc37fce9644cadd92fd5f6acf55b718"
+      },
+      {
+        "pdfPage": 171,
+        "sha256": "d68378efe36cae51517b9ca777c2cbe288ad31d1aee6c71e62e493d057399c66"
+      },
+      {
+        "pdfPage": 172,
+        "sha256": "567d510c86cd3d53b6818ecdec44a85f51dc9492c72b74a546927a5cc99af5d3"
+      }
+    ]
+  },
+  "rules": [
+    "Melee BAB + STR + size; ranged BAB + DEX + size + range penalty",
+    "Weapon Finesse substitutes DEX with eligible weapons; shield ACP applies",
+    "Masterwork grants enhancement +1 and does not stack with enhancement",
+    "Iterative attacks derive only from BAB; each subsequent attack is at \u22125",
+    "Attack of opportunity is one melee attack at highest bonus",
+    "Natural 1 misses; natural 20 hits and threatens, without critical confirmation",
+    "Halfling +1 racial attacks with thrown weapons and slings"
+  ],
+  "limitations": [
+    "Manual range penalty, no distance/ammunition/cover/concealment adjudication",
+    "No critical confirmation, damage resolution, two-weapon or natural attack routines",
+    "Existing weapon eligibility/proficiency and epic logic retained",
+    "Prone ranged weapon restrictions require DM review"
+  ]
+}
