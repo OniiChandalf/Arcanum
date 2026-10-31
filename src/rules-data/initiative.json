@@ -1,0 +1,96 @@
+{
+  "id": "core.initiative",
+  "ability": "dex",
+  "context": {
+    "check": "initiative"
+  },
+  "feat": {
+    "id": "feat-improved-initiative",
+    "ruleId": "improved-initiative",
+    "name": "Improved Initiative",
+    "sourceId": "feat:improved-initiative",
+    "stat": "initiative",
+    "type": "untyped",
+    "value": 4,
+    "sourceRef": {
+      "bookId": "player-s-handbook",
+      "pdfPage": 96
+    }
+  },
+  "conditions": [
+    {
+      "ids": [
+        "shaken",
+        "frightened",
+        "panicked"
+      ],
+      "source": "Fear condition",
+      "sourceId": "condition:fear",
+      "type": "untyped",
+      "value": -2,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 312
+      }
+    },
+    {
+      "ids": [
+        "sickened"
+      ],
+      "source": "Sickened",
+      "sourceId": "condition:sickened",
+      "type": "untyped",
+      "value": -2,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 312
+      }
+    }
+  ],
+  "source": {
+    "bookId": "player-s-handbook",
+    "pages": [
+      {
+        "pdfPage": 96,
+        "sha256": "44aa003b92268d7a5e578d20ac603e76968a8a88ebb1e7f7605aa3a8a1f7d206"
+      },
+      {
+        "pdfPage": 136,
+        "sha256": "837a8cc89e94aad64b9c592c6fbeea963e7c0958491996623da8b067198a1ac3"
+      },
+      {
+        "pdfPage": 171,
+        "sha256": "d68378efe36cae51517b9ca777c2cbe288ad31d1aee6c71e62e493d057399c66"
+      },
+      {
+        "pdfPage": 172,
+        "sha256": "567d510c86cd3d53b6818ecdec44a85f51dc9492c72b74a546927a5cc99af5d3"
+      },
+      {
+        "pdfPage": 312,
+        "sha256": "2441789d1d8e7d437f33f9138947a2dbbb0f6ea191cbd58535eadd8cf777395f"
+      }
+    ]
+  },
+  "ties": {
+    "implemented": false,
+    "rule": "Higher total initiative modifier acts first; remaining ties reroll",
+    "sourceRef": {
+      "bookId": "player-s-handbook",
+      "pdfPage": 136
+    }
+  },
+  "errata": {
+    "archiveURL": "https://media.wizards.com/2014/downloads/dnd/3ECollectedErrata.ZIP",
+    "member": "PHBErrata02172006.pdf",
+    "sha256": "ec2e9cd645226f74547b3c83017c22b1a567ff0766c76ac8edce56dd067c1d82",
+    "review": "No initiative or Improved Initiative correction in the reviewed official 2006 PHB errata"
+  },
+  "limitations": [
+    "Only initiative-specific input rows plus verified intrinsic contributions are collected; arbitrary Dexterity-skill/check modifiers are not inferred",
+    "Current character conditions and check=initiative are available; unknown when facts remain excluded, not assumed",
+    "No encounter tracker, tie sorting, surprise/turn order, action eligibility or timing/duration manager",
+    "Duplicate feat benefits require declared canonical source identity or initiativeRuleId; no effect-name inference",
+    "Nonproficient armor and supplemental situational effects require explicit verified/manual modifiers; not newly automated"
+  ]
+}

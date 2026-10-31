@@ -1,3 +1,4 @@
+import {createInitiativeEvaluation,evaluateInitiative,IMPROVED_INITIATIVE} from './engine/initiative.js';
 import {modifierInputErrors} from './engine/modifier-input.js';
 import {evaluateAbilities,abilityLossErrors} from './engine/abilities.js';
 import {collectAttackModifiers,evaluateAttack} from './engine/attacks.js';
@@ -201,6 +202,7 @@ export function derive(ch,custom=[]){
  const acTrace=calculateArmorClass(acEvaluation.modifiers,acEvaluation.options);
  const ac=acTrace.normal.total,touch=acTrace.touch.total,flat=acTrace.flat.total;
  const penalty=(fear?-2:0)+(sick?-2:0);
+ const initiativeEvaluation=createInitiativeEvaluation(ch,{dexterity:mods.dex,abilityScore:abilities.dex,conditions:[...cond],improvedInitiative:hasFeat(ch,IMPROVED_INITIATIVE.name)}),initiativeTrace=evaluateInitiative(initiativeEvaluation);
  const intrinsic={};for(const [save,a,feat] of [['fort','con','Great Fortitude'],['ref','dex','Lightning Reflexes'],['will','wis','Iron Will']]){
   const sw=swashbucklerLevel(ch,cls,hasFeat),grace=save==='ref'&&sw>=2&&!['medium','heavy'].includes(armor?.category)?sw>=20?3:sw>=11?2:1:0;
   const row=(source,sourceId,value,type='untyped',extra={})=>({source,sourceId,value,type,...extra});
@@ -239,7 +241,7 @@ export function derive(ch,custom=[]){
  }
  const casterLevels={};for(const k of Object.keys(cls))if(CASTER[k])casterLevels[k]=cls[k];
  for(const l of ch.levels)for(const target of (Array.isArray(l.advance)?l.advance:l.advance?[l.advance]:[]))if(CASTER[target])casterLevels[target]=(casterLevels[target]||0)+1;
- return {level,ecl:level+(race.levelAdjustment||0),epicAttack,epicSave,cls,race,abilities,mods,abilityEvaluation,bab,ac,touch,flat,acTrace,acEvaluation,saves,saveTrace,saveEvaluation,hpMax,speed,acp,asf:(armor?.asf||0)+(shield?.asf||0),initiative:mods.dex+(hasFeat(ch,'Improved Initiative')?4:0)+bonus(ch,'initiative')+(fear||sick?penalty:0),skills,ranks,attackPenalty:penalty+(cond.has('entangled')?-2:0),damagePenalty:sick?-2:0,checkPenalty:penalty,size,casterLevels,weight:(ch.inventory||[]).reduce((n,i)=>n+(Number(i.weight)||0)*(Number(i.quantity)||0),0)};
+ return {level,ecl:level+(race.levelAdjustment||0),epicAttack,epicSave,cls,race,abilities,mods,abilityEvaluation,bab,ac,touch,flat,acTrace,acEvaluation,saves,saveTrace,saveEvaluation,hpMax,speed,acp,asf:(armor?.asf||0)+(shield?.asf||0),initiative:initiativeTrace.total,initiativeTrace,initiativeEvaluation,skills,ranks,attackPenalty:penalty+(cond.has('entangled')?-2:0),damagePenalty:sick?-2:0,checkPenalty:penalty,size,casterLevels,weight:(ch.inventory||[]).reduce((n,i)=>n+(Number(i.weight)||0)*(Number(i.quantity)||0),0)};
 }
 export function spellSlots(ch,classId,custom=[]){
  const d=derive(ch,custom),caster=CASTER[classId],lv=d.casterLevels[classId]||0;
@@ -382,7 +384,7 @@ export function validateImport(data,custom=[]){
  for(const k of ['feats','inventory','spells','powers','conditions','effects','trackers','bookFeatures','skillTricks'])if(data[k]&&(!Array.isArray(data[k])||data[k].length>2000||data[k].some(v=>!v)))throw new Error('Invalid '+k+' data.');
  const safe={...defaultCharacter(),...data};
  if(safe.abilityLosses!==undefined&&(!Array.isArray(safe.abilityLosses)||safe.abilityLosses.length>2000||safe.abilityLosses.some(l=>abilityLossErrors(l).length)))throw new Error('Invalid ability loss data.');
- for(const item of [...safe.effects,...safe.inventory])for(const b of item.bonuses||[])if((ABILITIES.includes(b?.stat)||b?.abilityRuleId)&&(modifierInputErrors(b,CONDITIONS.map(c=>c.id)).length||(b.when!==undefined&&(!b.when||typeof b.when!=='object'||Array.isArray(b.when)||Object.values(b.when).some(v=>!['string','boolean','number'].includes(typeof v))))))throw new Error('Invalid ability modifier data.');
+ for(const item of [...safe.effects,...safe.inventory])for(const b of item.bonuses||[])if((ABILITIES.includes(b?.stat)||b?.stat==='initiative'||b?.abilityRuleId||b?.initiativeRuleId)&&(modifierInputErrors(b,CONDITIONS.map(c=>c.id)).length||(b.when!==undefined&&(!b.when||typeof b.when!=='object'||Array.isArray(b.when)||Object.values(b.when).some(v=>!['string','boolean','number'].includes(typeof v))))))throw new Error('Invalid ability modifier data.');
  if(safe.feats.some(f=>typeof f.name!=='string'||typeof f.id!=='string')||safe.inventory.some(i=>typeof i.name!=='string'||typeof i.kind!=='string'||!Number.isFinite(i.quantity)||i.quantity<0)||safe.spells.some(s=>typeof s.id!=='string'||!CASTER[s.classId]||!Number.isInteger(s.level)||s.level<0||s.level>9)||safe.conditions.some(c=>typeof c!=='string')||safe.effects.some(e=>typeof e.name!=='string'||!Array.isArray(e.bonuses)||e.bonuses.some(b=>!b||typeof b.stat!=='string'||!Number.isFinite(b.value)||(['ac','saves','fort','ref','will','attacks'].includes(b.stat)&&(['source','sourceId','circumstanceId','condition','acAttack','acTouch','acFlat','saveAgainst','attackApplies','attackDuring'].some(k=>b[k]!==undefined&&(typeof b[k]!=='string'||b[k].length>120))||(b.active!==undefined&&typeof b.active!=='boolean')))))||safe.trackers.some(t=>typeof t.name!=='string'||!Number.isFinite(t.max)||!Number.isFinite(t.used)))throw new Error('Invalid character content.');
  if(typeof safe.alignment!=='string'||typeof safe.notes!=='string'||typeof safe.appearance!=='string'||!Number.isFinite(safe.hp)||!Number.isFinite(safe.tempHp)||!Number.isFinite(safe.gold)||!safe.slotUsed||typeof safe.slotUsed!=='object'||Array.isArray(safe.slotUsed))throw new Error('Invalid character sheet values.');
  if(safe.powers?.some(p=>typeof p.id!=='string'||typeof p.classId!=='string'||!Number.isFinite(p.level)||p.level<0||p.level>9)||safe.powerPointsUsed!==undefined&&(!Number.isFinite(safe.powerPointsUsed)||safe.powerPointsUsed<0)||safe.powerPointMax!==undefined&&safe.powerPointMax!==null&&(!Number.isFinite(safe.powerPointMax)||safe.powerPointMax<0))throw new Error('Invalid psionic content.');
