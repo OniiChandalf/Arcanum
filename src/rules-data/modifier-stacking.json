@@ -1,0 +1,35 @@
+{
+  "id": "core.modifier-stacking",
+  "ruleSet": "dnd-3.5",
+  "supportedOperations": [
+    "add"
+  ],
+  "independentSourceTypes": [
+    "untyped",
+    "dodge",
+    "circumstance",
+    "racial"
+  ],
+  "typedBonuses": "highest",
+  "typedPenalties": "worst",
+  "source": {
+    "bookId": "player-s-handbook",
+    "pdfSha256": "37babc167165ea776c720b0af651d0a5a1f84da9f7df810bd8b6eb669c473861",
+    "pages": [
+      {
+        "pdfPage": 171,
+        "extractedPageSha256": "d68378efe36cae51517b9ca777c2cbe288ad31d1aee6c71e62e493d057399c66"
+      },
+      {
+        "pdfPage": 172,
+        "extractedPageSha256": "567d510c86cd3d53b6818ecdec44a85f51dc9492c72b74a546927a5cc99af5d3"
+      }
+    ]
+  },
+  "limitations": [
+    "Dodge applicability is decided by the statistic adapter.",
+    "Circumstance identity must distinguish independent circumstances.",
+    "Missing source identities retain legacy per-row behavior; no source is inferred.",
+    "Replacement, multiplication, duration clocks and expressions are unsupported."
+  ]
+}

@@ -73,3 +73,21 @@ Browser: desktop Chrome preview verified independent controls, ranged+touch+flat
 Files: src/engine/armor-class.js, src/engine/modifier-input.js, src/rules.js, src/main.jsx, src/styles.css, src/rules-data/armor-class-rules.json, src/ac-context-inspector.jsx, tests/ac-context.test.js, tests/ac-context-ui.test.js, ARCANUM_PROGRESS.md.
 
 Scope limits: no attack rolls, rounds, duration clocks, target-creature selection, cover geometry, total-cover adjudication, or automatic detection of arbitrary feat/spell exceptions. Temporary effects still use explicit active switches. Next recommended milestone: source-verified target/cover applicability for AC, with a bounded declarative context model. Not started. Rollback: archive-backed version 7, source 5df62f79e094c2171698805b2824b99a66730435. Stop after this milestone.
+
+## Completed milestone 5 — reusable modifier evaluation, 2026-10-31
+
+Extracted existing source-aware AC stacking into `src/engine/modifiers.js`. `evaluateModifiers(modifiers, {base, stat, conditions, context, applicability})` evaluates one statistic at a time and returns `{total, base, modifiers}` with source attribution and applied/suppressed reasons. Modifiers retain source/sourceId/sourceRef, type, value, optional stackingId/circumstanceId, active switch and condition. Generic `when` is a conjunction of primitive-valued context equality requirements; missing/invalid context does not satisfy it. A trusted adapter callback supplies statistic-specific exclusions; imported expressions or arbitrary rule code are not executed.
+
+Supported operation: numeric addition (`operation: 'add'`, also the legacy omitted default) to a caller-supplied finite base. Explicit replacement, multiplication and other operations are suppressed as unsupported with a review reason, rather than misinterpreted as addition. No base-replacement mechanics or duration clocks are implemented. Unknown identities retain existing per-row behavior; explicit source identities are recommended.
+
+AC is the first integrated consumer. Its adapter retains Dexterity caps/denial, size, prone, touch exclusions, flat-footed/uncanny dodge and legacy acAttack/acTouch/acFlat restrictions. The shared evaluator handles activation, conditions, context equality, statistic filtering, highest typed bonuses, worst typed penalties, independent-source stacking exceptions and suppression traces. Existing non-AC stackBonuses and its consumers remain untouched; no other statistic has been migrated.
+
+Shared policy is persistent rule data in `src/rules-data/modifier-stacking.json`, separate from character state. Reverified uploaded PHB pp. 171–172 (typed bonuses/penalties, dodge/circumstance/racial exceptions, untyped bonuses and repeated effects). Stored PDF/text fingerprints; source-reference preservation and page fingerprints have automated tests. Existing AC rule references remain intact.
+
+Validation: **107 passed, 0 failed** (all 98 existing tests unchanged, 9 new shared-engine tests). New tests cover positive/negative stacking, identities, activation/conditions/context conjunction, statistic filtering, unsupported operations, malformed input, source references, immutability/determinism, adapter exclusions and verified source fingerprints. Clean production build passed (37 reference files, 4 embedded resources), with the existing bundle-size warning. No saved-data migration, UI/styling edit, authentication change or DM override change.
+
+Browser verification: desktop Chrome opened the saved sample, AC trace and combined melee + touch + flat-footed context. Effective AC remained 7 for the prone sample with its existing +1 ward; baseline AC remained 13. Scrollable context interface and source trace still render. Mobile visual verification remains unavailable through the current browser surface; no mobile success is claimed.
+
+Files changed: src/engine/armor-class.js, src/engine/modifiers.js, src/rules-data/modifier-stacking.json, tests/modifiers.test.js, ARCANUM_PROGRESS.md.
+
+Rollback: archive-backed Site version 8, source e11165d74295c516e214ff5b608e893540a00af2. Next recommended milestone: migrate exactly one additional consumer (saving throws) with source-aware input collection and parity fixtures before enabling corrected stacking. Not started. Stop here.
