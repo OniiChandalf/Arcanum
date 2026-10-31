@@ -1,0 +1,98 @@
+{
+  "id": "core.ability-effects",
+  "scope": "Ability bonuses/penalties and explicit cumulative damage/drain; not a general spell engine",
+  "sources": [
+    {
+      "bookId": "player-s-handbook",
+      "pages": [
+        {
+          "pdfPage": 7,
+          "sha256": "3d44169f03ce8839c9ecfb864904e85f7ba6e3ab66930f579fcdf5891885cdaa"
+        },
+        {
+          "pdfPage": 10,
+          "sha256": "56c68bea43b9f7aebf29ba58139da8e9b68f77b7ff8a2b909ca7d4c17996c3cc"
+        },
+        {
+          "pdfPage": 171,
+          "sha256": "d68378efe36cae51517b9ca777c2cbe288ad31d1aee6c71e62e493d057399c66"
+        },
+        {
+          "pdfPage": 172,
+          "sha256": "567d510c86cd3d53b6818ecdec44a85f51dc9492c72b74a546927a5cc99af5d3"
+        },
+        {
+          "pdfPage": 203,
+          "sha256": "0d4013677c07b94fe2253e1ff31368669c42747bf96ec6d0ef6567fa77b6c5d8"
+        },
+        {
+          "pdfPage": 208,
+          "sha256": "23551b96d7a41c7f93245128dea9f3f9cc0262869b8bb10b51e983e7547b0cfd"
+        },
+        {
+          "pdfPage": 225,
+          "sha256": "e9d52c6feb8fa43de2da6b5d5d3e9934e6af9f8e3cf98ad0e5223891f6a6a37b"
+        },
+        {
+          "pdfPage": 259,
+          "sha256": "62b395e39e215cb2abf297f2ebb97eb7517a3eb40da069d5979cd7d3fddd5ba2"
+        },
+        {
+          "pdfPage": 269,
+          "sha256": "2304210a167f613623e7751400a9dbbc9d7dcb8cdd98d26f1d4667252caf79f2"
+        },
+        {
+          "pdfPage": 308,
+          "sha256": "8551b475472c8ab20c4e4b2741d2cdae8df5e1d7fa9aa7636b89b0f111acf3c0"
+        },
+        {
+          "pdfPage": 233,
+          "sha256": "3516b06527f85cfd4ce1aa4140cb9afca842c5ba7d72d8187514e2426d93c611"
+        }
+      ]
+    },
+    {
+      "bookId": "dungeon-master-s-guide",
+      "pages": [
+        {
+          "pdfPage": 289,
+          "sha256": "e8306d0d62159ecdf1103557a849a9716ad4d92affe217592b392e98e76faef7"
+        },
+        {
+          "pdfPage": 290,
+          "sha256": "56f5c7d3db4837cbf162610a94d31dd6dfcba180964bf66c118a1c975d4a496d"
+        },
+        {
+          "pdfPage": 300,
+          "sha256": "8b89b553a711ef6f7141e00ba5ac4e01e89bc35dc3ea691a2abcaf8f0a91ffc1"
+        }
+      ]
+    }
+  ],
+  "mechanics": [
+    "Effective score is permanent base plus racial adjustment plus shared evaluated bonuses/penalties minus actual damage/drain, clamped at zero",
+    "Legacy omitted type is untyped; same-source modifiers suppress; separate loss records always accumulate",
+    "Inherent positive ability bonus maximum +5",
+    "Damage and drain are separate actual-loss records, independent of active spell/effect lifetimes",
+    "Damage recovery and drain restoration are manual; no spontaneous healing of drain",
+    "Known character conditions are intrinsic source-aware penalties; generic ability contexts not known to the sheet remain excluded",
+    "bonusSpells:false explicitly excludes a positive ability modifier from bonus-spell calculation, but not DCs",
+    "Current/max HP use existing Constitution recalculation with per-HD minimum; zero CON still needs death adjudication"
+  ],
+  "limitations": [
+    "No automatic duration/healing clock, disease/poison application, restoration spell resolution or damage/drain immunities",
+    "No ability replacement/polymorph, nonabilities, spell-specific floor (such as Ray of Enfeeblement minimum 1), or complex order-dependent interactions",
+    "Zero states are reported; automated character rolls withheld, manual dice retained; full helpless/paralysis/death combat adjudication unsupported",
+    "Bonus-spell exceptions require explicit metadata; no inference from effect names; 24-hour item/preparation rules unsupported",
+    "Historical skill points and legacy psionic-point rules are unchanged",
+    "Imported loss amounts must represent actual loss, not unprocessed damage dice; new UI entries cap loss at current score"
+  ],
+  "errata": {
+    "archiveURL": "https://media.wizards.com/2014/downloads/dnd/3ECollectedErrata.ZIP",
+    "phbMember": "PHBErrata02172006.pdf",
+    "phbSha256": "ec2e9cd645226f74547b3c83017c22b1a567ff0766c76ac8edce56dd067c1d82",
+    "dmgMember": "DMG_Errata032004.pdf",
+    "dmgSha256": "76debbfdc014343052a8c6087222941f692994910c85cac9124c731feb3dd33c",
+    "review": "PHB 2006 and DMG 3/10/2004 errata reviewed. No correction to the cited general ability loss arithmetic; polymorph and unrelated effects remain unsupported."
+  }
+}
