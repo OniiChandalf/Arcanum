@@ -1,0 +1,54 @@
+{
+  "id": "core.armor-class.stacking",
+  "scope": "AC only",
+  "source": {
+    "bookId": "player-s-handbook",
+    "title": "Player\u2019s Handbook",
+    "pdfSha256": "37babc167165ea776c720b0af651d0a5a1f84da9f7df810bd8b6eb669c473861",
+    "pages": [
+      {
+        "pdfPage": 134,
+        "extractedPageSha256": "9539939b3950f5153bd947e9b1bcac2e0dc53626dd3318c7d23f518e7559de42"
+      },
+      {
+        "pdfPage": 136,
+        "extractedPageSha256": "837a8cc89e94aad64b9c592c6fbeea963e7c0958491996623da8b067198a1ac3"
+      },
+      {
+        "pdfPage": 137,
+        "extractedPageSha256": "278dd188e633b2f8c5b82a8f308cd9ede4b963809c48967e273acb30dc1e0ec7"
+      },
+      {
+        "pdfPage": 171,
+        "extractedPageSha256": "d68378efe36cae51517b9ca777c2cbe288ad31d1aee6c71e62e493d057399c66"
+      },
+      {
+        "pdfPage": 172,
+        "extractedPageSha256": "567d510c86cd3d53b6818ecdec44a85f51dc9492c72b74a546927a5cc99af5d3"
+      },
+      {
+        "pdfPage": 203,
+        "extractedPageSha256": "0d4013677c07b94fe2253e1ff31368669c42747bf96ec6d0ef6567fa77b6c5d8"
+      }
+    ]
+  },
+  "verified": "2026-10-31",
+  "mechanics": [
+    "AC base 10; capped Dexterity and size",
+    "touch excludes armor, shield and natural armor including enhancements",
+    "Dexterity denial removes positive Dexterity and dodge bonuses; retain penalties",
+    "highest typed bonus; worst typed penalty; distinct untyped sources stack",
+    "dodge, circumstance and racial exceptions; same-source effects do not stack",
+    "natural armor enhancement stacks with natural armor but not itself"
+  ],
+  "limitations": [
+    "No automatic duration tracking",
+    "Legacy source identity falls back to source kind plus exact name; explicit sourceId/ruleId is preferred",
+    "Conditional modifiers support explicit active condition IDs; target-specific facts require manual effect toggling",
+    "Existing monk/ninja, warforged and dragonfire adept contributions retained; not independently reverified in this milestone",
+    "Generic legacy enhancement AC modifiers are not guessed to mean natural armor enhancement"
+  ],
+  "tests": [
+    "tests/armor-class.test.js"
+  ]
+}

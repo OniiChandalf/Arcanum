@@ -40,3 +40,5 @@
 .modal.wide .race-grid{max-height:270px;overflow:auto;padding-right:4px}
 
 .prerequisite-inspector{padding:16px 18px;margin:16px 0;border:1px solid #cedbd4;border-radius:8px;background:#f6f8f6;font-size:14px}.prerequisite-inspector summary{font-weight:600;cursor:pointer}.prerequisite-inspector p{line-height:1.5;color:#536b7b}.prerequisite-inspector ul{list-style:none;padding-left:18px}.prerequisite-inspector>ul{padding-left:0}.prerequisite-inspector li{margin:10px 0}.prerequisite-inspector li p{margin:4px 0 4px 72px}.requirement-status{display:inline-block;min-width:64px;margin-right:8px;color:#386046;font-weight:600}.requirement-unmet>.requirement-status{color:#963e2d}.requirement-review>.requirement-status{color:#795d1d}.prerequisite-inspector a{font-size:14px}.prerequisite-review{font-size:14px;line-height:1.5}
+
+.ac-inspector{font-size:12px;text-align:left;max-width:300px}.ac-inspector[open]{max-height:320px;overflow:auto}.ac-inspector summary{cursor:pointer}.ac-inspector li{margin:6px 0}.ac-inspector section strong{font-size:13px}

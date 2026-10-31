@@ -1,3 +1,4 @@
+import {calculateArmorClass} from './engine/armor-class.js';
 import srdClasses from './srd-classes.json' with { type: 'json' };
 import equipment from './equipment.json' with { type: 'json' };
 import bookClasses from './book-classes.json' with { type: 'json' };
@@ -184,19 +185,17 @@ export function derive(ch,custom=[]){
  const armor=body||worn,shield=(ch.inventory||[]).find(i=>i.kind==='shield'&&i.equipped);
  const dexCap=Math.min(armor?.maxDex??Infinity,shield?.maxDex??Infinity),acDex=Math.min(mods.dex,dexCap),loseDex=cond.has('blinded')||cond.has('stunned');
  const size={Fine:8,Diminutive:4,Tiny:2,Small:1,Medium:0,Large:-1,Huge:-2,Gargantuan:-4,Colossal:-8}[race.size]||0;
- const dodgeBonus=stackBonuses(allBonuses(ch).filter(b=>b.stat==='ac'&&b.type==='dodge'));
  const natural=(cls['dragonfire-adept']||0)>=2?cls['dragonfire-adept']>=18?5:cls['dragonfire-adept']>=13?4:cls['dragonfire-adept']>=8?3:2:0;
- const armorBonus=bonus(ch,'ac',[...(armor?[{value:(armor.armor||0)+(armor.enhancement||0),type:'armor'}]:[]),...(shield?[{value:(shield.armor||0)+(shield.enhancement||0),type:'shield'}]:[]),...(natural?[{value:natural,type:'natural'}]:[])])-(loseDex?dodgeBonus:0);
- const touchBonus=stackBonuses(allBonuses(ch).filter(b=>b.stat==='ac'&&!['armor','shield','natural'].includes(b.type)&&!(loseDex&&b.type==='dodge')));
- const flatBonus=bonus(ch,'ac',[...(armor?[{value:(armor.armor||0)+(armor.enhancement||0),type:'armor'}]:[]),...(shield?[{value:(shield.armor||0)+(shield.enhancement||0),type:'shield'}]:[]),...(natural?[{value:natural,type:'natural'}]:[])] )-stackBonuses(allBonuses(ch).filter(b=>b.stat==='ac'&&b.type==='dodge'));
  const monk=cls.monk||0,ninja=cls.ninja||0,monkAC=!armor&&!shield&&(monk||ninja)?Math.max(...[monk?Math.max(0,mods.wis)+Math.floor(monk/5):null,ninja?Math.max(0,mods.wis)+Math.floor(ninja/5):null].filter(n=>n!==null)):0;
- const acPenalty=(cond.has('blinded')?-2:0)+(cond.has('stunned')?-2:0);
- const dex=loseDex?Math.min(acDex,0):acDex;
- const ac=10+size+dex+armorBonus+monkAC+acPenalty;
- const touch=10+size+dex+touchBonus+monkAC+acPenalty;
+ const acModifiers=[];
+ for(const [kind,items] of [['effect',ch.effects||[]],['item',(ch.inventory||[]).filter(i=>i.equipped)]])for(const [i,item] of items.entries())for(const b of item.bonuses||[])if(b.stat==='ac')acModifiers.push({...b,source:item.name||kind,sourceId:b.sourceId||item.ruleId||kind+':'+(item.name||item.id||i),active:item.active!==false});
+ for(const [item,type] of [[armor,'armor'],[shield,'shield']])if(item)acModifiers.push({source:item.name||'Warforged body',sourceId:type,type,value:(item.armor||0)+(item.enhancement||0)});
+ if(natural)acModifiers.push({source:'Dragonfire adept natural armor',sourceId:'class:natural',type:'natural',value:natural});
+ if(monkAC)acModifiers.push({source:'Unarmored class AC bonus',sourceId:'class:ac',type:'untyped',value:monkAC});
+ for(const c of ['blinded','stunned'])if(cond.has(c))acModifiers.push({source:c,sourceId:'condition:'+c,type:'untyped',value:-2});
  const uncanny=(cls.barbarian||0)>=2||(cls.rogue||0)>=4;
- const flatDex=uncanny&&!loseDex?acDex:Math.min(acDex,0);
- const flat=10+size+flatDex+flatBonus+monkAC+acPenalty;
+ const acTrace=calculateArmorClass(acModifiers,{dexterity:mods.dex,maxDex:dexCap,size,deniedDex:loseDex,uncanny,conditions:[...cond]});
+ const ac=acTrace.normal.total,touch=acTrace.touch.total,flat=acTrace.flat.total;
  const penalty=(fear?-2:0)+(sick?-2:0);
  const saves={};for(const [save,a,feat] of [['fort','con','Great Fortitude'],['ref','dex','Lightning Reflexes'],['will','wis','Iron Will']]){
   const sw=swashbucklerLevel(ch,cls,hasFeat),grace=save==='ref'&&sw>=2&&!['medium','heavy'].includes(armor?.category)?sw>=20?3:sw>=11?2:1:0;
@@ -225,7 +224,7 @@ export function derive(ch,custom=[]){
  }
  const casterLevels={};for(const k of Object.keys(cls))if(CASTER[k])casterLevels[k]=cls[k];
  for(const l of ch.levels)for(const target of (Array.isArray(l.advance)?l.advance:l.advance?[l.advance]:[]))if(CASTER[target])casterLevels[target]=(casterLevels[target]||0)+1;
- return {level,ecl:level+(race.levelAdjustment||0),epicAttack,epicSave,cls,race,abilities,mods,bab,ac,touch,flat,saves,hpMax,speed,acp,asf:(armor?.asf||0)+(shield?.asf||0),initiative:mods.dex+(hasFeat(ch,'Improved Initiative')?4:0)+bonus(ch,'initiative')+(fear||sick?penalty:0),skills,ranks,attackPenalty:penalty+(cond.has('entangled')?-2:0),damagePenalty:sick?-2:0,checkPenalty:penalty,size,casterLevels,weight:(ch.inventory||[]).reduce((n,i)=>n+(Number(i.weight)||0)*(Number(i.quantity)||0),0)};
+ return {level,ecl:level+(race.levelAdjustment||0),epicAttack,epicSave,cls,race,abilities,mods,bab,ac,touch,flat,acTrace,saves,hpMax,speed,acp,asf:(armor?.asf||0)+(shield?.asf||0),initiative:mods.dex+(hasFeat(ch,'Improved Initiative')?4:0)+bonus(ch,'initiative')+(fear||sick?penalty:0),skills,ranks,attackPenalty:penalty+(cond.has('entangled')?-2:0),damagePenalty:sick?-2:0,checkPenalty:penalty,size,casterLevels,weight:(ch.inventory||[]).reduce((n,i)=>n+(Number(i.weight)||0)*(Number(i.quantity)||0),0)};
 }
 export function spellSlots(ch,classId,custom=[]){
  const d=derive(ch,custom),caster=CASTER[classId],lv=d.casterLevels[classId]||0;
