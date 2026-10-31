@@ -194,7 +194,7 @@ export function derive(ch,custom=[]){
  for(const [kind,items] of [['effect',ch.effects||[]],['item',(ch.inventory||[]).filter(i=>i.equipped)]])for(const [i,item] of items.entries())for(const b of item.bonuses||[])if(b.stat==='ac')acModifiers.push({...b,source:(typeof b.source==='string'&&b.source)||item.name||kind,sourceId:(typeof b.sourceId==='string'?b.sourceId.trim().toLowerCase():'')||item.ruleId||kind+':'+(item.name||item.id||i),active:item.active!==false&&b.active!==false});
  for(const [item,type] of [[armor,'armor'],[shield,'shield']])if(item)acModifiers.push({source:item.name||'Warforged body',sourceId:type,type,value:(item.armor||0)+(item.enhancement||0)});
  if(natural)acModifiers.push({source:'Dragonfire adept natural armor',sourceId:'class:natural',type:'natural',value:natural});
- if(monkAC)acModifiers.push({source:'Unarmored class AC bonus',sourceId:'class:ac',type:'untyped',value:monkAC});
+ if(monkAC)acModifiers.push({source:'Unarmored class AC bonus',sourceId:'class:ac',type:'untyped',value:monkAC,requiresMobility:monk>0&&ninja===0});
  for(const c of ['blinded','stunned'])if(cond.has(c))acModifiers.push({source:c,sourceId:'condition:'+c,type:'untyped',value:-2});
  const uncanny=(cls.barbarian||0)>=2||(cls.rogue||0)>=4;
  const acEvaluation={modifiers:acModifiers,options:{dexterity:mods.dex,maxDex:dexCap,size,deniedDex:loseDex,uncanny,conditions:[...cond]}};
@@ -302,18 +302,18 @@ export function weaponProficient(ch,w,custom=[]){
  if(cls.wizard&&/^(club|dagger|crossbow, (heavy|light)|quarterstaff)$/.test(name))return true;
  if(cls.druid&&/^(club|dagger|dart|quarterstaff|scimitar|sickle|shortspear|sling|spear)$/.test(name))return true;
  if(cls.monk&&/^(club|crossbow, (heavy|light)|dagger|handaxe|javelin|kama|nunchaku|quarterstaff|sai|shuriken|siangham|sling)$/.test(name))return true;
- if(cls.rogue&&/^(crossbow, hand|rapier|shortbow|sword, short)$/.test(name))return true;
+ if(cls.rogue&&/^(crossbow, hand|rapier|sap|shortbow|sword, short)$/.test(name))return true;
  if(cls.bard&&/^(longsword|rapier|sap|shortbow|sword, short|whip)$/.test(name))return true;
  if(ch.raceId==='elf'&&/^(longsword|rapier|longbow|shortbow)/.test(name))return true;
  return ch.feats.some(f=>f.name==='Martial Weapon Proficiency'&&f.choice===w.id)||w.proficient===true;
 }
 export function weaponStats(ch,w,custom=[]){
  const d=derive(ch,custom),ranged=w.handed==='ranged',thrown=ranged&&!/bow|crossbow|sling/.test(w.name.toLowerCase()),finesse=!ranged&&(hasFeat(ch,'Weapon Finesse')||d.cls.swashbuckler)&&(w.handed==='light'||/rapier|whip|chain, spiked/i.test(w.name));
- const focus=ch.feats.filter(f=>['Weapon Focus','Greater Weapon Focus'].includes(f.name)&&f.choice===w.id).length;
+ const focus=new Set(ch.feats.filter(f=>['Weapon Focus','Greater Weapon Focus'].includes(f.name)&&f.choice===w.id).map(f=>f.name)).size;
  const spec=ch.feats.filter(f=>['Weapon Specialization','Greater Weapon Specialization'].includes(f.name)&&f.choice===w.id).length*2;
  const proficient=weaponProficient(ch,w,custom);
  const row=(source,sourceId,value,type='untyped',component)=>({stat:'attacks',source,sourceId,value,type,component});
- const modifiers=[row('Base attack bonus','attack:bab',d.bab,'untyped','bab'),row(ranged?'Dexterity':finesse?'Dexterity (Weapon Finesse)':'Strength','attack:ability',ranged||finesse?d.mods.dex:d.mods.str,'untyped','ability'),row('Size','attack:size',d.size,'untyped','size'),...collectAttackModifiers(ch)];
+ const modifiers=[row('Base attack bonus','attack:bab',d.bab,'untyped','bab'),row(ranged?'Dexterity':finesse?'Dexterity (Weapon Finesse)':'Strength','attack:ability',ranged||finesse?d.mods.dex:d.mods.str,'untyped','ability'),row('Size','attack:size',d.size,'size','size'),...collectAttackModifiers(ch)];
  if(ch.raceId==='halfling'&&ranged&&(thrown||/sling/i.test(w.name)))modifiers.push(row('Halfling thrown/sling bonus (PHB 20)','race:halfling:ranged',1,'racial'));
  if(d.epicAttack)modifiers.push(row('Epic attack progression','attack:epic',d.epicAttack));
  if(w.enhancement)modifiers.push(row(w.name+' enhancement','weapon:enhancement',w.enhancement,'enhancement'));

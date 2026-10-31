@@ -1,0 +1,147 @@
+{
+  "id": "audit.v13",
+  "verified": "2026-10-31",
+  "scope": "Shared modifiers, Armor Class, saves and weapon attack rolls; not complete rules certification",
+  "source": {
+    "bookId": "player-s-handbook",
+    "pages": [
+      {
+        "pdfPage": 22,
+        "sha256": "d524695ed950ee3d45e6df8a28dca4093659bce52302304831faa96baba3289f"
+      },
+      {
+        "pdfPage": 26,
+        "sha256": "c159de662ea39df78b13daf002cf59f347732962e3c0b01c62d784a89ef2c61a"
+      },
+      {
+        "pdfPage": 40,
+        "sha256": "13ea2369c5d5d671980eeeff9272ef33ac57b43009e6b7a989a47533974b2867"
+      },
+      {
+        "pdfPage": 50,
+        "sha256": "3b2640fafbe4fecbca1b8e7be0acbc3abffcf359916682e749db9e659e70aa2c"
+      },
+      {
+        "pdfPage": 102,
+        "sha256": "7fb1159fcdd1c6ae58d4df8ff80662f49ed2f6c2ca92798dcd691994b931288d"
+      },
+      {
+        "pdfPage": 122,
+        "sha256": "5e754faeb3caf243af396f5f79e4b725caa9f12223d67c41bc4f5a165ea09507"
+      },
+      {
+        "pdfPage": 134,
+        "sha256": "9539939b3950f5153bd947e9b1bcac2e0dc53626dd3318c7d23f518e7559de42"
+      },
+      {
+        "pdfPage": 136,
+        "sha256": "837a8cc89e94aad64b9c592c6fbeea963e7c0958491996623da8b067198a1ac3"
+      },
+      {
+        "pdfPage": 137,
+        "sha256": "278dd188e633b2f8c5b82a8f308cd9ede4b963809c48967e273acb30dc1e0ec7"
+      },
+      {
+        "pdfPage": 171,
+        "sha256": "d68378efe36cae51517b9ca777c2cbe288ad31d1aee6c71e62e493d057399c66"
+      },
+      {
+        "pdfPage": 172,
+        "sha256": "567d510c86cd3d53b6818ecdec44a85f51dc9492c72b74a546927a5cc99af5d3"
+      },
+      {
+        "pdfPage": 203,
+        "sha256": "0d4013677c07b94fe2253e1ff31368669c42747bf96ec6d0ef6567fa77b6c5d8"
+      },
+      {
+        "pdfPage": 306,
+        "sha256": "7b4cff2085cbf3e38b23c5ed2798ad9aaac40a996a1fd9f79eed68cd773b4bbd"
+      },
+      {
+        "pdfPage": 313,
+        "sha256": "2899fb7eb803e9cf799bebe3910fcdf68da9054b8e6ec9d4ec5f14478f403b62"
+      },
+      {
+        "pdfPage": 95,
+        "sha256": "a658659aaad70a843d8a2b0cca2f24f21ee78e587268c4487a1480c9ba5dca7b"
+      }
+    ]
+  },
+  "errata": {
+    "publisher": "Wizards of the Coast",
+    "indexURL": "https://dnd-support.wizards.com/hc/en-us/articles/360000962623-Dungeons-Dragons-3rd-3-5-and-4th-Edition-Rules-Questions",
+    "archiveURL": "https://media.wizards.com/2014/downloads/dnd/3ECollectedErrata.ZIP",
+    "archiveSha256": "7434bcc9fdad6989f8d76c1c3617e26a4144ff03047d3ccf819b938cc55d97bd",
+    "member": "PHBErrata02172006.pdf",
+    "date": "2006-02-17",
+    "sha256": "ec2e9cd645226f74547b3c83017c22b1a567ff0766c76ac8edce56dd067c1d82",
+    "reviewed": "All three errata pages reviewed for overlap with this audit",
+    "applied": [
+      {
+        "rule": "Rogue sap proficiency",
+        "errataPdfPage": 1,
+        "bookPage": 50
+      }
+    ],
+    "unsupported": [
+      {
+        "rule": "Soft cover applies against ranged attacks",
+        "errataPdfPage": 2,
+        "bookPage": 151
+      },
+      {
+        "rule": "Divine Favor maximum luck bonus +3",
+        "errataPdfPage": 3,
+        "bookPage": 224
+      },
+      {
+        "rule": "Righteous Might natural armor enhancement +2",
+        "errataPdfPage": 3,
+        "bookPage": 273
+      }
+    ],
+    "note": "Unsupported spells and cover remain reference text/manual modifiers; no automatic application claimed. Older 3.0 clarification files are not treated as 3.5 errata."
+  },
+  "corrections": [
+    {
+      "id": "save-context-defaults",
+      "evidence": "Technical parity: same explicit boolean facts must reach previews and rolls"
+    },
+    {
+      "id": "attack-size-type",
+      "pages": [
+        134,
+        171
+      ],
+      "evidence": "Size contribution must participate in the same typed stacking channel as other size modifiers"
+    },
+    {
+      "id": "monk-immobilized",
+      "pages": [
+        40
+      ],
+      "evidence": "Monk class AC bonuses remain against touch/flat-footed but not immobilized"
+    },
+    {
+      "id": "rogue-sap",
+      "errataPdfPage": 1,
+      "evidence": "Official 2006 errata adds sap to rogue proficiencies"
+    },
+    {
+      "id": "source-normalization",
+      "evidence": "Shared evaluator must normalize identities consistently with all existing collectors; no state mutation"
+    },
+    {
+      "id": "suppression-winner",
+      "evidence": "Every stacking suppression explanation must point at the final applied winner"
+    },
+    {
+      "id": "duplicate-weapon-focus",
+      "pages": [
+        95,
+        102
+      ],
+      "evidence": "Repeated copies of each Focus feat do not stack; Weapon Focus and Greater Weapon Focus stack with each other"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
-import {evaluateSavingThrows,SAVE_CONTEXTS} from './saving-throws.js';
+import {evaluateSavingThrows,normalizeSaveContext} from './saving-throws.js';
 import immunityRules from '../rules-data/save-immunities.json' with {type:'json'};
 export function immunityCandidates(classes){return immunityRules.rules.filter(r=>(classes[r.classId]||0)>=r.minimumLevel);}
-export function normalizeSaveContext(context={}){return Object.fromEntries([...SAVE_CONTEXTS,'featuresActive','conscious','supernaturalSuppressed'].map(k=>[k,context[k]===true]));}
+export {normalizeSaveContext} from './saving-throws.js';
 export function reportImmunities(evaluation,context={}){
  const c=normalizeSaveContext(context);
  return (evaluation.immunities||[]).filter(r=>c[r.effect]).map(r=>({...r,status:!c.featuresActive?'review':r.supernatural&&c.supernaturalSuppressed?'inactive':r.conscious&&!c.conscious?'review':'applicable',explanation:!c.featuresActive?'Confirm this class feature is currently available.':r.supernatural&&c.supernaturalSuppressed?'Supernatural feature suppressed.':r.conscious&&!c.conscious?'Consciousness must be confirmed.':'Immune to the '+r.effect+' component only; other effect components require review.'}));

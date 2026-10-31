@@ -23,15 +23,18 @@ export function evaluateModifiers(modifiers,{base=0,stat,conditions=[],context={
   if(!reason&&applicability)reason=applicability(m)||'';
   if(reason){m.applied=false;m.reason=reason;}
  }
- const groups=new Map();
+ const groups=new Map(),groupKeys=new Map();
  for(const m of rows.filter(m=>m.applied)){
   const stacks=policy.independentSourceTypes.includes(m.type);
   const identity=m.stackingId??m.circumstanceId;
-  const key=(m.value<0?'penalty:':'bonus:')+m.type+':'+(stacks?((typeof identity==='string'?identity.trim().toLowerCase():'')||m.sourceId||'row:'+m.id):'typed');
+  const key=(m.value<0?'penalty:':'bonus:')+m.type+':'+(stacks?((typeof identity==='string'?identity.trim().toLowerCase():'')||(typeof m.sourceId==='string'?m.sourceId.trim().toLowerCase():'')||'row:'+m.id):'typed');
+  groupKeys.set(m,key);
   const old=groups.get(key);
   if(!old){groups.set(key,m);continue;}
   const winner=m.value<0?(m.value<old.value?m:old):(m.value>old.value?m:old),loser=winner===m?old:m;
   loser.applied=false;loser.reason='Does not stack with '+winner.source+' ('+winner.value+')';groups.set(key,winner);
  }
+ // Explain suppression against the final winner, even after several replacements.
+ for(const [m,key] of groupKeys)if(!m.applied){const winner=groups.get(key);m.reason='Does not stack with '+winner.source+' ('+winner.value+')';}
  return {total:base+rows.filter(m=>m.applied).reduce((n,m)=>n+m.value,0),base,modifiers:rows};
 }
