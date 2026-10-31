@@ -39,3 +39,19 @@ Validation: full regression suite **86 passed, 0 failed** (77 previous + 9 AC te
 Next recommended milestone: explicit modifier source/condition editing and source-specific AC exceptions, with migration-safe metadata. Not started. Rollback: archive-backed Site version 5, source commit 71fb963010d73429419b7ed8eff4bbbf84ae126a.
 
 Production build: passed from a clean generated-output directory, with 37 reference files and 4 embedded resources; existing bundle-size warning only.
+
+## Completed milestone 3 — source-aware modifier editing, 2026-10-31
+
+Reused the existing effect editor and character effects/bonuses arrays. AC rows now expose bonus type, whole-number value (−40 to 40), source label, source identity, required character condition, individual enabled state, and circumstance identity where applicable. Existing effect add/edit/toggle/remove controls remain. Explicit sources override display defaults; repeated identities are trimmed and case-normalized. Individual disabled rows now remain visible in the trace but do not apply. Effect-level disabling still excludes all its AC modifiers. The existing normal/touch/flat computation trace explains applied, condition-inapplicable, inactive and stacking-suppressed modifiers.
+
+Validation blocks blank, fractional, nonfinite or out-of-range values, unsupported types and malformed metadata. Character imports reject malformed AC source/condition fields; valid optional metadata survives import/export and browser reload. Existing characters need no migration or storage version change. Editing preserves extra effect metadata, existing authentication and DM overrides. Non-AC calculations retain their existing stacking behavior.
+
+Verified only relevant uploaded PHB sections again: p. 136 (dodge denial and touch exclusions), pp. 171–172 (typed bonuses/penalties and repeated effects). No new rule content imported. This milestone exposes existing source-verified AC exceptions rather than inferring spells or feats from names. Required conditions are explicit manual switches using the existing character-condition list. Target-dependent predicates and automatic durations remain unsupported; no automatic prone melee/ranged rule is inferred from a custom bonus.
+
+Files changed: src/main.jsx, src/rules.js, src/styles.css, src/engine/armor-class.js, src/engine/modifier-input.js, tests/modifier-editing.test.js, ARCANUM_PROGRESS.md.
+
+Validation: **91 tests passed, 0 failed** (86 existing + 5 new). Actual bundled React UI tests cover creation, editing, effect and individual activation, condition activation, persistence/reload, removal, invalid values and unchanged character notes. Unit/import tests cover explicit same-source suppression/restoration, metadata validation and import preservation/rejection. Clean production build passed with the existing bundle-size warning; 37 reference files and 4 embedded resources.
+
+Browser verification: Chrome managed preview, desktop viewport. Added and saved a named conditional modifier, toggled Prone, confirmed normal/touch/flat recalculation and the condition explanation, then reloaded and confirmed persistence. Inspected editor and calculation screenshots. Fixed the previously cramped trace by opening it as a scrollable disclosure overlay; visually confirmed readable content. Full mobile/browser-matrix regression was not performed.
+
+Rollback: archive-backed Site version 6, source b79dcd7b6124578047f7632eb3bd3060aaf2bd84. Next recommended milestone: explicit attack-context selection for situational AC (melee/ranged and target restrictions), with source-verified rules and tests. Not started; stop here.

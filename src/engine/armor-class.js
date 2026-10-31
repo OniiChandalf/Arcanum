@@ -15,7 +15,7 @@ export function calculateArmorClass(modifiers,{dexterity=0,maxDex=Infinity,size=
   const groups=new Map();
   for(const m of rows.filter(m=>m.applied)){
    const stacks=['untyped','dodge','circumstance','racial'].includes(m.type);
-   const key=(m.value<0?'penalty:':'bonus:')+m.type+':'+(stacks?(m.circumstanceId||m.sourceId||'row:'+m.id):'typed');
+   const key=(m.value<0?'penalty:':'bonus:')+m.type+':'+(stacks?((typeof m.circumstanceId==='string'?m.circumstanceId.trim().toLowerCase():'')||m.sourceId||'row:'+m.id):'typed');
    const old=groups.get(key);
    if(!old){groups.set(key,m);continue;}
    const winner=m.value<0?(m.value<old.value?m:old):(m.value>old.value?m:old),loser=winner===m?old:m;
