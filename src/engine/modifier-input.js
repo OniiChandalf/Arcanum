@@ -2,11 +2,12 @@ export const AC_TYPES=['untyped','enhancement','morale','resistance','luck','ins
 export function modifierInputErrors(b,conditionIds=[]){
  const errors=[];
  if(b.value===''||!Number.isFinite(Number(b.value))||!Number.isInteger(Number(b.value))||Math.abs(Number(b.value))>40)errors.push('Enter a whole-number modifier from −40 to 40.');
- if(b.stat==='ac'){
-  if(!AC_TYPES.includes(b.type))errors.push('Choose a supported AC bonus type.');
+ if(['ac','saves','fort','ref','will'].includes(b.stat)){
+  if(!AC_TYPES.includes(b.type))errors.push('Choose a supported modifier type.');
   for(const key of ['source','sourceId','circumstanceId'])if(b[key]!==undefined&&(typeof b[key]!=='string'||b[key].length>120))errors.push('Source fields must be text of at most 120 characters.');
   if(b.condition&&!conditionIds.includes(b.condition))errors.push('Choose an available character condition.');
   for(const [key,values] of [['acAttack',['any','melee','ranged']],['acTouch',['any','normal','touch']],['acFlat',['any','yes','no']]])if(b[key]!==undefined&&!values.includes(b[key]))errors.push('Choose a supported attack context.');
+  if(b.saveAgainst!==undefined&&!['any','fear','poison','spells'].includes(b.saveAgainst))errors.push('Choose a supported saving throw context.');
   if(b.active!==undefined&&typeof b.active!=='boolean')errors.push('Invalid enabled state.');
  }
  return errors;

@@ -1,0 +1,6 @@
+import React,{useState} from 'react';
+import {evaluateSavingThrows,SAVE_CONTEXTS} from './engine/saving-throws.js';
+export function SaveInspector({evaluation}){
+ const [context,setContext]=useState({});const traces=evaluateSavingThrows(evaluation,context);
+ return <details className="save-inspector"><summary>Saving throw calculations</summary><p>Context preview only. Standard save rolls above use the character’s unconditional totals. Select applicable contexts together; apply the preview total manually.</p>{SAVE_CONTEXTS.map(key=><label className="checkbox-label" key={key}><input aria-label={'Save context '+key} type="checkbox" checked={context[key]===true} onChange={e=>setContext({...context,[key]:e.target.checked})}/> Against {key}</label>)}{Object.entries(traces).map(([save,t])=><section key={save}><strong>{save==='fort'?'Fortitude':save==='ref'?'Reflex':'Will'}: {t.total>=0?'+':''}{t.total}</strong><p>Base {t.base} + applied contributions</p><ul>{t.modifiers.map(m=><li key={m.id}>{m.applied?'Applied':'Suppressed'}: {m.source} · {m.type} {m.value>=0?'+':''}{m.value} — {m.reason}</li>)}</ul></section>)}<a href="/api/pdfs/player-s-handbook.pdf#page=136" target="_blank" rel="noreferrer">PHB pp. 20, 22, 44, 59, 94, 97, 136, 171–172, 312</a></details>;
+}

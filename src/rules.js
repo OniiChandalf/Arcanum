@@ -1,3 +1,4 @@
+import {collectSaveModifiers,evaluateSavingThrows} from './engine/saving-throws.js';
 import {calculateArmorClass} from './engine/armor-class.js';
 import srdClasses from './srd-classes.json' with { type: 'json' };
 import equipment from './equipment.json' with { type: 'json' };
@@ -198,10 +199,21 @@ export function derive(ch,custom=[]){
  const acTrace=calculateArmorClass(acEvaluation.modifiers,acEvaluation.options);
  const ac=acTrace.normal.total,touch=acTrace.touch.total,flat=acTrace.flat.total;
  const penalty=(fear?-2:0)+(sick?-2:0);
- const saves={};for(const [save,a,feat] of [['fort','con','Great Fortitude'],['ref','dex','Lightning Reflexes'],['will','wis','Iron Will']]){
+ const intrinsic={};for(const [save,a,feat] of [['fort','con','Great Fortitude'],['ref','dex','Lightning Reflexes'],['will','wis','Iron Will']]){
   const sw=swashbucklerLevel(ch,cls,hasFeat),grace=save==='ref'&&sw>=2&&!['medium','heavy'].includes(armor?.category)?sw>=20?3:sw>=11?2:1:0;
-  saves[save]=Object.entries(ordinary).reduce((n,[k,v])=>n+(classRow(k,v,custom)[save]||0),0)+epicSave+mods[a]+(race.id==='halfling'?1:0)+(hasFeat(ch,feat)?2:0)+((cls.paladin||0)>=2||(cls['divine-mind']||0)>=4?Math.max(0,mods.cha):0)+bonus(ch,['saves',save],grace?[{value:grace,type:'competence'}]:[])+penalty;
+  const row=(source,sourceId,value,type='untyped',extra={})=>({source,sourceId,value,type,...extra});
+  intrinsic[save]=Object.entries(ordinary).map(([k,v])=>row(getClass(k,custom).name+' '+v+' base save','class:'+k,classRow(k,v,custom)[save]||0));
+  intrinsic[save].push(row(a.toUpperCase()+' ability modifier','ability:'+a,mods[a], 'untyped',{sourceRef:{bookId:'player-s-handbook',pdfPage:136}}));
+  if(epicSave)intrinsic[save].push(row('Epic save progression','epic:save',epicSave));
+  if(race.id==='halfling')intrinsic[save].push(row('Halfling racial saves','race:halfling:saves',1,'racial'),row('Halfling courage (PHB p. 20)','race:halfling:fear',2,'morale',{saveAgainst:'fear'}));
+  if(hasFeat(ch,feat))intrinsic[save].push(row(feat,'feat:'+feat,2));
+  if((cls.paladin||0)>=2||(cls['divine-mind']||0)>=4)intrinsic[save].push(row('Divine Grace','class:divine-grace',Math.max(0,mods.cha)));
+  if(grace)intrinsic[save].push(row('Swashbuckler grace','class:swashbuckler:grace',grace,'competence'));
+  if(fear)intrinsic[save].push(row('Fear condition','condition:fear',-2));
+  if(sick)intrinsic[save].push(row('Sickened','condition:sickened',-2));
  }
+ const saveEvaluation={intrinsic,modifiers:collectSaveModifiers(ch),conditions:[...cond]};
+ const saveTrace=evaluateSavingThrows(saveEvaluation),saves=Object.fromEntries(Object.entries(saveTrace).map(([k,t])=>[k,t.total]));
  const hpMax=ch.levels.reduce((n,l)=>n+Math.max(1,(Number(l.hpRoll)||1)+mods.con),0)+(ch.feats||[]).filter(f=>f.name.toLowerCase()==='toughness').length*3+(hasFeat(ch,'Improved Toughness')?level:0)+bonus(ch,'hp');
  let speed=race.speed+bonus(ch,'speed')+(cls.barbarian&&!armor?.category?.includes('heavy')?10:0)+(monk&&!armor?Math.floor(monk/3)*10:0);
  if(armor&&['medium','heavy'].includes(armor.category)&&!['dwarf','dream-dwarf'].includes(race.id))speed=speed===20?15:Math.floor(speed*2/3/5)*5;
@@ -225,7 +237,7 @@ export function derive(ch,custom=[]){
  }
  const casterLevels={};for(const k of Object.keys(cls))if(CASTER[k])casterLevels[k]=cls[k];
  for(const l of ch.levels)for(const target of (Array.isArray(l.advance)?l.advance:l.advance?[l.advance]:[]))if(CASTER[target])casterLevels[target]=(casterLevels[target]||0)+1;
- return {level,ecl:level+(race.levelAdjustment||0),epicAttack,epicSave,cls,race,abilities,mods,bab,ac,touch,flat,acTrace,acEvaluation,saves,hpMax,speed,acp,asf:(armor?.asf||0)+(shield?.asf||0),initiative:mods.dex+(hasFeat(ch,'Improved Initiative')?4:0)+bonus(ch,'initiative')+(fear||sick?penalty:0),skills,ranks,attackPenalty:penalty+(cond.has('entangled')?-2:0),damagePenalty:sick?-2:0,checkPenalty:penalty,size,casterLevels,weight:(ch.inventory||[]).reduce((n,i)=>n+(Number(i.weight)||0)*(Number(i.quantity)||0),0)};
+ return {level,ecl:level+(race.levelAdjustment||0),epicAttack,epicSave,cls,race,abilities,mods,bab,ac,touch,flat,acTrace,acEvaluation,saves,saveTrace,saveEvaluation,hpMax,speed,acp,asf:(armor?.asf||0)+(shield?.asf||0),initiative:mods.dex+(hasFeat(ch,'Improved Initiative')?4:0)+bonus(ch,'initiative')+(fear||sick?penalty:0),skills,ranks,attackPenalty:penalty+(cond.has('entangled')?-2:0),damagePenalty:sick?-2:0,checkPenalty:penalty,size,casterLevels,weight:(ch.inventory||[]).reduce((n,i)=>n+(Number(i.weight)||0)*(Number(i.quantity)||0),0)};
 }
 export function spellSlots(ch,classId,custom=[]){
  const d=derive(ch,custom),caster=CASTER[classId],lv=d.casterLevels[classId]||0;
@@ -354,7 +366,7 @@ export function validateImport(data,custom=[]){
  for(const l of data.levels){if(!l||typeof l.classId!=='string'||!Object.hasOwn(classes,l.classId)||!Number.isFinite(l.hpRoll)||l.hpRoll<1||l.hpRoll>100)throw new Error('Invalid or unavailable class level. Import its custom class definition too.');if(l.skills&&(typeof l.skills!=='object'||Array.isArray(l.skills)))throw new Error('Invalid skill data.');for(const [k,v] of Object.entries(l.skills||{}))if(!skillIds.has(k)||!Number.isFinite(v)||v<0||v>100)throw new Error('Invalid skill ranks.');if(l.advance&&(!Array.isArray(l.advance)||l.advance.some(k=>!CASTER[k]&&!classes[k]?.psionic&&!['warlock','dragonfire-adept'].includes(k))))throw new Error('Invalid casting or manifesting advancement.');}
  for(const k of ['feats','inventory','spells','powers','conditions','effects','trackers','bookFeatures','skillTricks'])if(data[k]&&(!Array.isArray(data[k])||data[k].length>2000||data[k].some(v=>!v)))throw new Error('Invalid '+k+' data.');
  const safe={...defaultCharacter(),...data};
- if(safe.feats.some(f=>typeof f.name!=='string'||typeof f.id!=='string')||safe.inventory.some(i=>typeof i.name!=='string'||typeof i.kind!=='string'||!Number.isFinite(i.quantity)||i.quantity<0)||safe.spells.some(s=>typeof s.id!=='string'||!CASTER[s.classId]||!Number.isInteger(s.level)||s.level<0||s.level>9)||safe.conditions.some(c=>typeof c!=='string')||safe.effects.some(e=>typeof e.name!=='string'||!Array.isArray(e.bonuses)||e.bonuses.some(b=>!b||typeof b.stat!=='string'||!Number.isFinite(b.value)||(b.stat==='ac'&&(['source','sourceId','circumstanceId','condition','acAttack','acTouch','acFlat'].some(k=>b[k]!==undefined&&(typeof b[k]!=='string'||b[k].length>120))||(b.active!==undefined&&typeof b.active!=='boolean')))))||safe.trackers.some(t=>typeof t.name!=='string'||!Number.isFinite(t.max)||!Number.isFinite(t.used)))throw new Error('Invalid character content.');
+ if(safe.feats.some(f=>typeof f.name!=='string'||typeof f.id!=='string')||safe.inventory.some(i=>typeof i.name!=='string'||typeof i.kind!=='string'||!Number.isFinite(i.quantity)||i.quantity<0)||safe.spells.some(s=>typeof s.id!=='string'||!CASTER[s.classId]||!Number.isInteger(s.level)||s.level<0||s.level>9)||safe.conditions.some(c=>typeof c!=='string')||safe.effects.some(e=>typeof e.name!=='string'||!Array.isArray(e.bonuses)||e.bonuses.some(b=>!b||typeof b.stat!=='string'||!Number.isFinite(b.value)||(['ac','saves','fort','ref','will'].includes(b.stat)&&(['source','sourceId','circumstanceId','condition','acAttack','acTouch','acFlat','saveAgainst'].some(k=>b[k]!==undefined&&(typeof b[k]!=='string'||b[k].length>120))||(b.active!==undefined&&typeof b.active!=='boolean')))))||safe.trackers.some(t=>typeof t.name!=='string'||!Number.isFinite(t.max)||!Number.isFinite(t.used)))throw new Error('Invalid character content.');
  if(typeof safe.alignment!=='string'||typeof safe.notes!=='string'||typeof safe.appearance!=='string'||!Number.isFinite(safe.hp)||!Number.isFinite(safe.tempHp)||!Number.isFinite(safe.gold)||!safe.slotUsed||typeof safe.slotUsed!=='object'||Array.isArray(safe.slotUsed))throw new Error('Invalid character sheet values.');
  if(safe.powers?.some(p=>typeof p.id!=='string'||typeof p.classId!=='string'||!Number.isFinite(p.level)||p.level<0||p.level>9)||safe.powerPointsUsed!==undefined&&(!Number.isFinite(safe.powerPointsUsed)||safe.powerPointsUsed<0)||safe.powerPointMax!==undefined&&safe.powerPointMax!==null&&(!Number.isFinite(safe.powerPointMax)||safe.powerPointMax<0))throw new Error('Invalid psionic content.');
  if(safe.skillTricks?.some(t=>typeof t.id!=='string'||typeof t.name!=='string'||!Number.isInteger(t.levelBought)||t.levelBought<0||t.levelBought>=safe.levels.length)||safe.bookFeatures?.some(t=>typeof t.id!=='string'||typeof t.name!=='string'))throw new Error('Invalid sourcebook options.');

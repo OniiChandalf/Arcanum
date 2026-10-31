@@ -1,0 +1,118 @@
+{
+  "id": "core.saving-throws",
+  "source": {
+    "bookId": "player-s-handbook",
+    "pdfSha256": "37babc167165ea776c720b0af651d0a5a1f84da9f7df810bd8b6eb669c473861",
+    "pages": [
+      {
+        "pdfPage": 20,
+        "sha256": "fde03f96819ffeaa0c4fc0576daecd80e5edf45f73336f8a9ff5850899199e34"
+      },
+      {
+        "pdfPage": 22,
+        "sha256": "d524695ed950ee3d45e6df8a28dca4093659bce52302304831faa96baba3289f"
+      },
+      {
+        "pdfPage": 44,
+        "sha256": "120c1c8f5bfb27af575bd097a0010b540630dc494a014d8fe673f3f97a4fd7a7"
+      },
+      {
+        "pdfPage": 59,
+        "sha256": "f9b027b65daf82e7a382af8bd1281f51fde7660dc7b13d7c2a1150520d496909"
+      },
+      {
+        "pdfPage": 94,
+        "sha256": "12c8a8034ee7e36499576a0f1b5375f75b30ef493674054a800de3cfd916f63c"
+      },
+      {
+        "pdfPage": 97,
+        "sha256": "eef5198cf5406417e0b8e7a361f8f3159a4d968f4cbcb2df35ce04b15264b168"
+      },
+      {
+        "pdfPage": 136,
+        "sha256": "837a8cc89e94aad64b9c592c6fbeea963e7c0958491996623da8b067198a1ac3"
+      },
+      {
+        "pdfPage": 171,
+        "sha256": "d68378efe36cae51517b9ca777c2cbe288ad31d1aee6c71e62e493d057399c66"
+      },
+      {
+        "pdfPage": 172,
+        "sha256": "567d510c86cd3d53b6818ecdec44a85f51dc9492c72b74a546927a5cc99af5d3"
+      },
+      {
+        "pdfPage": 312,
+        "sha256": "2441789d1d8e7d437f33f9138947a2dbbb0f6ea191cbd58535eadd8cf777395f"
+      }
+    ]
+  },
+  "errata": "No separate official PHB errata file is present in the available source registry; no claim of comprehensive errata verification.",
+  "fixtures": [
+    {
+      "name": "Fighter 6",
+      "classes": [
+        "fighter",
+        "fighter",
+        "fighter",
+        "fighter",
+        "fighter",
+        "fighter"
+      ],
+      "abilities": {
+        "con": 14,
+        "dex": 12,
+        "wis": 8
+      },
+      "expected": [
+        7,
+        3,
+        1
+      ],
+      "sourcePage": 22
+    },
+    {
+      "name": "PHB explicit Rogue 7 Wizard 4 example",
+      "classes": [
+        "rogue",
+        "rogue",
+        "rogue",
+        "rogue",
+        "rogue",
+        "rogue",
+        "rogue",
+        "wizard",
+        "wizard",
+        "wizard",
+        "wizard"
+      ],
+      "expected": [
+        3,
+        6,
+        6
+      ],
+      "sourcePage": 59
+    },
+    {
+      "name": "Paladin 2 Divine Grace CHA 16",
+      "classes": [
+        "paladin",
+        "paladin"
+      ],
+      "abilities": {
+        "cha": 16
+      },
+      "expected": [
+        6,
+        3,
+        3
+      ],
+      "sourcePage": 44
+    }
+  ],
+  "limitations": [
+    "Supplemental Divine Mind and Swashbuckler behavior preserved without new source certification.",
+    "Epic progression preserved, not newly reverified.",
+    "No complete save immunities, alternate-ability feats, or roll outcome adjudication.",
+    "Contexts are manual, independent flags; no spell inference."
+  ]
+}
