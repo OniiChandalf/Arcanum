@@ -1,0 +1,63 @@
+{
+  "id": "core.save-immunities",
+  "rules": [
+    {
+      "id": "druid.venom-immunity",
+      "classId": "druid",
+      "minimumLevel": 9,
+      "effect": "poison",
+      "name": "Venom Immunity",
+      "supernatural": false,
+      "sourcePage": 37
+    },
+    {
+      "id": "monk.diamond-body",
+      "classId": "monk",
+      "minimumLevel": 11,
+      "effect": "poison",
+      "name": "Diamond Body",
+      "supernatural": true,
+      "sourcePage": 42
+    },
+    {
+      "id": "paladin.aura-of-courage",
+      "classId": "paladin",
+      "minimumLevel": 3,
+      "effect": "fear",
+      "name": "Aura of Courage",
+      "supernatural": true,
+      "conscious": true,
+      "sourcePage": 44
+    }
+  ],
+  "source": {
+    "bookId": "player-s-handbook",
+    "pages": [
+      {
+        "pdfPage": 37,
+        "sha256": "f9df1b0284adce95249208257a9aa296e5569a72b433e323d0d0c86627a23732"
+      },
+      {
+        "pdfPage": 42,
+        "sha256": "0ef5c96962e0d9d14a16a79ee15712fe0d2d6ae5047e025196f02cad8ec3bcba"
+      },
+      {
+        "pdfPage": 44,
+        "sha256": "120c1c8f5bfb27af575bd097a0010b540630dc494a014d8fe673f3f97a4fd7a7"
+      },
+      {
+        "pdfPage": 136,
+        "sha256": "837a8cc89e94aad64b9c592c6fbeea963e7c0958491996623da8b067198a1ac3"
+      },
+      {
+        "pdfPage": 177,
+        "sha256": "df01487330dab757bbe0462a7c16ddace453acf72969b1193fe9ea36523c7724"
+      }
+    ]
+  },
+  "limitations": [
+    "Feature availability (including ex-class restrictions) must be confirmed.",
+    "Immunity bypass, spell resistance, harmless saves, evasion, alternate creature/race immunities and other categories are not adjudicated.",
+    "Matching immunity covers only its named component, not every component of a combined effect."
+  ]
+}

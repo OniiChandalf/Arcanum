@@ -1,3 +1,4 @@
+import {immunityCandidates} from './engine/save-rolls.js';
 import {collectSaveModifiers,evaluateSavingThrows} from './engine/saving-throws.js';
 import {calculateArmorClass} from './engine/armor-class.js';
 import srdClasses from './srd-classes.json' with { type: 'json' };
@@ -202,9 +203,9 @@ export function derive(ch,custom=[]){
  const intrinsic={};for(const [save,a,feat] of [['fort','con','Great Fortitude'],['ref','dex','Lightning Reflexes'],['will','wis','Iron Will']]){
   const sw=swashbucklerLevel(ch,cls,hasFeat),grace=save==='ref'&&sw>=2&&!['medium','heavy'].includes(armor?.category)?sw>=20?3:sw>=11?2:1:0;
   const row=(source,sourceId,value,type='untyped',extra={})=>({source,sourceId,value,type,...extra});
-  intrinsic[save]=Object.entries(ordinary).map(([k,v])=>row(getClass(k,custom).name+' '+v+' base save','class:'+k,classRow(k,v,custom)[save]||0));
-  intrinsic[save].push(row(a.toUpperCase()+' ability modifier','ability:'+a,mods[a], 'untyped',{sourceRef:{bookId:'player-s-handbook',pdfPage:136}}));
-  if(epicSave)intrinsic[save].push(row('Epic save progression','epic:save',epicSave));
+  intrinsic[save]=Object.entries(ordinary).map(([k,v])=>row(getClass(k,custom).name+' '+v+' base save','class:'+k,classRow(k,v,custom)[save]||0,'untyped',{component:'baseSave'}));
+  intrinsic[save].push(row(a.toUpperCase()+' ability modifier','ability:'+a,mods[a], 'untyped',{component:'ability',sourceRef:{bookId:'player-s-handbook',pdfPage:136}}));
+  if(epicSave)intrinsic[save].push(row('Epic save progression','epic:save',epicSave,'untyped',{component:'baseSave'}));
   if(race.id==='halfling')intrinsic[save].push(row('Halfling racial saves','race:halfling:saves',1,'racial'),row('Halfling courage (PHB p. 20)','race:halfling:fear',2,'morale',{saveAgainst:'fear'}));
   if(hasFeat(ch,feat))intrinsic[save].push(row(feat,'feat:'+feat,2));
   if((cls.paladin||0)>=2||(cls['divine-mind']||0)>=4)intrinsic[save].push(row('Divine Grace','class:divine-grace',Math.max(0,mods.cha)));
@@ -212,7 +213,7 @@ export function derive(ch,custom=[]){
   if(fear)intrinsic[save].push(row('Fear condition','condition:fear',-2));
   if(sick)intrinsic[save].push(row('Sickened','condition:sickened',-2));
  }
- const saveEvaluation={intrinsic,modifiers:collectSaveModifiers(ch),conditions:[...cond]};
+ const saveEvaluation={immunities:immunityCandidates(cls),intrinsic,modifiers:collectSaveModifiers(ch),conditions:[...cond]};
  const saveTrace=evaluateSavingThrows(saveEvaluation),saves=Object.fromEntries(Object.entries(saveTrace).map(([k,t])=>[k,t.total]));
  const hpMax=ch.levels.reduce((n,l)=>n+Math.max(1,(Number(l.hpRoll)||1)+mods.con),0)+(ch.feats||[]).filter(f=>f.name.toLowerCase()==='toughness').length*3+(hasFeat(ch,'Improved Toughness')?level:0)+bonus(ch,'hp');
  let speed=race.speed+bonus(ch,'speed')+(cls.barbarian&&!armor?.category?.includes('heavy')?10:0)+(monk&&!armor?Math.floor(monk/3)*10:0);
