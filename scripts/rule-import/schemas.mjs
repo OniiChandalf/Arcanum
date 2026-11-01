@@ -30,7 +30,7 @@ export function validateRule(rule){
  if(rule.prerequisites!==null)errors.push(...validateRequirement(rule.prerequisites).map(e=>'Prerequisite: '+e));
  if(!object(rule.implementation)||!['NOT_INTEGRATED','PARTIAL','ENGINE_SUPPORTED'].includes(rule.implementation.status)||!Array.isArray(rule.implementation.adapters)||rule.implementation.adapters.some(x=>!text(x)))errors.push('Invalid implementation status');
  if(!object(rule.tests)||!['UNTESTED','TESTED'].includes(rule.tests.status)||!Array.isArray(rule.tests.references)||rule.tests.references.some(x=>!text(x))||rule.tests.status==='TESTED'&&!rule.tests.references.length)errors.push('Invalid test status');
- if(!object(rule.licensing)||!['OGL-1.0a','proprietary','unknown'].includes(rule.licensing.status)||!['hold','reviewed-open-content'].includes(rule.licensing.publication))errors.push('Invalid rule licensing');
+ if(!object(rule.licensing)||!only(rule.licensing,['status','publication'])||!['OGL-1.0a','proprietary','unknown'].includes(rule.licensing.status)||!['hold','reviewed-open-content'].includes(rule.licensing.publication))errors.push('Invalid rule licensing');
  const schema=Object.hasOwn(categorySchemas,rule.category)?categorySchemas[rule.category]:null;
  if(!schema)errors.push('Unsupported category schema: '+rule.category);else errors.push(...schema(rule.mechanics));
  return errors;

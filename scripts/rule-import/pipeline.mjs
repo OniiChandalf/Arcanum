@@ -1,5 +1,5 @@
 import {JSDOM} from 'jsdom';
-import {sha256,digest,stable,object,text,filesOf,validateRegistry} from './registry.mjs';
+import {sha256,digest,stable,object,text,isHash,filesOf,validateRegistry} from './registry.mjs';
 import {validateRule,prerequisiteIds} from './schemas.mjs';
 export const stages=['SOURCE_DOCUMENT','SECTION_EXTRACTION','RULE_IDENTIFICATION','STRUCTURED_DATA','SCHEMA_VALIDATION','SOURCE_VERIFICATION','CONFLICT_DETECTION','STAGING','REVIEW','APPROVED_IMPORT'];
 const result=(stage,errors=[],status=errors.length?'FAILED':'PASSED')=>({stage,status,errors});
@@ -31,7 +31,7 @@ function verifySource(record,source,section,receipt){
  if(!receipt||receipt.ruleHash!==ruleHash(record)||receipt.sourceFingerprint!==sourceFingerprint(record)||!text(receipt.reviewer)||!text(receipt.reviewedOn)||!text(receipt.note))errors.push('Missing/stale explicit source-review receipt; fingerprints alone do not verify semantics');
  for(const id of record.errataRefs){
   const e=source.errata.find(e=>e.id===id),check=receipt?.errataChecks?.find(e=>e.id===id);
-  if(!e||!check||e.sha256!==check.sha256||check.status!=='verified')errors.push('Unverified errata override: '+id);
+  if(!e||!check||!isHash(e.sha256)||e.sha256!==check.sha256||check.status!=='verified')errors.push('Unverified errata override: '+id);
  }
  return errors;
 }

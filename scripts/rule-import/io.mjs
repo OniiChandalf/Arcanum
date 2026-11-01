@@ -5,9 +5,28 @@ import {digest,validateRegistry,sha256} from './registry.mjs';
 import {inventoryWithCatalog,productionProjection,sameProjection} from './catalog.mjs';
 export const root=fileURLToPath(new URL('../../',import.meta.url));
 export const readJSON=file=>JSON.parse(fs.readFileSync(localPath(file),'utf8'));
-export function localPath(file){const resolved=path.resolve(root,file);if(!resolved.startsWith(root)||!file||path.isAbsolute(file))throw Error('Use a project-relative path');return resolved;}
+export function localPath(file){
+ if(typeof file!=='string'||!file||path.isAbsolute(file))throw Error('Use a project-relative path');
+ const resolved=path.resolve(root,file);
+ if(!resolved.startsWith(root))throw Error('Use a project-relative path');
+ let parent=root;
+ for(const segment of path.relative(root,resolved).split(path.sep)){
+  parent=path.join(parent,segment);
+  if(fs.lstatSync(parent,{throwIfNoEntry:false})?.isSymbolicLink())throw Error('Import paths must not traverse symbolic links');
+ }
+ return resolved;
+}
 export function stagingPath(file){const dest=localPath(file);if(!dest.startsWith(path.resolve(root,'rule-import/staging')+path.sep))throw Error('Review artifacts must stay inside rule-import/staging');return file;}
-export function writeJSON(file,value){const dest=localPath(file);fs.mkdirSync(path.dirname(dest),{recursive:true});const tmp=dest+'.tmp';fs.writeFileSync(tmp,JSON.stringify(value,null,2)+'\n');fs.renameSync(tmp,dest);}
+export function writeJSON(file,value){
+ const dest=localPath(file),parent=path.dirname(dest);
+ fs.mkdirSync(parent,{recursive:true});
+ const tempDir=fs.mkdtempSync(path.join(parent,'.import-write-'));
+ try{
+  const tmp=path.join(tempDir,'record');
+  fs.writeFileSync(tmp,JSON.stringify(value,null,2)+'\n',{flag:'wx',mode:0o600});
+  fs.renameSync(tmp,dest);
+ }finally{fs.rmSync(tempDir,{recursive:true,force:true});}
+}
 export function existingInventory(){
  const compendium=readJSON('public/compendium.json'),initiative=readJSON('src/rules-data/initiative.json');
  const stats={'Fortitude':'fort','Reflex':'ref','Will':'will'};
