@@ -1,10 +1,11 @@
 import {validateRule} from './schemas.mjs';
 import legacy from './legacy-pilot-catalog.json' with {type:'json'};
 import {authorize,verifyAuthorization} from './authority.mjs';
-import {digest,stable,text} from './registry.mjs';
+import {validateCurrentSource} from './source-evidence.mjs';
+import {digest,stable,text,filesOf} from './registry.mjs';
 import {checkBatch,publicationErrors,semanticDefinition} from './pipeline.mjs';
 export const emptyCatalog=()=>({schemaVersion:1,revision:0,rules:[],events:[]});
-export function inventoryWithCatalog(existing,catalog){return [...existing,...catalog.rules.map(r=>({id:r.id,definition:semanticDefinition(r)}))];}
+export function inventoryWithCatalog(existing,catalog){return [...existing,...catalog.rules.map(r=>({id:r.id,name:r.name,category:r.category,source:r.source,...(r.identity?{identity:r.identity}: {}),definition:semanticDefinition(r)}))];}
 export function applyBatch(batch,approval,catalog,existing,registry,options={}){
  validateHistory(catalog);
  return applyReviewed(batch,approval,catalog,existing,registry,options);
@@ -72,6 +73,7 @@ export function productionProjection(catalog,registry){
  const rules=[];
  for(const r of catalog.rules){
   const {importState,sourceStatus,approval,engineStatus,...record}=r;
+  validateCurrentSource(record,registry,filesOf);
   if(validateRule(record).length)throw Error('Invalid approved catalog schema');
   if(r.importState!=='IMPORTED'||r.sourceStatus!=='SOURCE_VERIFIED'||r.approval?.decision!=='APPROVED')throw Error('Unapproved/unpublishable catalog record');
   // Mechanical approval does not establish rights to put a record into a web bundle.
@@ -80,7 +82,8 @@ export function productionProjection(catalog,registry){
   if(!origin?.evidence?.batch)throw Error('Projected rule has no authorized source history');
   if(publicationErrors(r,registry).length||publicationErrors(r,origin.evidence.batch.evidence.registry).length)continue;
   // Source text, extraction documents, private reviews and proposed scripts never ship.
-  rules.push({id:r.id,name:r.name,category:r.category,ruleSet:r.ruleSet,source:r.source,mechanics:r.mechanics,dependencies:r.dependencies,prerequisites:r.prerequisites,exceptions:r.exceptions,relatedRules:r.relatedRules,errataRefs:r.errataRefs,sourceStatus:'SOURCE_VERIFIED',implementation:{status:'NOT_INTEGRATED',adapters:[]},licensing:r.licensing});
+  const {identityEvidence,...publicSource}=r.source;
+  rules.push({id:r.id,name:r.name,category:r.category,ruleSet:r.ruleSet,source:publicSource,mechanics:r.mechanics,dependencies:r.dependencies,prerequisites:r.prerequisites,exceptions:r.exceptions,relatedRules:r.relatedRules,errataRefs:r.errataRefs,sourceStatus:'SOURCE_VERIFIED',implementation:{status:'NOT_INTEGRATED',adapters:[]},licensing:r.licensing});
  }
  return {schemaVersion:1,revision:catalog.revision,rules};
 }

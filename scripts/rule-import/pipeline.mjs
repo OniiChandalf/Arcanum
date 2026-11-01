@@ -1,7 +1,9 @@
 import {JSDOM} from 'jsdom';
 import {authorize} from './authority.mjs';
 import {sha256,digest,stable,object,text,isHash,filesOf,validateRegistry} from './registry.mjs';
-import {validateRule,prerequisiteIds} from './schemas.mjs';
+import {validateRule} from './schemas.mjs';
+import {createIdentityIndex,identityConflicts,acquisitionErrors,canonicalDefinition} from './identity.mjs';
+import {extractPageEvidence,sourceAssociationErrors} from './source-evidence.mjs';
 export const stages=['SOURCE_DOCUMENT','SECTION_EXTRACTION','RULE_IDENTIFICATION','STRUCTURED_DATA','SCHEMA_VALIDATION','SOURCE_VERIFICATION','CONFLICT_DETECTION','STAGING','REVIEW','APPROVED_IMPORT'];
 const result=(stage,errors=[],status=errors.length?'FAILED':'PASSED')=>({stage,status,errors});
 const clean=s=>s.replace(/\s+/g,' ').trim();
@@ -15,16 +17,12 @@ export function extractSection(bytes,format,reference){
   while(next&&!(/^H[1-6]$/.test(next.tagName)&&Number(next.tagName[1])<=Number(h.tagName[1]))){nodes.push(next);next=next.nextElementSibling;}
   const answer={heading:clean(h.textContent),text:clean(nodes.map(n=>n.textContent).join(' '))};dom.window.close();return answer;
  }
- if(format==='page-json'){
-  const doc=JSON.parse(bytes.toString('utf8')),p=doc.pages?.[reference.pdfPage-1];
-  if(!text(p?.text))throw Error('Missing extracted page');
-  return {heading:reference.section,text:p.text};
- }
+ if(format==='page-json')return extractPageEvidence(bytes,reference);
  throw Error('Unsupported extraction format: '+format+'; use existing offline PDF/OCR extraction first');
 }
 export function sourceFingerprint(record){return digest(record.source);}
 export function ruleHash(record){return digest(record);}
-export function semanticDefinition(record){return {name:record.name,category:record.category,ruleSet:record.ruleSet,mechanics:record.mechanics,prerequisites:record.prerequisites,exceptions:record.exceptions};}
+export function semanticDefinition(record){return {name:record.name,category:record.category,ruleSet:record.ruleSet,mechanics:record.mechanics,prerequisites:record.prerequisites,exceptions:record.exceptions,dependencies:record.dependencies||[],relatedRules:record.relatedRules||[],...(record.identity?{identity:record.identity}: {})};}
 function verifySource(record,source,section,receipt){
  const errors=[];
  if(sha256(section.text)!==record.source.sectionSha256)errors.push('Section fingerprint mismatch');
@@ -40,9 +38,8 @@ export function assessBatch({records,registry,documents={},reviews=[],inventory=
  if(!Array.isArray(records)||!records.length)throw Error('Import batch needs at least one rule record');
  const registryErrors=validateRegistry(registry),duplicateIds=new Set(),seen=new Set();
  for(const r of records){if(seen.has(r?.id))duplicateIds.add(r?.id);seen.add(r?.id);}
- // Dependencies may reference existing catalog identities or another schema-valid batch record.
- const known=new Set(inventory.map(r=>r.id));
- for(const r of records)if(!validateRule(r).length&&!duplicateIds.has(r.id))known.add(r.id);
+ const validRecords=records.filter(r=>!validateRule(r).length);
+ const index=createIdentityIndex(inventory,validRecords),cycles=acquisitionErrors(validRecords,index);
  const entries=records.map(record=>{
   const steps=[];let failed=false,source,section;
   function run(stage,fn){if(failed){steps.push(result(stage,['Previous stage failed'],'BLOCKED'));return;}try{const errors=fn()||[];steps.push(result(stage,errors));if(errors.length)failed=true;}catch(e){steps.push(result(stage,[e.message]));failed=true;}}
@@ -54,20 +51,27 @@ export function assessBatch({records,registry,documents={},reviews=[],inventory=
    if(!file||!doc)return ['Missing source file/reference'];
    if(record.ruleSet!=='dnd-3.5'||source.edition!=='3.5'||source.editionStatus!=='VERIFIED'||source.system!=='Dungeons & Dragons')return ['Edition mismatch; no automatic conversion'];
    if(sha256(doc.bytes)!==file.sha256||file.sha256!==record.source.fileSha256)return ['Source file hash mismatch'];
+   return sourceAssociationErrors(record,source,documents,filesOf(source));
   });
   run('SECTION_EXTRACTION',()=>{const doc=documents[record.source.fileId];section=extractSection(doc.bytes,doc.format,record.source);return [];});
-  run('RULE_IDENTIFICATION',()=>clean(section.heading).toLowerCase()===clean(record.source.section).toLowerCase()&&clean(section.heading.replace(/\s*\[[^\]]+\]$/,'')).toLowerCase()===String(record.name).trim().toLowerCase()?[]:['Rule name/section identity mismatch']);
+  run('RULE_IDENTIFICATION',()=>clean(section.heading).toLowerCase()===clean(record.source.section).toLowerCase()&&[record.name,...record.identity?.names||[]].some(name=>clean(section.heading.replace(/\s*\[[^\]]+\]$/,'')).toLowerCase()===String(name).trim().toLowerCase())?[]:[section.identityStatus==='REVIEW_REQUIRED'?'Source identity needs explicit verified spans or layout review':'Rule name/section identity mismatch']);
   run('STRUCTURED_DATA',()=>object(record.mechanics)&&object(record.sourceFacts)?[]:['Structured proposal is missing; extraction is not executable rules data']);
   run('SCHEMA_VALIDATION',()=>validateRule(record));
   run('SOURCE_VERIFICATION',()=>verifySource(record,source,section,reviews.find(r=>r.ruleHash===ruleHash(record))));
   let action='ADD',conflicts=[];
   run('CONFLICT_DETECTION',()=>{
    if(duplicateIds.has(record.id))conflicts.push('Duplicate stable ID in batch: '+record.id);
-   for(const id of [...record.dependencies,...prerequisiteIds(record.prerequisites),...record.relatedRules])if(!known.has(id))conflicts.push('Unresolved reference: '+id);
+   // Resolve categories and aliases before equivalence or cycle decisions.
+   try{
+   const proposed=canonicalDefinition(record,index);
    const old=inventory.filter(r=>r.id===record.id);
    if(old.length>1)conflicts.push('Conflicting existing identity: '+record.id);
-   if(old.length===1){if(stable(old[0].definition)===stable(semanticDefinition(record)))action='NOOP';else conflicts.push('Existing definition differs; replacement is forbidden: '+record.id);}
-   for(const old of inventory.filter(r=>action==='ADD'&&r.id!==record.id&&(r.category??r.definition?.category)===record.category&&(r.name??r.definition?.name)?.toLowerCase()===record.name.toLowerCase()))conflicts.push('Existing name has a different stable ID: '+old.id);
+   if(old.length===1){
+    if(old[0].definition&&stable(canonicalDefinition(old[0].definition,index))===stable(proposed))action='NOOP';
+    else conflicts.push('Existing definition differs; replacement is forbidden: '+record.id);
+   }
+   conflicts.push(...identityConflicts(record,index,{checkNames:action!=='NOOP'}),...cycles.get(record.id)||[]);
+   }catch(error){conflicts.push(error.message);}
    return conflicts;
   });
   run('STAGING',()=>[]);

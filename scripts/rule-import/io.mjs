@@ -33,7 +33,7 @@ export function existingInventory(){
    if(init&&(initiative.feat.id!==e.id||initiative.feat.value!==value))throw Error('Existing initiative data changed; update comparison adapter after review');
    definition={name:e.name,category:'feat',ruleSet:'dnd-3.5',mechanics:{featType:e.meta.Type,fighterBonus:e.meta.FighterBonus,benefits:[{kind:'modifier',operation:'add',stat,value,type:'untyped',sourceId:init?initiative.feat.sourceId:'feat:'+e.name}]},prerequisites:null,exceptions:[]};
   }
-  return {id:e.id,name:e.name,category:e.kind,definition};
+  return {id:e.id,name:e.name,category:e.kind,edition:e.edition||(e.source==='Revised 3.5 SRD'?'3.5':'unknown'),ruleSet:e.edition==='3.0'?'dnd-3.0':'dnd-3.5',definition};
  });
  const known=new Set(inventory.map(e=>e.id));
  for(const file of fs.readdirSync(path.join(root,'src/rules-data')).filter(f=>f.endsWith('.json'))){
