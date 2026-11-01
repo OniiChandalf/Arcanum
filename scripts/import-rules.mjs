@@ -1,6 +1,6 @@
 import {pathToFileURL} from 'node:url';
-import {assessBatch,preview,reviewBatch} from './rule-import/pipeline.mjs';
-import {applyBatch,rollback,productionProjection} from './rule-import/catalog.mjs';
+import {assessBatch,preview} from './rule-import/pipeline.mjs';
+import {applyBatch,rollback,productionProjection,recordReview} from './rule-import/catalog.mjs';
 import {loadInputs,readJSON,writeJSON,existingInventory,validateImportCatalog,stagingPath} from './rule-import/io.mjs';
 import {digest} from './rule-import/registry.mjs';
 import {inventoryWithCatalog,validateHistory} from './rule-import/catalog.mjs';
@@ -19,10 +19,20 @@ function run(args){
  }
  if(command==='approve'||command==='reject'){
   validateImportCatalog();
-  const batch=readJSON(input);
-  if(batch.registryHash!==digest(readJSON('src/rules-data/sourcebook-registry.json'))||batch.inventoryHash!==digest(inventoryWithCatalog(existingInventory(),readJSON('rule-import/catalog.json'))))throw Error('Review context changed; restage before approval');
-  const approval=reviewBatch(batch,{decision:command==='approve'?'APPROVED':'REJECTED',reviewer,note,catalogHash:digest(readJSON('rule-import/catalog.json'))});
-  writeJSON(stagingPath(output),approval);return approval;
+  const batch=readJSON(input),catalog=readJSON('rule-import/catalog.json'),registry=readJSON('src/rules-data/sourcebook-registry.json');
+  const current=batch.registryHash===digest(registry)&&batch.inventoryHash===digest(inventoryWithCatalog(existingInventory(),catalog));
+  const retained=catalog.events.some(e=>e.evidence?.batch.batchHash===batch.batchHash)||(catalog.reviews||[]).some(r=>r.batchHash===batch.batchHash);
+  if(!current&&(command==='approve'||!retained))throw Error('Review context changed; restage before approval');
+  const result=recordReview(batch,{decision:command==='approve'?'APPROVED':'REJECTED',reviewer,note},catalog);
+  // The receipt is a cache, never authority by itself. Write it first so a
+  // failed receipt write cannot change the catalog. An interrupted operation
+  // before snapshot commit leaves an unusable, unrecorded receipt.
+  writeJSON(stagingPath(output),result.approval);
+  if(result.action!=='NOOP'){
+   const projection=productionProjection(result.catalog,registry);
+   commitTransaction(result.catalog,projection,()=>writeExports(result.catalog,projection));
+  }
+  validateImportCatalog();return result.approval;
  }
  if(command==='import'||command==='dry-run'){
   validateImportCatalog();

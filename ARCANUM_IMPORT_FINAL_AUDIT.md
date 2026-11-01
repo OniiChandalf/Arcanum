@@ -2,6 +2,8 @@
 
 Review date: 1 November 2026. Implementation examined: `48523a72a0c0c8a58c193a2bf826fd2ee6f25583`.
 
+Current correction status: the Version 21E addendum at the end records the focused correction of F06 and F08. The original 21D findings and measurements below remain historical evidence. F01–F05 and F07 remain open; both overall readiness decisions remain negative.
+
 ## Executive decision
 
 | Release decision | Result |
@@ -155,3 +157,48 @@ Changed files are the new final audit, new independent acceptance suite and synt
 5. Before larger imports, establish category schemas, explicit precedence/activation policy, review capacity, input bounds and realistic performance limits.
 
 Both readiness decisions remain negative until their respective criteria are met. Completing this audit authorizes neither Version 22 nor mass import.
+
+## Version 21E focused correction — approval lifecycle and rollback integrity
+
+This milestone addresses **F06** (older valid approvals reusable after rejection) and **F08** (publication lookup using an earlier rolled-back import). It does not repeat the architecture audit or repair the other six finding groups. No existing audit assertion was edited, removed, skipped or weakened.
+
+The baseline was independently rerun before changes: normal regression **410 passed / 0 failed**, original audit **16 passed / 0 failed**, and 21D audit **12 passed / 11 failed**. The root causes were separate receipt files with no ordered revocation authority, and a first-ID-match publication lookup without active-generation reconstruction.
+
+### Implemented corrections
+
+- New review protocol version 3 decisions live in the catalog's ordered `reviews` list inside the existing 21A durable snapshot. The signatures bind full preceding catalog history, previous review, sequence, applicable import revision, generation, batch and exact typed rule/content/source fingerprints. Imported source evidence is still independently reassessed and retained with the import event. Pending decisions create no active rules.
+- Approval import checks the retained latest applicable decision before idempotent replay. A copied or recomputed older approval cannot override rejection of its typed ID or a newer review of its exact payload. Distinct independently reviewed competing payloads remain pending until generation/inventory checks select one committing operation. Fresh reapproval after rejection requires an explicit signed and persisted review action. Existing valid protocol version 2 imports remain unchanged; legacy signatures are never silently renewed.
+- Rejection invalidates earlier admission receipts for its typed public IDs; fresh admission requires a new recorded approval. Withdrawal of already committed records applies only to the exact signed content/source bindings, permanently withdrawing those earlier generations. Rejecting a different conflicting proposal cannot remove a valid committed definition merely sharing its ID. All old events/signatures and unrelated approved records remain. A new approval authorizes a new import, not resurrection of a withdrawn generation.
+- Replay derives active introducing events, preceding origin maps and withdrawal effects. Rollback restores preceding state subject to those withdrawals. Publication checks the exact active introducing event's historical source rights together with current rights, closing the rolled-back-first-event bypass.
+- Projections with review history identify state using `(revision, reviewSequence)`, so a review-only withdrawal has a distinct generation. The actual old pilot projection remains unchanged.
+- A narrow dependent-generation hold prevents revocation from leaving executable/projection candidates that silently bind to a withdrawn imported target. Prerequisite/support/acquisition dependents stay held until explicit withdrawal/reapproval against the intended current target. Advisory/descriptive links are excluded. This is conservative across OR branches and does not fix current legacy reference drift.
+
+The cache receipt is written before committing review authority. Failed cache writes cannot change the catalog. An interrupted write before snapshot commit can leave a signed but unrecorded receipt, which import rejects. After snapshot rename, acknowledgement may be uncertain; recovery verifies signed history and exact resulting projection and completes the same commit. Identical latest review retries are idempotent. Reviews do not renumber import/rollback events.
+
+### Scope, compatibility and limits
+
+Actual implementation changes are `scripts/import-rules.mjs`, `scripts/rule-import/catalog.mjs` and the new `scripts/rule-import/review-history.mjs`. The new focused regression file is `tests/import-lifecycle.test.js`. This document, `ARCANUM_IMPORT_PIPELINE.md`, `ARCANUM_PROGRESS.md` and `ARCANUM_RULES_COVERAGE.md` document the contract. The 21A transaction writer and 21B signing/key configuration are reused unchanged.
+
+The actual store, source registry, pilot receipts/definitions, projected gameplay data, characters, authentication and engines were not modified. All new decisions/imports are synthetic and use disposable stores and test keys. Validation caught a missing pre-import origin map for the pinned no-addition legacy checkpoint and initially overbroad supersession of distinct competing approved payloads. Both were corrected in the implementation; the original rollback and competing-definition assertions were retained. Additional focused tests distinguish payload-specific approval supersession, typed-ID-wide invalidation of earlier admission receipts, and exact-payload withdrawal of committed content. A rejected conflicting proposal cannot inadvertently remove an existing different verified definition.
+
+Trust limits remain the protected operator key, reviewed code/configuration, cooperating local Linux writers and trustworthy filesystem primitives. Selective omission/reordering within retained history fails signature/context checks. Complete malicious restoration of an older valid prefix is still not detectable without an external monotonic head. No deployment, physical power-loss or distributed-storage test is claimed. Review receipts authenticate operator decisions, not publisher identity, source transcription truth or publication law. Bulk performance has not been recertified.
+
+| Final verification | Actual result |
+| --- | --- |
+| Complete normal suite, `node --test --test-concurrency=2 tests/*.test.js` | **434 passed / 0 failed** (410 baseline + 24 new tests), 519.9 seconds |
+| Focused `node --test tests/import-lifecycle.test.js` | **24 passed / 0 failed**, 259.1 seconds |
+| Original independent architecture suite | **16 passed / 0 failed** |
+| Complete Version 21D adversarial suite | **14 passed / 9 failed**; unchanged D17 and D23 now pass |
+| Both unchanged independent suites, run together | **30 passed / 9 failed** in 39 tests; 184.7 seconds, exit status 1 |
+| `npm run build` | **Passed**; existing Vite size warning, 37 reference files / 4 embedded resources |
+| Preservation and actual-store checks | Actual store verify passed: revision 1 / zero imported records / unchanged projection hash; protected runtime/data and existing-test diff empty |
+
+The 24 new focused tests cover all required approval/rollback scenarios, including real CLI stores, deterministic nested competing processes, fsync/rename failure, SIGKILL, restart, old and unrecorded receipts, valid legacy history, source bindings, generation identity, dependent holds and preservation of a different valid committed definition when a conflicting candidate is rejected. Existing regression tests also retain interrupted rollback and snapshot recovery coverage. No test was skipped or weakened.
+
+An earlier full run exposed the approval-supersession compatibility defect described above, which was corrected. Overlapping default-concurrency runs also produced process-level test-worker failures without useful assertion diagnostics. The complete final certification run uses two test files at a time, with the same tests and assertions; this is a resource-concurrency setting, not reduced coverage. No physical OOM diagnosis is claimed. The final runner used Node v24.22.1 on Linux. Superseded runs interrupted for a code refinement are not counted as completed verification.
+
+The remaining failed 21D assertions are **D01, D02, D03, D04, D05, D15, D16, D19 and D20**, covering **F01/F02/F03/F04/F05/F07**. Their failures remain correction gates, not passing exceptions. Identity aliases/current resolution, current legacy target types, identity-complete projection, relationship category declarations, original source-lineage/byte checks and manifest versions still require correction.
+
+Recommended next milestone: a bounded **Version 21F — current canonical identities, typed reference integrity and complete projection identity**, prioritizing F01/F05/F02. Typed relationship declarations, original-source lineage/local-byte checks and manifest versions remain subsequent or explicitly related validation work. No next milestone has begun. Version 22 remains **NOT READY — CORRECTIONS REQUIRED**; large-scale imports remain **NOT READY — ADDITIONAL VALIDATION REQUIRED**.
+
+Final preservation check: Worker SHA-256 remains `0f319169ce03f9c6d5a6927b02f5f48ccd602efcfca064d6a3a9303535c69600`; actual projection hash remains `ef33dc7d040845d5e7d8df1ac5f1e71e6eebc8703b707a46f4e5cd0b0584435d`. Syntax checks and `git diff --check` passed. No deployment. Final scope is eight files: three importer implementation files, one new focused test file and the four requested documentation files.
