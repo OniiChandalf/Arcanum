@@ -31,9 +31,9 @@ test('cross-class purchases cost two points per rank, but multiclass class-skill
  const c=character(['fighter','wizard']);c.levels[1].skills={climb:1,spellcraft:2};
  assert.equal(R.skillSpent(c,1),4);assert.equal(R.maxRank(c,'climb'),5);assert.equal(R.maxRank(c,'hide'),2.5);
 });
-test('fractional ranks round down and trained-only checks require ranks',()=>{
+test('fractional ranks round down and trained-only checks require at least one full rank',()=>{
  const c=character();c.levels[0].skills={'spellcraft':0.5,'hide':0.5};
- assert.equal(R.derive(c).skills.hide.total,0);assert.equal(R.derive(c).skills.spellcraft.canRoll,true);
+ assert.equal(R.derive(c).skills.hide.total,0);assert.equal(R.derive(c).skills.spellcraft.canRoll,false);
  assert.equal(R.derive(c).skills['disable-device'].canRoll,false);
 });
 test('historical rank limits cannot use a class or character level acquired later',()=>{

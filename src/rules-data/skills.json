@@ -1,0 +1,595 @@
+{
+  "id": "core.skill-checks",
+  "groups": {
+    "strength": {
+      "label": "Strength skills",
+      "skills": [
+        "climb",
+        "jump",
+        "swim"
+      ]
+    },
+    "dexterity": {
+      "label": "Dexterity skills",
+      "skills": [
+        "balance",
+        "escape-artist",
+        "hide",
+        "move-silently",
+        "open-lock",
+        "ride",
+        "sleight-of-hand",
+        "tumble",
+        "use-rope"
+      ]
+    },
+    "knowledge": {
+      "label": "Core Knowledge skills",
+      "skills": [
+        "knowledge-arcana",
+        "knowledge-architecture-and-engineering",
+        "knowledge-dungeoneering",
+        "knowledge-geography",
+        "knowledge-history",
+        "knowledge-local",
+        "knowledge-nature",
+        "knowledge-nobility-and-royalty",
+        "knowledge-religion",
+        "knowledge-the-planes"
+      ]
+    }
+  },
+  "synergies": [
+    {
+      "requires": "tumble",
+      "ranks": 5,
+      "skill": "balance",
+      "value": 2,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 66
+      }
+    },
+    {
+      "requires": "bluff",
+      "ranks": 5,
+      "skill": "diplomacy",
+      "value": 2,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 66
+      }
+    },
+    {
+      "requires": "sense-motive",
+      "ranks": 5,
+      "skill": "diplomacy",
+      "value": 2,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 66
+      }
+    },
+    {
+      "requires": "knowledge-nobility-and-royalty",
+      "ranks": 5,
+      "skill": "diplomacy",
+      "value": 2,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 66
+      }
+    },
+    {
+      "requires": "knowledge-local",
+      "ranks": 5,
+      "skill": "gather-information",
+      "value": 2,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 66
+      }
+    },
+    {
+      "requires": "bluff",
+      "ranks": 5,
+      "skill": "intimidate",
+      "value": 2,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 66
+      }
+    },
+    {
+      "requires": "tumble",
+      "ranks": 5,
+      "skill": "jump",
+      "value": 2,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 66
+      }
+    },
+    {
+      "requires": "survival",
+      "ranks": 5,
+      "skill": "knowledge-nature",
+      "value": 2,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 66
+      }
+    },
+    {
+      "requires": "handle-animal",
+      "ranks": 5,
+      "skill": "ride",
+      "value": 2,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 66
+      }
+    },
+    {
+      "requires": "bluff",
+      "ranks": 5,
+      "skill": "sleight-of-hand",
+      "value": 2,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 66
+      }
+    },
+    {
+      "requires": "knowledge-arcana",
+      "ranks": 5,
+      "skill": "spellcraft",
+      "value": 2,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 66
+      }
+    },
+    {
+      "requires": "jump",
+      "ranks": 5,
+      "skill": "tumble",
+      "value": 2,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 66
+      }
+    }
+  ],
+  "feats": [
+    {
+      "name": "acrobatic",
+      "skills": [
+        "jump",
+        "tumble"
+      ],
+      "value": 2,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 89
+      }
+    },
+    {
+      "name": "agile",
+      "skills": [
+        "balance",
+        "escape-artist"
+      ],
+      "value": 2,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 89
+      }
+    },
+    {
+      "name": "alertness",
+      "skills": [
+        "listen",
+        "spot"
+      ],
+      "value": 2,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 89
+      }
+    },
+    {
+      "name": "animal affinity",
+      "skills": [
+        "handle-animal",
+        "ride"
+      ],
+      "value": 2,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 89
+      }
+    },
+    {
+      "name": "athletic",
+      "skills": [
+        "climb",
+        "swim"
+      ],
+      "value": 2,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 89
+      }
+    },
+    {
+      "name": "deceitful",
+      "skills": [
+        "disguise",
+        "forgery"
+      ],
+      "value": 2,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 93
+      }
+    },
+    {
+      "name": "deft hands",
+      "skills": [
+        "sleight-of-hand",
+        "use-rope"
+      ],
+      "value": 2,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 93
+      }
+    },
+    {
+      "name": "diligent",
+      "skills": [
+        "appraise",
+        "decipher-script"
+      ],
+      "value": 2,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 93
+      }
+    },
+    {
+      "name": "investigator",
+      "skills": [
+        "gather-information",
+        "search"
+      ],
+      "value": 2,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 97
+      }
+    },
+    {
+      "name": "magical aptitude",
+      "skills": [
+        "spellcraft",
+        "use-magic-device"
+      ],
+      "value": 2,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 97
+      }
+    },
+    {
+      "name": "negotiator",
+      "skills": [
+        "diplomacy",
+        "sense-motive"
+      ],
+      "value": 2,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 98
+      }
+    },
+    {
+      "name": "nimble fingers",
+      "skills": [
+        "disable-device",
+        "open-lock"
+      ],
+      "value": 2,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 98
+      }
+    },
+    {
+      "name": "persuasive",
+      "skills": [
+        "bluff",
+        "intimidate"
+      ],
+      "value": 2,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 98
+      }
+    },
+    {
+      "name": "self-sufficient",
+      "skills": [
+        "heal",
+        "survival"
+      ],
+      "value": 2,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 100
+      }
+    },
+    {
+      "name": "stealthy",
+      "skills": [
+        "hide",
+        "move-silently"
+      ],
+      "value": 2,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 101
+      }
+    }
+  ],
+  "skillFocus": {
+    "value": 3,
+    "sourceRef": {
+      "bookId": "player-s-handbook",
+      "pdfPage": 100
+    }
+  },
+  "racial": [
+    {
+      "race": "elf",
+      "skills": [
+        "listen",
+        "search",
+        "spot"
+      ],
+      "value": 2,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 16
+      }
+    },
+    {
+      "race": "half-elf",
+      "skills": [
+        "listen",
+        "search",
+        "spot"
+      ],
+      "value": 1,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 18
+      }
+    },
+    {
+      "race": "half-elf",
+      "skills": [
+        "diplomacy",
+        "gather-information"
+      ],
+      "value": 2,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 18
+      }
+    },
+    {
+      "race": "gnome",
+      "skills": [
+        "listen"
+      ],
+      "value": 2,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 17
+      }
+    },
+    {
+      "race": "halfling",
+      "skills": [
+        "climb",
+        "jump",
+        "listen",
+        "move-silently"
+      ],
+      "value": 2,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 20
+      }
+    }
+  ],
+  "conditions": [
+    {
+      "ids": [
+        "shaken",
+        "frightened",
+        "panicked"
+      ],
+      "source": "Fear condition",
+      "sourceId": "condition:fear",
+      "type": "untyped",
+      "value": -2,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 312
+      }
+    },
+    {
+      "ids": [
+        "sickened"
+      ],
+      "source": "Sickened",
+      "sourceId": "condition:sickened",
+      "type": "untyped",
+      "value": -2,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 312
+      }
+    }
+  ],
+  "tasks": {
+    "ride": [
+      {
+        "id": "fast-mount",
+        "label": "Fast mount or dismount",
+        "armor": true,
+        "sourceRef": {
+          "bookId": "player-s-handbook",
+          "pdfPage": 80
+        }
+      }
+    ]
+  },
+  "source": {
+    "bookId": "player-s-handbook",
+    "pages": [
+      {
+        "pdfPage": 16,
+        "sha256": "7cca5087a7202cac65832b7535293fd4a35bc9fcaf35d74203c6b43cfda63d6b"
+      },
+      {
+        "pdfPage": 17,
+        "sha256": "99d875df740b8fb839f89678bdddf7c6e1d8c31c4858f04ab2ba14390015ad00"
+      },
+      {
+        "pdfPage": 18,
+        "sha256": "e1ea394417f12fe85033f6e37576c82b33fda17fcb997213e1e88a53a8800ab6"
+      },
+      {
+        "pdfPage": 20,
+        "sha256": "fde03f96819ffeaa0c4fc0576daecd80e5edf45f73336f8a9ff5850899199e34"
+      },
+      {
+        "pdfPage": 62,
+        "sha256": "669508d00633fc88a896b9f6ea5974e3b288fbf4046973e62edf49f727746a4b"
+      },
+      {
+        "pdfPage": 63,
+        "sha256": "5e25b71c4bd92498629995f124a2521d9c3d9053b9609905c69df3be01c4ef65"
+      },
+      {
+        "pdfPage": 64,
+        "sha256": "881b03d1450bdbf85bac5586b8a5ac66bc15aca24984bee147cf138be347b9bf"
+      },
+      {
+        "pdfPage": 66,
+        "sha256": "d833ffaef0e125842124fe923b1ab4dd41632441677c750e9ebdbea287efc10b"
+      },
+      {
+        "pdfPage": 67,
+        "sha256": "31eba392035ea10170fdb5cc5c27c49c1880a6d935f93ce9a9f92553ef6f6b21"
+      },
+      {
+        "pdfPage": 77,
+        "sha256": "c66f5e6c3366a91e05243ededcab05f8d649229e94b195253e27f996e635dd48"
+      },
+      {
+        "pdfPage": 78,
+        "sha256": "f9acc4fcbdddbfc3c5b45642c540d861da68d4b5d2e87eb61947c708106765e0"
+      },
+      {
+        "pdfPage": 80,
+        "sha256": "34870cd326223836a66cd6b379dd7242b5742b8ec869b41c43a5209ff63e2211"
+      },
+      {
+        "pdfPage": 82,
+        "sha256": "e7bfed8b838f56de6220ab995f26ed7c79a409403e6854ec011e1801d3920022"
+      },
+      {
+        "pdfPage": 84,
+        "sha256": "bfb82c6c774e15155a93c78e23757a373f4fb4992c3525b2aeea88c4e682a465"
+      },
+      {
+        "pdfPage": 89,
+        "sha256": "ab8e62dd42215efc050bb4eb356e71f93785408fb275e85a17a6c7d01a607cab"
+      },
+      {
+        "pdfPage": 93,
+        "sha256": "8c4375e0667ab3888614bf832908daf0cbdd0fbbfba7d2e194d686a09822fc6a"
+      },
+      {
+        "pdfPage": 97,
+        "sha256": "eef5198cf5406417e0b8e7a361f8f3159a4d968f4cbcb2df35ce04b15264b168"
+      },
+      {
+        "pdfPage": 98,
+        "sha256": "a1453ccbe59bc489ee72beab11fadb26efbacda13be6c79bb3c096648d34a310"
+      },
+      {
+        "pdfPage": 100,
+        "sha256": "bda6b0d8eb05cea3831de4e1ba142a567acd928b01de8e433caebfaa85479e60"
+      },
+      {
+        "pdfPage": 101,
+        "sha256": "f11d6acc8ca68eae18f5b63c5c315a42acd135f7451e8d8669cf21f44d4021ef"
+      },
+      {
+        "pdfPage": 122,
+        "sha256": "5e754faeb3caf243af396f5f79e4b725caa9f12223d67c41bc4f5a165ea09507"
+      },
+      {
+        "pdfPage": 123,
+        "sha256": "68780d47ccf83438baa8d112bbd17f9d3fd7b83d22071994b98a83c74d419ce0"
+      },
+      {
+        "pdfPage": 126,
+        "sha256": "2e229cf602001b6ddec78788206a704a1688010024e9cf3e1c6afc0d82324307"
+      },
+      {
+        "pdfPage": 171,
+        "sha256": "d68378efe36cae51517b9ca777c2cbe288ad31d1aee6c71e62e493d057399c66"
+      },
+      {
+        "pdfPage": 172,
+        "sha256": "567d510c86cd3d53b6818ecdec44a85f51dc9492c72b74a546927a5cc99af5d3"
+      },
+      {
+        "pdfPage": 312,
+        "sha256": "2441789d1d8e7d437f33f9138947a2dbbb0f6ea191cbd58535eadd8cf777395f"
+      },
+      {
+        "pdfPage": 76,
+        "sha256": "0b8be962c245ec44e5bdd08d4048e75862a4b94516a1828838f9793553b4024e"
+      }
+    ]
+  },
+  "errata": {
+    "member": "PHBErrata02172006.pdf",
+    "sha256": "ec2e9cd645226f74547b3c83017c22b1a567ff0766c76ac8edce56dd067c1d82",
+    "review": "Listen DC modifiers on PHB 78 corrected from -1/-5 to +1/+5. DC calculation is outside this check-modifier milestone; not applied as check bonuses."
+  },
+  "limitations": [
+    "Task/DC adjudication, take 10/20, opposed checks, tools, encumbrance, armor proficiency inference, conditional synergies beyond the listed unconditional set, specialized Craft/Perform/Profession, and supplemental exceptions are not automated.",
+    "Untrained Knowledge and Sleight of Hand exceptions require manual adjudication; ordinary trained-only roll buttons remain blocked below one rank.",
+    "Nonproficient equipment penalties apply to other Strength/Dexterity skills only when explicitly marked proficient=false. No class proficiency is inferred."
+  ],
+  "hideSize": {
+    "Fine": 16,
+    "Diminutive": 12,
+    "Tiny": 8,
+    "Small": 4,
+    "Medium": 0,
+    "Large": -4,
+    "Huge": -8,
+    "Gargantuan": -12,
+    "Colossal": -16
+  }
+}

@@ -1,3 +1,4 @@
+import {createSkillEvaluation,evaluateSkill} from './engine/skills.js';
 import {createInitiativeEvaluation,evaluateInitiative,IMPROVED_INITIATIVE} from './engine/initiative.js';
 import {modifierInputErrors} from './engine/modifier-input.js';
 import {evaluateAbilities,abilityLossErrors} from './engine/abilities.js';
@@ -178,8 +179,6 @@ export function stackBonuses(items){
 }
 function allBonuses(ch){return [...(ch.effects||[]).filter(e=>e.active!==false).flatMap(e=>e.bonuses||[]),...(ch.inventory||[]).filter(i=>i.equipped).flatMap(i=>i.bonuses||[])];}
 function bonus(ch,stat,extra=[]){const stats=Array.isArray(stat)?stat:[stat];return stackBonuses([...allBonuses(ch).filter(b=>stats.includes(b.stat)),...extra]);}
-const featSkillPairs={'acrobatic':['jump','tumble'],'agile':['balance','escape-artist'],'alertness':['listen','spot'],'animal affinity':['handle-animal','ride'],'athletic':['climb','swim'],'deceitful':['disguise','forgery'],'deft hands':['sleight-of-hand','use-rope'],'diligent':['appraise','decipher-script'],'investigator':['gather-information','search'],'magical aptitude':['spellcraft','use-magic-device'],'negotiator':['diplomacy','sense-motive'],'nimble fingers':['disable-device','open-lock'],'persuasive':['bluff','intimidate'],'self-sufficient':['heal','survival'],'stealthy':['hide','move-silently']};
-const synergy={'balance':['tumble'],'diplomacy':['bluff','sense-motive','knowledge-nobility-and-royalty'],'gather-information':['knowledge-local'],'intimidate':['bluff'],'jump':['tumble'],'knowledge-nature':['survival'],'ride':['handle-animal'],'sleight-of-hand':['bluff'],'spellcraft':['knowledge-arcana'],'tumble':['jump']};
 export function derive(ch,custom=[]){
  const cls=classLevels(ch),level=ch.levels.length,race=raceOf(ch),cond=new Set((ch.conditions||[]).filter(c=>race.id!=='warforged'||!['fatigued','exhausted','sickened','nauseated'].includes(c))),fear=['shaken','frightened','panicked'].some(c=>cond.has(c)),sick=cond.has('sickened');
  const abilityEvaluation=evaluateAbilities(ch,{racial:race.adjust,conditions:[...cond]}),abilities=abilityEvaluation.scores,mods=abilityEvaluation.mods;
@@ -224,24 +223,16 @@ export function derive(ch,custom=[]){
  if(cls.scout&&!['medium','heavy'].includes(armor?.category))speed+=(cls.scout>=11?20:cls.scout>=3?10:0);
  if(cond.has('exhausted')||cond.has('entangled')||cond.has('blinded'))speed=Math.floor(speed/2);
  const acp=(armor?.acp||0)+(shield?.acp||0);
- const ranks=ranksOf(ch),skills={};
- for(const s of SKILLS){let extra=bonus(ch,['skills','skill:'+s.id]);
-  for(const [f,pair] of Object.entries(featSkillPairs))if(hasFeat(ch,f)&&pair.includes(s.id))extra+=2;
-  for(const f of ch.feats||[])if(f.name.toLowerCase()==='skill focus'&&f.choice===s.id)extra+=3;
-  if(race.id==='elf'&&['listen','search','spot'].includes(s.id))extra+=2;
-  if(race.id==='half-elf'){if(['listen','search','spot'].includes(s.id))extra+=1;if(['diplomacy','gather-information'].includes(s.id))extra+=2;}
-  if(race.id==='gnome'&&s.id==='listen')extra+=2;
-  if(race.id==='halfling'&&['climb','jump','listen','move-silently'].includes(s.id))extra+=2;
-  extra+=race.skills?.[s.id]||0;
-  if(s.id==='hide'&&size)extra+=size*4;
-  if(s.id==='jump')extra+=speed>30?Math.floor((speed-30)/10)*4:speed<30?-Math.ceil((30-speed)/10)*6:0;
-  for(const k of synergy[s.id]||[])if((ranks[k]||0)>=5)extra+=2;
-  const armorPenalty=s.armor?(s.id==='swim'?2*acp:acp):0;
-  skills[s.id]={ranks:ranks[s.id]||0,total:Math.floor(ranks[s.id]||0)+mods[s.ability]+extra+armorPenalty+penalty,ability:mods[s.ability],misc:extra+penalty,armor:armorPenalty,canRoll:!s.trained||(ranks[s.id]||0)>0};
+ const ranks=ranksOf(ch),skills={},skillEvaluation={};
+ for(const skill of SKILLS){
+  const evaluation=createSkillEvaluation(ch,{skill,ranks,ability:mods[skill.ability],abilityScore:abilities[skill.ability],race,speed,armor,shield,conditions:[...cond],hasFeat:name=>hasFeat(ch,name)});
+  skillEvaluation[skill.id]=evaluation;
+  const trace=evaluateSkill(evaluation);
+  skills[skill.id]={...trace,ranks:ranks[skill.id]||0,ability:mods[skill.ability],misc:trace.total-Math.floor(ranks[skill.id]||0)-mods[skill.ability]-trace.armor};
  }
  const casterLevels={};for(const k of Object.keys(cls))if(CASTER[k])casterLevels[k]=cls[k];
  for(const l of ch.levels)for(const target of (Array.isArray(l.advance)?l.advance:l.advance?[l.advance]:[]))if(CASTER[target])casterLevels[target]=(casterLevels[target]||0)+1;
- return {level,ecl:level+(race.levelAdjustment||0),epicAttack,epicSave,cls,race,abilities,mods,abilityEvaluation,bab,ac,touch,flat,acTrace,acEvaluation,saves,saveTrace,saveEvaluation,hpMax,speed,acp,asf:(armor?.asf||0)+(shield?.asf||0),initiative:initiativeTrace.total,initiativeTrace,initiativeEvaluation,skills,ranks,attackPenalty:penalty+(cond.has('entangled')?-2:0),damagePenalty:sick?-2:0,checkPenalty:penalty,size,casterLevels,weight:(ch.inventory||[]).reduce((n,i)=>n+(Number(i.weight)||0)*(Number(i.quantity)||0),0)};
+ return {level,ecl:level+(race.levelAdjustment||0),epicAttack,epicSave,cls,race,abilities,mods,abilityEvaluation,bab,ac,touch,flat,acTrace,acEvaluation,saves,saveTrace,saveEvaluation,hpMax,speed,acp,asf:(armor?.asf||0)+(shield?.asf||0),initiative:initiativeTrace.total,initiativeTrace,initiativeEvaluation,skills,skillEvaluation,ranks,attackPenalty:penalty+(cond.has('entangled')?-2:0),damagePenalty:sick?-2:0,checkPenalty:penalty,size,casterLevels,weight:(ch.inventory||[]).reduce((n,i)=>n+(Number(i.weight)||0)*(Number(i.quantity)||0),0)};
 }
 export function spellSlots(ch,classId,custom=[]){
  const d=derive(ch,custom),caster=CASTER[classId],lv=d.casterLevels[classId]||0;
@@ -384,7 +375,7 @@ export function validateImport(data,custom=[]){
  for(const k of ['feats','inventory','spells','powers','conditions','effects','trackers','bookFeatures','skillTricks'])if(data[k]&&(!Array.isArray(data[k])||data[k].length>2000||data[k].some(v=>!v)))throw new Error('Invalid '+k+' data.');
  const safe={...defaultCharacter(),...data};
  if(safe.abilityLosses!==undefined&&(!Array.isArray(safe.abilityLosses)||safe.abilityLosses.length>2000||safe.abilityLosses.some(l=>abilityLossErrors(l).length)))throw new Error('Invalid ability loss data.');
- for(const item of [...safe.effects,...safe.inventory])for(const b of item.bonuses||[])if((ABILITIES.includes(b?.stat)||b?.stat==='initiative'||b?.abilityRuleId||b?.initiativeRuleId)&&(modifierInputErrors(b,CONDITIONS.map(c=>c.id)).length||(b.when!==undefined&&(!b.when||typeof b.when!=='object'||Array.isArray(b.when)||Object.values(b.when).some(v=>!['string','boolean','number'].includes(typeof v))))))throw new Error('Invalid ability modifier data.');
+ for(const item of [...safe.effects,...safe.inventory])for(const b of item.bonuses||[])if((ABILITIES.includes(b?.stat)||b?.stat==='initiative'||b?.stat==='skills'||b?.stat?.startsWith('skill:')||b?.stat?.startsWith('skill-group:')||b?.abilityRuleId||b?.initiativeRuleId)&&(modifierInputErrors(b,CONDITIONS.map(c=>c.id)).length||(b.when!==undefined&&(!b.when||typeof b.when!=='object'||Array.isArray(b.when)||Object.values(b.when).some(v=>!['string','boolean','number'].includes(typeof v))))))throw new Error('Invalid ability modifier data.');
  if(safe.feats.some(f=>typeof f.name!=='string'||typeof f.id!=='string')||safe.inventory.some(i=>typeof i.name!=='string'||typeof i.kind!=='string'||!Number.isFinite(i.quantity)||i.quantity<0)||safe.spells.some(s=>typeof s.id!=='string'||!CASTER[s.classId]||!Number.isInteger(s.level)||s.level<0||s.level>9)||safe.conditions.some(c=>typeof c!=='string')||safe.effects.some(e=>typeof e.name!=='string'||!Array.isArray(e.bonuses)||e.bonuses.some(b=>!b||typeof b.stat!=='string'||!Number.isFinite(b.value)||(['ac','saves','fort','ref','will','attacks'].includes(b.stat)&&(['source','sourceId','circumstanceId','condition','acAttack','acTouch','acFlat','saveAgainst','attackApplies','attackDuring'].some(k=>b[k]!==undefined&&(typeof b[k]!=='string'||b[k].length>120))||(b.active!==undefined&&typeof b.active!=='boolean')))))||safe.trackers.some(t=>typeof t.name!=='string'||!Number.isFinite(t.max)||!Number.isFinite(t.used)))throw new Error('Invalid character content.');
  if(typeof safe.alignment!=='string'||typeof safe.notes!=='string'||typeof safe.appearance!=='string'||!Number.isFinite(safe.hp)||!Number.isFinite(safe.tempHp)||!Number.isFinite(safe.gold)||!safe.slotUsed||typeof safe.slotUsed!=='object'||Array.isArray(safe.slotUsed))throw new Error('Invalid character sheet values.');
  if(safe.powers?.some(p=>typeof p.id!=='string'||typeof p.classId!=='string'||!Number.isFinite(p.level)||p.level<0||p.level>9)||safe.powerPointsUsed!==undefined&&(!Number.isFinite(safe.powerPointsUsed)||safe.powerPointsUsed<0)||safe.powerPointMax!==undefined&&safe.powerPointMax!==null&&(!Number.isFinite(safe.powerPointMax)||safe.powerPointMax<0))throw new Error('Invalid psionic content.');
