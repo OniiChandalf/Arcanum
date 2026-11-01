@@ -1,0 +1,117 @@
+# Structured rule imports — version 21
+
+## Scope and boundaries
+
+This is a **development-time**, local/repository-backed import foundation. It has no HTTP upload endpoint, runtime PDF reader, AI calculation service, DM authorization change or character migration. Inputs, staging, reviews and audit history persist in Git. `rule-import/` is outside `public/`, is not imported by frontend/Worker entrypoints, and is not included in the deployment archive.
+
+The production-facing approved reference projection is `src/rules-data/imported-rules.json`. It is empty at revision 1 because all three pilot feats already exist. It is validated by the existing production preflight. **There is no new runtime consumer of imported definitions in v21.** Importing a record does not activate a feat benefit or create a picker entry; a future, tested category adapter must explicitly consume supported data. Existing engines/catalogs remain authoritative. This prevents imported metadata from becoming executable by accident.
+
+## Components
+
+| Component | Responsibility |
+| --- | --- |
+| `scripts/rule-import/registry.mjs` | Existing source registry validation/registration, byte SHA-256, deterministic canonical JSON and digests |
+| `schemas.mjs` | Common metadata, feat-specific schema, existing prerequisite AST validation, strict effect whitelist; category-extension registry |
+| `pipeline.mjs` | Extraction adapters, explicit per-record stage results, source-review receipts, references/conflicts and review decisions |
+| `catalog.mjs` | Approved-only immutable transactions, no-op repeat imports, revision journal, latest-import rollback, safe publication projection |
+| `io.mjs` | Local file boundaries, existing catalog comparison adapter, manifest loading, build-time integrity checks |
+| `scripts/import-rules.mjs` | CLI preview, stage, approve/reject, dry-run, import, rollback, verify |
+| `rule-import/pilot/` | Three JSON proposals, input manifest and explicit source-review receipts |
+| `rule-import/staging/` | Persisted assessed batch and final approval receipt |
+| `rule-import/catalog.json` | Import/rollback audit journal and approved records; not frontend data |
+
+## Explicit stage results
+
+Each assessed entry always has all ten stages, with PASSED, FAILED, BLOCKED or PENDING and concrete errors. A failed stage blocks later stages. Review/import begin PENDING; the committed transaction records their final PASSED outcomes without mutating the reviewed staging digest.
+
+1. **SOURCE_DOCUMENT**: registered source/file, verified 3.5 edition, byte hash, exact declared file hash. Missing/changed files or mismatched editions fail.
+2. **SECTION_EXTRACTION**: locate one explicit HTML heading anchor, or one recorded page from extracted page JSON. Missing/ambiguous headings and unsupported input formats fail.
+3. **RULE_IDENTIFICATION**: supplied section heading/name must match. No guessing a rule from arbitrary prose.
+4. **STRUCTURED_DATA**: require a structured JSON proposal with separate source facts and mechanical data. Automatic general-language mechanics extraction is not implemented.
+5. **SCHEMA_VALIDATION**: validate common fields and a registered category schema; reuse `validateRequirement`. Unknown effects/fields/types fail closed.
+6. **SOURCE_VERIFICATION**: compare section hash and source-fact occurrence, then require a reviewer receipt bound to the exact rule digest and source-reference digest. Any claimed errata override requires a matching registered, reviewed errata hash. A hash match alone never grants verification.
+7. **CONFLICT_DETECTION**: duplicate batch IDs, unresolved dependencies/prerequisites/related IDs, conflicting existing definitions and new IDs duplicating known names fail into CONFLICT_REVIEW. Unmodelled existing definitions require review rather than an optimistic match.
+8. **STAGING**: preserve the record and all stage results. Valid records are SOURCE_VERIFIED and awaiting catalog approval; failures remain recorded for review/rejection.
+9. **REVIEW**: explicit APPROVED or REJECTED decision, reviewer and note bound to the complete batch digest. Source review and catalog approval are separate steps.
+10. **APPROVED_IMPORT**: approval, current source-registry digest and current catalog inventory must match before a private catalog transaction can commit. Web-export rights are checked separately at projection time. Existing equal records are preserved, never replaced.
+
+An import journal entry distinguishes EXISTING_PRESERVED from newly IMPORTED. The importer does not silently update existing rules. A changed definition needs a future explicit revision/conflict resolution workflow; v21 only adds new approved identities or preserves known equal ones.
+
+## Input formats and common record
+
+Supported manifests/proposals/receipts are UTF-8 JSON. Extraction supports `html` heading sections and `page-json` with `{pages:[{text:...}]}` plus a 1-based `pdfPage`. PDF/RTF/OCR execution is not newly added; reuse `scripts/extract-books.py` and review the resulting artifact first. Never run the whole legacy extraction/import scripts blindly or reinterpret extracted text during gameplay.
+
+A common proposal has:
+
+- `schemaVersion`, stable `id`, `name`, category and exact `ruleSet`.
+- `source`: book/file IDs, actual file hash, section, anchor or PDF page, normalized-section/page text hash.
+- `extraction`: EXTRACTED and method.
+- `sourceFacts`: benefit/special facts, separate from `mechanics`.
+- `dependencies`, existing prerequisite AST or explicit null, `exceptions`, `relatedRules`, `errataRefs`.
+- Independent declared `implementation`, `tests`, and `licensing/publication` metadata.
+
+The pilot files are concrete schema examples. A proposal cannot assert a verification field. Extraction, schema, source, review, import, engine integration and tests are not a single completion flag. In particular:
+
+- Engine status remains NOT_INTEGRATED regardless of an input's claim. Passing the effect schema only means its representation is understood.
+- Test status remains UNVERIFIED by the pipeline; `declaredTestStatus` preserves the proposal's claim. A developer must run/check the actual named tests and record their evidence. The pipeline does not fabricate test execution from a file path.
+- The common format reserves feat, spell, race, base-class, prestige-class, class-feature, skill, equipment, magic-item, monster and condition categories. Only the **feat schema** is implemented. Other categories fail explicitly until a distinct schema/adapter is registered; spells and class progressions are not squeezed into feat mechanics.
+- The current feat mechanical schema accepts declared General/etc. type, fighter eligibility and a list of additive initiative/Fortitude/Reflex/Will modifiers, with source identities, recognized bonus types and optional condition/exact-context fields. It accepts no scripts, formulas, dice evaluation, multiplication or unsupported operations. Supported operation names come from the existing shared modifier policy; stacking is never duplicated here.
+
+## Resume / run a batch
+
+From the repository root (dependencies are already in package.json):
+
+```sh
+node scripts/import-rules.mjs preview rule-import/pilot/manifest.json
+node scripts/import-rules.mjs stage rule-import/pilot/manifest.json rule-import/staging/core-feats.json
+```
+
+Preview is read-only. Stage writes only under the normalized `rule-import/staging/` directory. Read the staged records and failures, compare the actual source sections, and record separate source-review receipts. Such receipts are developer declarations, not cryptographic proof of publisher identity or an authenticated DM role. They contain `ruleHash`, `sourceFingerprint`, reviewer/date/note and any reviewed errata checks. Pilot receipts also retain independent PHB page hashes.
+
+After checking the exact preview, explicitly approve or reject:
+
+```sh
+node scripts/import-rules.mjs approve rule-import/staging/core-feats.json rule-import/staging/core-feats-approval.json 'Reviewer name' 'Specific review findings'
+node scripts/import-rules.mjs dry-run rule-import/staging/core-feats.json rule-import/staging/core-feats-approval.json
+node scripts/import-rules.mjs import rule-import/staging/core-feats.json rule-import/staging/core-feats-approval.json
+node scripts/import-rules.mjs verify
+```
+
+Use `reject` instead of `approve` to record rejection, including for a failed batch. Correct source/proposal/conflict errors and restage; never edit a staged result to bypass checks. Review names/notes are explicit local development metadata. This CLI is not exposed to players and does not pretend the existing shared table password establishes separate DM roles.
+
+The no-op pilot import is recorded as revision 1: **0 additions / 3 preserved**. Repeating its import is NOOP. A fresh preview also compares equal. Stable IDs and saved character references are untouched.
+
+## Rollback and interruption recovery
+
+`rollback` restores the preceding approved-rule snapshot and appends a new audit revision; it does not erase prior events or change existing legacy catalogs:
+
+```sh
+node scripts/import-rules.mjs rollback 1 'Reviewer name' 'Reason for reverting the latest import'
+```
+
+Only the latest import can be rolled back; later changes require explicit review. New-record transactions and rollback are covered with controlled in-memory fixtures; the actual pilot only recorded preserved duplicates. Do not execute the command above on the checked-in pilot merely for demonstration.
+
+Writes use temporary-file rename. A catalog/projection update spans two files; a process interruption between them deliberately makes build validation fail closed on projection mismatch. Restore both from the last Git commit/snapshot, or regenerate the projection from the reviewed journal before rebuilding. There is no claim of a cross-file database transaction.
+
+Registry/inventory changes invalidate pending approval. Content/source changes invalidate source receipts. Approval is exact-batch, not a reusable permission to import a whole book. Re-imports create no duplicate rules. No automatic source precedence, errata replacement or conflict waiver exists.
+
+## Private-group use, protection and licensing
+
+Only records and sources explicitly marked reviewed OGL 1.0a Open Game Content can currently enter the production projection. Unknown/proprietary material can be extracted, mechanically validated, source-reviewed and explicitly approved into the protected development catalog. Uncertain web use remains held and is excluded from the web projection; mechanical approval never changes its licensing metadata. License evidence is retained and hashed. No uploaded book is assumed to be OGC. Future protected runtime adapters may support additional books subject to reviewed use/access restrictions. This narrow web projection is not a limit on supported sourcebooks or private mechanical processing; never relabel proprietary content as SRD. No commercial distribution workflow is intended.
+
+Projection strips source facts, raw documents, private reviews and audit history. It emits only selected structured fields and NOT_INTEGRATED engine status. The pilot exports no new rule records; its retained source/legal documents are developer evidence outside the web bundle. Existing protected book access is unchanged. No legal opinion about an entire commercial source is implied.
+
+## Next session checklist
+
+1. Read this document, registry document, progress and coverage. Start from the committed catalog/journal; run tests before editing.
+2. Choose a small source slice with verified identity and recorded use restrictions; this may be a non-SRD supplement. Register its actual bytes/edition/rights; keep private material out of public assets.
+3. Reuse the extraction adapters and supply explicit stable IDs/structured proposals. Add a category-specific schema only when necessary.
+4. Reuse prerequisite AST and shared modifier operations; do not execute imported text. Add dependency/alias adapters after source review rather than guessing matches.
+5. Review source receipts and exact conflicts, stage, dry-run, approve and import. Keep existing verified records unchanged.
+6. Add independent numerical/source tests and, only in a separate scoped integration milestone, a runtime category consumer. Run the full suite, production build and document actual coverage before publication.
+
+Backlog retained: **cleric-domain class-skill grants and acquisition timing**, missing-history adapters based on real exports, advanced effect operations and unrelated rule systems. None is implemented by this milestone.
+
+## Interrupted-session recovery
+
+Recovered the complete uncommitted v21 implementation, pilot approval/journal and prior351-test/build results. No deployment or catalog transaction was left half-written: revision1 agrees with its projection and the pilot re-import is NOOP. Final resumption separates private approval/import from web-export rights and adds a non-SRD/proprietary controlled fixture covering source verification, local import/reload, export withholding and rollback. This is a fixture, not a claim that new supplement content has been source-verified. Final full suite:352 passed/0 failed (309 prior +43 importer tests). Production build passes. No UI change or new browser/mobile visual verification.

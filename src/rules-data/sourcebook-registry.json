@@ -47,7 +47,23 @@
       },
       "errata": [],
       "conflicts": [],
-      "rights": "User-supplied source; not newly designated Open Game Content"
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "book-of-exalted-deeds",
+          "first": 1,
+          "last": 197,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED"
     },
     {
       "id": "complete-adventurer",
@@ -94,7 +110,23 @@
       },
       "errata": [],
       "conflicts": [],
-      "rights": "User-supplied source; not newly designated Open Game Content"
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "complete-adventurer",
+          "first": 1,
+          "last": 204,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED"
     },
     {
       "id": "complete-arcane",
@@ -143,7 +175,23 @@
       },
       "errata": [],
       "conflicts": [],
-      "rights": "User-supplied source; not newly designated Open Game Content"
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "complete-arcane",
+          "first": 1,
+          "last": 207,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED"
     },
     {
       "id": "complete-champion",
@@ -191,7 +239,23 @@
       },
       "errata": [],
       "conflicts": [],
-      "rights": "User-supplied source; not newly designated Open Game Content"
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "complete-champion",
+          "first": 1,
+          "last": 162,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED"
     },
     {
       "id": "complete-divine",
@@ -238,7 +302,23 @@
       },
       "errata": [],
       "conflicts": [],
-      "rights": "User-supplied source; not newly designated Open Game Content"
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "complete-divine",
+          "first": 1,
+          "last": 204,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED"
     },
     {
       "id": "complete-mage",
@@ -286,7 +366,23 @@
       },
       "errata": [],
       "conflicts": [],
-      "rights": "User-supplied source; not newly designated Open Game Content"
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "complete-mage",
+          "first": 1,
+          "last": 159,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED"
     },
     {
       "id": "complete-psionic",
@@ -335,7 +431,23 @@
       },
       "errata": [],
       "conflicts": [],
-      "rights": "User-supplied source; not newly designated Open Game Content"
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "complete-psionic",
+          "first": 1,
+          "last": 158,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED"
     },
     {
       "id": "complete-scoundrel",
@@ -383,7 +495,23 @@
       },
       "errata": [],
       "conflicts": [],
-      "rights": "User-supplied source; not newly designated Open Game Content"
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "complete-scoundrel",
+          "first": 1,
+          "last": 158,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED"
     },
     {
       "id": "complete-warrior",
@@ -431,7 +559,23 @@
       },
       "errata": [],
       "conflicts": [],
-      "rights": "User-supplied source; not newly designated Open Game Content"
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "complete-warrior",
+          "first": 1,
+          "last": 171,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED"
     },
     {
       "id": "arms-and-equipment-guide",
@@ -479,11 +623,27 @@
       "conflicts": [
         "SRC-002"
       ],
-      "rights": "User-supplied source; not newly designated Open Game Content"
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "arms-and-equipment-guide",
+          "first": 1,
+          "last": 161,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED"
     },
     {
       "id": "monsters-of-faer-n",
-      "title": "Monsters of Faer\u00fbn",
+      "title": "Monsters of Faerûn",
       "system": "Dungeons & Dragons",
       "edition": "3.0",
       "editionVerification": "legacy catalog declaration; independent edition review pending",
@@ -492,8 +652,8 @@
         {
           "id": "monsters-of-faer-n",
           "bookId": "monsters-of-faer-n",
-          "title": "Monsters of Faer\u00fbn",
-          "filename": "D&D 3.5 Forgotten Realms - Monsters of Faer\u00fbn.pdf",
+          "title": "Monsters of Faerûn",
+          "filename": "D&D 3.5 Forgotten Realms - Monsters of Faerûn.pdf",
           "size": 29282929,
           "pages": 98,
           "sha256": "0d347a8602140237bd74c56514c36dbd4724c30f5cb4820d556ec5e1b3561744",
@@ -528,7 +688,23 @@
       "conflicts": [
         "SRC-002"
       ],
-      "rights": "User-supplied source; not newly designated Open Game Content"
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "monsters-of-faer-n",
+          "first": 1,
+          "last": 98,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED"
     },
     {
       "id": "full-spell-index",
@@ -570,7 +746,23 @@
       },
       "errata": [],
       "conflicts": [],
-      "rights": "User-supplied source; not newly designated Open Game Content"
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "full-spell-index",
+          "first": 1,
+          "last": 55,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED"
     },
     {
       "id": "prestige-class-index",
@@ -612,7 +804,23 @@
       },
       "errata": [],
       "conflicts": [],
-      "rights": "User-supplied source; not newly designated Open Game Content"
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "prestige-class-index",
+          "first": 1,
+          "last": 137,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED"
     },
     {
       "id": "dragon-magic",
@@ -662,7 +870,23 @@
       },
       "errata": [],
       "conflicts": [],
-      "rights": "User-supplied source; not newly designated Open Game Content"
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "dragon-magic",
+          "first": 1,
+          "last": 158,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED"
     },
     {
       "id": "dungeon-master-s-guide-ii",
@@ -709,7 +933,23 @@
       },
       "errata": [],
       "conflicts": [],
-      "rights": "User-supplied source; not newly designated Open Game Content"
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "dungeon-master-s-guide-ii",
+          "first": 1,
+          "last": 286,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED"
     },
     {
       "id": "dungeon-master-s-guide",
@@ -756,7 +996,23 @@
       },
       "errata": [],
       "conflicts": [],
-      "rights": "User-supplied source; not newly designated Open Game Content"
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "dungeon-master-s-guide",
+          "first": 1,
+          "last": 332,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED"
     },
     {
       "id": "eberron-campaign-setting",
@@ -805,7 +1061,23 @@
       },
       "errata": [],
       "conflicts": [],
-      "rights": "User-supplied source; not newly designated Open Game Content"
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "eberron-campaign-setting",
+          "first": 1,
+          "last": 326,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED"
     },
     {
       "id": "feat-index",
@@ -849,7 +1121,23 @@
       },
       "errata": [],
       "conflicts": [],
-      "rights": "User-supplied source; not newly designated Open Game Content"
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "feat-index",
+          "first": 1,
+          "last": 102,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED"
     },
     {
       "id": "kobold-quarterly-1",
@@ -891,7 +1179,23 @@
       },
       "errata": [],
       "conflicts": [],
-      "rights": "User-supplied source; not newly designated Open Game Content"
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "kobold-quarterly-1",
+          "first": 1,
+          "last": 34,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED"
     },
     {
       "id": "magic-item-compendium",
@@ -937,7 +1241,23 @@
       },
       "errata": [],
       "conflicts": [],
-      "rights": "User-supplied source; not newly designated Open Game Content"
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "magic-item-compendium",
+          "first": 1,
+          "last": 297,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED"
     },
     {
       "id": "miniatures-handbook",
@@ -979,7 +1299,23 @@
       },
       "errata": [],
       "conflicts": [],
-      "rights": "User-supplied source; not newly designated Open Game Content"
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "miniatures-handbook",
+          "first": 1,
+          "last": 193,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED"
     },
     {
       "id": "monster-manual",
@@ -1025,11 +1361,27 @@
       },
       "errata": [],
       "conflicts": [],
-      "rights": "User-supplied source; not newly designated Open Game Content"
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "monster-manual",
+          "first": 1,
+          "last": 334,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED"
     },
     {
       "id": "player-s-guide-to-faer-n",
-      "title": "Player's Guide to Faer\u00fbn",
+      "title": "Player's Guide to Faerûn",
       "system": "Dungeons & Dragons",
       "edition": "3.5",
       "editionVerification": "legacy catalog declaration; independent edition review pending",
@@ -1038,7 +1390,7 @@
         {
           "id": "player-s-guide-to-faer-n",
           "bookId": "player-s-guide-to-faer-n",
-          "title": "Player's Guide to Faer\u00fbn",
+          "title": "Player's Guide to Faerûn",
           "filename": "Player's Guide To Faerun.pdf",
           "size": 51540582,
           "pages": 204,
@@ -1073,7 +1425,23 @@
       },
       "errata": [],
       "conflicts": [],
-      "rights": "User-supplied source; not newly designated Open Game Content"
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "player-s-guide-to-faer-n",
+          "first": 1,
+          "last": 204,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED"
     },
     {
       "id": "player-s-handbook",
@@ -1118,9 +1486,34 @@
         "automaticallyTested": "structural references; selected engine cases only",
         "integrated": "PDF and indexed reference reader"
       },
-      "errata": [],
+      "errata": [
+        {
+          "id": "phb-2006-errata",
+          "title": "Player’s Handbook official errata, 2006-02-17",
+          "sha256": "ec2e9cd645226f74547b3c83017c22b1a567ff0766c76ac8edce56dd067c1d82",
+          "archiveURL": "https://media.wizards.com/2014/downloads/dnd/3ECollectedErrata.ZIP",
+          "member": "PHBErrata02172006.pdf",
+          "review": "Available file identity previously checked; selected v21 feat benefit sections have no applicable correction. Not a whole-book verification."
+        }
+      ],
       "conflicts": [],
-      "rights": "User-supplied source; not newly designated Open Game Content"
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "player-s-handbook",
+          "first": 1,
+          "last": 330,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED"
     },
     {
       "id": "player-s-handbook-ii",
@@ -1167,7 +1560,23 @@
       },
       "errata": [],
       "conflicts": [],
-      "rights": "User-supplied source; not newly designated Open Game Content"
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "player-s-handbook-ii",
+          "first": 1,
+          "last": 222,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED"
     },
     {
       "id": "races-of-destiny",
@@ -1216,7 +1625,23 @@
       },
       "errata": [],
       "conflicts": [],
-      "rights": "User-supplied source; not newly designated Open Game Content"
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "races-of-destiny",
+          "first": 1,
+          "last": 201,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED"
     },
     {
       "id": "races-of-eberron",
@@ -1262,7 +1687,23 @@
       },
       "errata": [],
       "conflicts": [],
-      "rights": "User-supplied source; not newly designated Open Game Content"
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "races-of-eberron",
+          "first": 1,
+          "last": 191,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED"
     },
     {
       "id": "races-of-stone",
@@ -1329,7 +1770,29 @@
       },
       "errata": [],
       "conflicts": [],
-      "rights": "User-supplied source; not newly designated Open Game Content"
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "races-of-stone",
+          "first": 1,
+          "last": 211,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        },
+        {
+          "fileId": "races-of-stone-alternate",
+          "first": 1,
+          "last": 211,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED"
     },
     {
       "id": "races-of-the-dragon",
@@ -1379,7 +1842,23 @@
       },
       "errata": [],
       "conflicts": [],
-      "rights": "User-supplied source; not newly designated Open Game Content"
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "races-of-the-dragon",
+          "first": 1,
+          "last": 166,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED"
     },
     {
       "id": "races-of-the-wild",
@@ -1429,7 +1908,23 @@
       },
       "errata": [],
       "conflicts": [],
-      "rights": "User-supplied source; not newly designated Open Game Content"
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "races-of-the-wild",
+          "first": 1,
+          "last": 194,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED"
     },
     {
       "id": "rules-compendium",
@@ -1475,7 +1970,23 @@
       },
       "errata": [],
       "conflicts": [],
-      "rights": "User-supplied source; not newly designated Open Game Content"
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "rules-compendium",
+          "first": 1,
+          "last": 162,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED"
     },
     {
       "id": "savage-species",
@@ -1526,7 +2037,23 @@
       "conflicts": [
         "SRC-002"
       ],
-      "rights": "User-supplied source; not newly designated Open Game Content"
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "savage-species",
+          "first": 1,
+          "last": 224,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED"
     },
     {
       "id": "spell-compendium",
@@ -1571,7 +2098,23 @@
       },
       "errata": [],
       "conflicts": [],
-      "rights": "User-supplied source; not newly designated Open Game Content"
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "spell-compendium",
+          "first": 1,
+          "last": 286,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED"
     },
     {
       "id": "stormwrack",
@@ -1621,7 +2164,23 @@
       },
       "errata": [],
       "conflicts": [],
-      "rights": "User-supplied source; not newly designated Open Game Content"
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "stormwrack",
+          "first": 1,
+          "last": 222,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED"
     },
     {
       "id": "draconomicon",
@@ -1669,7 +2228,23 @@
       },
       "errata": [],
       "conflicts": [],
-      "rights": "User-supplied source; not newly designated Open Game Content"
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "draconomicon",
+          "first": 1,
+          "last": 305,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED"
     },
     {
       "id": "epic-level-handbook",
@@ -1718,7 +2293,65 @@
       "conflicts": [
         "SRC-002"
       ],
-      "rights": "User-supplied source; not newly designated Open Game Content"
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "epic-level-handbook",
+          "first": 1,
+          "last": 320,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED"
+    },
+    {
+      "id": "srd-3.5-feats",
+      "title": "Revised (v.3.5) System Reference Document — Feats",
+      "system": "Dungeons & Dragons",
+      "edition": "3.5",
+      "editionVerification": "Revised v3.5 SRD document and license designation; pilot benefits cross-checked with uploaded PHB",
+      "sourceKind": "srd",
+      "printing": null,
+      "chapters": [
+        {
+          "title": "Feats",
+          "anchor": "feats"
+        }
+      ],
+      "pageRanges": [],
+      "documents": [
+        {
+          "id": "srd35-feats-html",
+          "filename": "srd35-feats.html",
+          "sha256": "70efc85ad4ab36fcaffc7528ba5e7d44d529edad5a8753db5ffc7e0d9f733508",
+          "format": "html",
+          "path": "rule-import/sources/srd35-feats.html",
+          "url": "https://olimot.github.io/srd-v3.5/basic-rules-and-legal/feats.html",
+          "provenance": "HTML mirror of the WotC Revised v3.5 SRD, also the existing compendium source; not claimed to be a direct authenticated WotC download"
+        }
+      ],
+      "errata": [],
+      "processing": {
+        "extracted": "three pilot sections only",
+        "sourceVerified": "three reviewed feat proposals only",
+        "integrated": "existing feat entries unchanged"
+      },
+      "licensing": {
+        "status": "OGL-1.0a",
+        "publication": "reviewed-open-content",
+        "note": "SRD legal designation and OGL 1.0a notice retained. Three core SRD feat benefits only; no Product Identity grant.",
+        "legalFile": "rule-import/licenses/SRD-OGL-1.0a.txt",
+        "legalSha256": "66626d97c6e072d9c54632e21f1f267cc195f51fbc98ac19c2ab63c428f53325",
+        "legalURL": "https://olimot.github.io/srd-v3.5/basic-rules-and-legal/legal-information.html"
+      },
+      "editionStatus": "VERIFIED"
     }
   ]
 }

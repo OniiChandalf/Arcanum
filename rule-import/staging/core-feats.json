@@ -1,0 +1,368 @@
+{
+  "schemaVersion": 1,
+  "registryHash": "5182ceb2d5a14e491a5fea18e47b733a805cacab6a2e7ae47fe0f4fe5f9267bf",
+  "inventoryHash": "4952b2cfb246f0f69ee1aea1e5ff943f1de5b26f9a8f439673d3cb5eadb73e0a",
+  "entries": [
+    {
+      "record": {
+        "schemaVersion": 1,
+        "id": "feat-improved-initiative",
+        "name": "Improved Initiative",
+        "category": "feat",
+        "ruleSet": "dnd-3.5",
+        "source": {
+          "bookId": "srd-3.5-feats",
+          "fileId": "srd35-feats-html",
+          "fileSha256": "70efc85ad4ab36fcaffc7528ba5e7d44d529edad5a8753db5ffc7e0d9f733508",
+          "section": "Improved Initiative [General]",
+          "anchor": "improved-initiative",
+          "sectionSha256": "4cb7580f0d27569a1a5a19b888d5b633e81db4f8451044f43c5f7076a29d9180"
+        },
+        "extraction": {
+          "status": "EXTRACTED",
+          "method": "Explicit HTML heading anchor; reviewed JSON mechanical transcription"
+        },
+        "sourceFacts": {
+          "benefit": "You get a +4 bonus on initiative checks.",
+          "special": "A fighter may select Improved Initiative as one of his fighter bonus feats."
+        },
+        "mechanics": {
+          "featType": "General",
+          "fighterBonus": true,
+          "benefits": [
+            {
+              "kind": "modifier",
+              "operation": "add",
+              "stat": "initiative",
+              "value": 4,
+              "type": "untyped",
+              "sourceId": "feat:improved-initiative"
+            }
+          ]
+        },
+        "dependencies": [],
+        "prerequisites": null,
+        "exceptions": [],
+        "relatedRules": [],
+        "errataRefs": [],
+        "implementation": {
+          "status": "NOT_INTEGRATED",
+          "adapters": []
+        },
+        "tests": {
+          "status": "TESTED",
+          "references": [
+            "tests/rule-import.test.js",
+            "tests/initiative.test.js",
+            "tests/saving-throws.test.js"
+          ]
+        },
+        "licensing": {
+          "status": "OGL-1.0a",
+          "publication": "reviewed-open-content"
+        }
+      },
+      "ruleHash": "81ccaa13db9ad7602ca3a010b91b11f14f4d606adbe398d1a942debc9201afdd",
+      "state": "SOURCE_VERIFIED",
+      "schemaStatus": "SCHEMA_VALID",
+      "sourceStatus": "SOURCE_VERIFIED",
+      "engineStatus": "NOT_INTEGRATED",
+      "testStatus": "UNVERIFIED",
+      "declaredTestStatus": "TESTED",
+      "action": "NOOP",
+      "steps": [
+        {
+          "stage": "SOURCE_DOCUMENT",
+          "status": "PASSED",
+          "errors": []
+        },
+        {
+          "stage": "SECTION_EXTRACTION",
+          "status": "PASSED",
+          "errors": []
+        },
+        {
+          "stage": "RULE_IDENTIFICATION",
+          "status": "PASSED",
+          "errors": []
+        },
+        {
+          "stage": "STRUCTURED_DATA",
+          "status": "PASSED",
+          "errors": []
+        },
+        {
+          "stage": "SCHEMA_VALIDATION",
+          "status": "PASSED",
+          "errors": []
+        },
+        {
+          "stage": "SOURCE_VERIFICATION",
+          "status": "PASSED",
+          "errors": []
+        },
+        {
+          "stage": "CONFLICT_DETECTION",
+          "status": "PASSED",
+          "errors": []
+        },
+        {
+          "stage": "STAGING",
+          "status": "PASSED",
+          "errors": []
+        },
+        {
+          "stage": "REVIEW",
+          "status": "PENDING",
+          "errors": []
+        },
+        {
+          "stage": "APPROVED_IMPORT",
+          "status": "PENDING",
+          "errors": []
+        }
+      ]
+    },
+    {
+      "record": {
+        "schemaVersion": 1,
+        "id": "feat-great-fortitude",
+        "name": "Great Fortitude",
+        "category": "feat",
+        "ruleSet": "dnd-3.5",
+        "source": {
+          "bookId": "srd-3.5-feats",
+          "fileId": "srd35-feats-html",
+          "fileSha256": "70efc85ad4ab36fcaffc7528ba5e7d44d529edad5a8753db5ffc7e0d9f733508",
+          "section": "Great Fortitude [General]",
+          "anchor": "great-fortitude",
+          "sectionSha256": "be5e6f16dcccae726f689296b2673409f7857a6a8582e9ab549a4f8e18393642"
+        },
+        "extraction": {
+          "status": "EXTRACTED",
+          "method": "Explicit HTML heading anchor; reviewed JSON mechanical transcription"
+        },
+        "sourceFacts": {
+          "benefit": "You get a +2 bonus on all Fortitude saving throws.",
+          "special": null
+        },
+        "mechanics": {
+          "featType": "General",
+          "fighterBonus": false,
+          "benefits": [
+            {
+              "kind": "modifier",
+              "operation": "add",
+              "stat": "fort",
+              "value": 2,
+              "type": "untyped",
+              "sourceId": "feat:Great Fortitude"
+            }
+          ]
+        },
+        "dependencies": [],
+        "prerequisites": null,
+        "exceptions": [],
+        "relatedRules": [],
+        "errataRefs": [],
+        "implementation": {
+          "status": "NOT_INTEGRATED",
+          "adapters": []
+        },
+        "tests": {
+          "status": "TESTED",
+          "references": [
+            "tests/rule-import.test.js",
+            "tests/initiative.test.js",
+            "tests/saving-throws.test.js"
+          ]
+        },
+        "licensing": {
+          "status": "OGL-1.0a",
+          "publication": "reviewed-open-content"
+        }
+      },
+      "ruleHash": "6e7de09d1116ce32e538b8fc487b45291834d248240bcfaa7077966690acec65",
+      "state": "SOURCE_VERIFIED",
+      "schemaStatus": "SCHEMA_VALID",
+      "sourceStatus": "SOURCE_VERIFIED",
+      "engineStatus": "NOT_INTEGRATED",
+      "testStatus": "UNVERIFIED",
+      "declaredTestStatus": "TESTED",
+      "action": "NOOP",
+      "steps": [
+        {
+          "stage": "SOURCE_DOCUMENT",
+          "status": "PASSED",
+          "errors": []
+        },
+        {
+          "stage": "SECTION_EXTRACTION",
+          "status": "PASSED",
+          "errors": []
+        },
+        {
+          "stage": "RULE_IDENTIFICATION",
+          "status": "PASSED",
+          "errors": []
+        },
+        {
+          "stage": "STRUCTURED_DATA",
+          "status": "PASSED",
+          "errors": []
+        },
+        {
+          "stage": "SCHEMA_VALIDATION",
+          "status": "PASSED",
+          "errors": []
+        },
+        {
+          "stage": "SOURCE_VERIFICATION",
+          "status": "PASSED",
+          "errors": []
+        },
+        {
+          "stage": "CONFLICT_DETECTION",
+          "status": "PASSED",
+          "errors": []
+        },
+        {
+          "stage": "STAGING",
+          "status": "PASSED",
+          "errors": []
+        },
+        {
+          "stage": "REVIEW",
+          "status": "PENDING",
+          "errors": []
+        },
+        {
+          "stage": "APPROVED_IMPORT",
+          "status": "PENDING",
+          "errors": []
+        }
+      ]
+    },
+    {
+      "record": {
+        "schemaVersion": 1,
+        "id": "feat-iron-will",
+        "name": "Iron Will",
+        "category": "feat",
+        "ruleSet": "dnd-3.5",
+        "source": {
+          "bookId": "srd-3.5-feats",
+          "fileId": "srd35-feats-html",
+          "fileSha256": "70efc85ad4ab36fcaffc7528ba5e7d44d529edad5a8753db5ffc7e0d9f733508",
+          "section": "Iron Will [General]",
+          "anchor": "iron-will",
+          "sectionSha256": "4d5b3ce0d670f554ec562f6fa740c5af7d181c0a20168a7426272d9fe4e234a1"
+        },
+        "extraction": {
+          "status": "EXTRACTED",
+          "method": "Explicit HTML heading anchor; reviewed JSON mechanical transcription"
+        },
+        "sourceFacts": {
+          "benefit": "You get a +2 bonus on all Will saving throws.",
+          "special": null
+        },
+        "mechanics": {
+          "featType": "General",
+          "fighterBonus": false,
+          "benefits": [
+            {
+              "kind": "modifier",
+              "operation": "add",
+              "stat": "will",
+              "value": 2,
+              "type": "untyped",
+              "sourceId": "feat:Iron Will"
+            }
+          ]
+        },
+        "dependencies": [],
+        "prerequisites": null,
+        "exceptions": [],
+        "relatedRules": [],
+        "errataRefs": [],
+        "implementation": {
+          "status": "NOT_INTEGRATED",
+          "adapters": []
+        },
+        "tests": {
+          "status": "TESTED",
+          "references": [
+            "tests/rule-import.test.js",
+            "tests/initiative.test.js",
+            "tests/saving-throws.test.js"
+          ]
+        },
+        "licensing": {
+          "status": "OGL-1.0a",
+          "publication": "reviewed-open-content"
+        }
+      },
+      "ruleHash": "14f78397f656b913bb9a73cb594142c462fd625948ea5fe4ae40c8b82af598dc",
+      "state": "SOURCE_VERIFIED",
+      "schemaStatus": "SCHEMA_VALID",
+      "sourceStatus": "SOURCE_VERIFIED",
+      "engineStatus": "NOT_INTEGRATED",
+      "testStatus": "UNVERIFIED",
+      "declaredTestStatus": "TESTED",
+      "action": "NOOP",
+      "steps": [
+        {
+          "stage": "SOURCE_DOCUMENT",
+          "status": "PASSED",
+          "errors": []
+        },
+        {
+          "stage": "SECTION_EXTRACTION",
+          "status": "PASSED",
+          "errors": []
+        },
+        {
+          "stage": "RULE_IDENTIFICATION",
+          "status": "PASSED",
+          "errors": []
+        },
+        {
+          "stage": "STRUCTURED_DATA",
+          "status": "PASSED",
+          "errors": []
+        },
+        {
+          "stage": "SCHEMA_VALIDATION",
+          "status": "PASSED",
+          "errors": []
+        },
+        {
+          "stage": "SOURCE_VERIFICATION",
+          "status": "PASSED",
+          "errors": []
+        },
+        {
+          "stage": "CONFLICT_DETECTION",
+          "status": "PASSED",
+          "errors": []
+        },
+        {
+          "stage": "STAGING",
+          "status": "PASSED",
+          "errors": []
+        },
+        {
+          "stage": "REVIEW",
+          "status": "PENDING",
+          "errors": []
+        },
+        {
+          "stage": "APPROVED_IMPORT",
+          "status": "PENDING",
+          "errors": []
+        }
+      ]
+    }
+  ],
+  "batchHash": "2336819a1a16c874ccea84f03cddea46db871288a0fe3dcf8e170cd1c47912c0"
+}

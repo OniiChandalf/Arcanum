@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "documents": [
+    {
+      "fileId": "srd35-feats-html",
+      "format": "html",
+      "path": "rule-import/sources/srd35-feats.html"
+    }
+  ],
+  "records": "rule-import/pilot/feats.json",
+  "reviews": "rule-import/pilot/source-reviews.json"
+}

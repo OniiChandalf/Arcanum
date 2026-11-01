@@ -1,3 +1,5 @@
+import {validateImportCatalog} from './rule-import/io.mjs';
+validateImportCatalog();
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {featPrerequisiteRules,validateFeatRules} from '../src/engine/feat-rules.js';

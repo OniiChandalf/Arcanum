@@ -1,0 +1,176 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "feat-improved-initiative",
+    "name": "Improved Initiative",
+    "category": "feat",
+    "ruleSet": "dnd-3.5",
+    "source": {
+      "bookId": "srd-3.5-feats",
+      "fileId": "srd35-feats-html",
+      "fileSha256": "70efc85ad4ab36fcaffc7528ba5e7d44d529edad5a8753db5ffc7e0d9f733508",
+      "section": "Improved Initiative [General]",
+      "anchor": "improved-initiative",
+      "sectionSha256": "4cb7580f0d27569a1a5a19b888d5b633e81db4f8451044f43c5f7076a29d9180"
+    },
+    "extraction": {
+      "status": "EXTRACTED",
+      "method": "Explicit HTML heading anchor; reviewed JSON mechanical transcription"
+    },
+    "sourceFacts": {
+      "benefit": "You get a +4 bonus on initiative checks.",
+      "special": "A fighter may select Improved Initiative as one of his fighter bonus feats."
+    },
+    "mechanics": {
+      "featType": "General",
+      "fighterBonus": true,
+      "benefits": [
+        {
+          "kind": "modifier",
+          "operation": "add",
+          "stat": "initiative",
+          "value": 4,
+          "type": "untyped",
+          "sourceId": "feat:improved-initiative"
+        }
+      ]
+    },
+    "dependencies": [],
+    "prerequisites": null,
+    "exceptions": [],
+    "relatedRules": [],
+    "errataRefs": [],
+    "implementation": {
+      "status": "NOT_INTEGRATED",
+      "adapters": []
+    },
+    "tests": {
+      "status": "TESTED",
+      "references": [
+        "tests/rule-import.test.js",
+        "tests/initiative.test.js",
+        "tests/saving-throws.test.js"
+      ]
+    },
+    "licensing": {
+      "status": "OGL-1.0a",
+      "publication": "reviewed-open-content"
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "feat-great-fortitude",
+    "name": "Great Fortitude",
+    "category": "feat",
+    "ruleSet": "dnd-3.5",
+    "source": {
+      "bookId": "srd-3.5-feats",
+      "fileId": "srd35-feats-html",
+      "fileSha256": "70efc85ad4ab36fcaffc7528ba5e7d44d529edad5a8753db5ffc7e0d9f733508",
+      "section": "Great Fortitude [General]",
+      "anchor": "great-fortitude",
+      "sectionSha256": "be5e6f16dcccae726f689296b2673409f7857a6a8582e9ab549a4f8e18393642"
+    },
+    "extraction": {
+      "status": "EXTRACTED",
+      "method": "Explicit HTML heading anchor; reviewed JSON mechanical transcription"
+    },
+    "sourceFacts": {
+      "benefit": "You get a +2 bonus on all Fortitude saving throws.",
+      "special": null
+    },
+    "mechanics": {
+      "featType": "General",
+      "fighterBonus": false,
+      "benefits": [
+        {
+          "kind": "modifier",
+          "operation": "add",
+          "stat": "fort",
+          "value": 2,
+          "type": "untyped",
+          "sourceId": "feat:Great Fortitude"
+        }
+      ]
+    },
+    "dependencies": [],
+    "prerequisites": null,
+    "exceptions": [],
+    "relatedRules": [],
+    "errataRefs": [],
+    "implementation": {
+      "status": "NOT_INTEGRATED",
+      "adapters": []
+    },
+    "tests": {
+      "status": "TESTED",
+      "references": [
+        "tests/rule-import.test.js",
+        "tests/initiative.test.js",
+        "tests/saving-throws.test.js"
+      ]
+    },
+    "licensing": {
+      "status": "OGL-1.0a",
+      "publication": "reviewed-open-content"
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "id": "feat-iron-will",
+    "name": "Iron Will",
+    "category": "feat",
+    "ruleSet": "dnd-3.5",
+    "source": {
+      "bookId": "srd-3.5-feats",
+      "fileId": "srd35-feats-html",
+      "fileSha256": "70efc85ad4ab36fcaffc7528ba5e7d44d529edad5a8753db5ffc7e0d9f733508",
+      "section": "Iron Will [General]",
+      "anchor": "iron-will",
+      "sectionSha256": "4d5b3ce0d670f554ec562f6fa740c5af7d181c0a20168a7426272d9fe4e234a1"
+    },
+    "extraction": {
+      "status": "EXTRACTED",
+      "method": "Explicit HTML heading anchor; reviewed JSON mechanical transcription"
+    },
+    "sourceFacts": {
+      "benefit": "You get a +2 bonus on all Will saving throws.",
+      "special": null
+    },
+    "mechanics": {
+      "featType": "General",
+      "fighterBonus": false,
+      "benefits": [
+        {
+          "kind": "modifier",
+          "operation": "add",
+          "stat": "will",
+          "value": 2,
+          "type": "untyped",
+          "sourceId": "feat:Iron Will"
+        }
+      ]
+    },
+    "dependencies": [],
+    "prerequisites": null,
+    "exceptions": [],
+    "relatedRules": [],
+    "errataRefs": [],
+    "implementation": {
+      "status": "NOT_INTEGRATED",
+      "adapters": []
+    },
+    "tests": {
+      "status": "TESTED",
+      "references": [
+        "tests/rule-import.test.js",
+        "tests/initiative.test.js",
+        "tests/saving-throws.test.js"
+      ]
+    },
+    "licensing": {
+      "status": "OGL-1.0a",
+      "publication": "reviewed-open-content"
+    }
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "ruleHash": "81ccaa13db9ad7602ca3a010b91b11f14f4d606adbe398d1a942debc9201afdd",
+    "sourceFingerprint": "faa9bc92526e31e51f6f9e30b404492fe235e7cf32d407c686cbd704cddf656f",
+    "reviewer": "Arcanum development source review v21",
+    "reviewedOn": "2026-11-01",
+    "note": "Reviewed the explicit SRD section against source facts and numerical benefits; original uploaded PHB 96 independently agrees. Review scope is the recorded simple feat benefit and General/fighter eligibility metadata, not full class selection automation.",
+    "crossCheck": {
+      "bookId": "player-s-handbook",
+      "pdfPage": 96,
+      "pageSha256": "44aa003b92268d7a5e578d20ac603e76968a8a88ebb1e7f7605aa3a8a1f7d206",
+      "errata": {
+        "id": "phb-2006-errata",
+        "sha256": "ec2e9cd645226f74547b3c83017c22b1a567ff0766c76ac8edce56dd067c1d82",
+        "result": "No correction to the selected three feat definitions in reviewed errata"
+      }
+    },
+    "errataChecks": []
+  },
+  {
+    "ruleHash": "6e7de09d1116ce32e538b8fc487b45291834d248240bcfaa7077966690acec65",
+    "sourceFingerprint": "e489d58dd528525ec64cef36a544b32c29d511ba41d39650572f57af852a26f7",
+    "reviewer": "Arcanum development source review v21",
+    "reviewedOn": "2026-11-01",
+    "note": "Reviewed the explicit SRD section against source facts and numerical benefits; original uploaded PHB 94 independently agrees. Review scope is the recorded simple feat benefit and General/fighter eligibility metadata, not full class selection automation.",
+    "crossCheck": {
+      "bookId": "player-s-handbook",
+      "pdfPage": 94,
+      "pageSha256": "12c8a8034ee7e36499576a0f1b5375f75b30ef493674054a800de3cfd916f63c",
+      "errata": {
+        "id": "phb-2006-errata",
+        "sha256": "ec2e9cd645226f74547b3c83017c22b1a567ff0766c76ac8edce56dd067c1d82",
+        "result": "No correction to the selected three feat definitions in reviewed errata"
+      }
+    },
+    "errataChecks": []
+  },
+  {
+    "ruleHash": "14f78397f656b913bb9a73cb594142c462fd625948ea5fe4ae40c8b82af598dc",
+    "sourceFingerprint": "0d65c33b363d9e1906653648d5a5207b008ddbecb1c6115794b5efc0758579e2",
+    "reviewer": "Arcanum development source review v21",
+    "reviewedOn": "2026-11-01",
+    "note": "Reviewed the explicit SRD section against source facts and numerical benefits; original uploaded PHB 97 independently agrees. Review scope is the recorded simple feat benefit and General/fighter eligibility metadata, not full class selection automation.",
+    "crossCheck": {
+      "bookId": "player-s-handbook",
+      "pdfPage": 97,
+      "pageSha256": "eef5198cf5406417e0b8e7a361f8f3159a4d968f4cbcb2df35ce04b15264b168",
+      "errata": {
+        "id": "phb-2006-errata",
+        "sha256": "ec2e9cd645226f74547b3c83017c22b1a567ff0766c76ac8edce56dd067c1d82",
+        "result": "No correction to the selected three feat definitions in reviewed errata"
+      }
+    },
+    "errataChecks": []
+  }
+]
