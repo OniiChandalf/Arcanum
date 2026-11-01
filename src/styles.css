@@ -58,3 +58,5 @@
 .skill-inspector{padding:12px;margin:10px 0;font-size:12px;overflow-wrap:anywhere;border:1px solid var(--border);border-radius:5px}.skill-inspector summary{cursor:pointer}.skill-inspector[open]{max-height:65vh;overflow:auto}.skill-inspector label{display:block;margin:8px 0}.skill-inspector select{display:block;width:100%;max-width:100%;margin:5px 0}.skill-inspector li{margin:8px 0}.skill-inspector ul{padding-left:18px}
 
 .skill-inspector input:not([type=checkbox]){display:block;width:100%;box-sizing:border-box;margin:5px 0}.skill-inspector .checkbox-label{display:flex;align-items:center;gap:7px}.skill-inspector .button{margin:8px 0}
+
+.allocation-list .skill-purchase-explanation{font-size:10px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}.skill-advancement-report{font-size:12px;overflow-wrap:anywhere}.skill-advancement-report ul{padding-left:18px;max-height:180px;overflow:auto}

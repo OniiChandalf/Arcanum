@@ -1,0 +1,398 @@
+{
+  "id": "core.skill-advancement",
+  "firstMultiplier": 4,
+  "minimumPerLevel": 1,
+  "human": {
+    "first": 4,
+    "later": 1,
+    "sourceRef": {
+      "bookId": "player-s-handbook",
+      "pdfPage": 13
+    }
+  },
+  "classCost": 1,
+  "crossClassCost": 2,
+  "classRankOffset": 3,
+  "coreClasses": {
+    "barbarian": {
+      "skillPoints": 4,
+      "classSkills": [
+        "climb",
+        "craft",
+        "handle-animal",
+        "intimidate",
+        "jump",
+        "listen",
+        "ride",
+        "survival",
+        "swim"
+      ],
+      "knowledgeAll": false,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 24
+      },
+      "status": "verified-against-uploaded-PHB"
+    },
+    "bard": {
+      "skillPoints": 6,
+      "classSkills": [
+        "appraise",
+        "balance",
+        "bluff",
+        "climb",
+        "concentration",
+        "craft",
+        "decipher-script",
+        "diplomacy",
+        "disguise",
+        "escape-artist",
+        "gather-information",
+        "hide",
+        "jump",
+        "knowledge-arcana",
+        "knowledge-architecture-and-engineering",
+        "knowledge-dungeoneering",
+        "knowledge-geography",
+        "knowledge-history",
+        "knowledge-local",
+        "knowledge-nature",
+        "knowledge-nobility-and-royalty",
+        "knowledge-religion",
+        "knowledge-the-planes",
+        "listen",
+        "move-silently",
+        "perform",
+        "profession",
+        "sense-motive",
+        "sleight-of-hand",
+        "spellcraft",
+        "swim",
+        "tumble",
+        "use-magic-device"
+      ],
+      "knowledgeAll": true,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 28
+      },
+      "status": "verified-against-uploaded-PHB"
+    },
+    "cleric": {
+      "skillPoints": 2,
+      "classSkills": [
+        "concentration",
+        "craft",
+        "diplomacy",
+        "heal",
+        "knowledge-arcana",
+        "knowledge-history",
+        "knowledge-religion",
+        "knowledge-the-planes",
+        "profession",
+        "spellcraft"
+      ],
+      "knowledgeAll": false,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 31
+      },
+      "status": "verified-against-uploaded-PHB"
+    },
+    "druid": {
+      "skillPoints": 4,
+      "classSkills": [
+        "concentration",
+        "craft",
+        "diplomacy",
+        "handle-animal",
+        "heal",
+        "knowledge-nature",
+        "listen",
+        "profession",
+        "ride",
+        "spellcraft",
+        "spot",
+        "survival",
+        "swim"
+      ],
+      "knowledgeAll": false,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 34
+      },
+      "status": "verified-against-uploaded-PHB"
+    },
+    "fighter": {
+      "skillPoints": 2,
+      "classSkills": [
+        "climb",
+        "craft",
+        "handle-animal",
+        "intimidate",
+        "jump",
+        "ride",
+        "swim"
+      ],
+      "knowledgeAll": false,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 38
+      },
+      "status": "verified-against-uploaded-PHB"
+    },
+    "monk": {
+      "skillPoints": 4,
+      "classSkills": [
+        "balance",
+        "climb",
+        "concentration",
+        "craft",
+        "diplomacy",
+        "escape-artist",
+        "hide",
+        "jump",
+        "knowledge-arcana",
+        "knowledge-religion",
+        "listen",
+        "move-silently",
+        "perform",
+        "profession",
+        "sense-motive",
+        "spot",
+        "swim",
+        "tumble"
+      ],
+      "knowledgeAll": false,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 40
+      },
+      "status": "verified-against-uploaded-PHB"
+    },
+    "paladin": {
+      "skillPoints": 2,
+      "classSkills": [
+        "concentration",
+        "craft",
+        "diplomacy",
+        "handle-animal",
+        "heal",
+        "knowledge-nobility-and-royalty",
+        "knowledge-religion",
+        "profession",
+        "ride",
+        "sense-motive"
+      ],
+      "knowledgeAll": false,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 44
+      },
+      "status": "verified-against-uploaded-PHB"
+    },
+    "ranger": {
+      "skillPoints": 6,
+      "classSkills": [
+        "climb",
+        "concentration",
+        "craft",
+        "handle-animal",
+        "heal",
+        "hide",
+        "jump",
+        "knowledge-dungeoneering",
+        "knowledge-geography",
+        "knowledge-nature",
+        "listen",
+        "move-silently",
+        "profession",
+        "ride",
+        "search",
+        "spot",
+        "survival",
+        "swim",
+        "use-rope"
+      ],
+      "knowledgeAll": false,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 47
+      },
+      "status": "verified-against-uploaded-PHB"
+    },
+    "rogue": {
+      "skillPoints": 8,
+      "classSkills": [
+        "appraise",
+        "balance",
+        "bluff",
+        "climb",
+        "craft",
+        "decipher-script",
+        "diplomacy",
+        "disable-device",
+        "disguise",
+        "escape-artist",
+        "forgery",
+        "gather-information",
+        "hide",
+        "intimidate",
+        "jump",
+        "knowledge-local",
+        "listen",
+        "move-silently",
+        "open-lock",
+        "perform",
+        "profession",
+        "search",
+        "sense-motive",
+        "sleight-of-hand",
+        "spot",
+        "swim",
+        "tumble",
+        "use-magic-device",
+        "use-rope"
+      ],
+      "knowledgeAll": false,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 50
+      },
+      "status": "verified-against-uploaded-PHB"
+    },
+    "sorcerer": {
+      "skillPoints": 2,
+      "classSkills": [
+        "bluff",
+        "concentration",
+        "craft",
+        "knowledge-arcana",
+        "profession",
+        "spellcraft"
+      ],
+      "knowledgeAll": false,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 54
+      },
+      "status": "verified-against-uploaded-PHB"
+    },
+    "wizard": {
+      "skillPoints": 2,
+      "classSkills": [
+        "concentration",
+        "craft",
+        "decipher-script",
+        "knowledge-arcana",
+        "knowledge-architecture-and-engineering",
+        "knowledge-dungeoneering",
+        "knowledge-geography",
+        "knowledge-history",
+        "knowledge-local",
+        "knowledge-nature",
+        "knowledge-nobility-and-royalty",
+        "knowledge-religion",
+        "knowledge-the-planes",
+        "profession",
+        "spellcraft"
+      ],
+      "knowledgeAll": true,
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 56
+      },
+      "status": "verified-against-uploaded-PHB"
+    }
+  },
+  "source": {
+    "bookId": "player-s-handbook",
+    "pages": [
+      {
+        "pdfPage": 9,
+        "sha256": "07c538f4a2675692e5919836a96980b05e53f2c4961547651629dfc3d1227962"
+      },
+      {
+        "pdfPage": 13,
+        "sha256": "a08db627482e82420ae16e34377c6b442e9a07446a90f2d9e909b71b4038223d"
+      },
+      {
+        "pdfPage": 58,
+        "sha256": "806011cbeb3e4d367faa297d13ed9031e286356c72c2eac743311a9fac5d5445"
+      },
+      {
+        "pdfPage": 59,
+        "sha256": "f9b027b65daf82e7a382af8bd1281f51fde7660dc7b13d7c2a1150520d496909"
+      },
+      {
+        "pdfPage": 62,
+        "sha256": "669508d00633fc88a896b9f6ea5974e3b288fbf4046973e62edf49f727746a4b"
+      },
+      {
+        "pdfPage": 63,
+        "sha256": "5e25b71c4bd92498629995f124a2521d9c3d9053b9609905c69df3be01c4ef65"
+      },
+      {
+        "pdfPage": 233,
+        "sha256": "3516b06527f85cfd4ce1aa4140cb9afca842c5ba7d72d8187514e2426d93c611"
+      },
+      {
+        "pdfPage": 302,
+        "sha256": "3223ec16d13b9f593acd430e9d9c0da189b3e8ff2adb07aa19a2e0539771be55"
+      },
+      {
+        "pdfPage": 24,
+        "sha256": "a947be1001e0632ae41cd12164daef348d791c491253766df78358e38810b99c"
+      },
+      {
+        "pdfPage": 28,
+        "sha256": "8b72752af19eab26afe5d851d3f556bedbb1f427481309851316143ee8400944"
+      },
+      {
+        "pdfPage": 31,
+        "sha256": "6a1f87206ddc5ec46056135c022ad8a2643b40c4f6fe064c9a044ab5d9fb80fb"
+      },
+      {
+        "pdfPage": 34,
+        "sha256": "b757053d9027df277de2d7e246d232da5401868b5795a0808fadebcdfc688ca8"
+      },
+      {
+        "pdfPage": 38,
+        "sha256": "f83d829411efd8cdd6ad6b2d1fda6e49581777b77fbfd0c6b49e778894ed17ad"
+      },
+      {
+        "pdfPage": 40,
+        "sha256": "13ea2369c5d5d671980eeeff9272ef33ac57b43009e6b7a989a47533974b2867"
+      },
+      {
+        "pdfPage": 44,
+        "sha256": "120c1c8f5bfb27af575bd097a0010b540630dc494a014d8fe673f3f97a4fd7a7"
+      },
+      {
+        "pdfPage": 47,
+        "sha256": "f5d955e9f5009c1fa21e2fd814298d61e619455b46064ae8bbbde73e10c7d22f"
+      },
+      {
+        "pdfPage": 50,
+        "sha256": "3b2640fafbe4fecbca1b8e7be0acbc3abffcf359916682e749db9e659e70aa2c"
+      },
+      {
+        "pdfPage": 54,
+        "sha256": "011865b500154c8aba0e21fc2dc6ecf98eb64d2a10ba0ee0cd3bf7a36e2cf105"
+      },
+      {
+        "pdfPage": 56,
+        "sha256": "384a6c05fa4bc00a771d9f87683a76bcc4bf91c44703376759376e8fb53b9e60"
+      }
+    ]
+  },
+  "errata": {
+    "member": "PHBErrata02172006.pdf",
+    "sha256": "ec2e9cd645226f74547b3c83017c22b1a567ff0766c76ac8edce56dd067c1d82",
+    "review": "No skill point, core class skill list or multiclass rank purchase correction in reviewed official 2006 PHB errata."
+  },
+  "limitations": [
+    "Special class-skill grants, racial HD, race changes, retraining and class/feat acquisition timing without records are not reconstructed. Existing catalog/custom data and Able Learner/skill-trick behavior are preserved, not newly source-certified here.",
+    "Missing historical Intelligence or purchase ledgers remain unverified estimates; no past allocation is invented. Historical inherent/drain timing must be reflected in explicit level snapshots."
+  ]
+}

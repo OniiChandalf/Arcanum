@@ -1,3 +1,4 @@
+import {skillPointIntelligence as permanentSkillInt,skillLevelLedger,auditSkillAdvancement,validateSkillPurchase} from './engine/skill-advancement.js';
 import {createSkillEvaluation,evaluateSkill} from './engine/skills.js';
 import {createInitiativeEvaluation,evaluateInitiative,IMPROVED_INITIATIVE} from './engine/initiative.js';
 import {modifierInputErrors} from './engine/modifier-input.js';
@@ -107,28 +108,23 @@ export function classSkill(classId,skillId,custom=[]){
 export function ranksOf(ch){const ranks={};for(const l of ch.levels||[])for(const [k,v] of Object.entries(l.skills||{}))ranks[k]=(ranks[k]||0)+Number(v);return ranks;}
 export function maxRank(ch,skillId,custom=[]){return (ch.levels.some(l=>classSkill(l.classId,skillId,custom))?1:0.5)*(ch.levels.length+3);}
 export function maxRankAtLevel(ch,skillId,idx,custom=[]){return maxRank({...ch,levels:ch.levels.slice(0,idx+1)},skillId,custom);}
-export function skillBudget(ch,idx,custom=[]){
-  const l=ch.levels[idx];
-  if(!l)return 0;
-  const int=l.intAtLevel??((ch.baseAbilities.int||10)+(raceOf(ch).adjust.int||0));
-  return (Math.max(1,getClass(l.classId,custom).skillPoints+mod(int))+(ch.raceId==='human'?1:0))*(idx===0?4:1);
-}
+function skillAdvancementAPI(custom=[]){return {classes:allClasses(custom),customIds:custom.filter(c=>c.kind==='class').map(c=>c.id),skills:SKILLS,race:null,cost:(ch,cls,id)=>skillCost(ch,cls,id,custom),classSkill:(cls,id)=>classSkill(cls,id,custom),ranks:ranksOf,maximum:(ch,id,i)=>maxRankAtLevel(ch,id,i,custom)};}
+function advancementAPI(ch,custom=[]){return {...skillAdvancementAPI(custom),race:raceOf(ch)};}
+export function skillPointIntelligence(ch){return permanentSkillInt(ch,raceOf(ch).adjust);}
+export function skillAdvancementReport(ch,custom=[],options={}){return auditSkillAdvancement(ch,advancementAPI(ch,custom),options);}
+export function skillAdvancementProblems(ch,custom=[],options={}){return skillAdvancementReport(ch,custom,options).blocking.map(i=>i.message+(i.detail?' '+i.detail:''));}
+export function validateSkillRankPurchase(ch,request,custom=[]){return validateSkillPurchase(ch,request,advancementAPI(ch,custom));}
+export function skillBudget(ch,idx,custom=[]){return skillLevelLedger(ch,idx,advancementAPI(ch,custom))?.earned||0;}
 export function skillCost(ch,classId,skillId,custom=[]){return classSkill(classId,skillId,custom)||hasFeat(ch,'Able Learner')?1:2;}
 export function skillSpent(ch,idx,custom=[]){const l=ch.levels[idx];return Object.entries(l.skills||{}).reduce((n,[k,v])=>n+v*skillCost(ch,l.classId,k,custom),0)+(ch.skillTricks||[]).filter(t=>t.levelBought===idx).length*2;}
-export function skillSummary(ch,custom=[]){
- const levels=ch.levels.map((l,i)=>({level:i+1,classId:l.classId,intelligence:l.intAtLevel??(ch.baseAbilities.int+(raceOf(ch).adjust.int||0)),earned:skillBudget(ch,i,custom),spent:skillSpent(ch,i,custom)}));
- const earned=levels.reduce((n,l)=>n+l.earned,0),spent=levels.reduce((n,l)=>n+l.spent,0);
- return {earned,spent,remaining:earned-spent,levels};
-}
-// An edit to an earlier purchase must be legal at every later level, too.
-export function canBuySkill(ch,idx,skillId,custom=[]){
- const l=ch.levels[idx];
- if(!l||!SKILLS.some(s=>s.id===skillId)||skillSpent(ch,idx,custom)+1>skillBudget(ch,idx,custom))return false;
- const increment=1/skillCost(ch,l.classId,skillId,custom);
- return ch.levels.slice(idx).every((_,offset)=>{
-  const i=idx+offset,ranks=ranksOf({...ch,levels:ch.levels.slice(0,i+1)});
-  return (ranks[skillId]||0)+increment<=maxRankAtLevel(ch,skillId,i,custom);
- });
+export function skillSummary(ch,custom=[]){return skillAdvancementReport(ch,custom);}
+export function canBuySkill(ch,idx,skillId,custom=[]){return validateSkillRankPurchase(ch,{levelIndex:idx,skillId},custom).valid;}
+export function skillPurchaseReport(ch,skillId,idx=null,custom=[]){
+ if(idx!==null)return validateSkillRankPurchase(ch,{levelIndex:idx,skillId},custom);
+ const level=skillPurchaseLevel(ch,skillId,custom);
+ if(level>=0)return validateSkillRankPurchase(ch,{levelIndex:level,skillId},custom);
+ const last=validateSkillRankPurchase(ch,{levelIndex:ch.levels.length-1,skillId},custom);
+ return {...last,reason:'No eligible level. '+last.reason};
 }
 export function skillPurchaseLevel(ch,skillId,custom=[]){
  // Prefer full ranks, then the earliest level with an available point.
@@ -351,6 +347,7 @@ export function validation(ch,custom=[]){
  const warnings=[];
  const exceeded=new Set();
  for(let i=0;i<ch.levels.length;i++){const free=skillBudget(ch,i,custom)-skillSpent(ch,i,custom);if(free>0)warnings.push(`Level ${i+1}: ${free} unspent skill points.`);if(free<0)warnings.push(`Level ${i+1}: ${-free} skill points over budget.`);for(const [s,n] of Object.entries(ranksOf({...ch,levels:ch.levels.slice(0,i+1)})))if(n>maxRankAtLevel(ch,s,i,custom)&&!exceeded.has(s)){warnings.push(`Level ${i+1}: ${SKILLS.find(x=>x.id===s)?.name||s} ranks exceed maximum.`);exceeded.add(s);}}
+ for(const i of skillAdvancementReport(ch,custom).issues)if(!warnings.includes(i.message))warnings.push(i.message+(i.detail?' '+i.detail:''));
  const slots=featSlots(ch);for(const [type,count] of Object.entries(slots)){const have=ch.feats.filter(f=>(f.bonusFrom||'general')===type).length;if(have<count)warnings.push(`${count-have} ${type} feat choice${count-have===1?'':'s'} remaining.`);if(have>count)warnings.push(`${have-count} additional ${type} feat${have-count===1?'':'s'}; confirm with your DM.`);}
  const al=ch.alignment.toLowerCase(),cl=classLevels(ch);
  for(const [id,count] of Object.entries(cl))if(count>classLevelLimit(id,custom))warnings.push(`${getClass(id,custom).name} exceeds its available class progression.`);
