@@ -445,19 +445,6 @@
       }
     }
   ],
-  "tasks": {
-    "ride": [
-      {
-        "id": "fast-mount",
-        "label": "Fast mount or dismount",
-        "armor": true,
-        "sourceRef": {
-          "bookId": "player-s-handbook",
-          "pdfPage": 80
-        }
-      }
-    ]
-  },
   "source": {
     "bookId": "player-s-handbook",
     "pages": [
@@ -577,7 +564,7 @@
     "review": "Listen DC modifiers on PHB 78 corrected from -1/-5 to +1/+5. DC calculation is outside this check-modifier milestone; not applied as check bonuses."
   },
   "limitations": [
-    "Task/DC adjudication, take 10/20, opposed checks, tools, encumbrance, armor proficiency inference, conditional synergies beyond the listed unconditional set, specialized Craft/Perform/Profession, and supplemental exceptions are not automated.",
+    "General task/DC adjudication, take 10/20, opposed results, tools, encumbrance, armor proficiency inference, unregistered conditional synergies, specialized Craft/Perform/Profession and supplemental exceptions are not automated. Selected task support is declared separately in skill-tasks.json.",
     "Untrained Knowledge and Sleight of Hand exceptions require manual adjudication; ordinary trained-only roll buttons remain blocked below one rank.",
     "Nonproficient equipment penalties apply to other Strength/Dexterity skills only when explicitly marked proficient=false. No class proficiency is inferred."
   ],

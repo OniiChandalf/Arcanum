@@ -1,0 +1,285 @@
+{
+  "id": "core.skill-tasks",
+  "tasks": {
+    "ride": [
+      {
+        "id": "fast-mount",
+        "label": "Fast mount or dismount",
+        "armor": true,
+        "dc": 20,
+        "resolution": "fixed",
+        "sourceRef": {
+          "bookId": "player-s-handbook",
+          "pdfPage": 80
+        },
+        "notes": "Mount must be at most one size category larger, with a move action still available. Size, actions and failure consequences require DM adjudication."
+      }
+    ],
+    "disguise": [
+      {
+        "id": "act-in-character",
+        "label": "Act in character",
+        "facts": {
+          "actingInCharacter": true
+        },
+        "resolution": "opposed",
+        "opposition": {
+          "skill": "spot"
+        },
+        "sourceRef": {
+          "bookId": "player-s-handbook",
+          "pdfPage": 73
+        },
+        "notes": "Bluff synergy requires knowing you are being observed. Opposed Spot checks, secret checks and recognition modifiers are adjudicated by the DM."
+      }
+    ],
+    "use-magic-device": [
+      {
+        "id": "scroll-check",
+        "label": "Scroll-related check",
+        "facts": {
+          "scroll": true
+        },
+        "sourceRef": {
+          "bookId": "player-s-handbook",
+          "pdfPage": 86
+        },
+        "notes": "Select only for a scroll-related UMD check. Supply a DC only when the specific use and item establish it. Item activation, natural-1 retry lockouts and other consequences are not automated."
+      }
+    ],
+    "escape-artist": [
+      {
+        "id": "escape-ropes",
+        "label": "Escape from rope bonds",
+        "facts": {
+          "ropeBonds": true
+        },
+        "resolution": "opposed",
+        "opposition": {
+          "skill": "use-rope",
+          "bonus": 10
+        },
+        "sourceRef": {
+          "bookId": "player-s-handbook",
+          "pdfPage": 73
+        },
+        "notes": "Opposed by the binder\u2019s Use Rope check with +10 to the binder, not to the escape check. Opposed results and tie-breaking require manual adjudication."
+      }
+    ],
+    "survival": [
+      {
+        "id": "avoid-lost",
+        "label": "Keep from getting lost",
+        "facts": {
+          "navigation": true
+        },
+        "sourceRef": {
+          "bookId": "player-s-handbook",
+          "pdfPage": 78
+        },
+        "notes": "DC and environmental details require DM confirmation; this does not automate navigation."
+      },
+      {
+        "id": "avoid-natural-hazards",
+        "label": "Avoid natural hazards",
+        "facts": {
+          "navigation": true
+        },
+        "sourceRef": {
+          "bookId": "player-s-handbook",
+          "pdfPage": 78
+        },
+        "notes": "Applies to natural hazards; no universal hazard DC or environmental details are assumed."
+      }
+    ]
+  },
+  "conditionalSynergies": [
+    {
+      "skill": "disguise",
+      "requires": "bluff",
+      "ranks": 5,
+      "value": 2,
+      "type": "untyped",
+      "when": {
+        "task.actingInCharacter": true,
+        "circumstances.observed": true
+      },
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 73
+      },
+      "whenReasons": {
+        "task.actingInCharacter": "Requires acting in character.",
+        "circumstances.observed": "Requires knowing you are being observed."
+      }
+    },
+    {
+      "skill": "use-magic-device",
+      "requires": "decipher-script",
+      "ranks": 5,
+      "value": 2,
+      "type": "untyped",
+      "when": {
+        "task.scroll": true
+      },
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 86
+      },
+      "whenReasons": {
+        "task.scroll": "Requires a scroll-related check."
+      }
+    },
+    {
+      "skill": "use-magic-device",
+      "requires": "spellcraft",
+      "ranks": 5,
+      "value": 2,
+      "type": "untyped",
+      "when": {
+        "task.scroll": true
+      },
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 86
+      },
+      "whenReasons": {
+        "task.scroll": "Requires a scroll-related check."
+      }
+    },
+    {
+      "skill": "escape-artist",
+      "requires": "use-rope",
+      "ranks": 5,
+      "value": 2,
+      "type": "untyped",
+      "when": {
+        "task.ropeBonds": true
+      },
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 86
+      },
+      "whenReasons": {
+        "task.ropeBonds": "Requires escaping from rope bonds."
+      }
+    },
+    {
+      "skill": "survival",
+      "requires": "knowledge-geography",
+      "ranks": 5,
+      "value": 2,
+      "type": "untyped",
+      "when": {
+        "task.navigation": true
+      },
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 78
+      },
+      "whenReasons": {
+        "task.navigation": "Requires keeping from getting lost or avoiding natural hazards."
+      }
+    }
+  ],
+  "fields": [
+    {
+      "skill": "disguise",
+      "tasks": [
+        "act-in-character"
+      ],
+      "key": "observed",
+      "label": "I know I am being observed",
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 73
+      }
+    },
+    {
+      "skill": "ride",
+      "key": "bareback",
+      "label": "Riding bareback",
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 80
+      }
+    }
+  ],
+  "modifiers": [
+    {
+      "skill": "ride",
+      "source": "Riding bareback",
+      "sourceId": "skill:ride:bareback",
+      "value": -5,
+      "type": "untyped",
+      "when": {
+        "circumstances.bareback": true
+      },
+      "sourceRef": {
+        "bookId": "player-s-handbook",
+        "pdfPage": 80
+      },
+      "whenReasons": {
+        "circumstances.bareback": "Applies only while riding bareback."
+      }
+    }
+  ],
+  "source": {
+    "bookId": "player-s-handbook",
+    "pages": [
+      {
+        "pdfPage": 63,
+        "sha256": "5e25b71c4bd92498629995f124a2521d9c3d9053b9609905c69df3be01c4ef65"
+      },
+      {
+        "pdfPage": 64,
+        "sha256": "881b03d1450bdbf85bac5586b8a5ac66bc15aca24984bee147cf138be347b9bf"
+      },
+      {
+        "pdfPage": 66,
+        "sha256": "d833ffaef0e125842124fe923b1ab4dd41632441677c750e9ebdbea287efc10b"
+      },
+      {
+        "pdfPage": 73,
+        "sha256": "ed3e2c4b29623a72c94b1ece4d9a0743d3c76ecd8987a6db1bc3419fd471b277"
+      },
+      {
+        "pdfPage": 78,
+        "sha256": "f9acc4fcbdddbfc3c5b45642c540d861da68d4b5d2e87eb61947c708106765e0"
+      },
+      {
+        "pdfPage": 80,
+        "sha256": "34870cd326223836a66cd6b379dd7242b5742b8ec869b41c43a5209ff63e2211"
+      },
+      {
+        "pdfPage": 83,
+        "sha256": "7f41c838de3f7e24a52051a1b54a7cecee2231e9185b1bc1aff7efa88e7d5133"
+      },
+      {
+        "pdfPage": 84,
+        "sha256": "bfb82c6c774e15155a93c78e23757a373f4fb4992c3525b2aeea88c4e682a465"
+      },
+      {
+        "pdfPage": 85,
+        "sha256": "912677dd1c0dd3f2b756f5b7535b8f457bd643578a03dee61b9d3cc159923cb6"
+      },
+      {
+        "pdfPage": 86,
+        "sha256": "b1ffa2256fd5632a4a1bbfc29627ad29b13063f14945d1977f7a6df0d1d00e00"
+      },
+      {
+        "pdfPage": 122,
+        "sha256": "5e754faeb3caf243af396f5f79e4b725caa9f12223d67c41bc4f5a165ea09507"
+      }
+    ]
+  },
+  "errata": {
+    "member": "PHBErrata02172006.pdf",
+    "sha256": "ec2e9cd645226f74547b3c83017c22b1a567ff0766c76ac8edce56dd067c1d82",
+    "review": "No correction to these five synergies or selected tasks in the available official 2006 PHB errata. Listen DC modifier corrections remain outside this registry."
+  },
+  "unsupported": [
+    "Unlisted skill tasks, conditional synergies, untrained special uses, tools, DC tables, opposed result/tie resolution, retries, durations, action eligibility, secret checks and task consequences remain manual.",
+    "Environmental and target notes are descriptions, not inferred rules or modifiers. Context does not alter character ranks, equipment or conditions."
+  ]
+}
