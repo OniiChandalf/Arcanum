@@ -1,3 +1,4 @@
+import {classifySkillHistory,skillTimingIssues,unverifiedSkillLevels,skillRankHistoryGap,recordDMHistoryConfirmation} from './engine/skill-history.js';
 import {skillPointIntelligence as permanentSkillInt,skillLevelLedger,auditSkillAdvancement,validateSkillPurchase} from './engine/skill-advancement.js';
 import {createSkillEvaluation,evaluateSkill} from './engine/skills.js';
 import {createInitiativeEvaluation,evaluateInitiative,IMPROVED_INITIATIVE} from './engine/initiative.js';
@@ -111,9 +112,21 @@ export function maxRankAtLevel(ch,skillId,idx,custom=[]){return maxRank({...ch,l
 function skillAdvancementAPI(custom=[]){return {classes:allClasses(custom),customIds:custom.filter(c=>c.kind==='class').map(c=>c.id),skills:SKILLS,race:null,cost:(ch,cls,id)=>skillCost(ch,cls,id,custom),classSkill:(cls,id)=>classSkill(cls,id,custom),ranks:ranksOf,maximum:(ch,id,i)=>maxRankAtLevel(ch,id,i,custom)};}
 function advancementAPI(ch,custom=[]){return {...skillAdvancementAPI(custom),race:raceOf(ch)};}
 export function skillPointIntelligence(ch){return permanentSkillInt(ch,raceOf(ch).adjust);}
-export function skillAdvancementReport(ch,custom=[],options={}){return auditSkillAdvancement(ch,advancementAPI(ch,custom),options);}
+export function skillAdvancementReport(ch,custom=[],options={}){
+ const report=auditSkillAdvancement(ch,advancementAPI(ch,custom),options),timing=skillTimingIssues(ch);
+ for(const i of timing)report.levels[i.level-1].issues.push(i);
+ const blocking=[...report.blocking,...timing.filter(i=>i.level-1>=(options.fromLevel||0))];
+ return {...report,issues:[...report.issues,...timing],blocking,valid:blocking.length===0,historyComplete:report.historyComplete&&!timing.length};
+}
+export function skillHistoryReport(ch,custom=[]){return classifySkillHistory(ch,skillAdvancementReport(ch,custom,{requireSpent:true}),ranksOf(ch));}
+export function confirmDMSkillHistory(ch,evidence,custom=[]){return recordDMHistoryConfirmation(ch,skillAdvancementReport(ch,custom,{requireSpent:true}),evidence);}
 export function skillAdvancementProblems(ch,custom=[],options={}){return skillAdvancementReport(ch,custom,options).blocking.map(i=>i.message+(i.detail?' '+i.detail:''));}
-export function validateSkillRankPurchase(ch,request,custom=[]){return validateSkillPurchase(ch,request,advancementAPI(ch,custom));}
+export function validateSkillRankPurchase(ch,request,custom=[]){
+ const gap=skillRankHistoryGap(ch,allClasses(custom));
+ if(gap)return {valid:false,reason:gap.reason,levelIndex:request.levelIndex,skillId:request.skillId};
+ if(unverifiedSkillLevels(ch).includes(request.levelIndex+1))return {valid:false,reason:'Allocation timing at this level is unverified; supply known history before adding ranks.',levelIndex:request.levelIndex,skillId:request.skillId};
+ return validateSkillPurchase(ch,request,advancementAPI(ch,custom));
+}
 export function skillBudget(ch,idx,custom=[]){return skillLevelLedger(ch,idx,advancementAPI(ch,custom))?.earned||0;}
 export function skillCost(ch,classId,skillId,custom=[]){return classSkill(classId,skillId,custom)||hasFeat(ch,'Able Learner')?1:2;}
 export function skillSpent(ch,idx,custom=[]){const l=ch.levels[idx];return Object.entries(l.skills||{}).reduce((n,[k,v])=>n+v*skillCost(ch,l.classId,k,custom),0)+(ch.skillTricks||[]).filter(t=>t.levelBought===idx).length*2;}
