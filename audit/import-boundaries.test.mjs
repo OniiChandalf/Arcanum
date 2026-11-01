@@ -1,3 +1,4 @@
+import '../tests/helpers/approval-authority.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -100,15 +101,18 @@ test('An unknown catalog version must fail preflight even with an empty matching
  const {dir,run,read}=disposable(t);const p='rule-import/catalog.json',c=JSON.parse(read(p));c.schemaVersion=999;
  fs.writeFileSync(path.join(dir,p),JSON.stringify(c));assert.notEqual(run('scripts/import-rules.mjs','verify').status,0);
 });
-test('Interrupted second rename blocks preflight; restoring the pair recovers revision 1',t=>{
+test('Interrupted second rename blocks preflight; snapshot recovery restores a consistent committed revision',t=>{
  const {dir,run,read}=disposable(t),catalog='rule-import/catalog.json',projection='src/rules-data/imported-rules.json';
  const original=[read(catalog),read(projection)];
  fs.writeFileSync(path.join(dir,'interrupt.cjs'),"const fs=require('node:fs');const mv=fs.renameSync;fs.renameSync=(a,b)=>{if(b.endsWith('/rule-import/catalog.json'))process.exit(78);return mv(a,b)}");
  const r=run('--require','./interrupt.cjs','scripts/import-rules.mjs','rollback','1','fixture','simulate interrupted write');
  assert.equal(r.status,78);assert.equal(read(catalog),original[0]);assert.notEqual(read(projection),original[1]);
  assert.notEqual(run('scripts/import-rules.mjs','verify').status,0);
- for(const [i,file] of [catalog,projection].entries())fs.writeFileSync(path.join(dir,file),original[i]);
+ assert.equal(run('scripts/import-rules.mjs','recover').status,0);
  assert.equal(run('scripts/import-rules.mjs','verify').status,0);
+ assert.equal(JSON.parse(read(catalog)).revision,2);
+ assert.equal(JSON.parse(read(projection)).revision,2);
+ assert.equal(JSON.parse(read(catalog)).events.at(-1).kind,'ROLLBACK');
 });
 test('Two overlapping authorized CLI imports preserve both commits or reject one',t=>{
  const {dir,run,read}=disposable(t);

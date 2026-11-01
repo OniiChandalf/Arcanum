@@ -1,4 +1,5 @@
 import {JSDOM} from 'jsdom';
+import {authorize} from './authority.mjs';
 import {sha256,digest,stable,object,text,isHash,filesOf,validateRegistry} from './registry.mjs';
 import {validateRule,prerequisiteIds} from './schemas.mjs';
 export const stages=['SOURCE_DOCUMENT','SECTION_EXTRACTION','RULE_IDENTIFICATION','STRUCTURED_DATA','SCHEMA_VALIDATION','SOURCE_VERIFICATION','CONFLICT_DETECTION','STAGING','REVIEW','APPROVED_IMPORT'];
@@ -73,18 +74,25 @@ export function assessBatch({records,registry,documents={},reviews=[],inventory=
   steps.push(result('REVIEW',[],failed?'BLOCKED':'PENDING'),result('APPROVED_IMPORT',[],failed?'BLOCKED':'PENDING'));
   return {record:structuredClone(record),ruleHash:ruleHash(record),state:conflicts.length?'CONFLICT_REVIEW':failed?'REJECTED':'SOURCE_VERIFIED',schemaStatus:steps.find(s=>s.stage==='SCHEMA_VALIDATION').status==='PASSED'?'SCHEMA_VALID':'INVALID_OR_UNCHECKED',sourceStatus:steps.find(s=>s.stage==='SOURCE_VERIFICATION').status==='PASSED'?'SOURCE_VERIFIED':'UNVERIFIED',engineStatus:'NOT_INTEGRATED',testStatus:'UNVERIFIED',declaredTestStatus:record?.tests?.status||'UNTESTED',action,steps};
  });
- const batch={schemaVersion:1,registryHash:digest(registry),inventoryHash:digest(inventory),entries};batch.batchHash=digest(batch);return batch;
+ const evidence={registry:structuredClone(registry),reviews:structuredClone(reviews),inventory:structuredClone(inventory),documents:Object.fromEntries(Object.entries(documents).map(([id,doc])=>[id,{format:doc.format,base64:Buffer.from(doc.bytes).toString('base64')}]))};
+ const batch={schemaVersion:2,registryHash:digest(registry),inventoryHash:digest(inventory),entries,evidence};batch.batchHash=digest(batch);return batch;
 }
 export function checkBatch(batch){
  const {batchHash,...body}=batch||{};
- if(!batchHash||digest(body)!==batchHash)throw Error('Staged batch changed; restage and review');
- if(!body.entries?.length||body.entries.some(e=>e.state!=='SOURCE_VERIFIED'||e.sourceStatus!=='SOURCE_VERIFIED'||e.schemaStatus!=='SCHEMA_VALID'||validateRule(e.record).length||e.ruleHash!==ruleHash(e.record)||e.steps.some(s=>['FAILED','BLOCKED'].includes(s.status))))throw Error('Batch has unresolved or unverified records');
+ if(batch?.schemaVersion!==2||!batchHash||digest(body)!==batchHash)throw Error('Staged batch changed or legacy stage lacks evidence; restage and review');
+ if(!body.entries?.length||!body.evidence)throw Error('Missing retained verification evidence');
+ const e=body.evidence;
+ const documents=Object.fromEntries(Object.entries(e.documents||{}).map(([id,doc])=>[id,{format:doc.format,bytes:Buffer.from(doc.base64,'base64')}]));
+ const rebuilt=assessBatch({records:body.entries.map(e=>e.record),registry:e.registry,reviews:e.reviews,inventory:e.inventory,documents});
+ if(stable(rebuilt)!==stable(batch))throw Error('Staged outcomes do not match independent evidence assessment');
+ if(body.entries.some(e=>e.state!=='SOURCE_VERIFIED'||e.sourceStatus!=='SOURCE_VERIFIED'||e.schemaStatus!=='SCHEMA_VALID'))throw Error('Batch has unresolved or unverified records');
 }
-export function reviewBatch(batch,{decision,reviewer,note}){
- const {batchHash,...body}=batch||{};if(digest(body)!==batchHash)throw Error('Staged batch changed; restage and review');
+export function reviewBatch(batch,{decision,reviewer,note,catalogHash=digest({schemaVersion:1,revision:0,rules:[],events:[]})}){
+ const {batchHash,...body}=batch||{};
+ if(batch?.schemaVersion!==2||digest(body)!==batchHash)throw Error('Staged batch changed; restage and review');
  if(decision==='APPROVED')checkBatch(batch);
  if(!['APPROVED','REJECTED'].includes(decision)||!text(reviewer)||!text(note))throw Error('Explicit decision, reviewer and review note required');
- return {schemaVersion:1,batchHash:batch.batchHash,decision,reviewer,note};
+ return authorize({schemaVersion:2,action:'RULE_BATCH_REVIEW',catalogSchemaVersion:1,catalogHash,batchHash,decision,reviewer,note});
 }
 export function preview(batch){return {batchHash:batch.batchHash,ready:batch.entries.every(e=>e.state==='SOURCE_VERIFIED'),entries:batch.entries.map(e=>({id:e.record?.id??null,name:e.record?.name??null,state:e.state,action:e.action,sourceStatus:e.sourceStatus,engineStatus:e.engineStatus,testStatus:e.testStatus,failures:e.steps.filter(s=>s.errors.length)}))};}
 export function publicationErrors(record,registry){

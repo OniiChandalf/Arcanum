@@ -85,6 +85,7 @@ test('rollback is atomic and concurrent import or rollback cannot overwrite it',
  assert.deepEqual(ids(f),[]);assert.equal(f.read(catalog).events.at(-1).kind,'ROLLBACK');
  assertSuccess(f.cli('recover'));assertSuccess(f.cli('verify'));
  // A rolled-back request can be applied once again against the restored inventory.
+ assert.notEqual(f.imp('a').status,0);f.prepare('a');
  assertSuccess(f.imp('a'));assert.deepEqual(ids(f),['fixture-a']);
 });
 

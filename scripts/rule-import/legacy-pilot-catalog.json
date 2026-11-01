@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "rules": [],
+  "events": [
+    {
+      "kind": "IMPORT",
+      "revision": 1,
+      "batchHash": "2336819a1a16c874ccea84f03cddea46db871288a0fe3dcf8e170cd1c47912c0",
+      "approval": {
+        "schemaVersion": 1,
+        "batchHash": "2336819a1a16c874ccea84f03cddea46db871288a0fe3dcf8e170cd1c47912c0",
+        "decision": "APPROVED",
+        "reviewer": "Arcanum v21 development review",
+        "note": "Reviewed three SRD feat proposals, PHB cross-checks, existing source identities and exact duplicate comparisons. Preserve all existing feat definitions and IDs."
+      },
+      "added": [],
+      "preserved": [
+        "feat-improved-initiative",
+        "feat-great-fortitude",
+        "feat-iron-will"
+      ],
+      "stageResults": [
+        {
+          "id": "feat-improved-initiative",
+          "state": "EXISTING_PRESERVED",
+          "steps": [
+            {
+              "stage": "SOURCE_DOCUMENT",
+              "status": "PASSED",
+              "errors": []
+            },
+            {
+              "stage": "SECTION_EXTRACTION",
+              "status": "PASSED",
+              "errors": []
+            },
+            {
+              "stage": "RULE_IDENTIFICATION",
+              "status": "PASSED",
+              "errors": []
+            },
+            {
+              "stage": "STRUCTURED_DATA",
+              "status": "PASSED",
+              "errors": []
+            },
+            {
+              "stage": "SCHEMA_VALIDATION",
+              "status": "PASSED",
+              "errors": []
+            },
+            {
+              "stage": "SOURCE_VERIFICATION",
+              "status": "PASSED",
+              "errors": []
+            },
+            {
+              "stage": "CONFLICT_DETECTION",
+              "status": "PASSED",
+              "errors": []
+            },
+            {
+              "stage": "STAGING",
+              "status": "PASSED",
+              "errors": []
+            },
+            {
+              "stage": "REVIEW",
+              "status": "PASSED",
+              "errors": []
+            },
+            {
+              "stage": "APPROVED_IMPORT",
+              "status": "PASSED",
+              "errors": []
+            }
+          ]
+        },
+        {
+          "id": "feat-great-fortitude",
+          "state": "EXISTING_PRESERVED",
+          "steps": [
+            {
+              "stage": "SOURCE_DOCUMENT",
+              "status": "PASSED",
+              "errors": []
+            },
+            {
+              "stage": "SECTION_EXTRACTION",
+              "status": "PASSED",
+              "errors": []
+            },
+            {
+              "stage": "RULE_IDENTIFICATION",
+              "status": "PASSED",
+              "errors": []
+            },
+            {
+              "stage": "STRUCTURED_DATA",
+              "status": "PASSED",
+              "errors": []
+            },
+            {
+              "stage": "SCHEMA_VALIDATION",
+              "status": "PASSED",
+              "errors": []
+            },
+            {
+              "stage": "SOURCE_VERIFICATION",
+              "status": "PASSED",
+              "errors": []
+            },
+            {
+              "stage": "CONFLICT_DETECTION",
+              "status": "PASSED",
+              "errors": []
+            },
+            {
+              "stage": "STAGING",
+              "status": "PASSED",
+              "errors": []
+            },
+            {
+              "stage": "REVIEW",
+              "status": "PASSED",
+              "errors": []
+            },
+            {
+              "stage": "APPROVED_IMPORT",
+              "status": "PASSED",
+              "errors": []
+            }
+          ]
+        },
+        {
+          "id": "feat-iron-will",
+          "state": "EXISTING_PRESERVED",
+          "steps": [
+            {
+              "stage": "SOURCE_DOCUMENT",
+              "status": "PASSED",
+              "errors": []
+            },
+            {
+              "stage": "SECTION_EXTRACTION",
+              "status": "PASSED",
+              "errors": []
+            },
+            {
+              "stage": "RULE_IDENTIFICATION",
+              "status": "PASSED",
+              "errors": []
+            },
+            {
+              "stage": "STRUCTURED_DATA",
+              "status": "PASSED",
+              "errors": []
+            },
+            {
+              "stage": "SCHEMA_VALIDATION",
+              "status": "PASSED",
+              "errors": []
+            },
+            {
+              "stage": "SOURCE_VERIFICATION",
+              "status": "PASSED",
+              "errors": []
+            },
+            {
+              "stage": "CONFLICT_DETECTION",
+              "status": "PASSED",
+              "errors": []
+            },
+            {
+              "stage": "STAGING",
+              "status": "PASSED",
+              "errors": []
+            },
+            {
+              "stage": "REVIEW",
+              "status": "PASSED",
+              "errors": []
+            },
+            {
+              "stage": "APPROVED_IMPORT",
+              "status": "PASSED",
+              "errors": []
+            }
+          ]
+        }
+      ],
+      "beforeRules": []
+    }
+  ]
+}

@@ -2,6 +2,8 @@ import {pathToFileURL} from 'node:url';
 import {assessBatch,preview,reviewBatch} from './rule-import/pipeline.mjs';
 import {applyBatch,rollback,productionProjection} from './rule-import/catalog.mjs';
 import {loadInputs,readJSON,writeJSON,existingInventory,validateImportCatalog,stagingPath} from './rule-import/io.mjs';
+import {digest} from './rule-import/registry.mjs';
+import {inventoryWithCatalog,validateHistory} from './rule-import/catalog.mjs';
 import {withImportLock,commitTransaction,recoverTransaction} from './rule-import/transaction.mjs';
 export function main(args){return withImportLock(()=>run(args));}
 function writeExports(catalog,projection){
@@ -16,7 +18,10 @@ function run(args){
   return preview(batch);
  }
  if(command==='approve'||command==='reject'){
-  const batch=readJSON(input),approval=reviewBatch(batch,{decision:command==='approve'?'APPROVED':'REJECTED',reviewer,note});
+  validateImportCatalog();
+  const batch=readJSON(input);
+  if(batch.registryHash!==digest(readJSON('src/rules-data/sourcebook-registry.json'))||batch.inventoryHash!==digest(inventoryWithCatalog(existingInventory(),readJSON('rule-import/catalog.json'))))throw Error('Review context changed; restage before approval');
+  const approval=reviewBatch(batch,{decision:command==='approve'?'APPROVED':'REJECTED',reviewer,note,catalogHash:digest(readJSON('rule-import/catalog.json'))});
   writeJSON(stagingPath(output),approval);return approval;
  }
  if(command==='import'||command==='dry-run'){
@@ -34,7 +39,12 @@ function run(args){
   return {action:result.action,revision:result.catalog.revision,added:result.added,preserved:result.preserved};
  }
  if(command==='recover'){
-  const revision=recoverTransaction(s=>writeExports(s.catalog,s.projection));
+  const revision=recoverTransaction(s=>{
+   validateHistory(s.catalog);
+   const projected=productionProjection(s.catalog,readJSON('src/rules-data/sourcebook-registry.json'));
+   if(digest(projected)!==digest(s.projection))throw Error('Recovery projection lacks authorized provenance');
+   writeExports(s.catalog,s.projection);
+  });
   validateImportCatalog();return {action:'RECOVERED',revision};
  }
  if(command==='rollback'){
