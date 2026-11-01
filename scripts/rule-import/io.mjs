@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {durableJSON,withImportLock,assertTransactionMatches} from './transaction.mjs';
 import {digest,validateRegistry,sha256} from './registry.mjs';
 import {inventoryWithCatalog,productionProjection,sameProjection} from './catalog.mjs';
 export const root=fileURLToPath(new URL('../../',import.meta.url));
@@ -18,14 +19,7 @@ export function localPath(file){
 }
 export function stagingPath(file){const dest=localPath(file);if(!dest.startsWith(path.resolve(root,'rule-import/staging')+path.sep))throw Error('Review artifacts must stay inside rule-import/staging');return file;}
 export function writeJSON(file,value){
- const dest=localPath(file),parent=path.dirname(dest);
- fs.mkdirSync(parent,{recursive:true});
- const tempDir=fs.mkdtempSync(path.join(parent,'.import-write-'));
- try{
-  const tmp=path.join(tempDir,'record');
-  fs.writeFileSync(tmp,JSON.stringify(value,null,2)+'\n',{flag:'wx',mode:0o600});
-  fs.renameSync(tmp,dest);
- }finally{fs.rmSync(tempDir,{recursive:true,force:true});}
+ durableJSON(localPath(file),value);
 }
 export function existingInventory(){
  const compendium=readJSON('public/compendium.json'),initiative=readJSON('src/rules-data/initiative.json');
@@ -54,8 +48,10 @@ export function loadInputs(manifestPath){
  const catalog=readJSON('rule-import/catalog.json');
  return {records:readJSON(manifest.records),reviews:manifest.reviews?readJSON(manifest.reviews):[],registry,documents,inventory:inventoryWithCatalog(existingInventory(),catalog)};
 }
-export function validateImportCatalog(){
+export function validateImportCatalog(){return withImportLock(validateUnlockedCatalog);}
+function validateUnlockedCatalog(){
  const catalog=readJSON('rule-import/catalog.json'),registry=readJSON('src/rules-data/sourcebook-registry.json'),actual=readJSON('src/rules-data/imported-rules.json');
+ assertTransactionMatches(catalog,actual);
  const errors=validateRegistry(registry);if(errors.length)throw Error(errors.join('; '));
  for(const source of registry.sources)for(const file of source.documents||[])if(file.path&&sha256(fs.readFileSync(localPath(file.path)))!==file.sha256)throw Error('Registered file hash changed: '+file.id);
  for(const source of registry.sources)if(source.licensing.legalFile&&sha256(fs.readFileSync(localPath(source.licensing.legalFile)))!==source.licensing.legalSha256)throw Error('Source license fingerprint changed: '+source.id);

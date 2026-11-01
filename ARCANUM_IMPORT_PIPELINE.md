@@ -115,3 +115,30 @@ Backlog retained: **cleric-domain class-skill grants and acquisition timing**, m
 ## Interrupted-session recovery
 
 Recovered the complete uncommitted v21 implementation, pilot approval/journal and prior351-test/build results. No deployment or catalog transaction was left half-written: revision1 agrees with its projection and the pilot re-import is NOOP. Final resumption separates private approval/import from web-export rights and adds a non-SRD/proprietary controlled fixture covering source verification, local import/reload, export withholding and rollback. This is a fixture, not a claim that new supplement content has been source-verified. Final full suite:352 passed/0 failed (309 prior +43 importer tests). Production build passes. No UI change or new browser/mobile visual verification.
+
+## Version 21A transaction protocol · supersedes the two-file write protocol
+
+The importer remains an offline development CLI. It does not run in the deployed Cloudflare Worker. All CLI operations now use a nonblocking Linux `flock` lock on the persistent `rule-import/.transaction.lock` inode. Build preflight uses the same lock. An overlapping process receives a busy error and must retry. The parent Node process retains the inherited open file description after the flock utility exits; closing the descriptor or process termination releases the kernel lock. Never unlink or replace the lock file while a process could hold it. It is ignored by Git.
+
+A mutator holds the lock across validation, reading inputs, existing inventory/revision checks, calculation, commit, export and final validation. A disjoint stale batch must be restaged and reviewed against the new inventory. No automatic merge changes the reviewed proposal. Repeated committed batches retain their existing NOOP behavior.
+
+The first actual new import or rollback durably creates `rule-import/transaction.json`. No migration is performed for the unchanged legacy pilot. The snapshot is one JSON document containing the complete catalog (rules, events and embedded supplied batch/approval for each new import), the exact projection, a parent digest and a checksum. This is the authoritative commit. Every subsequent snapshot includes the catalog's previous event history. Keep this file with the catalog, staged evidence and projection in version control and backups.
+
+Each JSON write uses a private temporary directory, exclusive file creation, file fsync, temporary-directory fsync, atomic rename and destination-directory fsync. Success is returned only after the authoritative snapshot and both compatibility exports have completed these barriers and preflight agrees. The snapshot rename is the logical commit point; its following directory fsync establishes the promised persistence barrier. The projection and catalog JSON files are compatibility exports of the same snapshot. They cannot independently establish a committed transaction when a snapshot exists.
+
+A process exit or disk error before snapshot rename leaves the preceding committed state. An exit after rename can leave the new commit with incomplete exports. An fsync error or loss of the process before a response has an explicitly uncertain acknowledgement outcome. A command with a nonzero exit never reports successful import. It may already have committed, so recover and retry the same request rather than creating a new identity.
+
+Preflight fails closed on a snapshot/export mismatch. It does not silently repair files while building. To recover, stop competing work and run:
+
+```sh
+node scripts/import-rules.mjs recover
+node scripts/import-rules.mjs verify
+```
+
+Recovery acquires the same lock, checks the snapshot checksum/version, repeats its durability barrier and rewrites both exports from it. It is repeatable after another interruption and never appends a second event. Import replay after recovery returns NOOP for a committed request. Rollback uses the identical transaction path and retains its event. Recovering an interrupted rollback completes that committed rollback. Restoring only an old export pair is rejected against a newer snapshot.
+
+If no snapshot exists and the original legacy pair is inconsistent, restore the reviewed pair from the same Git commit. If the snapshot is damaged, preserve it and restore the complete reviewed transaction state from one backup/commit. Do not edit its checksum to fabricate authority. Supplied evidence is retained atomically, but its authentication and semantic adequacy remain the Version 21B gate.
+
+Guarantees apply to cooperating processes sharing one local Linux filesystem and reliable flock, atomic rename and fsync semantics. They assume stable directories, a functioning storage stack and no external process editing files outside the protocol. There is no distributed lock across independent checkouts, Git branches, network filesystems or Worker instances. This is the production-equivalent storage for the current offline importer, not a production server database. A future hosted importer needs a separately reviewed transaction implementation.
+
+Interrupted temporary directories can remain after SIGKILL. They carry no authority and may be removed with writers stopped. Do not delete the lock inode to clear an apparent stale lock. The kernel releases locks when descriptors close. No elapsed-time lease or PID guessing is used.

@@ -14,3 +14,4 @@ upload/
 .env
 .env.local
 .sites-runtime/
+rule-import/.transaction.lock
