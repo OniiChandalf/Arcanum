@@ -1,5 +1,7 @@
 # Structured rule imports — version 21
 
+Current release gate: the Version 21D independent review found additional cross-component defects. See `ARCANUM_IMPORT_FINAL_AUDIT.md` and the qualification section at the end of this document. Earlier milestone descriptions do not establish current runtime or bulk-import readiness.
+
 ## Scope and boundaries
 
 This is a **development-time**, local/repository-backed import foundation. It has no HTTP upload endpoint, runtime PDF reader, AI calculation service, DM authorization change or character migration. Inputs, staging, reviews and audit history persist in Git. `rule-import/` is outside `public/`, is not imported by frontend/Worker entrypoints, and is not included in the deployment archive.
@@ -194,3 +196,20 @@ Exact hashes establish byte integrity. The authorized operator still judges whet
 Stronger validation can block old non-pinned signed histories that do not meet these rules. Preserve that history and its evidence. A material correction requires operator review, restoration of a complete prior valid transaction where necessary, a corrected/versioned proposal and reapproval. Never edit or re-sign old events in place. No actual approved rule required such a migration in this milestone; the exact three-feat legacy checkpoint remains unchanged.
 
 The schemas still support only bounded feat effects. Other category references may resolve against existing typed catalogs, but spells/classes/items do not gain importers or executable behavior here. No broad alias harvesting, automatic reprint merger, arbitrary effect interpreter or runtime adapter has been added. Independent 21D review remains the next release gate.
+
+## Version 21D audit qualification — no implementation change
+
+The independent review at `48523a7` confirms the local synchronous lock/snapshot mechanism and exact signed-history reconstruction in the tested cases. It does not certify every assertion in the earlier milestone sections. The new acceptance suite is `node --test audit/import-final-integrity.test.mjs`, and remains separate from the unchanged original `node --test audit/import-boundaries.test.mjs` and 410-test normal suite.
+
+Current operational limitations requiring correction are explicit:
+
+- Alias reservation is asymmetric. A later primary ID or alias can make an already approved reference ambiguous. Current preflight also does not revalidate retained dependencies against changed legacy catalogs.
+- The web projection omits canonical identity metadata while retaining raw alias references. It is not a complete runtime-adapter input.
+- Relationship resolution can ignore an explicitly contradictory category. Explicit unknown manifest schema versions are not rejected.
+- Removing current original-document lineage can remove a validation obligation. Locally declared original PDF paths in `pdfs` are not rehashed by current preflight, unlike `documents` paths. Historical evidence integrity and current-byte integrity are different guarantees.
+- `reject` writes a signed receipt, but does not persist revocation of earlier approval copies in authoritative transaction history. It cannot currently guarantee withdrawal of a prior approval. Do not treat receipt-file replacement as revocation.
+- Publication lookup chooses the first import event for an ID. Following rollback and reimport, this can use a rolled-back event's historical rights instead of the active approval's hold. Current-rights-only widening is therefore not reliably blocked across that lifecycle.
+
+These findings do not authorize editing signed history, re-signing legacy records or bypassing preflight. Keep the three-feat no-addition checkpoint and existing gameplay unchanged. Larger imports and runtime activation remain blocked pending focused corrections and re-audit. A complete older valid state still requires an independently protected history anchor to detect malicious rollback; that previously documented limitation remains separate.
+
+The only changes in 21D are audit tests, a synthetic capacity script and documentation. No production recovery or approval contract was silently changed. The final audit defines correction strategies and separate negative readiness decisions for Version 22 and large-scale expansion.
