@@ -87,3 +87,27 @@ The invariant runs during authorized import reconstruction (including replay) an
 Historical validation uses retained inventory. Current delivery validates against today's full inventory. A changed legacy inventory can invalidate a previously signed generation without falsifying its signatures. Older ambiguous histories fail closed and require explicit review, never re-signing. The existing no-addition pilot checkpoint remains intact.
 
 Implementation checkpoint evidence: the original H01/H02 now pass without assertion edits. The initial combined targeted suite passed. New focused tests cover public/type/alias/canonical collisions, unrelated legacy duplicates, source-backed version supersession, rollback, immutable selections/history, pilot NOOP preservation and nested legacy identities. Final validation is pending at this checkpoint. The separate temporary-file packaging defect remains open. No gameplay, character, authentication or deployment change.
+
+### Version 21I final validation
+
+Policy/implementation checkpoint `f5c436373fe21f1b0f36bfe07a12c4a89acd6c57` was tested with unchanged 21H assertions. The original H baseline was **1 passed / 2 failed**, exit 1. On the correction, all three H gates pass, including H01 and H02. No independent assertion was changed.
+
+| Check | Fresh result |
+| --- | --- |
+| New ownership tests | **11 passed / 0 failed**, exit 0, 4.292 s |
+| Complete regression, one serialized run | **475 passed / 0 failed / 0 skipped / 0 cancelled**, exit 0, 1714.447 s (28.6 minutes) |
+| Original independent audit | **16 passed / 0 failed**, exit 0, 29.779 s |
+| Complete 21D audit | **23 passed / 0 failed**, exit 0, 281.03 s |
+| Complete original 21H acceptance suite | **3 passed / 0 failed**, exit 0, 38.337 s |
+| Production build from an isolated archive | **Passed**, exit 0, 5.315 s |
+| Actual real-store verification | **Passed**, exit 0, revision 1, zero additions |
+
+The 475 tests comprise the original 464 plus 11 new identity regressions. The full run used `timeout -k 15s 40m npm test`, file concurrency 1, existing 300-second test and 60-second fixture watchdogs. The outer budget was declared before launch. No timeout was changed during execution, no full suite overlapped and no full rerun was needed. Full-run memory-event counters were unchanged at zero. The initial combined identity/reference/H check also passed 41/41 before final nested-identity normalization.
+
+The isolated build retains Worker SHA-256 `0f319169ce03f9c6d5a6927b02f5f48ccd602efcfca064d6a3a9303535c69600` and the existing Vite size warning. Store projection hash remains `ef33dc7d040845d5e7d8df1ac5f1e71e6eebc8703b707a46f4e5cd0b0584435d`. Real pilot definitions, player data, gameplay, authentication and DM controls were not modified. No signing secrets or new rulebook material were added. Audit scripts are byte-for-byte unchanged. Exact commands, counts, exit codes, output hashes and baseline evidence are in `audit/evidence/version-21i.json`; raw logs remain ignored under `.qa/21i`.
+
+Actual changed files are `scripts/rule-import/identity.mjs`, `scripts/rule-import/catalog.mjs`, `tests/import-global-identity.test.js`, `ARCANUM_PROGRESS.md`, `ARCANUM_RULES_COVERAGE.md`, `ARCANUM_IMPORT_RELEASE_READINESS.md`, `ARCANUM_IMPORT_PIPELINE.md` and `audit/evidence/version-21i.json`.
+
+The H01/H02 identity blocker is corrected under the verified local-store contract. Recovery and ordinary preflight now agree on current ownership. Ambiguous historical inventories fail closed and require explicit reviewed resolution. A supersedes relationship permits a separately reviewed source version with a distinct public ID; it grants no automatic remapping or in-place replacement.
+
+**Ready for the separate build-packaging correction milestone.** The 21H build-interference finding remains open and its diagnostic is unchanged. This milestone does not independently certify Version 22 or bulk-import readiness. The prior 21H decisions remain historical audit decisions pending appropriate follow-up review. No deployment or following milestone was started.

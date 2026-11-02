@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "testedCommit": "f5c436373fe21f1b0f36bfe07a12c4a89acd6c57",
+  "baseline": {
+    "pass": 1,
+    "fail": 2,
+    "exit": 1,
+    "logSha256": "26d277fe15cd72c477547b85eadde262be206df600aa8e9b5f32c1d6892a355b"
+  },
+  "runs": [
+    {
+      "name": "identity",
+      "command": [
+        "timeout",
+        "-k",
+        "15s",
+        "2m",
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "tests/import-global-identity.test.js"
+      ],
+      "status": "passed",
+      "utc": "2026-11-02T19:09:06.920873+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 4.292,
+      "logSha256": "f03008c2613efb973071245cf68d681993b3df7d1abf4fbd332e104c14a78447",
+      "counts": {
+        "tests": 11,
+        "pass": 11,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "duration_ms": 4218.555863
+      }
+    },
+    {
+      "name": "regression",
+      "command": [
+        "timeout",
+        "-k",
+        "15s",
+        "40m",
+        "npm",
+        "test"
+      ],
+      "status": "passed",
+      "utc": "2026-11-02T19:09:11.213347+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 1714.447,
+      "logSha256": "0e3a21369002d03e3998c0c7d8a66ee04ef303f9cc196a2adb6fde14de94e058",
+      "counts": {
+        "tests": 475,
+        "pass": 475,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "duration_ms": 1714234.375356
+      }
+    },
+    {
+      "name": "original",
+      "command": [
+        "timeout",
+        "-k",
+        "15s",
+        "12m",
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-timeout=660000",
+        "audit/import-boundaries.test.mjs"
+      ],
+      "status": "passed",
+      "utc": "2026-11-02T19:37:45.662374+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 29.779,
+      "logSha256": "f34fbbde2c1c5bca647442b3bb2574e7c863614b9296e61a25229e354032cade",
+      "counts": {
+        "tests": 16,
+        "pass": 16,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "duration_ms": 29705.492774
+      }
+    },
+    {
+      "name": "21d",
+      "command": [
+        "timeout",
+        "-k",
+        "15s",
+        "12m",
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-timeout=660000",
+        "audit/import-final-integrity.test.mjs"
+      ],
+      "status": "passed",
+      "utc": "2026-11-02T19:38:15.441635+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 281.03,
+      "logSha256": "d550c867355478e0124b6ed493faa9ea6d5cc7b2e5a2b1e23452d89085928337",
+      "counts": {
+        "tests": 23,
+        "pass": 23,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "duration_ms": 280970.754695
+      }
+    },
+    {
+      "name": "21h",
+      "command": [
+        "timeout",
+        "-k",
+        "15s",
+        "12m",
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-timeout=660000",
+        "audit/import-release-readiness.test.mjs"
+      ],
+      "status": "passed",
+      "utc": "2026-11-02T19:42:56.471763+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 38.337,
+      "logSha256": "9caedeb37bf481493a2fbecd7a4d8fe6d827ecbd3bd80bd3fdba6748bcc9f174",
+      "counts": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "duration_ms": 38262.738569
+      }
+    },
+    {
+      "name": "build",
+      "command": [
+        "timeout",
+        "-k",
+        "15s",
+        "4m",
+        "npm",
+        "run",
+        "build"
+      ],
+      "status": "passed",
+      "utc": "2026-11-02T19:43:35.337497+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 5.315,
+      "logSha256": "1aa057e4385a77b3f56e97b540eab4241026eb3b978d4fd6ce6aca5cea196f3c"
+    },
+    {
+      "name": "store",
+      "command": [
+        "timeout",
+        "-k",
+        "15s",
+        "1m",
+        "node",
+        "scripts/import-rules.mjs",
+        "verify"
+      ],
+      "status": "passed",
+      "utc": "2026-11-02T19:43:40.680003+00:00",
+      "exitCode": 0,
+      "elapsedSeconds": 1.041,
+      "logSha256": "8c9d67d30e78e0d84076be42fc6da666f5631129f3a53b08848651820f6de6d2"
+    }
+  ],
+  "memoryBefore": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+  "memoryAfter": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+  "workerSha256": "0f319169ce03f9c6d5a6927b02f5f48ccd602efcfca064d6a3a9303535c69600",
+  "storeVerification": {
+    "revision": 1,
+    "rules": 0,
+    "hash": "ef33dc7d040845d5e7d8df1ac5f1e71e6eebc8703b707a46f4e5cd0b0584435d"
+  },
+  "unchangedAuditSha256": {
+    "audit/import-boundaries.test.mjs": "4b677c7de94df8489ce4733a874fc56ec2c043dfef486a6ffd62068f51a7d352",
+    "audit/import-final-integrity.test.mjs": "b4c46b437cac6a1c7388c684de956e754cce572275fb30cea103979504b720f5",
+    "audit/import-release-readiness.test.mjs": "15f8a502c9b04cd11bb33a71485e1f574c121ecfbaad81a01f4e69cbf39a7d8b"
+  },
+  "testedImplementationUnchanged": true,
+  "protectedDataUnchanged": true,
+  "deploymentPerformed": false,
+  "nodeVersion": "v24.22.1",
+  "limitations": [
+    "Whole-inventory ownership checks assume cooperating local writers and the existing Linux/local filesystem transaction contract.",
+    "Historical ambiguous inventories fail closed and need explicit reviewed reconciliation, without rewriting approvals or characters.",
+    "No in-place public-ID replacement or automatic supersession activation.",
+    "The separate temporary-file packaging defect, bulk capacity and runtime adapter remain outside this milestone."
+  ]
+}
