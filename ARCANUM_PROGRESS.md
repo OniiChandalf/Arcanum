@@ -480,3 +480,16 @@ Implementation files: `scripts/import-rules.mjs`, `scripts/rule-import/catalog.m
 Final counts follow below. Both overall release decisions remain negative. Recommended next correction is bounded Version 21F for current canonical identity/reference validation and identity-complete projection (F01/F05/F02). Other open source/type/version findings remain documented. Version 21F and Version 22 were not started.
 
 Final Version 21E validation: **434 passed / 0 failed** in the complete regression suite with test-file concurrency 2 (410 baseline + 24 new cases), **24 passed / 0 failed** in the focused lifecycle suite, **16 passed / 0 failed** in the original audit, and **14 passed / 9 failed** in the unchanged 21D suite. Combined independent audit: 30 passed / 9 failed. Remaining assertions D01/D02/D03/D04/D05/D15/D16/D19/D20 map to F01/F02/F03/F04/F05/F07. D17 and D23 pass unchanged. Production build passed; Worker and actual revision-1 zero-addition pilot/projection are unchanged. No deployment. Both overall release decisions remain negative.
+
+## Version 21E recovery verification · 2 November 2026
+
+Local `main` and the fetched source head both contained `8a799555f95dbe2f4cb207fd220831befbe0887c`. Its eight-file change includes the CLI, catalog replay, signed review history, 24 lifecycle tests and four project documents. The retained log also records a completed 434-test run. At recovery the working tree was clean, the stash was empty, and inspection found no stale test process, unfinished Git operation, held import lock or interrupted import write in the store. The local checkpoint `recovery/21e-8a79955` pins the implementation before the documentation update.
+
+| Fresh check on `8a79955` | Result | Limits used |
+| --- | --- | --- |
+| Complete regression suite, one run | **434 passed, 0 failed**, 474.8 s. All 24 lifecycle cases passed within this run. | 2 test files at a time, 15 min Node test timeout, 20 min process deadline |
+| Original independent audit, `audit/import-boundaries.test.mjs` | **16 passed, 0 failed**, 15.8 s | 1 test file, 4 min Node test timeout, 5 min process deadline |
+| Version 21D audit, `audit/import-final-integrity.test.mjs` | **14 passed, 9 failed**, 154.9 s. D17 and D23 passed. | Separate invocation, 1 test file, 9 min Node test timeout, 12 min process deadline |
+| Production build and actual-store verification | Build passed with the existing bundle-size warning. Store verification passed at revision 1 with zero imported rules. | 4 min build deadline |
+
+The nine failures reproduced D01, D02, D03, D04, D05, D15, D16, D19 and D20. They cover the six open 21D findings on identity, references, projection, source integrity and manifest versions. The Worker SHA-256 matched the recorded 21E value `0f319169ce03f9c6d5a6927b02f5f48ccd602efcfca064d6a3a9303535c69600`. Recovery required only this documentation entry. The live site stayed at Version 21 and player data was untouched.
