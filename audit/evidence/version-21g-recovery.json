@@ -6,7 +6,7 @@
   "implementationCommit": "ec4ea76e70d00b3b1c3a03f1e0ba19f42d694d39",
   "nodeVersion": "v24.22.1",
   "startedAtUtc": "2026-11-02T15:57:16.469621+00:00",
-  "status": "running",
+  "status": "blocked",
   "runs": [
     {
       "name": "focused",
@@ -155,8 +155,57 @@
         "tests/sourcebooks.test.js"
       ],
       "startedAtUtc": "2026-11-02T16:03:51.999072+00:00",
-      "status": "running",
-      "logPath": ".qa/21g-recovery/regression.log"
+      "status": "failed",
+      "logPath": ".qa/21g-recovery/regression.log",
+      "exitCode": 1,
+      "elapsedSeconds": 1742.226,
+      "completedAtUtc": "2026-11-02T16:32:54.226778+00:00",
+      "logSha256": "bbd87e2bc5b8d196962b1e8fb2bf35888578e1df48e53a3d5e422ece492ef73a",
+      "testCounts": {
+        "tests": 462,
+        "pass": 460,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "duration_ms": 1742143.095212
+      },
+      "expectedTestCount": 462
+    },
+    {
+      "name": "build",
+      "command": [
+        "timeout",
+        "--kill-after=15s",
+        "4m",
+        "npm",
+        "run",
+        "build"
+      ],
+      "startedAtUtc": "2026-11-02T16:40:50.244386+00:00",
+      "status": "passed",
+      "logPath": ".qa/21g-recovery/build.log",
+      "exitCode": 0,
+      "elapsedSeconds": 5.287,
+      "completedAtUtc": "2026-11-02T16:40:55.531420+00:00",
+      "logSha256": "dd049fad7b85e62ba7743ca4be544d7a9c22139825119752fb1f3628956fd100"
+    },
+    {
+      "name": "store-verification",
+      "command": [
+        "timeout",
+        "--kill-after=15s",
+        "1m",
+        "node",
+        "scripts/import-rules.mjs",
+        "verify"
+      ],
+      "startedAtUtc": "2026-11-02T16:40:55.531944+00:00",
+      "status": "passed",
+      "logPath": ".qa/21g-recovery/store-verification.log",
+      "exitCode": 0,
+      "elapsedSeconds": 1.222,
+      "completedAtUtc": "2026-11-02T16:40:56.754618+00:00",
+      "logSha256": "8c9d67d30e78e0d84076be42fc6da666f5631129f3a53b08848651820f6de6d2"
     }
   ],
   "memoryEventsBeforeFull": {
@@ -166,5 +215,118 @@
     "oom": 0,
     "oom_kill": 0,
     "oom_group_kill": 0
-  }
+  },
+  "fullFailureDiagnostics": [
+    {
+      "elapsedMs": 20044,
+      "timeoutMs": 20000,
+      "status": null,
+      "signal": "SIGTERM",
+      "errorCode": "ETIMEDOUT"
+    },
+    {
+      "elapsedMs": 20069,
+      "timeoutMs": 20000,
+      "status": null,
+      "signal": "SIGTERM",
+      "errorCode": "ETIMEDOUT"
+    }
+  ],
+  "memoryEventsAfterFull": {
+    "low": 0,
+    "high": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0
+  },
+  "memoryEventDeltaFull": {
+    "low": 0,
+    "high": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0
+  },
+  "failureAssessment": "Both fresh failures reached the unchanged 20-second child deadline (ETIMEDOUT/SIGTERM). No OOM increase. Underlying reason for excessive command duration is not yet isolated; this is not a green run.",
+  "additionalDiagnostic": {
+    "status": "passed",
+    "purpose": "Identify exact CLI inputs with unchanged limits and assertions; never replaces the failed full run",
+    "logPath": ".qa/21g-recovery/failure-diagnostic.log",
+    "observedRunningAtUtc": "2026-11-02T16:37:07.827895+00:00",
+    "exitCode": 0,
+    "testCounts": {
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 203271.677715
+    },
+    "logSha256": "66df597b0fcfcbfca2674bbd70be3b18f57819b7b555d2c43f9ff9dac5d8304b",
+    "observedCompletedAtUtc": "2026-11-02T16:40:50.243871+00:00",
+    "cliDeadlineFailures": [],
+    "slowestSuccessfulCliOperations": [
+      {
+        "operation": "import",
+        "input": "rule-import/staging/a.json",
+        "elapsedMs": 18716,
+        "timeoutMs": 20000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null
+      },
+      {
+        "operation": "import",
+        "input": "rule-import/staging/c.json",
+        "elapsedMs": 18647,
+        "timeoutMs": 20000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null
+      },
+      {
+        "operation": "approve",
+        "input": "rule-import/staging/a.json",
+        "elapsedMs": 13950,
+        "timeoutMs": 20000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null
+      },
+      {
+        "operation": "reject",
+        "input": "rule-import/staging/a.json",
+        "elapsedMs": 13135,
+        "timeoutMs": 20000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null
+      }
+    ]
+  },
+  "fullFailureTests": [
+    {
+      "name": "E14 CLI rejection after import survives restart, blocks old approval, and permits explicit restaged reapproval",
+      "source": "tests/import-lifecycle.test.js:155",
+      "operation": "import",
+      "input": "rule-import/staging/a.json"
+    },
+    {
+      "name": "overlapping imports reject busy writers; restaged disjoint successes all persist after reload",
+      "source": "tests/import-transactions.test.js:18",
+      "operation": "import",
+      "input": "restaged b/c loop; exact failing iteration not captured by the full run"
+    }
+  ],
+  "storeVerification": {
+    "revision": 1,
+    "rules": 0,
+    "hash": "ef33dc7d040845d5e7d8df1ac5f1e71e6eebc8703b707a46f4e5cd0b0584435d"
+  },
+  "workerSha256": "0f319169ce03f9c6d5a6927b02f5f48ccd602efcfca064d6a3a9303535c69600",
+  "codeUnchangedAfterRun": true,
+  "validationCompleted": true,
+  "completedAtUtc": "2026-11-02T16:40:56.760903+00:00",
+  "readiness": "NOT GREEN: two full-regression imports exceeded the unchanged 20-second helper deadline. Isolated diagnostic success does not supersede the failed full run. No timeout, assertion or application code was changed."
 }

@@ -2,7 +2,7 @@
 
 Review date: 1 November 2026. Implementation examined: `48523a72a0c0c8a58c193a2bf826fd2ee6f25583`.
 
-Current correction status: Version 21E corrected F06/F08 and Version 21F corrected F01/F02/F03/F05. The Version 21G addendum records source-lineage/original-byte and manifest corrections for F04/F07. Original findings and measurements remain historical evidence. Independent Version 21H review is still required; neither runtime nor bulk-import readiness follows from remediation test results.
+Current correction status: Version 21E corrected F06/F08 and Version 21F corrected F01/F02/F03/F05. The Version 21G addendum records source-lineage/original-byte and manifest corrections for F04/F07. Recovery verification below freshly passes all 39 independent assertions, but its complete regression is **460 passed / 2 failed**. Current full-regression validation is therefore blocked. Original findings and measurements remain historical evidence; neither runtime nor bulk-import readiness follows from remediation test results.
 
 ## Executive decision
 
@@ -335,3 +335,34 @@ Every cgroup memory-event counter had delta zero across the run; OOM events stay
 Final scope is **17 files**: nine importer implementation files, four test/helper files and the four requested documents listed above. The implementation was committed before full regression for recoverability; completion documentation records the verified result separately. Source synchronization is not deployment. The Site remains active at **Version 21**, with no imported runtime activation or mass import.
 
 **Recommendation: READY FOR AN INDEPENDENT VERSION 21H AUDIT ONLY.** All three remaining reproductions fail closed with their original assertions intact. Version 22 and large-scale imports remain blocked pending the independent decision and the existing retention/access, capacity, category, semantics and trust-boundary limitations. Carry the historical subprocess incident's attribution limit into that review. No Version 21H/22 work is begun here.
+
+## Version 21G recovery verification · 2 November 2026
+
+Recovery found the implementation already committed as `ec4ea76` and completed validation documentation as `4e607dd`. The working tree and stash were empty; no relevant test/importer/Git process, unfinished Git operation or local incomplete import-write directory was found. No code was reset, discarded or reimplemented. Branch `recovery/21g-4e607dd` preserves the recovered head. The importer, test assertions and protected runtime/data remain unchanged throughout recovery. Checkpoints `8271d21` and `e2db806` retained fresh audit evidence and the subsequently observed E14 failure before the long run finished.
+
+Prior temporary raw logs were absent, so the requested verification was performed freshly. The incremental machine-readable record is `audit/evidence/version-21g-recovery.json`. It records the tested commit/tree, exact commands, exit codes, counts, private-log hashes, failure diagnostics and memory-event deltas. Raw output remains under ignored `.qa/21g-recovery/`; sourcebook text and secrets are not added to this record.
+
+| Fresh recovery check | Actual result |
+| --- | --- |
+| Focused source/manifest/subprocess tests | **17 passed / 0 failed**, exit 0, 84.2 s |
+| Original independent audit | **16 passed / 0 failed**, exit 0, 27.4 s |
+| Complete Version 21D audit | **23 passed / 0 failed**, exit 0, 283.8 s; D05/D16/D20 remain corrected |
+| One complete regression | **462 tests: 460 passed / 2 failed / 0 skipped / 0 cancelled**, exit 1, 1,742.2 s (29.0 min) |
+| Narrow diagnostic of the two failed cases | **2 passed / 0 failed**, exit 0, 203.3 s; original assertions and 20-second limits unchanged |
+| Production build after the failed complete run | **Passed**, exit 0, 5.3 s; existing Vite size warning |
+| Actual store verification | **Passed**, exit 0; revision 1 / zero imported additions / unchanged projection hash |
+
+The complete run used concurrency 1, a 35-minute process deadline and 20-minute Node test deadline. There was no overlapping full run. The shared child limit stayed 20,000 ms. Both failures were explicit helper deadline terminations:
+
+| Failed assertion | Affected operation | Retained diagnostics |
+| --- | --- | --- |
+| E14, `tests/import-lifecycle.test.js:155` | Import `a` after explicit withdrawal/restaging/reapproval | elapsed **20,044 ms**, status null, signal **SIGTERM**, error **ETIMEDOUT** |
+| Disjoint concurrent-import scenario, `tests/import-transactions.test.js:18` | Restaged import within the `b`/`c` loop; the full log does not identify which iteration | elapsed **20,069 ms**, status null, signal **SIGTERM**, error **ETIMEDOUT** |
+
+All memory-event counters had delta zero; this recovery environment recorded zero OOM events/kills. Thus the immediate cause of these two fresh null statuses is the helper's deadline termination, not an OOM kill. Why command execution exceeded that deadline is not yet isolated. Resource contention, slow repeated replay, host variation or another runtime issue must not be asserted as proven from these observations. The older 21F incident still lacks its own signal/error evidence.
+
+The narrow diagnostic added read-only spawn tracing in an ignored temporary preload. It changed no options, results or test assertions. Reapproved `a` imported successfully in **18,716 ms**, and `c` imported in **18,647 ms**, leaving little margin under 20,000 ms. Both scenarios then satisfied every original assertion. These individual passes **do not supersede the failed complete run**, prove parallel-load reliability or justify simply increasing deadlines. A terminated real command may have an uncertain commit outcome under the existing 21A protocol; the failed disposable-fixture outcome was not independently retained for reconstruction. No real import/rollback/recovery mutation was performed during this recovery task.
+
+The build still generates Worker SHA-256 `0f319169ce03f9c6d5a6927b02f5f48ccd602efcfca064d6a3a9303535c69600`. Store projection hash remains `ef33dc7d040845d5e7d8df1ac5f1e71e6eebc8703b707a46f4e5cd0b0584435d`. No application/test code, player data, pilot definition, authentication, DM control or gameplay calculation changed. Recovery adds documentation and the validation record only. No deployment; the live Site remains Version 21.
+
+**Recovery is complete; fresh validation is NOT GREEN.** Source-lineage, original-byte and manifest requirements are recovered and pass the unchanged independent assertions, with no remaining failed audit IDs. The two full-regression deadline failures remain an explicit blocker to an unqualified Version 21G readiness handoff. Profile the affected commands/history-validation cost and establish a measured execution-budget policy before changing limits or claiming reliable full-suite completion. The independent reviewer must receive this blocker, not only the historical 462/462 result. No Version 21H, Version 22, bulk import or runtime activation is started.
