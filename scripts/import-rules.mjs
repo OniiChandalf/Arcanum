@@ -18,7 +18,9 @@ function run(args){
   return preview(batch);
  }
  if(command==='approve'||command==='reject'){
-  validateImportCatalog();
+  // Withdrawal can repair a drifted reference. It still requires intact
+  // snapshot exports, signed history and source evidence before authorization.
+  validateImportCatalog({historicalReferences:command==='reject'});
   const batch=readJSON(input),catalog=readJSON('rule-import/catalog.json'),registry=readJSON('src/rules-data/sourcebook-registry.json');
   const current=batch.registryHash===digest(registry)&&batch.inventoryHash===digest(inventoryWithCatalog(existingInventory(),catalog));
   const retained=catalog.events.some(e=>e.evidence?.batch.batchHash===batch.batchHash)||(catalog.reviews||[]).some(r=>r.batchHash===batch.batchHash);
@@ -29,7 +31,7 @@ function run(args){
   // before snapshot commit leaves an unusable, unrecorded receipt.
   writeJSON(stagingPath(output),result.approval);
   if(result.action!=='NOOP'){
-   const projection=productionProjection(result.catalog,registry);
+   const projection=productionProjection(result.catalog,registry,existingInventory());
    commitTransaction(result.catalog,projection,()=>writeExports(result.catalog,projection));
   }
   validateImportCatalog();return result.approval;
@@ -42,7 +44,7 @@ function run(args){
    // Retain the exact supplied artifacts with the event. Authenticating their
    // semantics is the separate 21B gate.
    result.catalog.events.at(-1).evidence={batch,approval};
-   const projection=productionProjection(result.catalog,registry);
+   const projection=productionProjection(result.catalog,registry,existingInventory());
    commitTransaction(result.catalog,projection,()=>writeExports(result.catalog,projection));
    validateImportCatalog();
   }
@@ -51,7 +53,7 @@ function run(args){
  if(command==='recover'){
   const revision=recoverTransaction(s=>{
    validateHistory(s.catalog);
-   const projected=productionProjection(s.catalog,readJSON('src/rules-data/sourcebook-registry.json'));
+   const projected=productionProjection(s.catalog,readJSON('src/rules-data/sourcebook-registry.json'),existingInventory());
    if(digest(projected)!==digest(s.projection))throw Error('Recovery projection lacks authorized provenance');
    writeExports(s.catalog,s.projection);
   });
@@ -60,7 +62,7 @@ function run(args){
  if(command==='rollback'){
   validateImportCatalog();
   const catalog=rollback(readJSON('rule-import/catalog.json'),Number(input),{reviewer:output,note:reviewer}),registry=readJSON('src/rules-data/sourcebook-registry.json');
-  const projection=productionProjection(catalog,registry);
+  const projection=productionProjection(catalog,registry,existingInventory());
   commitTransaction(catalog,projection,()=>writeExports(catalog,projection));
   validateImportCatalog();return {action:'ROLLED_BACK',revision:catalog.revision};
  }

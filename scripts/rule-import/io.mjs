@@ -33,12 +33,12 @@ export function existingInventory(){
    if(init&&(initiative.feat.id!==e.id||initiative.feat.value!==value))throw Error('Existing initiative data changed; update comparison adapter after review');
    definition={name:e.name,category:'feat',ruleSet:'dnd-3.5',mechanics:{featType:e.meta.Type,fighterBonus:e.meta.FighterBonus,benefits:[{kind:'modifier',operation:'add',stat,value,type:'untyped',sourceId:init?initiative.feat.sourceId:'feat:'+e.name}]},prerequisites:null,exceptions:[]};
   }
-  return {id:e.id,name:e.name,category:e.kind,edition:e.edition||(e.source==='Revised 3.5 SRD'?'3.5':'unknown'),ruleSet:e.edition==='3.0'?'dnd-3.0':'dnd-3.5',definition};
+  return {id:e.id,name:e.name,category:e.kind,edition:e.edition||(e.source==='Revised 3.5 SRD'?'3.5':'unknown'),ruleSet:e.edition==='3.0'?'dnd-3.0':'dnd-3.5',referenceHash:digest(e),definition};
  });
  const known=new Set(inventory.map(e=>e.id));
  for(const file of fs.readdirSync(path.join(root,'src/rules-data')).filter(f=>f.endsWith('.json'))){
   const data=readJSON('src/rules-data/'+file);
-  for(const r of Array.isArray(data)?data:[data])if(r.id&&!known.has(r.id)){inventory.push({id:r.id,name:r.name||r.id,category:r.kind||'engine-catalog',definition:null});known.add(r.id);}
+  for(const r of Array.isArray(data)?data:[data])if(r.id&&!known.has(r.id)){inventory.push({id:r.id,name:r.name||r.id,category:r.kind||'engine-catalog',referenceHash:digest(r),definition:null});known.add(r.id);}
  }
  return inventory;
 }
@@ -48,13 +48,13 @@ export function loadInputs(manifestPath){
  const catalog=readJSON('rule-import/catalog.json');
  return {records:readJSON(manifest.records),reviews:manifest.reviews?readJSON(manifest.reviews):[],registry,documents,inventory:inventoryWithCatalog(existingInventory(),catalog)};
 }
-export function validateImportCatalog(){return withImportLock(validateUnlockedCatalog);}
-function validateUnlockedCatalog(){
+export function validateImportCatalog(options={}){return withImportLock(()=>validateUnlockedCatalog(options));}
+function validateUnlockedCatalog({historicalReferences=false}){
  const catalog=readJSON('rule-import/catalog.json'),registry=readJSON('src/rules-data/sourcebook-registry.json'),actual=readJSON('src/rules-data/imported-rules.json');
  assertTransactionMatches(catalog,actual);
  const errors=validateRegistry(registry);if(errors.length)throw Error(errors.join('; '));
  for(const source of registry.sources)for(const file of source.documents||[])if(file.path&&sha256(fs.readFileSync(localPath(file.path)))!==file.sha256)throw Error('Registered file hash changed: '+file.id);
  for(const source of registry.sources)if(source.licensing.legalFile&&sha256(fs.readFileSync(localPath(source.licensing.legalFile)))!==source.licensing.legalSha256)throw Error('Source license fingerprint changed: '+source.id);
- if(!sameProjection(productionProjection(catalog,registry),actual))throw Error('Approved catalog projection mismatch; regenerate through import CLI');
+ if(!sameProjection(productionProjection(catalog,registry,historicalReferences?undefined:existingInventory()),actual))throw Error('Approved catalog projection mismatch; regenerate through import CLI');
  return {revision:catalog.revision,rules:catalog.rules.length,hash:digest(actual)};
 }

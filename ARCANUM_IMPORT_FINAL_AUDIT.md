@@ -2,7 +2,7 @@
 
 Review date: 1 November 2026. Implementation examined: `48523a72a0c0c8a58c193a2bf826fd2ee6f25583`.
 
-Current correction status: the Version 21E addendum at the end records the focused correction of F06 and F08. The original 21D findings and measurements below remain historical evidence. F01–F05 and F07 remain open; both overall readiness decisions remain negative.
+Current correction status: Version 21E corrected F06/F08; the Version 21F addendum below records corrections to F01/F02/F03/F05. F04 (source lineage/current original bytes) and F07 (manifest versions) remain open. The original findings and measurements remain historical evidence. Both overall readiness decisions remain negative.
 
 ## Executive decision
 
@@ -202,3 +202,59 @@ The remaining failed 21D assertions are **D01, D02, D03, D04, D05, D15, D16, D19
 Recommended next milestone: a bounded **Version 21F — current canonical identities, typed reference integrity and complete projection identity**, prioritizing F01/F05/F02. Typed relationship declarations, original-source lineage/local-byte checks and manifest versions remain subsequent or explicitly related validation work. No next milestone has begun. Version 22 remains **NOT READY — CORRECTIONS REQUIRED**; large-scale imports remain **NOT READY — ADDITIONAL VALIDATION REQUIRED**.
 
 Final preservation check: Worker SHA-256 remains `0f319169ce03f9c6d5a6927b02f5f48ccd602efcfca064d6a3a9303535c69600`; actual projection hash remains `ef33dc7d040845d5e7d8df1ac5f1e71e6eebc8703b707a46f4e5cd0b0584435d`. Syntax checks and `git diff --check` passed. No deployment. Final scope is eight files: three importer implementation files, one new focused test file and the four requested documentation files.
+
+## Version 21F — identity and current dependency integrity
+
+This bounded correction uses `dcd823f` as its clean checkpoint and preserves the 21A snapshot/lock, 21B signatures and 21E ordered decisions, withdrawal and active-origin replay. The unchanged 21D suite was rerun before edits: **14 passed / 9 failed**. The prior verified normal baseline is **434/434**; to avoid the previous resource-contention incident, only one complete normal regression is run after implementation. No independent assertion is edited or suppressed.
+
+### Recovered assertion mapping and correction order
+
+| Assertion / finding | Demonstrated defect and root cause | Components / impact / disposition |
+| --- | --- | --- |
+| D01 / F01 High | New public ID shadows an existing approved alias; reservation checks only the other direction. | `identity.mjs`; previously valid signed references become ambiguous. Corrected by symmetric label ownership. |
+| D02 / F01 High | New alias shadows another canonical label, omitted from reservation. | Same resolver/reservation boundary; corrected together with D01 before current graph validation. |
+| D03 / F02 High at runtime boundary | Projection drops approved identity while keeping alias-bearing prerequisites. | `catalog.mjs`; incomplete derived read model. Corrected by exact public identity and checked origin/reference bindings. |
+| D04 / F03 Medium | Caller-required category overrides a contradictory declared relationship category. | `identity.mjs`; typed identity relationship accepted incorrectly. Corrected before target lookup. |
+| D05 / F04 High | Removing current original-document lineage removes its verification obligation. | `source-evidence.mjs`; current source association can be weakened. Deferred to 21G; independent of identity graph correction. |
+| D15 / F05 High | Current legacy feat changes to a spell while preflight only replays its historical inventory. | `io.mjs`, `catalog.mjs`; stale approval authorizes a currently invalid prerequisite. Corrected with historical/current target comparison. |
+| D16 / F04 High | Local original PDF changes while derivative remains intact; only `documents`, not `pdfs`, paths are rehashed. | `io.mjs` source-artifact validation; deferred with D05 to 21G. No weakened byte-verification claim. |
+| D19 / F01 High | Third real signed import poisons an earlier alias prerequisite. | CLI and catalog application; incoming-only validation misses retained dependents. Corrected by checking the resulting active graph before commit. |
+| D20 / F07 Medium | Explicit unsupported manifest version is accepted as the legacy format. | `io.mjs` manifest envelope; deferred to 21G. No dependency on alias/current-graph work. |
+
+### Corrected mechanisms
+
+Public IDs and aliases cannot shadow another record's public ID, alias or canonical label. Multiple public records cannot claim one typed canonical key. Canonical labels alone may be shared by explicitly different category/namespace/version identities; unqualified ambiguity fails resolution. Same-name variants still require the existing explicit reviewed relationship and mechanical distinction. Resolution rejects contradictory category declarations and conflicting current inventory rows rather than choosing the first match.
+
+`current-references.mjs` independently compares each retained active rule's mechanical references against both its exact signed historical inventory and the currently supplied catalog inventory. Canonical key and definition fingerprint must agree. Bindings include category, namespace, edition/version, source, declared names/aliases and normalized mechanical definition; legacy rows additionally retain a digest of their full raw reference record, including otherwise unmodelled metadata. This is deliberately conservative: some non-mechanical metadata edits also require review. AND/OR trees, choices, thresholds and original payloads are not rewritten. All referenced branches are checked for integrity; this does not turn OR into AND for character eligibility. Advisory dependencies and descriptive relationships remain outside acquisition holds; impossible acquisition cycles still fail.
+
+Current preflight, proposed import (including NOOP), review projection, rollback projection and recovery use the actual local inventory. A later import cannot silently break an earlier retained reference. Historical replay still authenticates the original event history rather than reinterpreting it using new catalogs. Imported withdrawal holds retain their 21E transitive generation binding. Changed identities or definitions require explicit withdrawal, restaging, review and new approval; no old signature is rewritten or re-signed. `supersedes` remains descriptive metadata, not automatic errata activation or withdrawal.
+
+Projection preserves an explicit approved identity exactly, or derives the existing default typed identity without changing its signed record. Each projected record has its introducing import revision, batch hash, approval hash, exact record hash and checked reference identities/definition hashes; imported targets also retain introducing revision/approval hash. The complete projection generation remains `(revision, reviewSequence)`. Private extraction/identity evidence is not exported and implementation remains `NOT_INTEGRATED`.
+
+The authorized `reject` command may initially validate historical reference compatibility so an operator can withdraw a stale dependent. It still requires matching snapshot exports, signed history, registry/source verification and retained review authority. Its resulting projection must pass actual current validation before the same atomic snapshot can commit. Approval/import/build/verify/recovery do not get this exception. No new source of truth or persistence engine was introduced.
+
+### Limits and next gate
+
+The pure catalog API can omit the external inventory only to reconstruct a historical projection from retained evidence. It cannot thereby attest current external files; delivery callers must pass the real inventory, as all CLI/build/recovery callers now do. Legacy non-pinned imports with incomplete target fingerprints can fail closed and need explicit review; no automatic migration or resigning is performed. The actual preserved store has no added imported records, so this milestone needs no live migration.
+
+F04 and F07 remain release blockers. Signatures still authenticate authorized operator actions, not independent publisher identity, transcription truth or legal redistribution rights. Local-filesystem durability assumptions and the external monotonic-history-anchor limitation are unchanged. No new throughput, distributed-storage, physical power-loss or live-browser claim is made. The three pilot definitions, source registry, actual store, independent scripts, player data, gameplay code, authentication and Worker are preserved. Version 22 and larger imports remain **NOT READY**. Recommended next milestone is bounded **Version 21G — signed source-lineage obligations, original-artifact byte validation and manifest-version contract**, followed by independent review; it is not begun here.
+
+Production build passed (`timeout --kill-after=10s 4m npm run build`, exit 0), with the existing Vite chunk-size warning. Generated Worker SHA-256 remains `0f319169ce03f9c6d5a6927b02f5f48ccd602efcfca064d6a3a9303535c69600`. Actual-store verification passes at revision 1 / zero added rules / projection hash `ef33dc7d040845d5e7d8df1ac5f1e71e6eebc8703b707a46f4e5cd0b0584435d`. Protected runtime/data paths and independent tests have no diff from the checkpoint. No deployment.
+
+### Regression evidence and execution limitation
+
+The single complete normal run used `timeout --kill-after=15s 25m node --test --test-concurrency=2 --test-timeout=1200000 tests/*.test.js`. It completed in **906.1 seconds: 444 passed / 1 failed / 0 skipped**, exit 1. All 24 lifecycle cases and 11 new current-reference cases passed. The failing case is `tests/import-transactions.test.js`, “overlapping imports reject busy writers; restaged disjoint successes all persist after reload”, at its sequential restaged import assertion (line 18). A child returned `status: null`; the unchanged helper imposes a 20-second subprocess limit but its assertion does not retain the error/signal. Thus this is not a verified clean full regression.
+
+The exact case was rerun alone with the original helper deadline and all original assertions unchanged, bounded by a 5-minute process deadline and a 4-minute Node timeout. Read-only diagnostic instrumentation recorded spawn duration/status/signal/error without changing results. It **passed 1/1**, exit 0, in **81.7 seconds**, including imports lasting 10.9 and 16.6 seconds and an approval lasting 11.3 seconds. This is consistent with the 20-second child deadline being exceeded under parallel load; the original null status alone does not prove that cause. No lost acknowledged record or false success was reproduced by this isolated recovery check. No helper deadline, assertion or production code was changed to obtain the pass. All other transaction cases passed in the full run. The original full-run failure remains recorded; no second full suite was launched, honoring the requested single full run. Increased validation cost and the subprocess-budget/load sensitivity remain a verification limitation, not an erased failure or throughput certification.
+
+Targeted pre-final runs also passed **11/11** new current-reference tests and **51/51** existing identity/lifecycle tests (27 + 24). The unchanged independent suites run together passed **36/39**, with exactly D05/D16/D20 still failing. Final separate audit counts are recorded below.
+
+| Final separate verification | Result |
+| --- | --- |
+| Original independent audit; concurrency 1, 4-minute Node / 5-minute process limits | **16 passed / 0 failed / 0 skipped**, exit 0, 26.6 s |
+| Version 21D independent audit; concurrency 1, 11-minute Node / 12-minute process limits | **20 passed / 3 failed / 0 skipped**, exit 1, 245.0 s |
+| Corrected 21D assertions | D01, D02, D03, D04, D15, D19 all pass unchanged; 21E D17/D23 remain passing |
+| Remaining independent failures | D05: removable original-document lineage; D16: changed original PDF bytes; D20: unsupported declared manifest version |
+| Syntax and preservation | All five changed/new importer modules pass `node --check`; `git diff --check` passes; no change to existing tests, audit scripts or protected runtime/data paths |
+
+Final scope is **ten files**: `scripts/import-rules.mjs`; `scripts/rule-import/catalog.mjs`, `identity.mjs`, `io.mjs`, new `current-references.mjs`; new `tests/import-current-references.test.js`; and `ARCANUM_PROGRESS.md`, `ARCANUM_RULES_COVERAGE.md`, `ARCANUM_IMPORT_FINAL_AUDIT.md`, `ARCANUM_IMPORT_PIPELINE.md`. The isolated diagnostic preload is temporary and is not shipped. Source changes are committed without Site publication; the Site remains Version 21. Version 21G can address the bounded source/version gates, but a clean full-regression certification has not been obtained in this run and the load/deadline limitation must remain visible. No later milestone is started.

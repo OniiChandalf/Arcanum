@@ -67,6 +67,7 @@ export function createIdentityIndex(inventory,records=[]){
  }
  function resolve(ref,expectedCategory,name){
   if(!validReference(ref))throw Error('Invalid rule reference');
+  if(expectedCategory&&typeof ref==='object'&&ref.category!==expectedCategory)throw Error('Declared reference category disagrees with required category: '+ref.id);
   const id=typeof ref==='string'?ref:ref.id,expected=expectedCategory||(typeof ref==='object'?ref.category:undefined);
   const allMatches=byId.get(id)||[];
   if(!allMatches.length)throw Error('Unresolved reference: '+id);
@@ -77,6 +78,8 @@ export function createIdentityIndex(inventory,records=[]){
   const keys=new Set(matches.map(identityKey));
   if(keys.size!==1)throw Error('Ambiguous canonical reference: '+id);
   const entry=matches[0];
+  const approved=matches.filter(e=>!e.candidate);
+  if(new Set(approved.map(e=>stable(referenceDefinition(e)))).size>1)throw Error('Conflicting definitions for reference: '+id);
   if(identityOf(entry).edition!=='3.5'||!identityOf(entry).namespace.startsWith('dnd-3.5'))throw Error('Reference edition is not verified D&D 3.5: '+id);
   if(expected&&identityOf(entry).category!==expected)throw Error('Reference '+id+' requires '+expected+', found '+identityOf(entry).category);
   if(typeof ref==='object'){
@@ -150,7 +153,7 @@ export function acquisitionErrors(records,index){
  return errors;
 }
 export function identityConflicts(record,index,{checkNames=true}={}){
- const errors=[],key=identityKey(record);
+ const errors=identityLabelErrors(record,index.entries),key=identityKey(record);
  const proposedNames=new Set([record.name,...record.identity?.names||[]].map(normalizedName));
  const names=index.entries.filter(e=>(e.category||e.definition?.category)===record.category&&e.id!==record.id&&[e.name||e.definition?.name,...e.identity?.names||[]].some(n=>proposedNames.has(normalizedName(n))));
  if(checkNames)for(const entry of index.entries){
@@ -167,5 +170,28 @@ export function identityConflicts(record,index,{checkNames=true}={}){
   if(!(relationship&&index.resolve(relationship.target,record.category).key===identityKey(other)||reverse&&index.resolve(reverse.target,record.category).key===identityKey(record))||!differs)errors.push('Same-name definition requires explicit distinct/variant/revision review: '+other.id);
  }
  if(record.identity?.relationship&&index.resolve(record.identity.relationship.target,record.category).key===key)errors.push('A definition cannot be its own variant/supersession target');
+ return errors;
+}
+
+export function referenceDefinition(entry){
+ const definition=entry.definition;
+ const mechanics=definition?{name:definition.name,category:definition.category,ruleSet:definition.ruleSet,mechanics:definition.mechanics,prerequisites:definition.prerequisites??null,exceptions:definition.exceptions||[],dependencies:definition.dependencies||[],relatedRules:definition.relatedRules||[],identity:definition.identity??null}:null;
+ return {id:entry.id,name:entry.name,identity:identityOf(entry),source:entry.source??null,referenceHash:entry.referenceHash??null,definition:mechanics};
+}
+
+export function identityLabelErrors(record,entries){
+ const errors=[];
+ const labels=entry=>new Set([entry.id,entry.identity?.canonicalId,...entry.identity?.aliases||[]].filter(Boolean));
+ const mine=labels(record);
+ for(const other of entries){
+  if(other.id===record.id)continue;
+  if(identityKey(other)===identityKey(record))errors.push('Canonical identity is claimed by another record: '+other.id);
+  const shared=[...labels(other)].filter(label=>mine.has(label));
+  for(const label of shared){
+   // Canonical labels may be shared by explicitly qualified types/versions.
+   // Public IDs and aliases must never shadow another resolution label.
+   if(label===record.id||label===other.id||record.identity?.aliases?.includes(label)||other.identity?.aliases?.includes(label))errors.push('Identity label collision: '+label+' with '+other.id);
+  }
+ }
  return errors;
 }

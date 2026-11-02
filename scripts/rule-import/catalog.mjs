@@ -4,13 +4,16 @@ import {authorize,verifyAuthorization} from './authority.mjs';
 import {validateCurrentSource} from './source-evidence.mjs';
 import {digest,stable,text,filesOf} from './registry.mjs';
 import {checkBatch,publicationErrors,semanticDefinition} from './pipeline.mjs';
-import {createIdentityIndex} from './identity.mjs';
+import {createIdentityIndex,identityOf,acquisitionErrors} from './identity.mjs';
+import {currentReferenceBindings} from './current-references.mjs';
 import {recordKey,bindingOf,sameBinding,generationHash,createReview,verifyReviewTransition,assertApprovalLifecycle,importWithdrawn} from './review-history.mjs';
 export const emptyCatalog=()=>({schemaVersion:1,revision:0,rules:[],events:[]});
 export function inventoryWithCatalog(existing,catalog){return [...existing,...catalog.rules.map(r=>({id:r.id,name:r.name,category:r.category,source:r.source,...(r.identity?{identity:r.identity}: {}),definition:semanticDefinition(r)}))];}
 export function applyBatch(batch,approval,catalog,existing,registry,options={}){
- validateHistory(catalog);
- return applyReviewed(batch,approval,catalog,existing,registry,options);
+ validateCurrentReferences(catalog,existing);
+ const result=applyReviewed(batch,approval,catalog,existing,registry,options);
+ if(result.proposedCatalog)validateCurrentReferences(result.proposedCatalog,existing);
+ return result;
 }
 function applyReviewed(batch,approval,catalog,existing,registry,{dryRun=true}={}){
  const authorization=verifyAuthorization(approval);
@@ -148,12 +151,29 @@ function replayHistory(catalog){
  return state;
 }
 export function validateHistory(catalog){return replayHistory(catalog).catalog;}
-export function productionProjection(catalog,registry){
+export function validateCurrentReferences(catalog,existing){
  const state=replayHistory(catalog),held=new Set(state.withdrawn);
  // A retained dependent of a withdrawn generation stays held. A newly
  // approved replacement does not silently rebind the dependent's evidence.
  let changed=true;
  while(changed){changed=false;for(const [token,deps] of state.dependencies)if(!held.has(token)&&[...deps].some(dep=>held.has(dep))){held.add(token);changed=true;}}
+ if(existing===undefined){
+  const last=catalog.events.findLast(e=>e.kind==='IMPORT'&&e.evidence?.batch);
+  const inventory=last?.evidence.batch.evidence.inventory||[];
+  existing=inventory.slice(0,inventory.length-(last?.beforeRules.length||0));
+ }
+ const current=createIdentityIndex(inventoryWithCatalog(existing,catalog));
+ const active=catalog.rules.filter(r=>!held.has(originToken(state.origins.get(recordKey(r)),recordKey(r))));
+ const cycles=acquisitionErrors(active,current);
+ const bindings=new Map();
+ for(const rule of active){
+  if(cycles.has(rule.id))throw Error(cycles.get(rule.id).join('; '));
+  bindings.set(recordKey(rule),currentReferenceBindings(rule,state.origins.get(recordKey(rule)),current,state.origins));
+ }
+ return {...state,held,bindings};
+}
+export function productionProjection(catalog,registry,existing){
+ const state=validateCurrentReferences(catalog,existing),held=state.held;
  const rules=[];
  for(const r of catalog.rules){
   const {importState,sourceStatus,approval,engineStatus,...record}=r;
@@ -168,7 +188,9 @@ export function productionProjection(catalog,registry){
   if(publicationErrors(r,registry).length||publicationErrors(r,origin.evidence.batch.evidence.registry).length)continue;
   // Source text, extraction documents, private reviews and proposed scripts never ship.
   const {identityEvidence,...publicSource}=r.source;
-  rules.push({id:r.id,name:r.name,category:r.category,ruleSet:r.ruleSet,source:publicSource,mechanics:r.mechanics,dependencies:r.dependencies,prerequisites:r.prerequisites,exceptions:r.exceptions,relatedRules:r.relatedRules,errataRefs:r.errataRefs,sourceStatus:'SOURCE_VERIFIED',implementation:{status:'NOT_INTEGRATED',adapters:[]},licensing:r.licensing});
+  const {category,...canonical}=identityOf(r);
+  const identity=r.identity||{...canonical,aliases:[],names:[]};
+  rules.push({id:r.id,name:r.name,category:r.category,ruleSet:r.ruleSet,identity:structuredClone(identity),provenance:{importRevision:origin.revision,batchHash:origin.batchHash,approvalHash:digest(origin.approval),recordHash:bindingOf(record).ruleHash},references:state.bindings.get(recordKey(r)),source:publicSource,mechanics:r.mechanics,dependencies:r.dependencies,prerequisites:r.prerequisites,exceptions:r.exceptions,relatedRules:r.relatedRules,errataRefs:r.errataRefs,sourceStatus:'SOURCE_VERIFIED',implementation:{status:'NOT_INTEGRATED',adapters:[]},licensing:r.licensing});
  }
  // Approval-only commits and withdrawals can change state without an import
  // revision. Consumers must identify the generation by this complete pair.

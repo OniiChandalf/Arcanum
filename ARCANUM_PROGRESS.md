@@ -1,5 +1,7 @@
 # Arcanum progress — 2026-10-31
 
+Latest milestone: **Version 21F — rule identity and dependency integrity**, 2026-11-02. See the final section and the 21F addendum in `ARCANUM_IMPORT_FINAL_AUDIT.md`; earlier milestone entries remain historical.
+
 Recovered the exact original directive from the uploaded text into `ARCANUM_MASTER_PLAN.md`. The interrupted session left substantial uncommitted work; live Site version 4 remained unchanged. Reused those changes instead of restarting the audit. Existing deterministic calculations in `src/rules.js` and persistent JSON reference catalogs were already present; the catalog is not a completely verified mechanical rules database.
 
 ## Completed milestone: structured core-feat prerequisites
@@ -493,3 +495,21 @@ Local `main` and the fetched source head both contained `8a799555f95dbe2f4cb207f
 | Production build and actual-store verification | Build passed with the existing bundle-size warning. Store verification passed at revision 1 with zero imported rules. | 4 min build deadline |
 
 The nine failures reproduced D01, D02, D03, D04, D05, D15, D16, D19 and D20. They cover the six open 21D findings on identity, references, projection, source integrity and manifest versions. The Worker SHA-256 matched the recorded 21E value `0f319169ce03f9c6d5a6927b02f5f48ccd602efcfca064d6a3a9303535c69600`. Recovery required only this documentation entry. The live site stayed at Version 21 and player data was untouched.
+
+## Version 21F — current identity and dependency integrity · 2 November 2026
+
+Started from clean `dcd823f`, preserved locally as `checkpoint/21f-dcd823f`. Fresh baseline 21D audit reproduced 14 passes / 9 failures. The verified 434-test recovery baseline above was retained; one complete post-implementation run uses bounded concurrency and explicit deadlines. No second architecture audit, independent test rewrite or persistence redesign was performed.
+
+Corrected F01/F02/F03/F05: D01/D02/D19 alias/public/canonical label collisions, D03 omitted projection identity, D04 contradictory relationship categories and D15 stale current legacy prerequisites. Label reservation is symmetric; ambiguous/conflicting references fail. Signed historical replay is followed by current target identity/definition comparison and acquisition graph checks. Proposed imports and NOOP requests cannot bypass retained dependent validation. Full legacy-row fingerprints cover data the mechanical comparison adapter does not understand. Qualified versions and reviewed same-name variants remain distinct.
+
+Projections preserve exact approved identities and add introducing-event/approval/record hashes plus checked typed target bindings. Generation identity remains revision plus review sequence. Original signed payloads remain unchanged; materially changed dependencies need withdrawal/restaging/review/reapproval. Only authorized rejection can start from historically compatible evidence to repair drift, and its resulting current projection must validate before atomic commit. The lock, unified snapshot, signing keys, review chain and rollback/origin semantics remain unchanged.
+
+Implementation files: `scripts/import-rules.mjs`, `scripts/rule-import/{catalog,identity,io}.mjs`, new `scripts/rule-import/current-references.mjs`; focused tests: `tests/import-current-references.test.js`. This progress file, coverage, final audit and pipeline contract record the changes. All original audit scripts are preserved. Detailed nine-assertion mapping, trust boundaries and compatibility limits are in the 21F final-audit addendum.
+
+Remaining gate: D05/D16 (F04 current original-document lineage and PDF bytes), D20 (F07 manifest version). Recommended next milestone is bounded Version 21G for those source/envelope checks, then independent re-audit. Version 22 and large imports remain blocked. No sourcebooks imported, gameplay activated, player records edited or deployment performed.
+
+Controlled full regression: **444 passed / 1 failed / 0 skipped**, 906.1 s, exit 1, concurrency 2 with explicit 25-minute process/20-minute Node deadlines. All 24 lifecycle and 11 new identity/current-reference cases passed. The failed disjoint-import transaction assertion received a null child status; the unchanged helper has a 20-second subprocess limit. The exact case passed **1/1** alone with unchanged assertions and limits (81.7 s), while diagnostic instrumentation measured a successful import at 16.6 s. Load-sensitive subprocess timing is plausible but the original error/signal was not retained; do not report the full suite as green. No full suite was restarted and no deadline/assertion was weakened. See the final audit for commands and the remaining validation limitation.
+
+Focused new suite **11/11** and existing identity/lifecycle suite **51/51** passed. Production build passed with the existing size warning; generated Worker and actual revision-1 / zero-addition store hashes match 21E. The Site remains active at Version 21.
+
+Final separate independent runs: original audit **16 passed / 0 failed**, 26.6 s, exit 0; 21D audit **20 passed / 3 failed**, 245.0 s, exit 1. Neither suite skipped any assertion. The remaining IDs are exactly **D05/D16/D20**; all six 21F target assertions and both 21E corrections pass unchanged. Syntax and diff checks pass. The final ten-file scope is listed in the final audit. Source is committed without deployment. Version 21G may proceed on its bounded source/version scope, with the non-green full-run/timing limitation explicitly carried forward; this is not runtime or mass-import readiness.

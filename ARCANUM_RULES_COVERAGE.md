@@ -1,5 +1,7 @@
 # Rules coverage
 
+Latest import-integrity status is the Version 21F section at the end. Historical counts below are retained; approved data is still separate from executable gameplay support.
+
 ## Baseline, 2026-10-30
 
 59 existing tests passed before product changes. They cover selected mathematical, progression, import, content-integrity and authorization cases. This is regression evidence, not a claim that every implemented rule has been checked against the books.
@@ -269,3 +271,15 @@ The 21D D17 and D23 reproductions now pass unchanged. Six finding groups remain 
 Final test counts and build results follow below. Runtime integration remains **NOT READY — CORRECTIONS REQUIRED**, and large-scale imports remain **NOT READY — ADDITIONAL VALIDATION REQUIRED**. No deployment and no new runtime consumer.
 
 Final Version 21E validation: **434 passed / 0 failed** in the complete regression suite with test-file concurrency 2 (410 baseline + 24 new cases), **24 passed / 0 failed** in the focused lifecycle suite, **16 passed / 0 failed** in the original audit, and **14 passed / 9 failed** in the unchanged 21D suite. Combined independent audit: 30 passed / 9 failed. Remaining assertions D01/D02/D03/D04/D05/D15/D16/D19/D20 map to F01/F02/F03/F04/F05/F07. D17 and D23 pass unchanged. Production build passed; Worker and actual revision-1 zero-addition pilot/projection are unchanged. No deployment. Both overall release decisions remain negative.
+
+## Version 21F identity/reference coverage · 2 November 2026
+
+No increase in ingested sourcebooks, extracted records, approved new records or executable rules. The three pilot feats remain the original no-addition checkpoint; imported runtime support remains zero. Source verification, review approval, current dependency compatibility and gameplay execution remain separate measures.
+
+Integrity coverage now includes symmetric alias/public/canonical label ownership, typed relationship consistency, conflicting target rows, retained dependency revalidation against current catalogs, target identity/definition fingerprints, unchanged signed payloads and identity-complete derived projections. New synthetic and disposable-CLI tests cover legacy metadata drift, missing/changed targets, exact approval binding, NOOP rejection, authorized withdrawal/fresh approval, qualified versions, reload and rollback. Existing source-backed PHB numerical/multiple/choice/prerequisite tests are retained; no invented game rules or new source citations are used. Existing lifecycle/transaction tests retain deterministic contention, interruption and recovery coverage.
+
+The corrected independent assertions are D01/D02/D03/D04/D15/D19 (F01/F02/F03/F05). The unresolved D05/D16/D20 (F04/F07) remain visible ordinary failures. Current source-lineage verification and original PDF byte checking are not certified by dependency hashes. No sourcebook-completeness or runtime-adapter readiness is inferred from the new coverage. Overall Version 22 and mass-import decisions remain negative; bounded Version 21G is the recommended next correction, not started here.
+
+Normal regression evidence: **444 passed / 1 failed / 0 skipped** in one bounded concurrency-2 run. The disjoint-import case failed with a null child status, then passed **1/1** alone with unchanged assertions and its original 20-second child limit. A successful child import took 16.6 s in isolation; parallel-load sensitivity is plausible, not proven from the original incomplete diagnostic. The full run remains non-green. All 24 lifecycle tests and all 11 new current-reference tests passed within it; separate focused runs also passed 11/11 new cases and 51/51 existing identity/lifecycle cases. Production build passed and generated Worker/store/projection hashes remain unchanged. This is correctness evidence with an explicit execution-budget limitation, not scale certification.
+
+Final separate audits: original **16 passed / 0 failed / 0 skipped**; Version 21D **20 passed / 3 failed / 0 skipped**. The remaining failures are exactly D05/D16/D20. Six 21F target assertions and the earlier 21E lifecycle/publication assertions pass without edits. Original source-lineage/byte and manifest acceptance failures remain release gates; Version 21G is the recommended next bounded correction with the regression execution caveat retained. No deployment or runtime activation.
