@@ -1,0 +1,128 @@
+{
+  "reviewedCommit": "3ed68e694b549a65b87e49b35cbf24925877d350",
+  "fullRegression": {
+    "fresh": false,
+    "pass": 464,
+    "fail": 0,
+    "evidence": "audit/evidence/version-21gv.json",
+    "codeComparison": "git diff --quiet 37eaba6 3ed68e6 -- scripts tests src worker public rule-import package.json: exit 0"
+  },
+  "freshSuites": [
+    {
+      "command": "timeout -k 10s 12m node --test --test-concurrency=1 --test-timeout=660000 audit/import-boundaries.test.mjs",
+      "exitCode": 0,
+      "counts": {
+        "tests": 16,
+        "pass": 16,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "duration_ms": 30579.965647
+      },
+      "outputSha256": "8fc36d60137df59cb555c69364017beedde088f09f93dd8366c6355a7c67ed4a"
+    },
+    {
+      "command": "timeout -k 10s 12m node --test --test-concurrency=1 --test-timeout=660000 audit/import-final-integrity.test.mjs",
+      "exitCode": 0,
+      "counts": {
+        "tests": 23,
+        "pass": 23,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "duration_ms": 269349.215235
+      },
+      "outputSha256": "730ca2111b1a4a56f053d58e7278764e7385cfd7b924edb42a3da58e85f4c2b8"
+    },
+    {
+      "command": "timeout -k 5s 3m node --test --test-concurrency=1 --test-timeout=120000 tests/access.test.js tests/import-identities.test.js",
+      "exitCode": 0,
+      "counts": {
+        "tests": 35,
+        "pass": 35,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "duration_ms": 13170.257789
+      },
+      "outputSha256": "f1ec4d2eb173b576b9f28ed7d4d5a64f9583609c30579f3a165675b93d20b598"
+    },
+    {
+      "command": "timeout -k 5s 5m node --test --test-concurrency=1 --test-timeout=240000 audit/import-release-readiness.test.mjs",
+      "exitCode": 1,
+      "counts": {
+        "tests": 3,
+        "pass": 1,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "duration_ms": 38262.986119
+      },
+      "outputSha256": "8f4d9b0143a17acc724f2e583ff8708e992e1dabe9a114675fae2129df3932da"
+    }
+  ],
+  "build": {
+    "exit": 0,
+    "seconds": 5.175,
+    "workerSha256": "0f319169ce03f9c6d5a6927b02f5f48ccd602efcfca064d6a3a9303535c69600",
+    "references": 37,
+    "hidden": 0,
+    "unexpected": 0
+  },
+  "buildOutputSha256": "3959814554e7e13b06e82e492e45a815fe8007c4b498303a4ebe573c12a174a6",
+  "buildInterference": [
+    {
+      "disappears": false,
+      "status": 0,
+      "signal": null,
+      "enoent": false,
+      "transientListed": true
+    },
+    {
+      "disappears": true,
+      "status": 1,
+      "signal": null,
+      "enoent": true,
+      "transientListed": false
+    }
+  ],
+  "store": {
+    "seconds": 1.208,
+    "exit": 0,
+    "result": {
+      "revision": 1,
+      "rules": 0,
+      "hash": "ef33dc7d040845d5e7d8df1ac5f1e71e6eebc8703b707a46f4e5cd0b0584435d"
+    }
+  },
+  "readPerformance": {
+    "syntheticRules": 3,
+    "legacyInventory": 0,
+    "replayMs": 26.399734999999964,
+    "projectionBytes": 5881,
+    "parse1000Ms": 19.846176999999898,
+    "rowsRead": 3000
+  },
+  "artifactMarkerScan": {
+    "scope": "Worker bytes, matching isolated build digest",
+    "privatePemHeader": false,
+    "stageDirectoryLiteral": false,
+    "transactionFileLiteral": false
+  },
+  "H01": "No exception from conflicting projection; unrelated-ID control passed.",
+  "H02": {
+    "expectedCliStatuses": [
+      1,
+      1
+    ],
+    "observedVerifyRecover": [
+      0,
+      0
+    ]
+  },
+  "H03": "Alias binding, withdrawal, rollback and replay passed.",
+  "workerReferenceProbe": "Synthetic storage returned different digest metadata and bytes from the configured asset. Content handler returned 200 with body B.",
+  "historicalAttribution": "Writer of original disappearing temporary file not identified.",
+  "decisionA": "NOT READY \u2014 CORRECTIONS REQUIRED",
+  "decisionB": "NOT READY \u2014 ADDITIONAL VALIDATION REQUIRED"
+}
