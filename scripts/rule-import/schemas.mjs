@@ -24,7 +24,13 @@ export function validateRule(rule){
  if(rule.schemaVersion!==1||!text(rule.id)||!/^[-a-z0-9.]+$/.test(rule.id)||!text(rule.name)||!categories.includes(rule.category)||!text(rule.ruleSet))errors.push('Invalid rule identity/category');
  const s=rule.source;
  if(!object(s)||!only(s,['bookId','fileId','fileSha256','section','anchor','pdfPage','pdfPageEnd','sectionSha256','identityEvidence','edition','version','originalFileId','originalFileSha256'])||!text(s.bookId)||!text(s.fileId)||!text(s.section)||!isHash(s.fileSha256)||!isHash(s.sectionSha256)||!(text(s.anchor)||Number.isInteger(s.pdfPage)&&s.pdfPage>0))errors.push('Missing/invalid source reference or fingerprint');
+ if(object(s)){
+  if(s.anchor!==undefined&&!text(s.anchor)||s.edition!==undefined&&!text(s.edition)||s.version!==undefined&&s.version!==null&&!text(s.version))errors.push('Invalid source identity metadata');
+  if(s.pdfPage!==undefined&&(!Number.isInteger(s.pdfPage)||s.pdfPage<1)||s.pdfPageEnd!==undefined&&(!Number.isInteger(s.pdfPageEnd)||!Number.isInteger(s.pdfPage)||s.pdfPageEnd<s.pdfPage))errors.push('Invalid source page range');
+  if((s.originalFileId!==undefined||s.originalFileSha256!==undefined)&&(!text(s.originalFileId)||!isHash(s.originalFileSha256)))errors.push('Invalid original document identity/fingerprint');
+ }
  if(rule.extraction?.status!=='EXTRACTED'||!text(rule.extraction?.method))errors.push('Invalid extraction status');
+ if(rule.extraction?.toolVersion!==undefined&&!text(rule.extraction.toolVersion))errors.push('Invalid extraction tool version');
  if(!object(rule.sourceFacts)||!only(rule.sourceFacts,['benefit','special'])||!text(rule.sourceFacts.benefit)||!(rule.sourceFacts.special===null||text(rule.sourceFacts.special)))errors.push('Invalid source facts');
  for(const key of ['dependencies','relatedRules'])if(!Array.isArray(rule[key])||rule[key].some(x=>!validReference(x)))errors.push('Invalid '+key);
  for(const key of ['exceptions','errataRefs'])if(!Array.isArray(rule[key])||rule[key].some(x=>!text(x))||new Set(rule[key]).size!==rule[key].length)errors.push('Invalid '+key);

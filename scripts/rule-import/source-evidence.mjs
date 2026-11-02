@@ -1,4 +1,4 @@
-import {sha256,text,object,isHash} from './registry.mjs';
+import {sha256,digest,text,object,isHash} from './registry.mjs';
 const clean=s=>s.replace(/\s+/g,' ').trim();
 const name=s=>clean(s).replace(/\s*\[[^\]]+\]$/,'').toLowerCase();
 export function extractPageEvidence(bytes,reference){
@@ -40,18 +40,52 @@ export function sourceAssociationErrors(record,source,documents,files,{verifyOri
  if(record.identity?.version!==undefined&&record.identity.version!==null&&record.identity.version!==(file?.version??source.printing))errors.push('Canonical identity version lacks matching source printing/version evidence');
  if(ref.version!==undefined&&ref.version!==(file?.version??source.printing))errors.push('Rule citation version mismatch');
  if(file?.format&&file.format!==doc?.format)errors.push('Document extraction format mismatch');
+ if(source.pdfs?.length&&!source.pdfs.some(p=>p.id===file?.id)&&!file?.derivedFrom)errors.push('A derivative of a registered PDF needs explicit original-document lineage');
+ if((ref.originalFileId!==undefined||ref.originalFileSha256!==undefined)&&!file?.derivedFrom)errors.push('Declared original document has lost its extraction lineage');
  if(file?.derivedFrom){
   const parent=files.find(f=>f.id===file.derivedFrom.fileId);
   if(!parent||parent.sha256!==file.derivedFrom.sha256||!text(file.derivedFrom.method))errors.push('Missing or contradictory original-document lineage');
-  if(verifyOriginalBytes&&(!documents[parent?.id]?.bytes||sha256(documents[parent.id].bytes)!==parent.sha256))errors.push('Original document bytes are missing or changed');
+  if(verifyOriginalBytes){
+   const seen=new Set();let ancestor=parent;
+   while(ancestor){
+    if(seen.has(ancestor.id)){errors.push('Original-document lineage cycle');break;}
+    seen.add(ancestor.id);
+    if(!documents[ancestor.id]?.bytes||sha256(documents[ancestor.id].bytes)!==ancestor.sha256)errors.push('Original document bytes are missing or changed: '+ancestor.id);
+    if(!['pdf','html','page-json'].includes(documents[ancestor.id]?.format))errors.push('Unsupported original document format: '+ancestor.id);
+    const format=ancestor.format||(source.pdfs?.some(p=>p.id===ancestor.id)?'pdf':null);
+    if(format&&documents[ancestor.id]?.format!==format)errors.push('Original document format is contradictory: '+ancestor.id);
+    if(!ancestor.derivedFrom)break;
+    const next=files.find(f=>f.id===ancestor.derivedFrom.fileId);
+    if(!next||next.sha256!==ancestor.derivedFrom.sha256){errors.push('Original-document ancestry is missing or changed');break;}
+    ancestor=next;
+   }
+  }
   if(ref.originalFileId!==parent?.id||ref.originalFileSha256!==parent?.sha256)errors.push('Derived citation must identify the registered original document');
  }
  return errors;
 }
-export function validateCurrentSource(record,registry,filesOf){
+export function sourceLineage(record,registry,filesOf){
+ const sources=registry.sources.filter(s=>s.id===record.source.bookId);
+ if(sources.length!==1)throw Error('Missing or ambiguous approved sourcebook');
+ const source=sources[0],files=filesOf(source),chain=[],seen=new Set();
+ let id=record.source.fileId;
+ while(id){
+  if(seen.has(id))throw Error('Source lineage cycle');seen.add(id);
+  const matches=files.filter(f=>f.id===id);
+  if(matches.length!==1)throw Error('Missing or ambiguous source document: '+id);
+  const f=matches[0],parent=f.derivedFrom;
+  chain.push({fileId:f.id,sha256:f.sha256,format:f.format??null,version:f.version??source.printing,edition:f.edition??source.edition,bookId:f.bookId??source.id,supersedes:f.supersedes??null,derivedFrom:parent?{fileId:parent.fileId,sha256:parent.sha256,method:parent.method,toolVersion:parent.toolVersion??null,metadataHash:digest(parent)}:null});
+  if(parent&&files.find(p=>p.id===parent.fileId)?.sha256!==parent.sha256)throw Error('Source ancestry fingerprint mismatch');
+  id=parent?.fileId;
+ }
+ const errata=record.errataRefs.map(id=>{const e=source.errata.find(e=>e.id===id);if(!e||!isHash(e.sha256))throw Error('Missing approved erratum: '+id);return {id,sha256:e.sha256,metadataHash:digest(e)};});
+ return {bookId:source.id,system:source.system,edition:source.edition,printing:source.printing,supersedes:source.supersedes??null,documents:chain,errata};
+}
+export function validateCurrentSource(record,registry,filesOf,approvedRegistry){
  const source=registry.sources.find(s=>s.id===record.source.bookId);
  const file=filesOf(source).find(f=>f.id===record.source.fileId);
  if(!source||source.edition!=='3.5'||source.editionStatus!=='VERIFIED'||source.system!=='Dungeons & Dragons'||file?.sha256!==record.source.fileSha256)throw Error('Approved source identity was removed, changed or substituted: '+record.id);
  const errors=sourceAssociationErrors(record,source,{[file.id]:{format:file.format}},filesOf(source),{verifyOriginalBytes:false});
  if(errors.length)throw Error(errors.join('; '));
+ if(!approvedRegistry||digest(sourceLineage(record,registry,filesOf))!==digest(sourceLineage(record,approvedRegistry,filesOf)))throw Error('Approved source lineage/version changed; restore evidence or review a new generation: '+record.id);
 }

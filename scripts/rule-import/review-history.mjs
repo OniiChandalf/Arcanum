@@ -12,7 +12,7 @@ export const sameBinding=(a,b)=>recordKey(a)===recordKey(b)&&a.ruleHash===b.rule
 export function generationHash(catalog){const {reviews,...generation}=catalog;return digest(generation);}
 export function batchBindings(batch){
  const {batchHash,...body}=batch||{};
- if(batch?.schemaVersion!==2||!isHash(batchHash)||digest(body)!==batchHash||!Array.isArray(batch.entries)||!batch.entries.length)throw Error('Invalid staged review evidence');
+ if(![2,3].includes(batch?.schemaVersion)||!isHash(batchHash)||digest(body)!==batchHash||!Array.isArray(batch.entries)||!batch.entries.length)throw Error('Invalid staged review evidence');
  return batch.entries.map(({record})=>{
   if(!text(record?.id)||!ruleCategories.includes(record?.category)||!record.source)throw Error('Review needs exact typed rule identities and sources');
   return bindingOf(record);
@@ -26,7 +26,7 @@ function reviewBody(catalog,{batchHash,bindings,decision,reviewer,note}){
 }
 export function createReview(batch,details,catalog){
  const bindings=batchBindings(batch);
- if(details.decision==='APPROVED')checkBatch(batch);
+ if(details.decision==='APPROVED')checkBatch(batch,{requireManifest:true});
  const last=catalog.reviews?.at(-1);
  // Retry an acknowledged or recovered identical decision without a new action.
  if(last&&last.catalogRevision===catalog.revision&&last.batchHash===batch.batchHash&&last.decision===details.decision&&last.reviewer===details.reviewer&&last.note===details.note&&stable(last.bindings)===stable(bindings))return last;

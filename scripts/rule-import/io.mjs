@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {durableJSON,withImportLock,assertTransactionMatches} from './transaction.mjs';
-import {digest,validateRegistry,sha256} from './registry.mjs';
+import {digest,validateRegistry,sha256,filesOf} from './registry.mjs';
+import {manifestInput} from './manifest.mjs';
 import {inventoryWithCatalog,productionProjection,sameProjection} from './catalog.mjs';
 export const root=fileURLToPath(new URL('../../',import.meta.url));
 export const readJSON=file=>JSON.parse(fs.readFileSync(localPath(file),'utf8'));
@@ -42,19 +43,40 @@ export function existingInventory(){
  }
  return inventory;
 }
-export function loadInputs(manifestPath){
- const manifest=readJSON(manifestPath),registry=readJSON('src/rules-data/sourcebook-registry.json'),documents={};
- for(const f of manifest.documents){documents[f.fileId]={format:f.format,bytes:fs.readFileSync(localPath(f.path))};}
+export function loadInputs(manifestPath,{bindManifest=false}={}){
+ const manifest=readJSON(manifestPath),input=manifestInput(manifest,manifestPath),registry=readJSON('src/rules-data/sourcebook-registry.json');
+ const documents=Object.fromEntries(manifest.documents.map(f=>[f.fileId,{format:f.format,bytes:fs.readFileSync(localPath(f.path))}]));
  const catalog=readJSON('rule-import/catalog.json');
- return {records:readJSON(manifest.records),reviews:manifest.reviews?readJSON(manifest.reviews):[],registry,documents,inventory:inventoryWithCatalog(existingInventory(),catalog)};
+ // Direct callers may construct a new in-memory proposal from these records;
+ // only the file-ingestion CLI retains claims about these exact input paths.
+ return {...(bindManifest?{manifest:input}:{}),records:readJSON(manifest.records),reviews:manifest.reviews?readJSON(manifest.reviews):[],registry,documents,inventory:inventoryWithCatalog(existingInventory(),catalog)};
+}
+function verifyManifestSourcePaths(batch){
+ const proof=batch.evidence.manifest;
+ if(proof?.input.kind!=='file')return;
+ for(const file of proof.input.definition.documents){
+  const binding=proof.documents.find(d=>d.fileId===file.fileId);
+  if(!binding||binding.format!==file.format||sha256(fs.readFileSync(localPath(file.path)))!==binding.sha256)throw Error('Retained manifest source bytes missing or changed: '+file.fileId);
+ }
+}
+export function validatePendingInputs(batch){
+ const proof=batch.evidence?.manifest,input=proof?.input;
+ if(batch.schemaVersion!==3||input?.kind!=='file')throw Error('CLI approval/import needs a manifest-bound file stage; restage and review');
+ if(digest(manifestInput(readJSON(input.path),input.path))!==digest(input))throw Error('Manifest changed since staging; restage and review');
+ if(digest(readJSON(input.definition.records))!==proof.recordsHash||digest(input.definition.reviews?readJSON(input.definition.reviews):[])!==proof.reviewsHash)throw Error('Manifest record/review inputs changed since staging');
+ verifyManifestSourcePaths(batch);
+}
+export function projectCatalog(catalog,registry,existing){
+ const errors=validateRegistry(registry);if(errors.length)throw Error(errors.join('; '));
+ for(const source of registry.sources)for(const file of filesOf(source))if(file.path&&sha256(fs.readFileSync(localPath(file.path)))!==file.sha256)throw Error('Registered file hash changed: '+file.id);
+ for(const source of registry.sources)if(source.licensing.legalFile&&sha256(fs.readFileSync(localPath(source.licensing.legalFile)))!==source.licensing.legalSha256)throw Error('Source license fingerprint changed: '+source.id);
+ const checked=new Set();
+ return productionProjection(catalog,registry,existing,{verifySourceFiles:(_record,batch)=>{if(!checked.has(batch.batchHash)){verifyManifestSourcePaths(batch);checked.add(batch.batchHash);}}});
 }
 export function validateImportCatalog(options={}){return withImportLock(()=>validateUnlockedCatalog(options));}
 function validateUnlockedCatalog({historicalReferences=false}){
  const catalog=readJSON('rule-import/catalog.json'),registry=readJSON('src/rules-data/sourcebook-registry.json'),actual=readJSON('src/rules-data/imported-rules.json');
  assertTransactionMatches(catalog,actual);
- const errors=validateRegistry(registry);if(errors.length)throw Error(errors.join('; '));
- for(const source of registry.sources)for(const file of source.documents||[])if(file.path&&sha256(fs.readFileSync(localPath(file.path)))!==file.sha256)throw Error('Registered file hash changed: '+file.id);
- for(const source of registry.sources)if(source.licensing.legalFile&&sha256(fs.readFileSync(localPath(source.licensing.legalFile)))!==source.licensing.legalSha256)throw Error('Source license fingerprint changed: '+source.id);
- if(!sameProjection(productionProjection(catalog,registry,historicalReferences?undefined:existingInventory()),actual))throw Error('Approved catalog projection mismatch; regenerate through import CLI');
+ if(!sameProjection(projectCatalog(catalog,registry,historicalReferences?undefined:existingInventory()),actual))throw Error('Approved catalog projection mismatch; regenerate through import CLI');
  return {revision:catalog.revision,rules:catalog.rules.length,hash:digest(actual)};
 }

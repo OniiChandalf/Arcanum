@@ -1,6 +1,6 @@
 # Structured rule imports — version 21
 
-Current release gate: the Version 21D independent review found additional cross-component defects. See `ARCANUM_IMPORT_FINAL_AUDIT.md` and the qualification section at the end of this document. Earlier milestone descriptions do not establish current runtime or bulk-import readiness.
+Current contract: Version 21G below supersedes historical source/manifest descriptions. Versions 21A–21G corrections still require independent Version 21H review; earlier milestone descriptions and passing tests do not establish runtime or bulk-import readiness. See `ARCANUM_IMPORT_FINAL_AUDIT.md` for evidence and limits.
 
 ## Scope and boundaries
 
@@ -273,3 +273,32 @@ All CLI/build/recovery paths supply the actual external inventory. For historica
 Public projections now include each exact declared `identity` (or the established default identity), `provenance` containing introducing import revision/batch/approval/record hashes, and `references` containing resolved typed identities, definition hashes and imported target generation/approval hashes. The pair `(revision, reviewSequence)` identifies the whole generation. These fields are deterministic derivatives of retained authorized history and current compatibility checks; they are not independent approval authority. Original payloads and logical prerequisites remain unchanged. Private source evidence stays private; exported rules still say `NOT_INTEGRATED`.
 
 To permit repair after external drift, only `reject` uses historical-reference preflight before its authorized transition. Snapshot/export consistency, source checks and complete signature/review history remain mandatory. Its resulting projection must validate against actual current inventory before atomic commit. Other approval/import/verify/build/recovery paths require current compatibility throughout. The 21A transaction boundary, 21B authority mechanism and 21E rollback/origin/review ordering are unchanged. Remaining filesystem and full-history-restoration trust assumptions still apply.
+
+## Version 21G — original source and manifest generation contract
+
+This section supersedes the remaining 21D F04/F07 gaps. Mechanical approval, evidence byte integrity, current local-file availability, legal publication eligibility and executable support remain separate gates. There is no gameplay adapter or new HTTP import endpoint.
+
+| Envelope | Supported interpretation |
+| --- | --- |
+| File manifest | Explicit `schemaVersion: 1`, `documents`, `records`, optional `reviews`; each document has unique fileId/path/format and optional processing tool/version |
+| Unversioned legacy file manifest | Narrow compatibility adapter to an explicit v1 evidence declaration; retained as `inputFormat: legacy-unversioned` and visible in preview |
+| New assessed batch | Schema 3, with version-1 `evidence.manifest` and `manifestHash` identifying the exact evidence generation |
+| Historical assessed batch | Schema 2, reconstructed with its historical evidence shape; manifest provenance explicitly unrecorded; cannot grant new approval/admission without restaging |
+| Record, registry, catalog, durable snapshot, projection | Existing schema 1; additive derived source provenance does not modify signed records |
+| Approval/review/rollback | Existing signed protocols and ordered lifecycle unchanged; signatures bind the new batch hash as before |
+
+Unknown declared manifest versions (including explicit null/string versions), fields and formats fail before ingestion. Duplicate document IDs, invalid/traversal paths and incomplete processing declarations fail. Legacy-to-v1 normalization is an explicit supported adapter, not acceptance of arbitrary future input semantics. A later explicit upgrade or material envelope/source/payload change creates another generation and requires restaging and explicit review. No migration edits or re-signs old approvals.
+
+The file-ingestion CLI calls `loadInputs(..., {bindManifest:true})` and retains its normalized declaration. The direct in-memory API instead generates a versioned `structured-input` proof over supplied content and makes no filesystem-path claim. CLI approval/import refuses that in-memory mode as a substitute for a file-bound stage. The manifest generation binds the declaration, registry, actual structured records/reviews and every supplied document's raw byte SHA-256. Inventory and ordered approval context remain separately bound in the batch/review. No checksum authorizes an import by itself.
+
+Before approval or import, the CLI re-reads pending manifest/record/review files and source bytes and compares them with the exact stage. Changed inputs fail even if an older signature is genuine. Committed history uses its retained manifest generation; changing a manifest file cannot rewrite an active event's associations. Projection retains the active origin's source/manifest proof and existing `(revision, reviewSequence)` generation. Rollback restores the correct retained origin; dependency and approval checks still run.
+
+At assessment, original/derived source identity checks follow every declared ancestor, verify actual supplied bytes and reject contradictory original formats. A source with registered PDFs needs explicit original lineage for its derivatives. Original citations cannot remain verified after lineage is removed. Current source metadata must match the lineage/printing/version/selected-errata descriptor retained with the authorized introducing event; title or document ID alone is insufficient. A changed printing needs a new identity/version and reviewed proposal, never an automatic replacement.
+
+`projectCatalog` is the filesystem-aware delivery/recovery boundary. It validates the registry, hashes all declared local `documents` and `pdfs` paths and verifies the active signed manifest's source paths. It then derives the projection through authenticated replay and current dependency/source checks. This applies to held/private records too. Recovery validates these sources before exports; missing or changed originals require restoration of trusted exact bytes or a controlled reviewed correction, with no source-check bypass for rejection. All operations retain the 21A lock/snapshot boundary.
+
+The pure `productionProjection` API checks metadata/history but cannot inspect external files. Its `provenance.sourceEvidence` explicitly separates lineage fingerprints, retained artifact format/byte evidence, extraction method/version and manifest generation. It says `currentExternalBytes: NOT_ATTESTED_BY_PROJECTION`; callers requiring current-byte verification must use `projectCatalog`/CLI. Source paths, base64 documents, page annotations and review text stay out of public projection. Version/format/citation fields have strict primitive validation; nested private objects cannot pass as public metadata. Unknown tool versions stay null. Remote originals are not silently fetched or replaced with extracted text.
+
+Evidence retention is private offline data and may contain protected original bytes. Do not publish or commit new real rulebook evidence through the source workflow; use protected storage/backups and keep it outside public assets. Only synthetic documents are added by 21G tests. A separate reviewed immutable-blob/retention and capacity plan remains a bulk-import gate. Hashes do not establish publisher identity, semantic transcription, errata applicability or redistribution permission. Source verification and signed authorization remain bounded claims, not book-completeness certification.
+
+The subprocess harness now preserves elapsed time, deadline, exit status, error code and signal in failure diagnostics. Its 20-second child limit and all behavioral assertions are unchanged. Serialized final test execution avoids overlapping expensive test files; this does not assert that the uninstrumented 21F null-status failure was harmless or prove its historical cause. Exact final results and investigation limits are in the 21G final-audit addendum. No deployment, runtime activation or later milestone is authorized by this contract.

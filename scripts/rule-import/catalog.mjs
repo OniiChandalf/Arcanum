@@ -1,8 +1,8 @@
 import {validateRule} from './schemas.mjs';
 import legacy from './legacy-pilot-catalog.json' with {type:'json'};
 import {authorize,verifyAuthorization} from './authority.mjs';
-import {validateCurrentSource} from './source-evidence.mjs';
-import {digest,stable,text,filesOf} from './registry.mjs';
+import {validateCurrentSource,sourceLineage} from './source-evidence.mjs';
+import {digest,stable,text,filesOf,validateRegistry} from './registry.mjs';
 import {checkBatch,publicationErrors,semanticDefinition} from './pipeline.mjs';
 import {createIdentityIndex,identityOf,acquisitionErrors} from './identity.mjs';
 import {currentReferenceBindings} from './current-references.mjs';
@@ -10,6 +10,7 @@ import {recordKey,bindingOf,sameBinding,generationHash,createReview,verifyReview
 export const emptyCatalog=()=>({schemaVersion:1,revision:0,rules:[],events:[]});
 export function inventoryWithCatalog(existing,catalog){return [...existing,...catalog.rules.map(r=>({id:r.id,name:r.name,category:r.category,source:r.source,...(r.identity?{identity:r.identity}: {}),definition:semanticDefinition(r)}))];}
 export function applyBatch(batch,approval,catalog,existing,registry,options={}){
+ if(batch?.schemaVersion!==3)throw Error('Legacy stage needs manifest-bound restaging and review');
  validateCurrentReferences(catalog,existing);
  const result=applyReviewed(batch,approval,catalog,existing,registry,options);
  if(result.proposedCatalog)validateCurrentReferences(result.proposedCatalog,existing);
@@ -172,25 +173,30 @@ export function validateCurrentReferences(catalog,existing){
  }
  return {...state,held,bindings};
 }
-export function productionProjection(catalog,registry,existing){
+export function productionProjection(catalog,registry,existing,{verifySourceFiles}={}){
+ const registryErrors=validateRegistry(registry);if(registryErrors.length)throw Error(registryErrors.join('; '));
  const state=validateCurrentReferences(catalog,existing),held=state.held;
  const rules=[];
  for(const r of catalog.rules){
   const {importState,sourceStatus,approval,engineStatus,...record}=r;
-  validateCurrentSource(record,registry,filesOf);
   if(validateRule(record).length)throw Error('Invalid approved catalog schema');
   if(r.importState!=='IMPORTED'||r.sourceStatus!=='SOURCE_VERIFIED'||r.approval?.decision!=='APPROVED')throw Error('Unapproved/unpublishable catalog record');
   // Mechanical approval does not establish rights to put a record into a web bundle.
   // Held records remain in the local approved catalog, never in this projection.
   const origin=state.origins.get(recordKey(r));
   if(!origin?.evidence?.batch)throw Error('Projected rule has no authorized source history');
+  validateCurrentSource(record,registry,filesOf,origin.evidence.batch.evidence.registry);
+  verifySourceFiles?.(record,origin.evidence.batch);
   if(held.has(originToken(origin,recordKey(r))))continue;
   if(publicationErrors(r,registry).length||publicationErrors(r,origin.evidence.batch.evidence.registry).length)continue;
   // Source text, extraction documents, private reviews and proposed scripts never ship.
   const {identityEvidence,...publicSource}=r.source;
   const {category,...canonical}=identityOf(r);
   const identity=r.identity||{...canonical,aliases:[],names:[]};
-  rules.push({id:r.id,name:r.name,category:r.category,ruleSet:r.ruleSet,identity:structuredClone(identity),provenance:{importRevision:origin.revision,batchHash:origin.batchHash,approvalHash:digest(origin.approval),recordHash:bindingOf(record).ruleHash},references:state.bindings.get(recordKey(r)),source:publicSource,mechanics:r.mechanics,dependencies:r.dependencies,prerequisites:r.prerequisites,exceptions:r.exceptions,relatedRules:r.relatedRules,errataRefs:r.errataRefs,sourceStatus:'SOURCE_VERIFIED',implementation:{status:'NOT_INTEGRATED',adapters:[]},licensing:r.licensing});
+  const manifest=origin.evidence.batch.evidence.manifest;
+  const lineage=sourceLineage(record,origin.evidence.batch.evidence.registry,filesOf);
+  const sourceEvidence={lineage,artifacts:lineage.documents.map(d=>({fileId:d.fileId,format:origin.evidence.batch.evidence.documents[d.fileId]?.format??null,verification:'RETAINED_APPROVAL_BYTES'})),currentExternalBytes:'NOT_ATTESTED_BY_PROJECTION',extraction:{method:r.extraction.method,toolVersion:r.extraction.toolVersion??null},manifest:manifest?{schemaVersion:manifest.schemaVersion,generation:origin.evidence.batch.manifestHash}: {schemaVersion:null,generation:null,status:'LEGACY_UNRECORDED'}};
+  rules.push({id:r.id,name:r.name,category:r.category,ruleSet:r.ruleSet,identity:structuredClone(identity),provenance:{importRevision:origin.revision,batchHash:origin.batchHash,approvalHash:digest(origin.approval),recordHash:bindingOf(record).ruleHash,sourceEvidence},references:state.bindings.get(recordKey(r)),source:publicSource,mechanics:r.mechanics,dependencies:r.dependencies,prerequisites:r.prerequisites,exceptions:r.exceptions,relatedRules:r.relatedRules,errataRefs:r.errataRefs,sourceStatus:'SOURCE_VERIFIED',implementation:{status:'NOT_INTEGRATED',adapters:[]},licensing:r.licensing});
  }
  // Approval-only commits and withdrawals can change state without an import
  // revision. Consumers must identify the generation by this complete pair.

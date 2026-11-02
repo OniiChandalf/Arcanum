@@ -1,6 +1,6 @@
 # Rules coverage
 
-Latest import-integrity status is the Version 21F section at the end. Historical counts below are retained; approved data is still separate from executable gameplay support.
+Latest import-integrity status is the Version 21G section at the end. Historical counts below are retained; approved data is still separate from executable gameplay support.
 
 ## Baseline, 2026-10-30
 
@@ -283,3 +283,13 @@ The corrected independent assertions are D01/D02/D03/D04/D15/D19 (F01/F02/F03/F0
 Normal regression evidence: **444 passed / 1 failed / 0 skipped** in one bounded concurrency-2 run. The disjoint-import case failed with a null child status, then passed **1/1** alone with unchanged assertions and its original 20-second child limit. A successful child import took 16.6 s in isolation; parallel-load sensitivity is plausible, not proven from the original incomplete diagnostic. The full run remains non-green. All 24 lifecycle tests and all 11 new current-reference tests passed within it; separate focused runs also passed 11/11 new cases and 51/51 existing identity/lifecycle cases. Production build passed and generated Worker/store/projection hashes remain unchanged. This is correctness evidence with an explicit execution-budget limitation, not scale certification.
 
 Final separate audits: original **16 passed / 0 failed / 0 skipped**; Version 21D **20 passed / 3 failed / 0 skipped**. The remaining failures are exactly D05/D16/D20. Six 21F target assertions and the earlier 21E lifecycle/publication assertions pass without edits. Original source-lineage/byte and manifest acceptance failures remain release gates; Version 21G is the recommended next bounded correction with the regression execution caveat retained. No deployment or runtime activation.
+
+## Version 21G source/manifest coverage · 2 November 2026
+
+Coverage counts do not increase: no new sourcebook or feat was imported, the three pilot definitions remain preserved at revision 1 / zero additions, and imported gameplay capabilities remain zero. Original PDF fixtures, printings and errata replacements are explicitly synthetic; the existing source-backed pilot and PHB prerequisite checks are retained.
+
+New integrity coverage distinguishes original byte hashes, extracted artifact hashes, page/span evidence, structured rule digests, processing versions and manifest generations. It exercises missing/changed originals despite equal extracted text, multi-step ancestry, source printing/version contradictions, repeated genuine registration, declared errata changes, wrong pages, manifest version/ID/path conflicts, modified inputs after approval, exact legacy signed-history preservation, rollback and source-aware interrupted recovery. Private/held records receive source validation too. None of this establishes executable rule support or whole-book transcription correctness.
+
+The focused final suite passes **17/17**, including rejection of malformed nested source/version/format metadata before projection. D05/D16/D20 pass unchanged in the focused independent run. The subprocess harness now distinguishes deadline errors, signals and ordinary failures, without changing the original 20-second child limit. The old 21F null status cannot retrospectively identify its cause; contention probes passed and did not increment OOM counters. An earlier started regression was intentionally interrupted for the metadata correction and is not counted as a completed suite. A serialized complete regression with explicit outer limits is the final certification run; its outcome is recorded below rather than inferred from individual retries.
+
+Unknown processing/original information is explicit, not invented. Current local paths are rehashed; a pure projection's retained-byte proof does not attest remote/current external files. Selected errata hashes do not establish universal errata precedence. Protected retention/access policy, bulk performance, category coverage and independent Version 21H review remain gates. No deployment or gameplay activation.

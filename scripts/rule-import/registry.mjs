@@ -26,6 +26,7 @@ export function validateSource(source){
   if(f?.bookId&&f.bookId!==source.id)errors.push('Contradictory document source association');
   if(f?.edition&&f.edition!==source.edition)errors.push('Contradictory document edition');
   if(f?.version!==undefined&&!text(f.version))errors.push('Document version must be explicit text');
+  if(f?.format!==undefined&&!['pdf','html','page-json'].includes(f.format))errors.push('Unsupported source document format');
   if(f?.supersedes&&(!text(f.version)||f.supersedes===f.id))errors.push('Document replacement needs a distinct identity and explicit version');
   if(!object(f)||!text(f.id)||!isHash(f.sha256))errors.push('Invalid source file ID/hash');else if(ids.has(f.id))errors.push('Duplicate source file ID');ids.add(f?.id);}
  return errors;
@@ -53,6 +54,7 @@ export function validateRegistry(registry){
    if(!object(f))continue;
    if(f.supersedes&&!allFiles.some(old=>old?.id===f.supersedes&&old.id!==f.id))errors.push('Unknown superseded document: '+f.supersedes);
    if(f.derivedFrom&&(!filesOf(s).some(old=>old?.id===f.derivedFrom.fileId&&old.id!==f.id&&old.sha256===f.derivedFrom.sha256)||!text(f.derivedFrom.method)))errors.push('Invalid derived-document lineage: '+f.id);
+   if(f.derivedFrom?.toolVersion!==undefined&&!text(f.derivedFrom.toolVersion))errors.push('Invalid extraction tool version: '+f.id);
   }
  }
  const sourceEdges=new Map(registry.sources.filter(s=>s?.supersedes).map(s=>[s.id,s.supersedes]));
