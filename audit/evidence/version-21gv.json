@@ -1687,7 +1687,7 @@
       }
     ]
   },
-  "status": "validating",
+  "status": "passed-with-initial-build-failure",
   "concurrentDiagnostic": {
     "concurrency": 2,
     "watchdogMs": 60000,
@@ -3603,5 +3603,726 @@
     "bookOptionsEntries": 15017,
     "referenceJsonBytes": 26317892,
     "observedFixtureCatalogBytes": 20049924
-  }
+  },
+  "policyCheckpoint": "37eaba6001bad335183548093e502cb57e47461e",
+  "testCodeSha256": {
+    "package.json": "44c7978e2c5cef5300b63ee58acc502b6bc54a2a717d4a5641206899f0c4b382",
+    "tests/helpers/subprocess.mjs": "4d729dfde45a9e4804056e4cdeaeb1c857273ca399fda4d4f7f02ffdd63f7241",
+    "tests/helpers/import-store.mjs": "c7a9ad1537bfda63bb9ee6d4f1222a5097674805bd501534307483447c3a3716",
+    "tests/import-subprocess.test.js": "cf1ed520b090161a17f25d62c3f581ad01674c7aa43e2d011e518b78373a8077"
+  },
+  "runs": [
+    {
+      "name": "e14",
+      "command": [
+        "timeout",
+        "--kill-after=15s",
+        "6m",
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-timeout=300000",
+        "--test-name-pattern=E14 CLI",
+        "tests/import-lifecycle.test.js"
+      ],
+      "startedAtUtc": "2026-11-02T17:27:43.159846+00:00",
+      "status": "passed",
+      "memoryBefore": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "cpuBefore": {
+        "usage_usec": 3448451038,
+        "user_usec": 3117747185,
+        "system_usec": 330703853,
+        "nice_usec": 0,
+        "nr_periods": 39348,
+        "nr_throttled": 0,
+        "throttled_usec": 0,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "exitCode": 0,
+      "elapsedSeconds": 119.402,
+      "completedAtUtc": "2026-11-02T17:29:42.566027+00:00",
+      "logSha256": "1f1c0b81394c564c43b37615aa7cc4e56bd3740426822f0630509a3abba37246",
+      "memoryAfter": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "cpuAfter": {
+        "usage_usec": 3589260977,
+        "user_usec": 3247102628,
+        "system_usec": 342158348,
+        "nice_usec": 0,
+        "nr_periods": 40542,
+        "nr_throttled": 0,
+        "throttled_usec": 0,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "memoryDelta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "cpuDelta": {
+        "usage_usec": 140809939,
+        "user_usec": 129355443,
+        "system_usec": 11454495,
+        "nice_usec": 0,
+        "nr_periods": 1194,
+        "nr_throttled": 0,
+        "throttled_usec": 0,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "duration_ms": 119315.022132
+      }
+    },
+    {
+      "name": "disjoint",
+      "command": [
+        "timeout",
+        "--kill-after=15s",
+        "6m",
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-timeout=300000",
+        "--test-name-pattern=overlapping imports reject",
+        "tests/import-transactions.test.js"
+      ],
+      "startedAtUtc": "2026-11-02T17:29:42.571427+00:00",
+      "status": "passed",
+      "memoryBefore": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "cpuBefore": {
+        "usage_usec": 3589265447,
+        "user_usec": 3247106998,
+        "system_usec": 342158448,
+        "nice_usec": 0,
+        "nr_periods": 40542,
+        "nr_throttled": 0,
+        "throttled_usec": 0,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "exitCode": 0,
+      "elapsedSeconds": 102.867,
+      "completedAtUtc": "2026-11-02T17:31:25.442920+00:00",
+      "logSha256": "116bbafbcf088d572ff6f8c70986f111afdb1f041ef1cc2a0481dfac57e004fc",
+      "memoryAfter": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "cpuAfter": {
+        "usage_usec": 3711509040,
+        "user_usec": 3359269326,
+        "system_usec": 352239714,
+        "nice_usec": 0,
+        "nr_periods": 41571,
+        "nr_throttled": 0,
+        "throttled_usec": 0,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "memoryDelta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "cpuDelta": {
+        "usage_usec": 122243593,
+        "user_usec": 112162328,
+        "system_usec": 10081266,
+        "nice_usec": 0,
+        "nr_periods": 1029,
+        "nr_throttled": 0,
+        "throttled_usec": 0,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "duration_ms": 102781.762799
+      }
+    },
+    {
+      "name": "concurrent",
+      "command": [
+        "timeout",
+        "--kill-after=15s",
+        "6m",
+        "node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-timeout=300000",
+        "--test-name-pattern=E14 CLI|overlapping imports reject",
+        "tests/import-lifecycle.test.js",
+        "tests/import-transactions.test.js"
+      ],
+      "startedAtUtc": "2026-11-02T17:31:25.446731+00:00",
+      "status": "passed",
+      "memoryBefore": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "cpuBefore": {
+        "usage_usec": 3711513536,
+        "user_usec": 3359273791,
+        "system_usec": 352239745,
+        "nice_usec": 0,
+        "nr_periods": 41571,
+        "nr_throttled": 0,
+        "throttled_usec": 0,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "exitCode": 0,
+      "elapsedSeconds": 127.065,
+      "completedAtUtc": "2026-11-02T17:33:32.514798+00:00",
+      "logSha256": "5cbfc86837035901553e691d0af59a835d49f45ebe9011a965492e62ab54260d",
+      "memoryAfter": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "cpuAfter": {
+        "usage_usec": 3986384911,
+        "user_usec": 3613675521,
+        "system_usec": 372709390,
+        "nice_usec": 0,
+        "nr_periods": 42842,
+        "nr_throttled": 0,
+        "throttled_usec": 0,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "memoryDelta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "cpuDelta": {
+        "usage_usec": 274871375,
+        "user_usec": 254401730,
+        "system_usec": 20469645,
+        "nice_usec": 0,
+        "nr_periods": 1271,
+        "nr_throttled": 0,
+        "throttled_usec": 0,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "counts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "duration_ms": 126983.305791
+      }
+    },
+    {
+      "name": "regression",
+      "command": [
+        "timeout",
+        "--kill-after=15s",
+        "35m",
+        "npm",
+        "test"
+      ],
+      "startedAtUtc": "2026-11-02T17:33:32.520995+00:00",
+      "status": "passed",
+      "memoryBefore": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "cpuBefore": {
+        "usage_usec": 3986389230,
+        "user_usec": 3613679755,
+        "system_usec": 372709474,
+        "nice_usec": 0,
+        "nr_periods": 42842,
+        "nr_throttled": 0,
+        "throttled_usec": 0,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "exitCode": 0,
+      "elapsedSeconds": 1676.112,
+      "completedAtUtc": "2026-11-02T18:01:28.636335+00:00",
+      "logSha256": "b8462c2b98efab3ac2f60f82495c5dc94566a415ae974aaf2ddb04e411dfe73b",
+      "memoryAfter": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "cpuAfter": {
+        "usage_usec": 6036718567,
+        "user_usec": 5475041135,
+        "system_usec": 561677432,
+        "nice_usec": 0,
+        "nr_periods": 59601,
+        "nr_throttled": 0,
+        "throttled_usec": 0,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "memoryDelta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "cpuDelta": {
+        "usage_usec": 2050329337,
+        "user_usec": 1861361380,
+        "system_usec": 188967958,
+        "nice_usec": 0,
+        "nr_periods": 16759,
+        "nr_throttled": 0,
+        "throttled_usec": 0,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "counts": {
+        "tests": 464,
+        "pass": 464,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "duration_ms": 1675839.367652
+      }
+    },
+    {
+      "name": "original-audit",
+      "command": [
+        "timeout",
+        "--kill-after=15s",
+        "5m",
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-timeout=240000",
+        "audit/import-boundaries.test.mjs"
+      ],
+      "startedAtUtc": "2026-11-02T18:01:28.643475+00:00",
+      "status": "passed",
+      "memoryBefore": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "cpuBefore": {
+        "usage_usec": 6036725384,
+        "user_usec": 5475044708,
+        "system_usec": 561680676,
+        "nice_usec": 0,
+        "nr_periods": 59601,
+        "nr_throttled": 0,
+        "throttled_usec": 0,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "exitCode": 0,
+      "elapsedSeconds": 30.489,
+      "completedAtUtc": "2026-11-02T18:01:59.137369+00:00",
+      "logSha256": "352b3079931cbb365570c0ddc4ddebc27cc5fdfbce1dd3f170728475ee8852e7",
+      "memoryAfter": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "cpuAfter": {
+        "usage_usec": 6075166151,
+        "user_usec": 5509016545,
+        "system_usec": 566149606,
+        "nice_usec": 0,
+        "nr_periods": 59906,
+        "nr_throttled": 0,
+        "throttled_usec": 0,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "memoryDelta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "cpuDelta": {
+        "usage_usec": 38440767,
+        "user_usec": 33971837,
+        "system_usec": 4468930,
+        "nice_usec": 0,
+        "nr_periods": 305,
+        "nr_throttled": 0,
+        "throttled_usec": 0,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "counts": {
+        "tests": 16,
+        "pass": 16,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "duration_ms": 30394.970016
+      }
+    },
+    {
+      "name": "version21d-audit",
+      "command": [
+        "timeout",
+        "--kill-after=15s",
+        "12m",
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-timeout=660000",
+        "audit/import-final-integrity.test.mjs"
+      ],
+      "startedAtUtc": "2026-11-02T18:01:59.141028+00:00",
+      "status": "passed",
+      "memoryBefore": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "cpuBefore": {
+        "usage_usec": 6075167720,
+        "user_usec": 5509018114,
+        "system_usec": 566149606,
+        "nice_usec": 0,
+        "nr_periods": 59906,
+        "nr_throttled": 0,
+        "throttled_usec": 0,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "exitCode": 0,
+      "elapsedSeconds": 257.586,
+      "completedAtUtc": "2026-11-02T18:06:16.730088+00:00",
+      "logSha256": "d32f753a9ed7f006717c72227acf62c14b71c878361e03bb8d5c7861fcaa9e96",
+      "memoryAfter": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "cpuAfter": {
+        "usage_usec": 6392031083,
+        "user_usec": 5793779157,
+        "system_usec": 598251925,
+        "nice_usec": 0,
+        "nr_periods": 62482,
+        "nr_throttled": 0,
+        "throttled_usec": 0,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "memoryDelta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "cpuDelta": {
+        "usage_usec": 316863363,
+        "user_usec": 284761043,
+        "system_usec": 32102319,
+        "nice_usec": 0,
+        "nr_periods": 2576,
+        "nr_throttled": 0,
+        "throttled_usec": 0,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "counts": {
+        "tests": 23,
+        "pass": 23,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "duration_ms": 257512.278128
+      }
+    },
+    {
+      "name": "build",
+      "command": [
+        "timeout",
+        "--kill-after=15s",
+        "4m",
+        "npm",
+        "run",
+        "build"
+      ],
+      "startedAtUtc": "2026-11-02T18:06:16.733660+00:00",
+      "status": "failed",
+      "memoryBefore": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "cpuBefore": {
+        "usage_usec": 6392031347,
+        "user_usec": 5793779397,
+        "system_usec": 598251950,
+        "nice_usec": 0,
+        "nr_periods": 62482,
+        "nr_throttled": 0,
+        "throttled_usec": 0,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "exitCode": 1,
+      "elapsedSeconds": 4.353,
+      "completedAtUtc": "2026-11-02T18:06:21.089889+00:00",
+      "logSha256": "70689a2d993b788bb3ec980c0764b1635d35b8fb5cdd525ee113064d94faa9e1",
+      "memoryAfter": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "cpuAfter": {
+        "usage_usec": 6398851436,
+        "user_usec": 5799498714,
+        "system_usec": 599352722,
+        "nice_usec": 0,
+        "nr_periods": 62525,
+        "nr_throttled": 0,
+        "throttled_usec": 0,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "memoryDelta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "cpuDelta": {
+        "usage_usec": 6820089,
+        "user_usec": 5719317,
+        "system_usec": 1100772,
+        "nice_usec": 0,
+        "nr_periods": 43,
+        "nr_throttled": 0,
+        "throttled_usec": 0,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    {
+      "name": "store",
+      "command": [
+        "timeout",
+        "--kill-after=15s",
+        "1m",
+        "node",
+        "scripts/import-rules.mjs",
+        "verify"
+      ],
+      "startedAtUtc": "2026-11-02T18:06:21.093208+00:00",
+      "status": "passed",
+      "memoryBefore": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "cpuBefore": {
+        "usage_usec": 6398851436,
+        "user_usec": 5799498714,
+        "system_usec": 599352722,
+        "nice_usec": 0,
+        "nr_periods": 62525,
+        "nr_throttled": 0,
+        "throttled_usec": 0,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "exitCode": 0,
+      "elapsedSeconds": 1.006,
+      "completedAtUtc": "2026-11-02T18:06:22.102877+00:00",
+      "logSha256": "8c9d67d30e78e0d84076be42fc6da666f5631129f3a53b08848651820f6de6d2",
+      "memoryAfter": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "cpuAfter": {
+        "usage_usec": 6400187068,
+        "user_usec": 5800605999,
+        "system_usec": 599581068,
+        "nice_usec": 0,
+        "nr_periods": 62536,
+        "nr_throttled": 0,
+        "throttled_usec": 0,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "memoryDelta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "cpuDelta": {
+        "usage_usec": 1335632,
+        "user_usec": 1107285,
+        "system_usec": 228346,
+        "nice_usec": 0,
+        "nr_periods": 11,
+        "nr_throttled": 0,
+        "throttled_usec": 0,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    {
+      "name": "build-isolated",
+      "command": [
+        "timeout",
+        "--kill-after=15s",
+        "4m",
+        "npm",
+        "run",
+        "build"
+      ],
+      "startedAtUtc": "2026-11-02T18:08:30.219623+00:00",
+      "precondition": "All prior validation processes finished. Remove only ignored generated dist; build in one tool invocation, with no concurrent workspace commands.",
+      "exitCode": 0,
+      "elapsedSeconds": 5.13,
+      "logSha256": "79a7544ebed370d1d9cb8fe78272f287df25d9dfcc515b71ea392264375577d7",
+      "status": "passed"
+    }
+  ],
+  "validationStartedAtUtc": "2026-11-02T17:27:43.153601+00:00",
+  "workerSha256": "0f319169ce03f9c6d5a6927b02f5f48ccd602efcfca064d6a3a9303535c69600",
+  "storeVerification": {
+    "revision": 1,
+    "rules": 0,
+    "hash": "ef33dc7d040845d5e7d8df1ac5f1e71e6eebc8703b707a46f4e5cd0b0584435d"
+  },
+  "completedAtUtc": "2026-11-02T18:06:22.110356+00:00",
+  "isolatedBuildReferences": {
+    "count": 37,
+    "hiddenPaths": []
+  },
+  "protectedImplementationUnchanged": true,
+  "independentAssertionsUnchanged": true,
+  "validationCompleted": true,
+  "remainingFailedAuditIds": [],
+  "nodeVersion": "v24.22.1",
+  "executionEnvironment": {
+    "cpuMax": "800000 100000",
+    "memoryMax": "8589934592"
+  },
+  "watchdogUnit": {
+    "tests": 3,
+    "pass": 3,
+    "fail": 0,
+    "exitCode": 0,
+    "durationMs": 1145.35371,
+    "logSha256": "01b50fccaeee28d99c7e9390d54f171a39dd3184b3817f69c39305e4a11d93ed"
+  },
+  "fullScenarioResults": [
+    "\u2714 E14 CLI rejection after import survives restart, blocks old approval, and permits explicit restaged reapproval (113154.331888ms)",
+    "\u2714 overlapping imports reject busy writers; restaged disjoint successes all persist after reload (95501.971067ms)"
+  ],
+  "limitations": [
+    "Historical host-specific latency variation cannot be reconstructed.",
+    "CPU profile includes diagnostic overhead; sampling is an estimate, not exact attribution.",
+    "Confirmed green serialized full run and selected two-worker scenarios do not certify arbitrary parallel load or bulk-import capacity.",
+    "Full-history canonical serialization remains expensive; importer validation/signatures were deliberately not cached or changed."
+  ],
+  "buildQualification": "Initial build failed on a disappearing .rsync-tmp/hosting.json. One isolated clean build-only retry passed with the unchanged Worker hash. Exact transient-file writer unknown; keep output collection stable.",
+  "deploymentPerformed": false,
+  "recommendation": "READY FOR INDEPENDENT VERSION 21H REVIEW ONLY; Version 22, runtime activation and bulk imports remain blocked."
 }
