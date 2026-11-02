@@ -2,7 +2,7 @@ import './approval-authority.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {runSubprocess,processFailure} from './subprocess.mjs';
+import {runSubprocess,processFailure,importProcessWatchdog} from './subprocess.mjs';
 import assert from 'node:assert/strict';
 import {root,loadInputs} from '../../scripts/rule-import/io.mjs';
 import {sha256,digest} from '../../scripts/rule-import/registry.mjs';
@@ -19,7 +19,7 @@ export function fixture(t){
  for(const name of ['compendium.json','book-options.json'])fs.copyFileSync(path.join(root,'public',name),path.join(dir,'public',name));
  const read=p=>JSON.parse(fs.readFileSync(path.join(dir,p),'utf8'));
  const json=(p,v)=>fs.writeFileSync(path.join(dir,p),JSON.stringify(v));
- const run=(...args)=>runSubprocess(process.execPath,args,{cwd:dir,encoding:'utf8',timeout:20000});
+ const run=(...args)=>runSubprocess(process.execPath,args,{cwd:dir,encoding:'utf8',...importProcessWatchdog});
  const cli=(...args)=>run('scripts/import-rules.mjs',...args);
  const stage=s=>'rule-import/staging/'+s+'.json',approval=s=>'rule-import/staging/'+s+'-approval.json';
  const pilot=loadInputs('rule-import/pilot/manifest.json'),registry=read('src/rules-data/sourcebook-registry.json');

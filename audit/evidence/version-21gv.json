@@ -1,0 +1,3607 @@
+{
+  "schemaVersion": 1,
+  "milestone": "21G-V",
+  "baselineCommit": "5b8fe7e349ab02f34ef2edef326d1c4a0095f560",
+  "baseline": {
+    "command": [
+      "timeout",
+      "--kill-after=10s",
+      "6m",
+      "node",
+      "--require",
+      "./.qa/21gv/trace.cjs",
+      "--test",
+      "--test-concurrency=1",
+      "--test-timeout=300000",
+      "--test-name-pattern=E14 CLI|overlapping imports reject",
+      "tests/import-lifecycle.test.js",
+      "tests/import-transactions.test.js"
+    ],
+    "exitCode": 1,
+    "tests": 2,
+    "pass": 0,
+    "fail": 2,
+    "durationMs": 206012.793637,
+    "logSha256": "3670276044fa2238d603d85129e8211010faa9a7cfd09db8f3f00a1930675751",
+    "commands": [
+      {
+        "operation": "stage",
+        "input": "rule-import/a.json",
+        "elapsedMs": 2935,
+        "timeout": 20000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 2826.855341,
+          "resource": {
+            "userCPUTime": 2499551,
+            "systemCPUTime": 1312690,
+            "maxRSS": 396320,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 138033,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 10640,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 3614,
+            "involuntaryContextSwitches": 14
+          },
+          "totals": {
+            "openSync": {
+              "calls": 185,
+              "ms": 2.77744200000015
+            },
+            "readFileSync": {
+              "calls": 1172,
+              "ms": 467.85999700000156
+            },
+            "lstatSync": {
+              "calls": 144,
+              "ms": 1.2023079999991069
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 3.946888999999942
+            },
+            "writeFileSync": {
+              "calls": 1,
+              "ms": 59.80980599999975
+            },
+            "fsyncSync": {
+              "calls": 3,
+              "ms": 3.3271850000000995
+            },
+            "renameSync": {
+              "calls": 1,
+              "ms": 0.04242400000021007
+            }
+          }
+        }
+      },
+      {
+        "operation": "approve",
+        "input": "rule-import/staging/a.json",
+        "elapsedMs": 3935,
+        "timeout": 20000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 3811.973406,
+          "resource": {
+            "userCPUTime": 3939956,
+            "systemCPUTime": 1237305,
+            "maxRSS": 527456,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 214394,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 56,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 4780,
+            "involuntaryContextSwitches": 33
+          },
+          "totals": {
+            "openSync": {
+              "calls": 209,
+              "ms": 3.4043369999999413
+            },
+            "readFileSync": {
+              "calls": 1228,
+              "ms": 395.2492439999985
+            },
+            "lstatSync": {
+              "calls": 290,
+              "ms": 1.8120999999978267
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 3.9741980000000012
+            },
+            "writeFileSync": {
+              "calls": 4,
+              "ms": 0.18193499999961205
+            },
+            "fsyncSync": {
+              "calls": 12,
+              "ms": 16.98089100000061
+            },
+            "renameSync": {
+              "calls": 4,
+              "ms": 0.11255099999971208
+            }
+          }
+        }
+      },
+      {
+        "operation": "stage",
+        "input": "rule-import/b.json",
+        "elapsedMs": 2122,
+        "timeout": 20000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 2027.0818709999999,
+          "resource": {
+            "userCPUTime": 2283266,
+            "systemCPUTime": 383280,
+            "maxRSS": 420536,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 147359,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 10624,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 2881,
+            "involuntaryContextSwitches": 12
+          },
+          "totals": {
+            "openSync": {
+              "calls": 186,
+              "ms": 2.246712999999474
+            },
+            "readFileSync": {
+              "calls": 1174,
+              "ms": 130.8253149999993
+            },
+            "lstatSync": {
+              "calls": 145,
+              "ms": 1.0649089999984653
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 3.953928000000019
+            },
+            "writeFileSync": {
+              "calls": 1,
+              "ms": 19.388476999999966
+            },
+            "fsyncSync": {
+              "calls": 3,
+              "ms": 2.7910759999999755
+            },
+            "renameSync": {
+              "calls": 1,
+              "ms": 0.05073600000014267
+            }
+          }
+        }
+      },
+      {
+        "operation": "approve",
+        "input": "rule-import/staging/b.json",
+        "elapsedMs": 3489,
+        "timeout": 20000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 3390.292757,
+          "resource": {
+            "userCPUTime": 3730995,
+            "systemCPUTime": 624228,
+            "maxRSS": 527084,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 215160,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 56,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 4379,
+            "involuntaryContextSwitches": 37
+          },
+          "totals": {
+            "openSync": {
+              "calls": 213,
+              "ms": 2.5347920000006354
+            },
+            "readFileSync": {
+              "calls": 1234,
+              "ms": 231.2467139999991
+            },
+            "lstatSync": {
+              "calls": 292,
+              "ms": 1.9763329999964299
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 3.5512160000000677
+            },
+            "writeFileSync": {
+              "calls": 4,
+              "ms": 0.12324600000056307
+            },
+            "fsyncSync": {
+              "calls": 12,
+              "ms": 8.16826600000013
+            },
+            "renameSync": {
+              "calls": 4,
+              "ms": 0.1281650000000809
+            }
+          }
+        }
+      },
+      {
+        "operation": "stage",
+        "input": "rule-import/c.json",
+        "elapsedMs": 2279,
+        "timeout": 20000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 2181.055612,
+          "resource": {
+            "userCPUTime": 2488542,
+            "systemCPUTime": 414467,
+            "maxRSS": 398556,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 138604,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 10632,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 3036,
+            "involuntaryContextSwitches": 12
+          },
+          "totals": {
+            "openSync": {
+              "calls": 187,
+              "ms": 2.319556999998838
+            },
+            "readFileSync": {
+              "calls": 1175,
+              "ms": 143.2784479999993
+            },
+            "lstatSync": {
+              "calls": 145,
+              "ms": 1.2517219999988356
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 5.327588000000105
+            },
+            "writeFileSync": {
+              "calls": 1,
+              "ms": 11.335728000000017
+            },
+            "fsyncSync": {
+              "calls": 3,
+              "ms": 4.5535869999998795
+            },
+            "renameSync": {
+              "calls": 1,
+              "ms": 0.08144200000015189
+            }
+          }
+        }
+      },
+      {
+        "operation": "approve",
+        "input": "rule-import/staging/c.json",
+        "elapsedMs": 3474,
+        "timeout": 20000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 3376.6704630000004,
+          "resource": {
+            "userCPUTime": 3765514,
+            "systemCPUTime": 569719,
+            "maxRSS": 483148,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 203978,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 64,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 4365,
+            "involuntaryContextSwitches": 22
+          },
+          "totals": {
+            "openSync": {
+              "calls": 217,
+              "ms": 2.395225000000309
+            },
+            "readFileSync": {
+              "calls": 1238,
+              "ms": 213.76527899999942
+            },
+            "lstatSync": {
+              "calls": 292,
+              "ms": 2.104255000000876
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 4.4916769999999815
+            },
+            "writeFileSync": {
+              "calls": 4,
+              "ms": 0.13024599999971542
+            },
+            "fsyncSync": {
+              "calls": 12,
+              "ms": 9.471575999999459
+            },
+            "renameSync": {
+              "calls": 4,
+              "ms": 0.13380099999994854
+            }
+          }
+        }
+      },
+      {
+        "operation": "import",
+        "input": "rule-import/staging/a.json",
+        "elapsedMs": 7272,
+        "timeout": 20000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 7173.154214,
+          "resource": {
+            "userCPUTime": 7914700,
+            "systemCPUTime": 971348,
+            "maxRSS": 583456,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 319618,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 26736,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 8620,
+            "involuntaryContextSwitches": 29
+          },
+          "totals": {
+            "openSync": {
+              "calls": 222,
+              "ms": 2.8390220000020605
+            },
+            "readFileSync": {
+              "calls": 1247,
+              "ms": 252.06719699999883
+            },
+            "lstatSync": {
+              "calls": 292,
+              "ms": 2.5996829999988904
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 5.175809999999956
+            },
+            "writeFileSync": {
+              "calls": 3,
+              "ms": 46.07181900000069
+            },
+            "fsyncSync": {
+              "calls": 9,
+              "ms": 10.231747000000723
+            },
+            "renameSync": {
+              "calls": 3,
+              "ms": 0.20888599999943835
+            }
+          }
+        }
+      },
+      {
+        "operation": "stage",
+        "input": "rule-import/b.json",
+        "elapsedMs": 3362,
+        "timeout": 20000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 3268.401641,
+          "resource": {
+            "userCPUTime": 3608795,
+            "systemCPUTime": 584553,
+            "maxRSS": 498664,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 208007,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 10624,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 4288,
+            "involuntaryContextSwitches": 14
+          },
+          "totals": {
+            "openSync": {
+              "calls": 190,
+              "ms": 2.139993999999831
+            },
+            "readFileSync": {
+              "calls": 1178,
+              "ms": 148.7916890000003
+            },
+            "lstatSync": {
+              "calls": 147,
+              "ms": 1.572170999999912
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 4.619693999999981
+            },
+            "writeFileSync": {
+              "calls": 1,
+              "ms": 8.33882100000028
+            },
+            "fsyncSync": {
+              "calls": 3,
+              "ms": 4.5548469999998815
+            },
+            "renameSync": {
+              "calls": 1,
+              "ms": 0.28803400000015245
+            }
+          }
+        }
+      },
+      {
+        "operation": "approve",
+        "input": "rule-import/staging/b.json",
+        "elapsedMs": 8686,
+        "timeout": 20000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 8584.993693999999,
+          "resource": {
+            "userCPUTime": 9040491,
+            "systemCPUTime": 1442612,
+            "maxRSS": 678628,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 403735,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 26752,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 9991,
+            "involuntaryContextSwitches": 158
+          },
+          "totals": {
+            "openSync": {
+              "calls": 228,
+              "ms": 3.0061990000004073
+            },
+            "readFileSync": {
+              "calls": 1249,
+              "ms": 318.5350520000013
+            },
+            "lstatSync": {
+              "calls": 298,
+              "ms": 2.4617769999999837
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 4.592118000000028
+            },
+            "writeFileSync": {
+              "calls": 4,
+              "ms": 35.227584999999635
+            },
+            "fsyncSync": {
+              "calls": 12,
+              "ms": 24.60885600000165
+            },
+            "renameSync": {
+              "calls": 4,
+              "ms": 1.258481999999276
+            }
+          }
+        }
+      },
+      {
+        "operation": "import",
+        "input": "rule-import/staging/b.json",
+        "elapsedMs": 13758,
+        "timeout": 20000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 13633.496954999999,
+          "resource": {
+            "userCPUTime": 13924497,
+            "systemCPUTime": 2298726,
+            "maxRSS": 824364,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 573044,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 53440,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 15709,
+            "involuntaryContextSwitches": 60
+          },
+          "totals": {
+            "openSync": {
+              "calls": 235,
+              "ms": 3.4939299999998354
+            },
+            "readFileSync": {
+              "calls": 1260,
+              "ms": 360.5383019999965
+            },
+            "lstatSync": {
+              "calls": 298,
+              "ms": 2.872172999999748
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 3.600710999999933
+            },
+            "writeFileSync": {
+              "calls": 3,
+              "ms": 67.32749700000022
+            },
+            "fsyncSync": {
+              "calls": 9,
+              "ms": 16.723097999996753
+            },
+            "renameSync": {
+              "calls": 3,
+              "ms": 1.2658680000004097
+            }
+          }
+        }
+      },
+      {
+        "operation": "reject",
+        "input": "rule-import/staging/a.json",
+        "elapsedMs": 12134,
+        "timeout": 20000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 12014.728519,
+          "resource": {
+            "userCPUTime": 12970750,
+            "systemCPUTime": 1390640,
+            "maxRSS": 773984,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 574871,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 53448,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 13933,
+            "involuntaryContextSwitches": 70
+          },
+          "totals": {
+            "openSync": {
+              "calls": 236,
+              "ms": 3.801928000002917
+            },
+            "readFileSync": {
+              "calls": 1236,
+              "ms": 295.75512299999394
+            },
+            "lstatSync": {
+              "calls": 240,
+              "ms": 2.181342999996673
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 5.128673999999933
+            },
+            "writeFileSync": {
+              "calls": 4,
+              "ms": 54.944408000000294
+            },
+            "fsyncSync": {
+              "calls": 12,
+              "ms": 15.777614999993602
+            },
+            "renameSync": {
+              "calls": 4,
+              "ms": 0.6997670000009748
+            }
+          }
+        }
+      },
+      {
+        "operation": "verify",
+        "elapsedMs": 3980,
+        "timeout": 20000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 3834.041036,
+          "resource": {
+            "userCPUTime": 4290782,
+            "systemCPUTime": 509262,
+            "maxRSS": 520944,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 232997,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 0,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 4888,
+            "involuntaryContextSwitches": 23
+          },
+          "totals": {
+            "openSync": {
+              "calls": 189,
+              "ms": 2.942105000000197
+            },
+            "readFileSync": {
+              "calls": 1157,
+              "ms": 119.42387099999738
+            },
+            "lstatSync": {
+              "calls": 76,
+              "ms": 1.1243299999994179
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 3.6798
+            }
+          }
+        }
+      },
+      {
+        "operation": "import",
+        "input": "rule-import/staging/a.json",
+        "elapsedMs": 6679,
+        "timeout": 20000,
+        "status": 1,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 6592.511741,
+          "resource": {
+            "userCPUTime": 7188741,
+            "systemCPUTime": 800776,
+            "maxRSS": 684592,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 363291,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 0,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 8466,
+            "involuntaryContextSwitches": 77
+          },
+          "totals": {
+            "openSync": {
+              "calls": 198,
+              "ms": 2.224849000000617
+            },
+            "readFileSync": {
+              "calls": 1191,
+              "ms": 187.97199799999942
+            },
+            "lstatSync": {
+              "calls": 147,
+              "ms": 1.2596599999983482
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 3.51734399999998
+            }
+          }
+        }
+      },
+      {
+        "operation": "stage",
+        "input": "rule-import/a.json",
+        "elapsedMs": 4496,
+        "timeout": 20000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 4413.339815,
+          "resource": {
+            "userCPUTime": 4877616,
+            "systemCPUTime": 608650,
+            "maxRSS": 647968,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 281402,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 10624,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 5644,
+            "involuntaryContextSwitches": 20
+          },
+          "totals": {
+            "openSync": {
+              "calls": 193,
+              "ms": 2.339019999998783
+            },
+            "readFileSync": {
+              "calls": 1181,
+              "ms": 182.369571
+            },
+            "lstatSync": {
+              "calls": 147,
+              "ms": 1.546886000000086
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 5.044565000000034
+            },
+            "writeFileSync": {
+              "calls": 1,
+              "ms": 8.081180000000131
+            },
+            "fsyncSync": {
+              "calls": 3,
+              "ms": 2.627433999999994
+            },
+            "renameSync": {
+              "calls": 1,
+              "ms": 1.0634489999993093
+            }
+          }
+        }
+      },
+      {
+        "operation": "approve",
+        "input": "rule-import/staging/a.json",
+        "elapsedMs": 13394,
+        "timeout": 20000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 13305.284504000001,
+          "resource": {
+            "userCPUTime": 14241903,
+            "systemCPUTime": 1461347,
+            "maxRSS": 783268,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 637341,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 53448,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 15705,
+            "involuntaryContextSwitches": 72
+          },
+          "totals": {
+            "openSync": {
+              "calls": 240,
+              "ms": 3.2117050000026524
+            },
+            "readFileSync": {
+              "calls": 1261,
+              "ms": 344.21521400000483
+            },
+            "lstatSync": {
+              "calls": 298,
+              "ms": 2.634883000007221
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 3.7935229999999365
+            },
+            "writeFileSync": {
+              "calls": 4,
+              "ms": 59.761107999999695
+            },
+            "fsyncSync": {
+              "calls": 12,
+              "ms": 17.301104999997733
+            },
+            "renameSync": {
+              "calls": 4,
+              "ms": 0.7605209999992439
+            }
+          }
+        }
+      },
+      {
+        "operation": "import",
+        "input": "rule-import/staging/a.json",
+        "elapsedMs": 20031,
+        "timeout": 20000,
+        "status": null,
+        "signal": "SIGTERM",
+        "errorCode": "ETIMEDOUT"
+      },
+      {
+        "operation": "stage",
+        "input": "rule-import/a.json",
+        "elapsedMs": 1945,
+        "timeout": 20000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 1852.276165,
+          "resource": {
+            "userCPUTime": 2150022,
+            "systemCPUTime": 303230,
+            "maxRSS": 408708,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 140612,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 10624,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 2688,
+            "involuntaryContextSwitches": 11
+          },
+          "totals": {
+            "openSync": {
+              "calls": 185,
+              "ms": 2.1888520000001392
+            },
+            "readFileSync": {
+              "calls": 1172,
+              "ms": 111.59615299999973
+            },
+            "lstatSync": {
+              "calls": 144,
+              "ms": 1.4959090000003243
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 3.152559999999994
+            },
+            "writeFileSync": {
+              "calls": 1,
+              "ms": 7.761686000000054
+            },
+            "fsyncSync": {
+              "calls": 3,
+              "ms": 2.9220329999998285
+            },
+            "renameSync": {
+              "calls": 1,
+              "ms": 0.04370599999992919
+            }
+          }
+        }
+      },
+      {
+        "operation": "approve",
+        "input": "rule-import/staging/a.json",
+        "elapsedMs": 3205,
+        "timeout": 20000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 3089.098511,
+          "resource": {
+            "userCPUTime": 3511921,
+            "systemCPUTime": 498968,
+            "maxRSS": 529720,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 201259,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 48,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 4225,
+            "involuntaryContextSwitches": 69
+          },
+          "totals": {
+            "openSync": {
+              "calls": 209,
+              "ms": 2.1979699999992306
+            },
+            "readFileSync": {
+              "calls": 1228,
+              "ms": 205.52328500000033
+            },
+            "lstatSync": {
+              "calls": 290,
+              "ms": 3.001616999996372
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 3.238459999999918
+            },
+            "writeFileSync": {
+              "calls": 4,
+              "ms": 0.10234599999967031
+            },
+            "fsyncSync": {
+              "calls": 12,
+              "ms": 5.159070000000611
+            },
+            "renameSync": {
+              "calls": 4,
+              "ms": 0.09428200000002107
+            }
+          }
+        }
+      },
+      {
+        "operation": "stage",
+        "input": "rule-import/b.json",
+        "elapsedMs": 2193,
+        "timeout": 20000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 2098.7993819999997,
+          "resource": {
+            "userCPUTime": 2395056,
+            "systemCPUTime": 406035,
+            "maxRSS": 380000,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 137234,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 10624,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 2870,
+            "involuntaryContextSwitches": 22
+          },
+          "totals": {
+            "openSync": {
+              "calls": 186,
+              "ms": 2.6657359999999244
+            },
+            "readFileSync": {
+              "calls": 1174,
+              "ms": 134.600196000002
+            },
+            "lstatSync": {
+              "calls": 145,
+              "ms": 1.3167229999988876
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 3.853976999999986
+            },
+            "writeFileSync": {
+              "calls": 1,
+              "ms": 12.239048000000366
+            },
+            "fsyncSync": {
+              "calls": 3,
+              "ms": 5.0100809999999
+            },
+            "renameSync": {
+              "calls": 1,
+              "ms": 0.054012000000057014
+            }
+          }
+        }
+      },
+      {
+        "operation": "approve",
+        "input": "rule-import/staging/b.json",
+        "elapsedMs": 3694,
+        "timeout": 20000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 3568.1469479999996,
+          "resource": {
+            "userCPUTime": 4102215,
+            "systemCPUTime": 553826,
+            "maxRSS": 547092,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 201936,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 64,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 4573,
+            "involuntaryContextSwitches": 73
+          },
+          "totals": {
+            "openSync": {
+              "calls": 213,
+              "ms": 3.330598999999779
+            },
+            "readFileSync": {
+              "calls": 1234,
+              "ms": 231.63506900000093
+            },
+            "lstatSync": {
+              "calls": 292,
+              "ms": 2.046479999997473
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 4.262248999999997
+            },
+            "writeFileSync": {
+              "calls": 4,
+              "ms": 0.12065300000085699
+            },
+            "fsyncSync": {
+              "calls": 12,
+              "ms": 6.589407000000847
+            },
+            "renameSync": {
+              "calls": 4,
+              "ms": 0.12752199999977165
+            }
+          }
+        }
+      },
+      {
+        "operation": "stage",
+        "input": "rule-import/c.json",
+        "elapsedMs": 2471,
+        "timeout": 20000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 2353.607375,
+          "resource": {
+            "userCPUTime": 2728243,
+            "systemCPUTime": 403264,
+            "maxRSS": 418692,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 146705,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 10624,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 3140,
+            "involuntaryContextSwitches": 16
+          },
+          "totals": {
+            "openSync": {
+              "calls": 187,
+              "ms": 2.442361999999463
+            },
+            "readFileSync": {
+              "calls": 1175,
+              "ms": 134.32643000000064
+            },
+            "lstatSync": {
+              "calls": 145,
+              "ms": 7.302052000000572
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 4.879713000000038
+            },
+            "writeFileSync": {
+              "calls": 1,
+              "ms": 12.949473999999555
+            },
+            "fsyncSync": {
+              "calls": 3,
+              "ms": 2.5802410000001146
+            },
+            "renameSync": {
+              "calls": 1,
+              "ms": 0.05326100000002043
+            }
+          }
+        }
+      },
+      {
+        "operation": "approve",
+        "input": "rule-import/staging/c.json",
+        "elapsedMs": 3627,
+        "timeout": 20000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 3506.05599,
+          "resource": {
+            "userCPUTime": 4021992,
+            "systemCPUTime": 575594,
+            "maxRSS": 546200,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 201539,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 64,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 4593,
+            "involuntaryContextSwitches": 26
+          },
+          "totals": {
+            "openSync": {
+              "calls": 217,
+              "ms": 4.275361999999092
+            },
+            "readFileSync": {
+              "calls": 1238,
+              "ms": 233.88365999999817
+            },
+            "lstatSync": {
+              "calls": 292,
+              "ms": 2.126158999998779
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 4.614881000000082
+            },
+            "writeFileSync": {
+              "calls": 4,
+              "ms": 0.34624200000007477
+            },
+            "fsyncSync": {
+              "calls": 12,
+              "ms": 7.330966999999873
+            },
+            "renameSync": {
+              "calls": 4,
+              "ms": 0.15116799999941577
+            }
+          }
+        }
+      },
+      {
+        "operation": "import",
+        "input": "rule-import/staging/a.json",
+        "elapsedMs": 7908,
+        "timeout": 20000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 7806.8485009999995,
+          "resource": {
+            "userCPUTime": 7489915,
+            "systemCPUTime": 988917,
+            "maxRSS": 644972,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 350044,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 26744,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 10289,
+            "involuntaryContextSwitches": 401
+          },
+          "totals": {
+            "readFileSync": {
+              "calls": 1248,
+              "ms": 224.90815299999855
+            },
+            "openSync": {
+              "calls": 222,
+              "ms": 2.3058089999997406
+            },
+            "lstatSync": {
+              "calls": 292,
+              "ms": 2.9193440000034343
+            },
+            "spawnSync": {
+              "calls": 3,
+              "ms": 1015.2322589999995
+            },
+            "writeFileSync": {
+              "calls": 4,
+              "ms": 21.393134999999347
+            },
+            "fsyncSync": {
+              "calls": 9,
+              "ms": 7.876758000000336
+            },
+            "renameSync": {
+              "calls": 3,
+              "ms": 0.21003699999982928
+            }
+          }
+        }
+      },
+      {
+        "operation": "import",
+        "input": "rule-import/staging/b.json",
+        "elapsedMs": 4343,
+        "timeout": 20000,
+        "status": 1,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 4251.888275,
+          "resource": {
+            "userCPUTime": 4672705,
+            "systemCPUTime": 594617,
+            "maxRSS": 546472,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 256144,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 0,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 5465,
+            "involuntaryContextSwitches": 22
+          },
+          "totals": {
+            "openSync": {
+              "calls": 192,
+              "ms": 2.303456000000324
+            },
+            "readFileSync": {
+              "calls": 1185,
+              "ms": 169.13789099999983
+            },
+            "lstatSync": {
+              "calls": 147,
+              "ms": 1.5107129999989866
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 4.381934000000001
+            }
+          }
+        }
+      },
+      {
+        "operation": "stage",
+        "input": "rule-import/b.json",
+        "elapsedMs": 3195,
+        "timeout": 20000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 3102.6928169999996,
+          "resource": {
+            "userCPUTime": 3382747,
+            "systemCPUTime": 582932,
+            "maxRSS": 499196,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 208103,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 10624,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 4147,
+            "involuntaryContextSwitches": 9
+          },
+          "totals": {
+            "openSync": {
+              "calls": 190,
+              "ms": 2.880137999999178
+            },
+            "readFileSync": {
+              "calls": 1178,
+              "ms": 148.4515180000017
+            },
+            "lstatSync": {
+              "calls": 147,
+              "ms": 1.2762340000014092
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 3.8763930000000073
+            },
+            "writeFileSync": {
+              "calls": 1,
+              "ms": 9.210743000000093
+            },
+            "fsyncSync": {
+              "calls": 3,
+              "ms": 2.8354629999998906
+            },
+            "renameSync": {
+              "calls": 1,
+              "ms": 0.2711189999999988
+            }
+          }
+        }
+      },
+      {
+        "operation": "approve",
+        "input": "rule-import/staging/b.json",
+        "elapsedMs": 7800,
+        "timeout": 20000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 7709.737948,
+          "resource": {
+            "userCPUTime": 8239807,
+            "systemCPUTime": 1086785,
+            "maxRSS": 679352,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 404241,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 26760,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 9346,
+            "involuntaryContextSwitches": 57
+          },
+          "totals": {
+            "openSync": {
+              "calls": 228,
+              "ms": 2.9339829999953224
+            },
+            "readFileSync": {
+              "calls": 1249,
+              "ms": 266.35912799999903
+            },
+            "lstatSync": {
+              "calls": 298,
+              "ms": 2.3937899999976935
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 3.572834999999941
+            },
+            "writeFileSync": {
+              "calls": 4,
+              "ms": 30.60292499999923
+            },
+            "fsyncSync": {
+              "calls": 12,
+              "ms": 10.531653000000006
+            },
+            "renameSync": {
+              "calls": 4,
+              "ms": 0.5202730000000884
+            }
+          }
+        }
+      },
+      {
+        "operation": "import",
+        "input": "rule-import/staging/b.json",
+        "elapsedMs": 13137,
+        "timeout": 20000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 13023.458069999999,
+          "resource": {
+            "userCPUTime": 13974231,
+            "systemCPUTime": 1579864,
+            "maxRSS": 834524,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 578968,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 53440,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 15215,
+            "involuntaryContextSwitches": 109
+          },
+          "totals": {
+            "openSync": {
+              "calls": 235,
+              "ms": 2.94171699999454
+            },
+            "readFileSync": {
+              "calls": 1260,
+              "ms": 296.9208699999955
+            },
+            "lstatSync": {
+              "calls": 298,
+              "ms": 2.345956000006254
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 3.627740000000017
+            },
+            "writeFileSync": {
+              "calls": 3,
+              "ms": 69.72656300000199
+            },
+            "fsyncSync": {
+              "calls": 9,
+              "ms": 13.292462999997952
+            },
+            "renameSync": {
+              "calls": 3,
+              "ms": 0.4200120000004972
+            }
+          }
+        }
+      },
+      {
+        "operation": "stage",
+        "input": "rule-import/c.json",
+        "elapsedMs": 4471,
+        "timeout": 20000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 4390.678606,
+          "resource": {
+            "userCPUTime": 4949233,
+            "systemCPUTime": 582433,
+            "maxRSS": 638548,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 277313,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 10624,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 5686,
+            "involuntaryContextSwitches": 26
+          },
+          "totals": {
+            "openSync": {
+              "calls": 193,
+              "ms": 4.561888999999013
+            },
+            "readFileSync": {
+              "calls": 1181,
+              "ms": 186.19946799999946
+            },
+            "lstatSync": {
+              "calls": 149,
+              "ms": 1.3911979999973028
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 4.4117160000000695
+            },
+            "writeFileSync": {
+              "calls": 1,
+              "ms": 8.609843999999612
+            },
+            "fsyncSync": {
+              "calls": 3,
+              "ms": 2.97121800000059
+            },
+            "renameSync": {
+              "calls": 1,
+              "ms": 0.2629270000006727
+            }
+          }
+        }
+      },
+      {
+        "operation": "approve",
+        "input": "rule-import/staging/c.json",
+        "elapsedMs": 13361,
+        "timeout": 20000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 13264.364908,
+          "resource": {
+            "userCPUTime": 14046881,
+            "systemCPUTime": 1747759,
+            "maxRSS": 812440,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 611146,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 53472,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 15594,
+            "involuntaryContextSwitches": 69
+          },
+          "totals": {
+            "openSync": {
+              "calls": 239,
+              "ms": 3.2363830000041105
+            },
+            "readFileSync": {
+              "calls": 1260,
+              "ms": 326.2948800000047
+            },
+            "lstatSync": {
+              "calls": 304,
+              "ms": 2.384314000003087
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 4.0747499999999945
+            },
+            "writeFileSync": {
+              "calls": 4,
+              "ms": 66.96928700000171
+            },
+            "fsyncSync": {
+              "calls": 12,
+              "ms": 14.124366000001828
+            },
+            "renameSync": {
+              "calls": 4,
+              "ms": 0.8807969999988927
+            }
+          }
+        }
+      },
+      {
+        "operation": "import",
+        "input": "rule-import/staging/c.json",
+        "elapsedMs": 20033,
+        "timeout": 20000,
+        "status": null,
+        "signal": "SIGTERM",
+        "errorCode": "ETIMEDOUT"
+      }
+    ]
+  },
+  "status": "validating",
+  "concurrentDiagnostic": {
+    "concurrency": 2,
+    "watchdogMs": 60000,
+    "instrumentation": "V8 CPU sampling; synchronous fs and flock call timings; child process.resourceUsage on exit; no application/assertion changes",
+    "exitCode": 0,
+    "tests": 2,
+    "pass": 2,
+    "fail": 0,
+    "durationMs": 129606.87541,
+    "logSha256": "1c83132812b7d775a46c9f7efe4c665622a68cf3cdf094ef35f5aa9b33e2c29b",
+    "commands": [
+      {
+        "operation": "stage",
+        "input": "rule-import/a.json",
+        "elapsedMs": 2278,
+        "timeout": 60000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 2185.7021560000003,
+          "resource": {
+            "userCPUTime": 2400988,
+            "systemCPUTime": 433223,
+            "maxRSS": 416456,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 146697,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 10640,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 2979,
+            "involuntaryContextSwitches": 86
+          },
+          "totals": {
+            "openSync": {
+              "calls": 185,
+              "ms": 2.6937459999993223
+            },
+            "readFileSync": {
+              "calls": 1172,
+              "ms": 147.3142650000015
+            },
+            "lstatSync": {
+              "calls": 144,
+              "ms": 1.0576150000017606
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 3.90806699999996
+            },
+            "writeFileSync": {
+              "calls": 1,
+              "ms": 14.076911999999993
+            },
+            "fsyncSync": {
+              "calls": 3,
+              "ms": 7.092529999999897
+            },
+            "renameSync": {
+              "calls": 1,
+              "ms": 0.049363999999968655
+            }
+          }
+        }
+      },
+      {
+        "operation": "approve",
+        "input": "rule-import/staging/a.json",
+        "elapsedMs": 4052,
+        "timeout": 60000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 3950.3875989999997,
+          "resource": {
+            "userCPUTime": 4488994,
+            "systemCPUTime": 580564,
+            "maxRSS": 549948,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 201505,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 48,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 4947,
+            "involuntaryContextSwitches": 110
+          },
+          "totals": {
+            "openSync": {
+              "calls": 209,
+              "ms": 3.070712999998676
+            },
+            "readFileSync": {
+              "calls": 1228,
+              "ms": 274.6689370000033
+            },
+            "lstatSync": {
+              "calls": 290,
+              "ms": 2.2729179999990947
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 4.2015219999999545
+            },
+            "writeFileSync": {
+              "calls": 4,
+              "ms": 0.1872019999996155
+            },
+            "fsyncSync": {
+              "calls": 12,
+              "ms": 9.676832000000104
+            },
+            "renameSync": {
+              "calls": 4,
+              "ms": 0.15953999999965163
+            }
+          }
+        }
+      },
+      {
+        "operation": "stage",
+        "input": "rule-import/b.json",
+        "elapsedMs": 2459,
+        "timeout": 60000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 2356.600318,
+          "resource": {
+            "userCPUTime": 2578033,
+            "systemCPUTime": 472359,
+            "maxRSS": 380796,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 137700,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 10624,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 3209,
+            "involuntaryContextSwitches": 67
+          },
+          "totals": {
+            "openSync": {
+              "calls": 186,
+              "ms": 2.6328869999993003
+            },
+            "readFileSync": {
+              "calls": 1174,
+              "ms": 135.60195299999876
+            },
+            "lstatSync": {
+              "calls": 145,
+              "ms": 1.1352269999994178
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 4.065821000000028
+            },
+            "writeFileSync": {
+              "calls": 1,
+              "ms": 10.783425999999963
+            },
+            "fsyncSync": {
+              "calls": 3,
+              "ms": 2.8071100000001934
+            },
+            "renameSync": {
+              "calls": 1,
+              "ms": 0.05368099999986953
+            }
+          }
+        }
+      },
+      {
+        "operation": "approve",
+        "input": "rule-import/staging/b.json",
+        "elapsedMs": 3843,
+        "timeout": 60000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 3738.446724,
+          "resource": {
+            "userCPUTime": 4104071,
+            "systemCPUTime": 613379,
+            "maxRSS": 529848,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 215091,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 200,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 4708,
+            "involuntaryContextSwitches": 32
+          },
+          "totals": {
+            "openSync": {
+              "calls": 213,
+              "ms": 2.8888449999995913
+            },
+            "readFileSync": {
+              "calls": 1234,
+              "ms": 282.6322279999992
+            },
+            "lstatSync": {
+              "calls": 292,
+              "ms": 2.1673049999991463
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 4.3628439999999955
+            },
+            "writeFileSync": {
+              "calls": 4,
+              "ms": 0.32063200000038705
+            },
+            "fsyncSync": {
+              "calls": 12,
+              "ms": 11.489645999999539
+            },
+            "renameSync": {
+              "calls": 4,
+              "ms": 0.16277599999966696
+            }
+          }
+        }
+      },
+      {
+        "operation": "stage",
+        "input": "rule-import/c.json",
+        "elapsedMs": 2306,
+        "timeout": 60000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 2223.541694,
+          "resource": {
+            "userCPUTime": 2445665,
+            "systemCPUTime": 378635,
+            "maxRSS": 416872,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 146526,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 10664,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 2967,
+            "involuntaryContextSwitches": 106
+          },
+          "totals": {
+            "openSync": {
+              "calls": 187,
+              "ms": 2.047009000000145
+            },
+            "readFileSync": {
+              "calls": 1175,
+              "ms": 149.10070200000123
+            },
+            "lstatSync": {
+              "calls": 145,
+              "ms": 1.1979919999996582
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 4.119729000000007
+            },
+            "writeFileSync": {
+              "calls": 1,
+              "ms": 10.695144000000255
+            },
+            "fsyncSync": {
+              "calls": 3,
+              "ms": 4.323773999999503
+            },
+            "renameSync": {
+              "calls": 1,
+              "ms": 0.044306000000233325
+            }
+          }
+        }
+      },
+      {
+        "operation": "approve",
+        "input": "rule-import/staging/c.json",
+        "elapsedMs": 3818,
+        "timeout": 60000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 3709.833387,
+          "resource": {
+            "userCPUTime": 3980266,
+            "systemCPUTime": 611995,
+            "maxRSS": 522856,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 213270,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 64,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 4629,
+            "involuntaryContextSwitches": 115
+          },
+          "totals": {
+            "openSync": {
+              "calls": 217,
+              "ms": 2.684631999998359
+            },
+            "readFileSync": {
+              "calls": 1238,
+              "ms": 262.3224619999976
+            },
+            "lstatSync": {
+              "calls": 292,
+              "ms": 2.6110879999985173
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 4.04803400000003
+            },
+            "writeFileSync": {
+              "calls": 4,
+              "ms": 0.15140799999971932
+            },
+            "fsyncSync": {
+              "calls": 12,
+              "ms": 5.477509999999711
+            },
+            "renameSync": {
+              "calls": 4,
+              "ms": 0.14935499999955937
+            }
+          }
+        }
+      },
+      {
+        "operation": "import",
+        "input": "rule-import/staging/a.json",
+        "elapsedMs": 7757,
+        "timeout": 60000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 7654.425265,
+          "resource": {
+            "userCPUTime": 8563764,
+            "systemCPUTime": 785805,
+            "maxRSS": 647344,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 329558,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 26744,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 9056,
+            "involuntaryContextSwitches": 358
+          },
+          "totals": {
+            "openSync": {
+              "calls": 222,
+              "ms": 2.8297810000027113
+            },
+            "readFileSync": {
+              "calls": 1247,
+              "ms": 243.941028999999
+            },
+            "lstatSync": {
+              "calls": 292,
+              "ms": 2.196699000009062
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 5.127050999999938
+            },
+            "writeFileSync": {
+              "calls": 3,
+              "ms": 25.758677999999236
+            },
+            "fsyncSync": {
+              "calls": 9,
+              "ms": 9.58795099999952
+            },
+            "renameSync": {
+              "calls": 3,
+              "ms": 0.31964200000038545
+            }
+          }
+        }
+      },
+      {
+        "operation": "stage",
+        "input": "rule-import/b.json",
+        "elapsedMs": 3674,
+        "timeout": 60000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 3573.770532,
+          "resource": {
+            "userCPUTime": 3878292,
+            "systemCPUTime": 582597,
+            "maxRSS": 499032,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 208273,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 10624,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 4591,
+            "involuntaryContextSwitches": 45
+          },
+          "totals": {
+            "openSync": {
+              "calls": 190,
+              "ms": 2.280278999999453
+            },
+            "readFileSync": {
+              "calls": 1178,
+              "ms": 179.04257500000142
+            },
+            "lstatSync": {
+              "calls": 147,
+              "ms": 1.3262810000001082
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 4.461846000000037
+            },
+            "writeFileSync": {
+              "calls": 1,
+              "ms": 13.944228000000294
+            },
+            "fsyncSync": {
+              "calls": 3,
+              "ms": 4.351051000000098
+            },
+            "renameSync": {
+              "calls": 1,
+              "ms": 0.23275100000000748
+            }
+          }
+        }
+      },
+      {
+        "operation": "approve",
+        "input": "rule-import/staging/b.json",
+        "elapsedMs": 9036,
+        "timeout": 60000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 8912.130224999999,
+          "resource": {
+            "userCPUTime": 9551887,
+            "systemCPUTime": 994623,
+            "maxRSS": 677176,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 405997,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 26752,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 10386,
+            "involuntaryContextSwitches": 207
+          },
+          "totals": {
+            "openSync": {
+              "calls": 228,
+              "ms": 2.952286999999174
+            },
+            "readFileSync": {
+              "calls": 1249,
+              "ms": 320.33125599999624
+            },
+            "lstatSync": {
+              "calls": 298,
+              "ms": 2.5590060000026824
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 4.0732980000000225
+            },
+            "writeFileSync": {
+              "calls": 4,
+              "ms": 26.282803000000058
+            },
+            "fsyncSync": {
+              "calls": 12,
+              "ms": 13.562402000003203
+            },
+            "renameSync": {
+              "calls": 4,
+              "ms": 0.49566500000037195
+            }
+          }
+        }
+      },
+      {
+        "operation": "import",
+        "input": "rule-import/staging/b.json",
+        "elapsedMs": 14883,
+        "timeout": 60000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 14772.245485,
+          "resource": {
+            "userCPUTime": 15793280,
+            "systemCPUTime": 1637282,
+            "maxRSS": 837464,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 579175,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 53440,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 16811,
+            "involuntaryContextSwitches": 171
+          },
+          "totals": {
+            "openSync": {
+              "calls": 235,
+              "ms": 2.8697780000057946
+            },
+            "readFileSync": {
+              "calls": 1260,
+              "ms": 311.9971389999937
+            },
+            "lstatSync": {
+              "calls": 298,
+              "ms": 2.6926399999987325
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 3.831022999999959
+            },
+            "writeFileSync": {
+              "calls": 3,
+              "ms": 68.58465299999807
+            },
+            "fsyncSync": {
+              "calls": 9,
+              "ms": 13.763536999998905
+            },
+            "renameSync": {
+              "calls": 3,
+              "ms": 0.49305599999752303
+            }
+          }
+        }
+      },
+      {
+        "operation": "reject",
+        "input": "rule-import/staging/a.json",
+        "elapsedMs": 13318,
+        "timeout": 60000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 13195.445437999999,
+          "resource": {
+            "userCPUTime": 13894736,
+            "systemCPUTime": 1601919,
+            "maxRSS": 752720,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 571994,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 53448,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 14828,
+            "involuntaryContextSwitches": 272
+          },
+          "totals": {
+            "openSync": {
+              "calls": 236,
+              "ms": 3.2430310000053737
+            },
+            "readFileSync": {
+              "calls": 1236,
+              "ms": 303.4850299999959
+            },
+            "lstatSync": {
+              "calls": 240,
+              "ms": 2.178140000006806
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 3.9376439999999775
+            },
+            "writeFileSync": {
+              "calls": 4,
+              "ms": 65.13767800000187
+            },
+            "fsyncSync": {
+              "calls": 12,
+              "ms": 18.578301000002284
+            },
+            "renameSync": {
+              "calls": 4,
+              "ms": 0.8273880000006102
+            }
+          }
+        }
+      },
+      {
+        "operation": "verify",
+        "elapsedMs": 4175,
+        "timeout": 60000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 4076.4050170000005,
+          "resource": {
+            "userCPUTime": 4431892,
+            "systemCPUTime": 538672,
+            "maxRSS": 519296,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 232625,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 0,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 5236,
+            "involuntaryContextSwitches": 131
+          },
+          "totals": {
+            "openSync": {
+              "calls": 189,
+              "ms": 2.2301060000002053
+            },
+            "readFileSync": {
+              "calls": 1157,
+              "ms": 129.513919999998
+            },
+            "lstatSync": {
+              "calls": 76,
+              "ms": 0.7806169999989834
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 4.300260999999978
+            }
+          }
+        }
+      },
+      {
+        "operation": "import",
+        "input": "rule-import/staging/a.json",
+        "elapsedMs": 8117,
+        "timeout": 60000,
+        "status": 1,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 7997.589637,
+          "resource": {
+            "userCPUTime": 8745596,
+            "systemCPUTime": 822466,
+            "maxRSS": 683924,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 363879,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 0,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 9328,
+            "involuntaryContextSwitches": 363
+          },
+          "totals": {
+            "openSync": {
+              "calls": 198,
+              "ms": 3.139589999999174
+            },
+            "readFileSync": {
+              "calls": 1191,
+              "ms": 226.86304000000234
+            },
+            "lstatSync": {
+              "calls": 147,
+              "ms": 1.37100799999223
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 4.593694000000028
+            }
+          }
+        }
+      },
+      {
+        "operation": "stage",
+        "input": "rule-import/a.json",
+        "elapsedMs": 5283,
+        "timeout": 60000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 5185.1617590000005,
+          "resource": {
+            "userCPUTime": 5549338,
+            "systemCPUTime": 821078,
+            "maxRSS": 648008,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 281228,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 10624,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 6369,
+            "involuntaryContextSwitches": 119
+          },
+          "totals": {
+            "openSync": {
+              "calls": 193,
+              "ms": 2.5528569999997615
+            },
+            "readFileSync": {
+              "calls": 1181,
+              "ms": 212.52834800000124
+            },
+            "lstatSync": {
+              "calls": 147,
+              "ms": 1.3962309999992613
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 3.98237400000005
+            },
+            "writeFileSync": {
+              "calls": 1,
+              "ms": 9.385655000000042
+            },
+            "fsyncSync": {
+              "calls": 3,
+              "ms": 3.246367000000646
+            },
+            "renameSync": {
+              "calls": 1,
+              "ms": 0.3796439999996437
+            }
+          }
+        }
+      },
+      {
+        "operation": "approve",
+        "input": "rule-import/staging/a.json",
+        "elapsedMs": 15222,
+        "timeout": 60000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 15113.07331,
+          "resource": {
+            "userCPUTime": 16017463,
+            "systemCPUTime": 1632966,
+            "maxRSS": 781308,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 636835,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 53448,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 17356,
+            "involuntaryContextSwitches": 233
+          },
+          "totals": {
+            "openSync": {
+              "calls": 240,
+              "ms": 3.4735199999980324
+            },
+            "readFileSync": {
+              "calls": 1261,
+              "ms": 368.91588900000346
+            },
+            "lstatSync": {
+              "calls": 298,
+              "ms": 2.6028909999982943
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 3.741025000000036
+            },
+            "writeFileSync": {
+              "calls": 4,
+              "ms": 62.55126100000143
+            },
+            "fsyncSync": {
+              "calls": 12,
+              "ms": 13.611651000003803
+            },
+            "renameSync": {
+              "calls": 4,
+              "ms": 1.899596000001111
+            }
+          }
+        }
+      },
+      {
+        "operation": "import",
+        "input": "rule-import/staging/a.json",
+        "elapsedMs": 22290,
+        "timeout": 60000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 22151.516764,
+          "resource": {
+            "userCPUTime": 23474763,
+            "systemCPUTime": 2412417,
+            "maxRSS": 897408,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 941475,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 80152,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 24145,
+            "involuntaryContextSwitches": 382
+          },
+          "totals": {
+            "openSync": {
+              "calls": 250,
+              "ms": 4.1858919999835535
+            },
+            "readFileSync": {
+              "calls": 1275,
+              "ms": 447.01567000001864
+            },
+            "lstatSync": {
+              "calls": 298,
+              "ms": 2.486842000021511
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 3.89874199999997
+            },
+            "writeFileSync": {
+              "calls": 3,
+              "ms": 85.13493300000482
+            },
+            "fsyncSync": {
+              "calls": 9,
+              "ms": 16.316650999993726
+            },
+            "renameSync": {
+              "calls": 3,
+              "ms": 0.7301340000012715
+            }
+          }
+        }
+      },
+      {
+        "operation": "verify",
+        "elapsedMs": 5669,
+        "timeout": 60000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 5561.3867820000005,
+          "resource": {
+            "userCPUTime": 5946991,
+            "systemCPUTime": 844006,
+            "maxRSS": 649340,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 337310,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 0,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 6790,
+            "involuntaryContextSwitches": 77
+          },
+          "totals": {
+            "openSync": {
+              "calls": 192,
+              "ms": 2.9546679999993586
+            },
+            "readFileSync": {
+              "calls": 1160,
+              "ms": 181.47887700000024
+            },
+            "lstatSync": {
+              "calls": 78,
+              "ms": 1.2872810000009167
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 4.846594999999979
+            }
+          }
+        }
+      },
+      {
+        "operation": "stage",
+        "input": "rule-import/a.json",
+        "elapsedMs": 2266,
+        "timeout": 60000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 2164.223398,
+          "resource": {
+            "userCPUTime": 2407377,
+            "systemCPUTime": 365389,
+            "maxRSS": 418020,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 140857,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 10632,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 2852,
+            "involuntaryContextSwitches": 106
+          },
+          "totals": {
+            "openSync": {
+              "calls": 185,
+              "ms": 2.2545989999996436
+            },
+            "readFileSync": {
+              "calls": 1172,
+              "ms": 136.00506199999995
+            },
+            "lstatSync": {
+              "calls": 144,
+              "ms": 1.1674280000006547
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 4.202661000000035
+            },
+            "writeFileSync": {
+              "calls": 1,
+              "ms": 10.512387000000217
+            },
+            "fsyncSync": {
+              "calls": 3,
+              "ms": 6.758923000000323
+            },
+            "renameSync": {
+              "calls": 1,
+              "ms": 0.05460300000004281
+            }
+          }
+        }
+      },
+      {
+        "operation": "approve",
+        "input": "rule-import/staging/a.json",
+        "elapsedMs": 3979,
+        "timeout": 60000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 3888.370806,
+          "resource": {
+            "userCPUTime": 4441939,
+            "systemCPUTime": 570500,
+            "maxRSS": 559624,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 215780,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 48,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 4884,
+            "involuntaryContextSwitches": 161
+          },
+          "totals": {
+            "openSync": {
+              "calls": 209,
+              "ms": 2.6988459999988805
+            },
+            "readFileSync": {
+              "calls": 1228,
+              "ms": 243.85060900000195
+            },
+            "lstatSync": {
+              "calls": 290,
+              "ms": 2.6803349999989905
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 5.56394499999999
+            },
+            "writeFileSync": {
+              "calls": 4,
+              "ms": 0.13913899999988644
+            },
+            "fsyncSync": {
+              "calls": 12,
+              "ms": 11.275473000000602
+            },
+            "renameSync": {
+              "calls": 4,
+              "ms": 0.14265599999998813
+            }
+          }
+        }
+      },
+      {
+        "operation": "stage",
+        "input": "rule-import/b.json",
+        "elapsedMs": 2531,
+        "timeout": 60000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 2432.697495,
+          "resource": {
+            "userCPUTime": 2729064,
+            "systemCPUTime": 373116,
+            "maxRSS": 374848,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 134612,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 10624,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 3352,
+            "involuntaryContextSwitches": 72
+          },
+          "totals": {
+            "openSync": {
+              "calls": 186,
+              "ms": 3.4799380000002316
+            },
+            "readFileSync": {
+              "calls": 1174,
+              "ms": 128.74151
+            },
+            "lstatSync": {
+              "calls": 145,
+              "ms": 1.1142579999992677
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 3.5486760000000004
+            },
+            "writeFileSync": {
+              "calls": 1,
+              "ms": 9.630678999999873
+            },
+            "fsyncSync": {
+              "calls": 3,
+              "ms": 3.673645000000306
+            },
+            "renameSync": {
+              "calls": 1,
+              "ms": 0.07166800000004514
+            }
+          }
+        }
+      },
+      {
+        "operation": "approve",
+        "input": "rule-import/staging/b.json",
+        "elapsedMs": 3852,
+        "timeout": 60000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 3757.74745,
+          "resource": {
+            "userCPUTime": 4220629,
+            "systemCPUTime": 547803,
+            "maxRSS": 545312,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 200608,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 104,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 4778,
+            "involuntaryContextSwitches": 132
+          },
+          "totals": {
+            "openSync": {
+              "calls": 213,
+              "ms": 2.8113940000015276
+            },
+            "readFileSync": {
+              "calls": 1234,
+              "ms": 282.17025200000137
+            },
+            "lstatSync": {
+              "calls": 292,
+              "ms": 2.3576269999988426
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 4.052153999999973
+            },
+            "writeFileSync": {
+              "calls": 4,
+              "ms": 0.13273099999969418
+            },
+            "fsyncSync": {
+              "calls": 12,
+              "ms": 6.608028999999988
+            },
+            "renameSync": {
+              "calls": 4,
+              "ms": 0.12683100000003833
+            }
+          }
+        }
+      },
+      {
+        "operation": "stage",
+        "input": "rule-import/c.json",
+        "elapsedMs": 2282,
+        "timeout": 60000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 2186.722836,
+          "resource": {
+            "userCPUTime": 2447181,
+            "systemCPUTime": 351808,
+            "maxRSS": 459296,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 146058,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 10672,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 2950,
+            "involuntaryContextSwitches": 268
+          },
+          "totals": {
+            "openSync": {
+              "calls": 187,
+              "ms": 1.9223789999993102
+            },
+            "readFileSync": {
+              "calls": 1175,
+              "ms": 148.34507000000008
+            },
+            "lstatSync": {
+              "calls": 145,
+              "ms": 1.498291000001359
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 4.47480500000006
+            },
+            "writeFileSync": {
+              "calls": 1,
+              "ms": 12.008561999999984
+            },
+            "fsyncSync": {
+              "calls": 3,
+              "ms": 2.435660999999982
+            },
+            "renameSync": {
+              "calls": 1,
+              "ms": 0.051857999999811
+            }
+          }
+        }
+      },
+      {
+        "operation": "approve",
+        "input": "rule-import/staging/c.json",
+        "elapsedMs": 3861,
+        "timeout": 60000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 3764.553224,
+          "resource": {
+            "userCPUTime": 4170420,
+            "systemCPUTime": 576442,
+            "maxRSS": 500960,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 207864,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 64,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 4841,
+            "involuntaryContextSwitches": 54
+          },
+          "totals": {
+            "openSync": {
+              "calls": 217,
+              "ms": 2.8056820000003597
+            },
+            "readFileSync": {
+              "calls": 1238,
+              "ms": 247.82142400000032
+            },
+            "lstatSync": {
+              "calls": 292,
+              "ms": 2.4708520000007184
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 4.741583999999989
+            },
+            "writeFileSync": {
+              "calls": 4,
+              "ms": 0.1462810000002719
+            },
+            "fsyncSync": {
+              "calls": 12,
+              "ms": 6.703066999999919
+            },
+            "renameSync": {
+              "calls": 4,
+              "ms": 0.1500560000004043
+            }
+          }
+        }
+      },
+      {
+        "operation": "import",
+        "input": "rule-import/staging/a.json",
+        "elapsedMs": 8868,
+        "timeout": 60000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 8771.966722000001,
+          "resource": {
+            "userCPUTime": 8683414,
+            "systemCPUTime": 906390,
+            "maxRSS": 582344,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 329840,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 26744,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 11159,
+            "involuntaryContextSwitches": 843
+          },
+          "totals": {
+            "readFileSync": {
+              "calls": 1248,
+              "ms": 257.49375700000166
+            },
+            "openSync": {
+              "calls": 222,
+              "ms": 2.8499440000021963
+            },
+            "lstatSync": {
+              "calls": 292,
+              "ms": 2.6236420000005864
+            },
+            "spawnSync": {
+              "calls": 3,
+              "ms": 1083.8479340000008
+            },
+            "writeFileSync": {
+              "calls": 4,
+              "ms": 33.371164000000135
+            },
+            "fsyncSync": {
+              "calls": 9,
+              "ms": 8.131831000000602
+            },
+            "renameSync": {
+              "calls": 3,
+              "ms": 0.19791799999984505
+            }
+          }
+        }
+      },
+      {
+        "operation": "import",
+        "input": "rule-import/staging/b.json",
+        "elapsedMs": 5261,
+        "timeout": 60000,
+        "status": 1,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 5149.678298,
+          "resource": {
+            "userCPUTime": 5572989,
+            "systemCPUTime": 692052,
+            "maxRSS": 546128,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 255365,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 0,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 6292,
+            "involuntaryContextSwitches": 57
+          },
+          "totals": {
+            "openSync": {
+              "calls": 192,
+              "ms": 2.4965639999999496
+            },
+            "readFileSync": {
+              "calls": 1185,
+              "ms": 212.6405820000018
+            },
+            "lstatSync": {
+              "calls": 147,
+              "ms": 1.2837699999995493
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 4.403499000000011
+            }
+          }
+        }
+      },
+      {
+        "operation": "stage",
+        "input": "rule-import/b.json",
+        "elapsedMs": 3708,
+        "timeout": 60000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 3598.002056,
+          "resource": {
+            "userCPUTime": 3981683,
+            "systemCPUTime": 518566,
+            "maxRSS": 495288,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 207212,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 10624,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 4554,
+            "involuntaryContextSwitches": 36
+          },
+          "totals": {
+            "openSync": {
+              "calls": 190,
+              "ms": 2.0839280000000713
+            },
+            "readFileSync": {
+              "calls": 1178,
+              "ms": 160.0970610000003
+            },
+            "lstatSync": {
+              "calls": 147,
+              "ms": 1.426380999999651
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 4.7786709999999175
+            },
+            "writeFileSync": {
+              "calls": 1,
+              "ms": 12.602975000000242
+            },
+            "fsyncSync": {
+              "calls": 3,
+              "ms": 3.0070920000002843
+            },
+            "renameSync": {
+              "calls": 1,
+              "ms": 0.36879599999974744
+            }
+          }
+        }
+      },
+      {
+        "operation": "approve",
+        "input": "rule-import/staging/b.json",
+        "elapsedMs": 9027,
+        "timeout": 60000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 8925.020599000001,
+          "resource": {
+            "userCPUTime": 9555505,
+            "systemCPUTime": 1059878,
+            "maxRSS": 662836,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 404096,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 26768,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 10340,
+            "involuntaryContextSwitches": 100
+          },
+          "totals": {
+            "openSync": {
+              "calls": 228,
+              "ms": 2.7043149999987435
+            },
+            "readFileSync": {
+              "calls": 1249,
+              "ms": 289.02622200000224
+            },
+            "lstatSync": {
+              "calls": 298,
+              "ms": 2.4152579999988575
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 4.154431999999929
+            },
+            "writeFileSync": {
+              "calls": 4,
+              "ms": 25.804226999999628
+            },
+            "fsyncSync": {
+              "calls": 12,
+              "ms": 15.01115000000118
+            },
+            "renameSync": {
+              "calls": 4,
+              "ms": 0.5781810000016776
+            }
+          }
+        }
+      },
+      {
+        "operation": "import",
+        "input": "rule-import/staging/b.json",
+        "elapsedMs": 14298,
+        "timeout": 60000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 14171.267698000001,
+          "resource": {
+            "userCPUTime": 15178189,
+            "systemCPUTime": 1500095,
+            "maxRSS": 830428,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 576990,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 53464,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 15890,
+            "involuntaryContextSwitches": 234
+          },
+          "totals": {
+            "openSync": {
+              "calls": 235,
+              "ms": 3.3609890000038405
+            },
+            "readFileSync": {
+              "calls": 1260,
+              "ms": 353.2219970000107
+            },
+            "lstatSync": {
+              "calls": 298,
+              "ms": 2.674181999987354
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 4.546722000000045
+            },
+            "writeFileSync": {
+              "calls": 3,
+              "ms": 81.18579000000136
+            },
+            "fsyncSync": {
+              "calls": 9,
+              "ms": 16.108483999998498
+            },
+            "renameSync": {
+              "calls": 3,
+              "ms": 0.45125999999982014
+            }
+          }
+        }
+      },
+      {
+        "operation": "stage",
+        "input": "rule-import/c.json",
+        "elapsedMs": 4740,
+        "timeout": 60000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 4640.499704,
+          "resource": {
+            "userCPUTime": 5190942,
+            "systemCPUTime": 585285,
+            "maxRSS": 639624,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 277827,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 10624,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 5831,
+            "involuntaryContextSwitches": 87
+          },
+          "totals": {
+            "openSync": {
+              "calls": 193,
+              "ms": 2.5818179999994015
+            },
+            "readFileSync": {
+              "calls": 1181,
+              "ms": 195.8834909999996
+            },
+            "lstatSync": {
+              "calls": 149,
+              "ms": 1.5152139999986503
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 3.7010700000000725
+            },
+            "writeFileSync": {
+              "calls": 1,
+              "ms": 9.36164000000008
+            },
+            "fsyncSync": {
+              "calls": 3,
+              "ms": 5.304894999998396
+            },
+            "renameSync": {
+              "calls": 1,
+              "ms": 0.31588600000031875
+            }
+          }
+        }
+      },
+      {
+        "operation": "approve",
+        "input": "rule-import/staging/c.json",
+        "elapsedMs": 15136,
+        "timeout": 60000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 15024.448108,
+          "resource": {
+            "userCPUTime": 16004835,
+            "systemCPUTime": 1552606,
+            "maxRSS": 806716,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 610980,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 53472,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 16727,
+            "involuntaryContextSwitches": 357
+          },
+          "totals": {
+            "openSync": {
+              "calls": 239,
+              "ms": 3.387374000003774
+            },
+            "readFileSync": {
+              "calls": 1260,
+              "ms": 412.90836500000074
+            },
+            "lstatSync": {
+              "calls": 304,
+              "ms": 2.7692049999916435
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 5.918188999999984
+            },
+            "writeFileSync": {
+              "calls": 4,
+              "ms": 72.79389400000036
+            },
+            "fsyncSync": {
+              "calls": 12,
+              "ms": 14.266818000002786
+            },
+            "renameSync": {
+              "calls": 4,
+              "ms": 1.0903539999999339
+            }
+          }
+        }
+      },
+      {
+        "operation": "import",
+        "input": "rule-import/staging/c.json",
+        "elapsedMs": 22868,
+        "timeout": 60000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 22735.971592,
+          "resource": {
+            "userCPUTime": 24012644,
+            "systemCPUTime": 2433473,
+            "maxRSS": 900212,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 909751,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 80176,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 24748,
+            "involuntaryContextSwitches": 110
+          },
+          "totals": {
+            "openSync": {
+              "calls": 248,
+              "ms": 4.70073299998711
+            },
+            "readFileSync": {
+              "calls": 1273,
+              "ms": 411.2948529999902
+            },
+            "lstatSync": {
+              "calls": 304,
+              "ms": 2.8406940000209033
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 4.992175999999972
+            },
+            "writeFileSync": {
+              "calls": 3,
+              "ms": 106.05167800000345
+            },
+            "fsyncSync": {
+              "calls": 9,
+              "ms": 17.02589699999953
+            },
+            "renameSync": {
+              "calls": 3,
+              "ms": 0.8088699999971141
+            }
+          }
+        }
+      },
+      {
+        "operation": "verify",
+        "elapsedMs": 6073,
+        "timeout": 60000,
+        "status": 0,
+        "signal": null,
+        "errorCode": null,
+        "measurement": {
+          "wallMs": 5955.377158,
+          "resource": {
+            "userCPUTime": 6386268,
+            "systemCPUTime": 817665,
+            "maxRSS": 652988,
+            "sharedMemorySize": 0,
+            "unsharedDataSize": 0,
+            "unsharedStackSize": 0,
+            "minorPageFault": 332063,
+            "majorPageFault": 0,
+            "swappedOut": 0,
+            "fsRead": 0,
+            "fsWrite": 0,
+            "ipcSent": 0,
+            "ipcReceived": 0,
+            "signalsCount": 0,
+            "voluntaryContextSwitches": 7145,
+            "involuntaryContextSwitches": 122
+          },
+          "totals": {
+            "openSync": {
+              "calls": 192,
+              "ms": 2.3890809999994502
+            },
+            "readFileSync": {
+              "calls": 1160,
+              "ms": 185.48626399999685
+            },
+            "lstatSync": {
+              "calls": 80,
+              "ms": 0.9917050000001382
+            },
+            "spawnSync": {
+              "calls": 1,
+              "ms": 4.1006660000000466
+            }
+          }
+        }
+      }
+    ]
+  },
+  "profile": {
+    "longestCompletedProfileMs": 22761.437,
+    "sha256": "1676ab97e861e9e1819d67aff6baca540ad5e897df4b37231cbc5574a04ff99b",
+    "selfSampleMs": {
+      "stable:registry.mjs": 8352.761,
+      ":registry.mjs": 6586.319,
+      "(garbage collector):": 1309.223,
+      "createIdentityIndex:identity.mjs": 1059.442,
+      "structuredClone:js_transferable": 1027.835,
+      "update:hash": 988.717,
+      "readJSON:io.mjs": 371.799,
+      "readFileSync:node:fs": 300.475,
+      ":identity.mjs": 285.214,
+      "acquisitionErrors:identity.mjs": 214.033,
+      "durableJSON:transaction.mjs": 193.029,
+      "wrapSafe:loader": 184.635,
+      "identityLabelErrors:identity.mjs": 179.171,
+      "retainedTransaction:transaction.mjs": 101.101,
+      "currentReferenceBindings:current-references.mjs": 80.398
+    },
+    "canonicalWorkByNearestCallerSampleMs": {
+      "checkBatch": 5672.138,
+      "replayHistory": 3358.262,
+      "generationHash": 1236.706,
+      "assertTransactionMatches": 822.608,
+      "reviewBody": 701.975,
+      "batchBindings": 670.616,
+      "existingInventory": 639.129
+    },
+    "warning": "Sampling estimates include instrumentation/GC and are not exact function stopwatches. Profiles may hold private runtime data; only aggregate metrics retained."
+  },
+  "resourceMonitor": {
+    "samples": 163,
+    "firstCpu": "usage_usec 3195618423\nuser_usec 2893046097\nsystem_usec 302572325\nnice_usec 0\nnr_periods 37606\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n",
+    "lastCpu": "usage_usec 3445626051\nuser_usec 3115891494\nsystem_usec 329734557\nnice_usec 0\nnr_periods 38944\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n",
+    "firstMemory": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+    "lastMemory": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+    "processSamplesAvailable": false,
+    "limitation": "Cross-exec /proc enumeration did not expose running CLI children. Use direct child process.resourceUsage and V8 sampling instead."
+  },
+  "referenceWorkload": {
+    "compendiumEntries": 1797,
+    "bookOptionsEntries": 15017,
+    "referenceJsonBytes": 26317892,
+    "observedFixtureCatalogBytes": 20049924
+  }
+}
