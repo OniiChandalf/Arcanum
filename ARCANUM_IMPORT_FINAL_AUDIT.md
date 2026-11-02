@@ -315,3 +315,23 @@ Implementation files: `scripts/import-rules.mjs`; `scripts/rule-import/catalog.m
 Final code review found that the newly emitted extraction version/artifact format needed strict primitive validation; optional source citation fields also allowed malformed nested values. Those are now schema/association errors, not metadata copied into a projection. A synthetic private-marker regression covers extraction version, ancestor/registered format and citation fields. The first started full regression was intentionally interrupted (exit 130, no completed suite result) to make this confirmed correction. No failed assertion was suppressed. Focused and independent suites are rerun on the final code before a fresh complete serialized run; no full suites overlap.
 
 Final-code checks before the complete regression: **17/17 focused**, exit 0, 74.2 s; **16/16 original audit**, exit 0, 25.2 s; **23/23 Version 21D audit**, exit 0, 237.5 s. No skips or assertion changes. Production build passes with the existing chunk-size warning; generated Worker SHA-256 remains `0f319169ce03f9c6d5a6927b02f5f48ccd602efcfca064d6a3a9303535c69600`. Actual store verify still passes at revision 1 / zero added rules / projection hash `ef33dc7d040845d5e7d8df1ac5f1e71e6eebc8703b707a46f4e5cd0b0584435d`. Source is checkpointed before the long complete run; that checkpoint is not full-regression certification and does not deploy a Site version.
+
+### Completed Version 21G validation
+
+The implementation checkpoint is **`ec4ea76e70d00b3b1c3a03f1e0ba19f42d694d39`**. Its complete regression command was `timeout --kill-after=15s 35m node --test --test-concurrency=1 --test-timeout=1200000 tests/*.test.js`. The run completed in **1,452.4 seconds (24.2 minutes): 462 passed / 0 failed / 0 cancelled / 0 skipped**, exit 0. This is the complete 445-test prior suite plus 17 new cases. All 24 lifecycle and all 17 transaction cases passed. The old failing disjoint-import assertion passed within this whole run, in 80.6 s for its complete scenario; it is not replaced by a separate retry.
+
+Every cgroup memory-event counter had delta zero across the run; OOM events stayed 12 and OOM kills stayed 4. The shared import helper retained its original 20,000 ms subprocess limit. No import-helper failure was observed. The diagnostic test deliberately exercises controlled deadline termination and explicit signals; those are not unexplained import failures. The 21F incident's original cause remains **unresolved retrospectively**, because its error/signal were not retained. The new result certifies this serialized run, not parallel-run reliability or large-scale capacity. No timeout was increased to make an assertion pass.
+
+| Completion check | Actual result |
+| --- | --- |
+| Complete regression on the checkpoint | **462 passed / 0 failed**, exit 0; bounded concurrency 1 |
+| Final focused source/subprocess suite | **17 passed / 0 failed**, exit 0 |
+| Original independent audit | **16 passed / 0 failed**, exit 0 |
+| Complete Version 21D audit | **23 passed / 0 failed**, exit 0; no remaining failed IDs |
+| Production build repeated after regression | **Passed**, exit 0, existing Vite size warning; 37 reference files / 4 embedded frontend resources |
+| Actual approved-record preservation | Verify passed at revision 1 / zero added rules; unchanged projection and generated Worker hashes above |
+| Source/data protection | No diff in `audit`, `src`, `public`, `worker` or `rule-import` from `a385922`; no signing key, copyrighted source material, player save or gameplay change added |
+
+Final scope is **17 files**: nine importer implementation files, four test/helper files and the four requested documents listed above. The implementation was committed before full regression for recoverability; completion documentation records the verified result separately. Source synchronization is not deployment. The Site remains active at **Version 21**, with no imported runtime activation or mass import.
+
+**Recommendation: READY FOR AN INDEPENDENT VERSION 21H AUDIT ONLY.** All three remaining reproductions fail closed with their original assertions intact. Version 22 and large-scale imports remain blocked pending the independent decision and the existing retention/access, capacity, category, semantics and trust-boundary limitations. Carry the historical subprocess incident's attribution limit into that review. No Version 21H/22 work is begun here.
