@@ -4,7 +4,7 @@ import {authorize,verifyAuthorization} from './authority.mjs';
 import {validateCurrentSource,sourceLineage} from './source-evidence.mjs';
 import {digest,stable,text,filesOf,validateRegistry} from './registry.mjs';
 import {checkBatch,publicationErrors,semanticDefinition} from './pipeline.mjs';
-import {createIdentityIndex,identityOf,acquisitionErrors} from './identity.mjs';
+import {createIdentityIndex,identityOf,acquisitionErrors,assertIdentityOwnership} from './identity.mjs';
 import {currentReferenceBindings} from './current-references.mjs';
 import {recordKey,bindingOf,sameBinding,generationHash,createReview,verifyReviewTransition,assertApprovalLifecycle,importWithdrawn} from './review-history.mjs';
 export const emptyCatalog=()=>({schemaVersion:1,revision:0,rules:[],events:[]});
@@ -34,6 +34,7 @@ function applyReviewed(batch,approval,catalog,existing,registry,{dryRun=true}={}
  }
  const next=structuredClone(catalog),before=structuredClone(catalog.rules);
  for(const e of batch.entries.filter(e=>e.action==='ADD'))next.rules.push({...structuredClone(e.record),importState:'IMPORTED',sourceStatus:'SOURCE_VERIFIED',approval:structuredClone(approval),engineStatus:'NOT_INTEGRATED'});
+ assertIdentityOwnership(next.rules,existing);
  next.revision++;
  next.events.push({kind:'IMPORT',revision:next.revision,batchHash:batch.batchHash,approval:structuredClone(approval),evidence:{batch:structuredClone(batch),approval:structuredClone(approval)},added,preserved,stageResults:batch.entries.map(e=>({id:e.record.id,state:e.action==='NOOP'?'EXISTING_PRESERVED':'IMPORTED',steps:[...e.steps.slice(0,8),{stage:'REVIEW',status:'PASSED',errors:[]},{stage:'APPROVED_IMPORT',status:'PASSED',errors:[]}]})),beforeRules:before});
  return {action:dryRun?'DRY_RUN':'IMPORTED',catalog:dryRun?catalog:next,proposedCatalog:next,added,preserved};
@@ -163,6 +164,7 @@ export function validateCurrentReferences(catalog,existing){
   const inventory=last?.evidence.batch.evidence.inventory||[];
   existing=inventory.slice(0,inventory.length-(last?.beforeRules.length||0));
  }
+ assertIdentityOwnership(catalog.rules,existing);
  const current=createIdentityIndex(inventoryWithCatalog(existing,catalog));
  const active=catalog.rules.filter(r=>!held.has(originToken(state.origins.get(recordKey(r)),recordKey(r))));
  const cycles=acquisitionErrors(active,current);

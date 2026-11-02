@@ -12,6 +12,32 @@ export function identityOf(rule){
   edition:declared.edition||rule.edition||rule.definition?.edition||(rule.ruleSet==='dnd-3.0'?'3.0':'3.5'),version:declared.version??null};
 }
 export const identityKey=rule=>stable(identityOf(rule));
+// These are separate owners, not the candidate/index views used during staging.
+// In particular, a legacy row is never the imported owner merely because its ID
+// or definition matches. Reconciliation requires an explicit reviewed operation.
+export function assertIdentityOwnership(imported, existing){
+ const publicIds=new Map(), canonicalOwners=new Map(), labels=new Map();
+ for(const entry of [...existing,...imported]){
+  const record={...entry,identity:entry.identity||entry.definition?.identity};
+  if(!text(record.id))throw Error('Identity owner has no public ID');
+  const key=identityKey(record);
+  if(publicIds.has(record.id))throw Error('Public identity ownership collision: '+record.id);
+  if(canonicalOwners.has(key))throw Error('Canonical identity ownership collision: '+record.id+' with '+canonicalOwners.get(key));
+  publicIds.set(record.id,record);
+  canonicalOwners.set(key,record.id);
+  const roles=new Map([[record.identity?.canonicalId||record.id,'canonical'],[record.id,'public']]);
+  for(const alias of record.identity?.aliases||[])roles.set(alias,'alias');
+  for(const [label,role] of roles){
+   const prior=labels.get(label)||[];
+   for(const owner of prior){
+    // Distinct canonical versions/types may share a qualified canonical label.
+    // A public ID or approved alias must have exactly one owner across types.
+    if(role!=='canonical'||owner.role!=='canonical')throw Error('Identity label ownership collision: '+label+' between '+owner.id+' and '+record.id);
+   }
+   labels.set(label,[...prior,{id:record.id,role}]);
+  }
+ }
+}
 export function validateIdentity(rule){
  if(rule.identity===undefined)return [];
  const i=rule.identity,errors=[];
