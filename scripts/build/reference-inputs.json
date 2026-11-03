@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    {
+      "path": "OPEN-GAME-LICENSE.txt",
+      "sha256": "d1e6f2fc170bb464d9c52dd7e8109eba8ba911c476b5f7b4e91d2073086f71dd",
+      "size": 9099,
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "book-options.json",
+      "sha256": "30c49f6b1ed1267759130776ce35c309413feca60fdd070ec74acfd23336f9f1",
+      "size": 18100598,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "books/arms-and-equipment-guide.json",
+      "sha256": "d781925dfd32314a1cc7d8100489b382200956e76308913682b15bc7c76b3c6c",
+      "size": 1348291,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "books/book-of-exalted-deeds.json",
+      "sha256": "52b15e77dfff78a60e6838b1ac7c8afaaef015f121e05d6d009fc9a428367d91",
+      "size": 2071315,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "books/complete-adventurer.json",
+      "sha256": "007ba7fd9c9b65d432fa78a375dd3949e0b665655b4fe86f7d5a51c985aaf988",
+      "size": 2482306,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "books/complete-arcane.json",
+      "sha256": "7cc4617324abce12c532fa8c618e61fa0bd5a73fb21560a5acb3228a9db4cc10",
+      "size": 2740026,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "books/complete-champion.json",
+      "sha256": "cc06d318a817d0335bdda15addc95ef38833595daf1856777e54a861f59c1316",
+      "size": 1946857,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "books/complete-divine.json",
+      "sha256": "6cda7d5c3076d816e5cae8e1d36e6ff85f7cca444819949fede8d2d00b99f421",
+      "size": 2011738,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "books/complete-mage.json",
+      "sha256": "bec12d40f496351306c8e24d3828a023d31fe579f44a4205ab33ead580ff8158",
+      "size": 2129597,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "books/complete-psionic.json",
+      "sha256": "f79b1083d846a7d5d998f2aa72425095ff86ec0b8d955506bdf9e05cb8190dbb",
+      "size": 1962986,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "books/complete-scoundrel.json",
+      "sha256": "b9fe9aac8a3f6bd9ed1dc5e314725fda2c61d48ba29d49f6a72c651637431214",
+      "size": 1787600,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "books/complete-warrior.json",
+      "sha256": "9ee37136e4bfca629bf3eee33e6929fa20142b98c465435bd17241a04885957e",
+      "size": 2126343,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "books/draconomicon.json",
+      "sha256": "6ab6c0bcd3120d2b47dd0450011605fcc08f63bd5ce86ed52d5b3b4c321e786f",
+      "size": 4217826,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "books/dragon-magic.json",
+      "sha256": "f4920d0c9a771483907b329bbad7c3a7866cde467a7546ea09bafad137beafdc",
+      "size": 1047593,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "books/dungeon-master-s-guide-ii.json",
+      "sha256": "596ac57d4b6dd733cc170e5e14e47ef09a4ac9e61033977e9fd331b6f9959f77",
+      "size": 2545783,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "books/dungeon-master-s-guide.json",
+      "sha256": "73461d93469c6bfeeb3745ea57f64f9b7edd1e545bd9a6159a5dc316d2cf4be8",
+      "size": 5758523,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "books/eberron-campaign-setting.json",
+      "sha256": "b9fbc14c5ab383503571e93919b6a1f1cbeda2b73ae3f39bea3110d5eb5bda19",
+      "size": 2807558,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "books/epic-level-handbook.json",
+      "sha256": "e8a6b0849a918ce9b2e8fd0523d49b9c26c25de50def1df8d19938d02db82766",
+      "size": 4195980,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "books/feat-index.json",
+      "sha256": "9992c1f7588f78b00ccbc2df416852f75cc3116d7f787f4dc289cd625c169803",
+      "size": 1193682,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "books/full-spell-index.json",
+      "sha256": "ac0cf7d53a27efe718840b2c1053c5185da05a7feabfe0d648a03ac390ed1a1a",
+      "size": 342946,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "books/magic-item-compendium.json",
+      "sha256": "d39ddb58054adff282b61c741a6f61521ac959940c87e6892f4c1b8991a28e72",
+      "size": 2555902,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "books/monster-manual.json",
+      "sha256": "325be267027818921bfd553bdc20935cb5b89eda6a2031bcdb18804e4fc92fed",
+      "size": 4636495,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "books/monsters-of-faer-n.json",
+      "sha256": "965f77b5efbb8f877bba8c95c651cd9672829324354a0dabf30a0244a1a24adf",
+      "size": 611840,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "books/player-s-guide-to-faer-n.json",
+      "sha256": "06ecb3a0959f3529b20839763b71d3311de8266081525e341c8a161bcf619fbf",
+      "size": 2108109,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "books/player-s-handbook-ii.json",
+      "sha256": "a1b1adf32821dcc48cd0853780e718272c05f914206710e5fee25ebdc396377f",
+      "size": 2253913,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "books/player-s-handbook.json",
+      "sha256": "7c09c5c25b5cd8a6f4c744ee7ae768902dc145067c15643c5718f36687229fcf",
+      "size": 5206607,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "books/prestige-class-index.json",
+      "sha256": "bdc77006d19af223f619afc0f058b499448bc0f7df7083d72ccc33c793b34a63",
+      "size": 661566,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "books/races-of-destiny.json",
+      "sha256": "a69b5e2cdd04fa1865c2aef33575771dc6d71e31c8511d498a4b3b9b532a441f",
+      "size": 1999452,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "books/races-of-eberron.json",
+      "sha256": "a22832a1fda4fc2ab42b0aabe05f40a7f3299f331eb8c870e487843a6514c0c4",
+      "size": 887672,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "books/races-of-stone.json",
+      "sha256": "48f0c779c85dd25ed63066fa9a7753fd463957db783379dbfc70b423817852d4",
+      "size": 2116168,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "books/races-of-the-dragon.json",
+      "sha256": "859593e7fe4d8b9b76e9a22fdaf188148b6ba560f8875248f14cb6f4f1e4b017",
+      "size": 1489123,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "books/races-of-the-wild.json",
+      "sha256": "b057d9fa22aa30d0e61dfb938bae2e8c1eeba7071044e74547bfe3a9c75af2ca",
+      "size": 2062876,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "books/rules-compendium.json",
+      "sha256": "62d1d3135c9a562779aad2f5702d1d6791f33a945a7953549583c5005847cf23",
+      "size": 1280008,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "books/savage-species.json",
+      "sha256": "2ea9c50c61f9e83a24705d55f9f50651ba501e2754cfc77fa9e8e4836a3b14c3",
+      "size": 2671475,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "books/spell-compendium.json",
+      "sha256": "dd9f606dd23cae4c4f2b76d15448bd5eca7f257e0c33944ab0c3dd2677b16e15",
+      "size": 2550063,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "books/stormwrack.json",
+      "sha256": "73ed7d7c5ad1be696f42f02c99ca0b72e8e1a00bebfe04ea25602c4e47478d9a",
+      "size": 2007671,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "compendium.json",
+      "sha256": "f14be2e9a64281df2be260a292aa0df21ec99ec1783f0d715ea30cb3190fc8e9",
+      "size": 8217294,
+      "contentType": "application/json; charset=utf-8"
+    }
+  ]
+}

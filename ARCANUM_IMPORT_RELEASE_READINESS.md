@@ -111,3 +111,9 @@ Actual changed files are `scripts/rule-import/identity.mjs`, `scripts/rule-impor
 The H01/H02 identity blocker is corrected under the verified local-store contract. Recovery and ordinary preflight now agree on current ownership. Ambiguous historical inventories fail closed and require explicit reviewed resolution. A supersedes relationship permits a separately reviewed source version with a distinct public ID; it grants no automatic remapping or in-place replacement.
 
 **Ready for the separate build-packaging correction milestone.** The 21H build-interference finding remains open and its diagnostic is unchanged. This milestone does not independently certify Version 22 or bulk-import readiness. The prior 21H decisions remain historical audit decisions pending appropriate follow-up review. No deployment or following milestone was started.
+
+## Version 21J — deterministic packaging
+
+The pre-change 21H probe reproduced both temporary-file defects. The root cause was recursive selection of dist files followed by a second filesystem read when copying. Production now uses a maintained hash/size/MIME allowlist for the exact 37 established references and in-memory compiler output for the frontend and Worker. Copying and metadata share captured bytes. Required frontend routes remain mandatory, source graph boundaries reject private directory imports, and final output validation rejects unexpected entries or altered bytes.
+
+Implementation scope is packaging only. Existing rule/source/approval preflight remains the normal build's first step. Targeted packaging checks and two isolated full builds pass before the complete verification checkpoint. The fresh full regression and audit reruns are pending. See `ARCANUM_BUILD_PACKAGING.md` for the input contract, maintenance procedure and Sites handoff limits. No deployment, rulebook import, character or gameplay change.
