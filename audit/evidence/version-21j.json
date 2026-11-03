@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "testedCommit": "4f7aeb46a42c5baa40bf91c059827f2340cd0d85",
+  "baselineDiagnostic": {
+    "exitCode": 0,
+    "outcomes": [
+      {
+        "disappears": false,
+        "status": 0,
+        "signal": null,
+        "enoent": false,
+        "transientListed": true
+      },
+      {
+        "disappears": true,
+        "status": 1,
+        "signal": null,
+        "enoent": true,
+        "transientListed": false
+      }
+    ],
+    "explanation": "The unchanged diagnostic reported both old vulnerable outcomes before modifications.",
+    "logSha256": "8de7aa1debc16d8f351467ec50a187eb1ba82bdf28e1cf8255dafe3d04a5fe00"
+  },
+  "runs": [
+    {
+      "name": "targeted",
+      "command": [
+        "timeout",
+        "-k",
+        "15s",
+        "2m",
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "tests/build-packaging.test.js"
+      ],
+      "status": "passed",
+      "utc": "2026-11-03T01:06:13.923755+00:00",
+      "exitCode": 0,
+      "seconds": 1.291,
+      "logSha256": "3426f7b54f04037cd81ae179220a95ee245920841a50f2b11f852e3605d953ed",
+      "counts": {
+        "tests": 14,
+        "pass": 14,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "duration_ms": 1232.031718
+      }
+    },
+    {
+      "name": "regression",
+      "command": [
+        "timeout",
+        "-k",
+        "15s",
+        "40m",
+        "npm",
+        "test"
+      ],
+      "status": "passed",
+      "utc": "2026-11-03T01:06:15.215856+00:00",
+      "exitCode": 0,
+      "seconds": 1639.381,
+      "logSha256": "843a17779075adc32d9ff92200ffca4ae03de2419d9312a4749658055c3d1d30",
+      "counts": {
+        "tests": 489,
+        "pass": 489,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "duration_ms": 1639182.527343
+      }
+    },
+    {
+      "name": "original",
+      "command": [
+        "timeout",
+        "-k",
+        "15s",
+        "12m",
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-timeout=660000",
+        "audit/import-boundaries.test.mjs"
+      ],
+      "status": "passed",
+      "utc": "2026-11-03T01:33:34.597894+00:00",
+      "exitCode": 0,
+      "seconds": 30.688,
+      "logSha256": "95e621338e72f2e6a0abbb6bd74a19e121268e56c3d33d0b7509c825323d9263",
+      "counts": {
+        "tests": 16,
+        "pass": 16,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "duration_ms": 30623.903157
+      }
+    },
+    {
+      "name": "21d",
+      "command": [
+        "timeout",
+        "-k",
+        "15s",
+        "12m",
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-timeout=660000",
+        "audit/import-final-integrity.test.mjs"
+      ],
+      "status": "passed",
+      "utc": "2026-11-03T01:34:05.286829+00:00",
+      "exitCode": 0,
+      "seconds": 272.843,
+      "logSha256": "622bcace15a2d97185205072d73ec06c2e473b23ef8a7c55b13b4d0ae393f7af",
+      "counts": {
+        "tests": 23,
+        "pass": 23,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "duration_ms": 272754.749809
+      }
+    },
+    {
+      "name": "21h",
+      "command": [
+        "timeout",
+        "-k",
+        "15s",
+        "12m",
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-timeout=660000",
+        "audit/import-release-readiness.test.mjs"
+      ],
+      "status": "passed",
+      "utc": "2026-11-03T01:38:38.130099+00:00",
+      "exitCode": 0,
+      "seconds": 33.47,
+      "logSha256": "e933e565a12619b0eb02f07a327e81cf09b90c4b5aa344b6a046123e095f9fdf",
+      "counts": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "duration_ms": 33395.026389
+      }
+    },
+    {
+      "name": "isolated-builds",
+      "command": [
+        "timeout",
+        "-k",
+        "15s",
+        "6m",
+        "python",
+        ".qa/21j/build-check.py"
+      ],
+      "status": "passed",
+      "utc": "2026-11-03T01:39:11.600446+00:00",
+      "exitCode": 0,
+      "seconds": 10.069,
+      "logSha256": "8bead7e9dbb5a70972f53fd431f61400b18d6a901ee9224bc969e2e9d6035930"
+    },
+    {
+      "name": "store",
+      "command": [
+        "timeout",
+        "-k",
+        "15s",
+        "1m",
+        "node",
+        "scripts/import-rules.mjs",
+        "verify"
+      ],
+      "status": "passed",
+      "utc": "2026-11-03T01:39:21.670612+00:00",
+      "exitCode": 0,
+      "seconds": 1.297,
+      "logSha256": "8c9d67d30e78e0d84076be42fc6da666f5631129f3a53b08848651820f6de6d2"
+    }
+  ],
+  "memoryBefore": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+  "memoryAfter": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+  "isolatedBuilds": {
+    "runs": [
+      {
+        "exitCode": 0,
+        "seconds": 4.747,
+        "dist": {
+          ".openai/hosting.json": "bf021c829ff82c76f56bac69d33c3d85316243bb3bdef9931e6f8c93bfb1250b",
+          "server/index.js": "0f319169ce03f9c6d5a6927b02f5f48ccd602efcfca064d6a3a9303535c69600"
+        },
+        "references": 37,
+        "referenceFiles": {
+          "OPEN-GAME-LICENSE.txt": "d1e6f2fc170bb464d9c52dd7e8109eba8ba911c476b5f7b4e91d2073086f71dd",
+          "book-options.json": "30c49f6b1ed1267759130776ce35c309413feca60fdd070ec74acfd23336f9f1",
+          "books/arms-and-equipment-guide.json": "d781925dfd32314a1cc7d8100489b382200956e76308913682b15bc7c76b3c6c",
+          "books/book-of-exalted-deeds.json": "52b15e77dfff78a60e6838b1ac7c8afaaef015f121e05d6d009fc9a428367d91",
+          "books/complete-adventurer.json": "007ba7fd9c9b65d432fa78a375dd3949e0b665655b4fe86f7d5a51c985aaf988",
+          "books/complete-arcane.json": "7cc4617324abce12c532fa8c618e61fa0bd5a73fb21560a5acb3228a9db4cc10",
+          "books/complete-champion.json": "cc06d318a817d0335bdda15addc95ef38833595daf1856777e54a861f59c1316",
+          "books/complete-divine.json": "6cda7d5c3076d816e5cae8e1d36e6ff85f7cca444819949fede8d2d00b99f421",
+          "books/complete-mage.json": "bec12d40f496351306c8e24d3828a023d31fe579f44a4205ab33ead580ff8158",
+          "books/complete-psionic.json": "f79b1083d846a7d5d998f2aa72425095ff86ec0b8d955506bdf9e05cb8190dbb",
+          "books/complete-scoundrel.json": "b9fe9aac8a3f6bd9ed1dc5e314725fda2c61d48ba29d49f6a72c651637431214",
+          "books/complete-warrior.json": "9ee37136e4bfca629bf3eee33e6929fa20142b98c465435bd17241a04885957e",
+          "books/draconomicon.json": "6ab6c0bcd3120d2b47dd0450011605fcc08f63bd5ce86ed52d5b3b4c321e786f",
+          "books/dragon-magic.json": "f4920d0c9a771483907b329bbad7c3a7866cde467a7546ea09bafad137beafdc",
+          "books/dungeon-master-s-guide-ii.json": "596ac57d4b6dd733cc170e5e14e47ef09a4ac9e61033977e9fd331b6f9959f77",
+          "books/dungeon-master-s-guide.json": "73461d93469c6bfeeb3745ea57f64f9b7edd1e545bd9a6159a5dc316d2cf4be8",
+          "books/eberron-campaign-setting.json": "b9fbc14c5ab383503571e93919b6a1f1cbeda2b73ae3f39bea3110d5eb5bda19",
+          "books/epic-level-handbook.json": "e8a6b0849a918ce9b2e8fd0523d49b9c26c25de50def1df8d19938d02db82766",
+          "books/feat-index.json": "9992c1f7588f78b00ccbc2df416852f75cc3116d7f787f4dc289cd625c169803",
+          "books/full-spell-index.json": "ac0cf7d53a27efe718840b2c1053c5185da05a7feabfe0d648a03ac390ed1a1a",
+          "books/magic-item-compendium.json": "d39ddb58054adff282b61c741a6f61521ac959940c87e6892f4c1b8991a28e72",
+          "books/monster-manual.json": "325be267027818921bfd553bdc20935cb5b89eda6a2031bcdb18804e4fc92fed",
+          "books/monsters-of-faer-n.json": "965f77b5efbb8f877bba8c95c651cd9672829324354a0dabf30a0244a1a24adf",
+          "books/player-s-guide-to-faer-n.json": "06ecb3a0959f3529b20839763b71d3311de8266081525e341c8a161bcf619fbf",
+          "books/player-s-handbook-ii.json": "a1b1adf32821dcc48cd0853780e718272c05f914206710e5fee25ebdc396377f",
+          "books/player-s-handbook.json": "7c09c5c25b5cd8a6f4c744ee7ae768902dc145067c15643c5718f36687229fcf",
+          "books/prestige-class-index.json": "bdc77006d19af223f619afc0f058b499448bc0f7df7083d72ccc33c793b34a63",
+          "books/races-of-destiny.json": "a69b5e2cdd04fa1865c2aef33575771dc6d71e31c8511d498a4b3b9b532a441f",
+          "books/races-of-eberron.json": "a22832a1fda4fc2ab42b0aabe05f40a7f3299f331eb8c870e487843a6514c0c4",
+          "books/races-of-stone.json": "48f0c779c85dd25ed63066fa9a7753fd463957db783379dbfc70b423817852d4",
+          "books/races-of-the-dragon.json": "859593e7fe4d8b9b76e9a22fdaf188148b6ba560f8875248f14cb6f4f1e4b017",
+          "books/races-of-the-wild.json": "b057d9fa22aa30d0e61dfb938bae2e8c1eeba7071044e74547bfe3a9c75af2ca",
+          "books/rules-compendium.json": "62d1d3135c9a562779aad2f5702d1d6791f33a945a7953549583c5005847cf23",
+          "books/savage-species.json": "2ea9c50c61f9e83a24705d55f9f50651ba501e2754cfc77fa9e8e4836a3b14c3",
+          "books/spell-compendium.json": "dd9f606dd23cae4c4f2b76d15448bd5eca7f257e0c33944ab0c3dd2677b16e15",
+          "books/stormwrack.json": "73ed7d7c5ad1be696f42f02c99ca0b72e8e1a00bebfe04ea25602c4e47478d9a",
+          "compendium.json": "f14be2e9a64281df2be260a292aa0df21ec99ec1783f0d715ea30cb3190fc8e9",
+          "manifest.json": "dc5457cdaf8ff3d9b712dec26866a027019fa6c39339ae5570056b04cedd3260"
+        },
+        "allCopiedBytesMatchManifest": true
+      },
+      {
+        "exitCode": 0,
+        "seconds": 4.58,
+        "dist": {
+          ".openai/hosting.json": "bf021c829ff82c76f56bac69d33c3d85316243bb3bdef9931e6f8c93bfb1250b",
+          "server/index.js": "0f319169ce03f9c6d5a6927b02f5f48ccd602efcfca064d6a3a9303535c69600"
+        },
+        "references": 37,
+        "referenceFiles": {
+          "OPEN-GAME-LICENSE.txt": "d1e6f2fc170bb464d9c52dd7e8109eba8ba911c476b5f7b4e91d2073086f71dd",
+          "book-options.json": "30c49f6b1ed1267759130776ce35c309413feca60fdd070ec74acfd23336f9f1",
+          "books/arms-and-equipment-guide.json": "d781925dfd32314a1cc7d8100489b382200956e76308913682b15bc7c76b3c6c",
+          "books/book-of-exalted-deeds.json": "52b15e77dfff78a60e6838b1ac7c8afaaef015f121e05d6d009fc9a428367d91",
+          "books/complete-adventurer.json": "007ba7fd9c9b65d432fa78a375dd3949e0b665655b4fe86f7d5a51c985aaf988",
+          "books/complete-arcane.json": "7cc4617324abce12c532fa8c618e61fa0bd5a73fb21560a5acb3228a9db4cc10",
+          "books/complete-champion.json": "cc06d318a817d0335bdda15addc95ef38833595daf1856777e54a861f59c1316",
+          "books/complete-divine.json": "6cda7d5c3076d816e5cae8e1d36e6ff85f7cca444819949fede8d2d00b99f421",
+          "books/complete-mage.json": "bec12d40f496351306c8e24d3828a023d31fe579f44a4205ab33ead580ff8158",
+          "books/complete-psionic.json": "f79b1083d846a7d5d998f2aa72425095ff86ec0b8d955506bdf9e05cb8190dbb",
+          "books/complete-scoundrel.json": "b9fe9aac8a3f6bd9ed1dc5e314725fda2c61d48ba29d49f6a72c651637431214",
+          "books/complete-warrior.json": "9ee37136e4bfca629bf3eee33e6929fa20142b98c465435bd17241a04885957e",
+          "books/draconomicon.json": "6ab6c0bcd3120d2b47dd0450011605fcc08f63bd5ce86ed52d5b3b4c321e786f",
+          "books/dragon-magic.json": "f4920d0c9a771483907b329bbad7c3a7866cde467a7546ea09bafad137beafdc",
+          "books/dungeon-master-s-guide-ii.json": "596ac57d4b6dd733cc170e5e14e47ef09a4ac9e61033977e9fd331b6f9959f77",
+          "books/dungeon-master-s-guide.json": "73461d93469c6bfeeb3745ea57f64f9b7edd1e545bd9a6159a5dc316d2cf4be8",
+          "books/eberron-campaign-setting.json": "b9fbc14c5ab383503571e93919b6a1f1cbeda2b73ae3f39bea3110d5eb5bda19",
+          "books/epic-level-handbook.json": "e8a6b0849a918ce9b2e8fd0523d49b9c26c25de50def1df8d19938d02db82766",
+          "books/feat-index.json": "9992c1f7588f78b00ccbc2df416852f75cc3116d7f787f4dc289cd625c169803",
+          "books/full-spell-index.json": "ac0cf7d53a27efe718840b2c1053c5185da05a7feabfe0d648a03ac390ed1a1a",
+          "books/magic-item-compendium.json": "d39ddb58054adff282b61c741a6f61521ac959940c87e6892f4c1b8991a28e72",
+          "books/monster-manual.json": "325be267027818921bfd553bdc20935cb5b89eda6a2031bcdb18804e4fc92fed",
+          "books/monsters-of-faer-n.json": "965f77b5efbb8f877bba8c95c651cd9672829324354a0dabf30a0244a1a24adf",
+          "books/player-s-guide-to-faer-n.json": "06ecb3a0959f3529b20839763b71d3311de8266081525e341c8a161bcf619fbf",
+          "books/player-s-handbook-ii.json": "a1b1adf32821dcc48cd0853780e718272c05f914206710e5fee25ebdc396377f",
+          "books/player-s-handbook.json": "7c09c5c25b5cd8a6f4c744ee7ae768902dc145067c15643c5718f36687229fcf",
+          "books/prestige-class-index.json": "bdc77006d19af223f619afc0f058b499448bc0f7df7083d72ccc33c793b34a63",
+          "books/races-of-destiny.json": "a69b5e2cdd04fa1865c2aef33575771dc6d71e31c8511d498a4b3b9b532a441f",
+          "books/races-of-eberron.json": "a22832a1fda4fc2ab42b0aabe05f40a7f3299f331eb8c870e487843a6514c0c4",
+          "books/races-of-stone.json": "48f0c779c85dd25ed63066fa9a7753fd463957db783379dbfc70b423817852d4",
+          "books/races-of-the-dragon.json": "859593e7fe4d8b9b76e9a22fdaf188148b6ba560f8875248f14cb6f4f1e4b017",
+          "books/races-of-the-wild.json": "b057d9fa22aa30d0e61dfb938bae2e8c1eeba7071044e74547bfe3a9c75af2ca",
+          "books/rules-compendium.json": "62d1d3135c9a562779aad2f5702d1d6791f33a945a7953549583c5005847cf23",
+          "books/savage-species.json": "2ea9c50c61f9e83a24705d55f9f50651ba501e2754cfc77fa9e8e4836a3b14c3",
+          "books/spell-compendium.json": "dd9f606dd23cae4c4f2b76d15448bd5eca7f257e0c33944ab0c3dd2677b16e15",
+          "books/stormwrack.json": "73ed7d7c5ad1be696f42f02c99ca0b72e8e1a00bebfe04ea25602c4e47478d9a",
+          "compendium.json": "f14be2e9a64281df2be260a292aa0df21ec99ec1783f0d715ea30cb3190fc8e9",
+          "manifest.json": "dc5457cdaf8ff3d9b712dec26866a027019fa6c39339ae5570056b04cedd3260"
+        },
+        "allCopiedBytesMatchManifest": true
+      }
+    ],
+    "identical": true
+  },
+  "testedCodeUnchanged": true,
+  "protectedApplicationAndAuditInputsUnchanged": true,
+  "deploymentPerformed": false,
+  "nodeVersion": "v24.22.1",
+  "storeVerification": {
+    "revision": 1,
+    "rules": 0,
+    "hash": "ef33dc7d040845d5e7d8df1ac5f1e71e6eebc8703b707a46f4e5cd0b0584435d"
+  },
+  "checkpointArchive": {
+    "files": [
+      "dist/.openai/hosting.json",
+      "dist/server/index.js"
+    ],
+    "otherTypes": [],
+    "inspection": "Python tarfile enumerated the archive after the Sites source helper prepared it."
+  },
+  "limitations": [
+    "Trusted source/dependency/allowlist changes require review.",
+    "Source must be stable; build/upload operations must be serialized.",
+    "Two output directory replacements are not an atomic multi-directory transaction. Failed publication requires a fresh successful build before use.",
+    "Post-success arbitrary filesystem mutations and reproducibility across different toolchains are outside certification.",
+    "Independent Version 22 readiness remains a subsequent decision."
+  ]
+}

@@ -35,3 +35,27 @@ Reproducibility means byte-identical Worker, selected reference files and manife
 The historical `audit/probe-release-build.mjs` is preserved unmodified and was run before correction. It is a diagnostic of the old minimal-fixture entry contract and expects the vulnerable outcomes. Its fixture lacks the new mandatory reference allowlist/source inventory. The new acceptance tests exercise valid current inputs and retain the original safety invariants.
 
 Final production reproduction and regression results are recorded below on completion.
+
+### Version 21J final verification · 3 November 2026
+
+Implementation checkpoint `4f7aeb46a42c5baa40bf91c059827f2340cd0d85` was tested without changing prior assertions. The original diagnostic was preserved and run before correction, reproducing both vulnerable outcomes. The new normal-entry-point acceptance cases prove that valid corrected builds ignore persistent temporary JSON and never read the disappearing temporary path. The old minimal diagnostic fixture does not declare the new mandatory inputs and is retained as historical evidence.
+
+| Check | Actual final result |
+| --- | --- |
+| Packaging tests | **14 passed / 0 failed / 0 skipped / 0 cancelled**, exit 0, 1.291 s |
+| One complete regression | **489 passed / 0 failed / 0 skipped / 0 cancelled**, exit 0, 1639.381 s |
+| Original independent audit | **16 passed / 0 failed / 0 skipped / 0 cancelled**, exit 0, 30.688 s |
+| Complete Version 21D audit | **23 passed / 0 failed / 0 skipped / 0 cancelled**, exit 0, 272.843 s |
+| Unchanged Version 21H acceptance gates | **3 passed / 0 failed / 0 skipped / 0 cancelled**, exit 0, 33.47 s |
+
+The **489** regressions comprise all prior **475** plus **14** new packaging cases. The full run used `timeout -k 15s 40m npm test`, file concurrency 1, existing 300-second per-test and 60-second fixture watchdogs. There was one complete run, with no overlap or retries. Memory-event counters were identical before and after. No failed assertion or unexplained timeout occurred.
+
+The final two isolated production builds both exited 0 in **4.747 s** and **4.58 s**. Worker bytes, hosting bytes, all **37** reference files and the serialized manifest matched exactly between runs. Every copied reference matched its manifest digest. The output set contained exactly two dist files and 38 reference-cache files including the manifest. No temporary files, symlinks, original PDFs, staging data or signing material entered those inspected sets. The preserved Worker SHA-256 is `0f319169ce03f9c6d5a6927b02f5f48ccd602efcfca064d6a3a9303535c69600`, matching the pre-change production bundle. All required legacy routes/content are preserved. Existing Vite size warnings remain.
+
+An additional ordinary working-checkout build passed before the checkpoint. The Sites checkpoint archive was inspected and contained only `dist/server/index.js` and `dist/.openai/hosting.json`, with no other file types. Source synchronization and archive preparation did not deploy a version. Real-store verification passed at revision **1**, zero additions, projection hash `ef33dc7d040845d5e7d8df1ac5f1e71e6eebc8703b707a46f4e5cd0b0584435d`. Importer code, source catalogs, player-facing code/data, authentication, DM controls and all existing independent assertions remain unchanged.
+
+Actual changed files are `package.json`, `scripts/build-worker.mjs`, `scripts/build/inputs.mjs`, `scripts/build/reference-inputs.json`, `tests/build-packaging.test.js`, `ARCANUM_BUILD_PACKAGING.md`, `ARCANUM_IMPORT_PIPELINE.md`, `ARCANUM_IMPORT_RELEASE_READINESS.md`, `ARCANUM_PROGRESS.md`, `ARCANUM_RULES_COVERAGE.md` and `audit/evidence/version-21j.json`. Exact commands, exit codes, counts, output digests and both isolated build inventories are retained in the evidence JSON. Raw logs remain ignored under `.qa/21j`.
+
+The specific 21H temporary-input and second-read packaging findings are corrected for the supported production build. Arbitrary writes after a completed handoff remain an external workflow constraint. Keep builds/uploads serialized and reject a failed build. Compiler/dependency changes or reference allowlist edits require review. Byte reproducibility is scoped to identical inputs/toolchain, not container timestamps or different compiler versions.
+
+**Ready for the next independent bounded Version 22 readiness decision.** This is a completed packaging correction with preserved 21A–21I protections, not an independent certification of the runtime adapter or bulk-import capacity. The historical 21H decisions require the next review to consider the 21I and 21J corrections. No Version 22 work, additional import, deployment or following milestone was begun.
