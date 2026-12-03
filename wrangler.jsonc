@@ -1,0 +1,19 @@
+// Cloudflare deployment of the existing authenticated Worker.
+// `npm run build` produces dist/server/index.js as a finished ES module
+// (frontend embedded, reference data and PDFs read from R2). Wrangler uploads
+// that exact file without re-bundling it.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "arcanum",
+  "main": "dist/server/index.js",
+  "no_bundle": true,
+  "compatibility_date": "2026-11-01",
+  // Keep the deployment off unauthenticated preview URLs; the access gate
+  // still protects every route, but there is no reason to expose extra hosts.
+  "preview_urls": false,
+  "r2_buckets": [
+    { "binding": "BOOKS", "bucket_name": "arcanum-books" }
+  ]
+  // Runtime secrets (never in source): SITE_ACCESS_PASSWORD, SITE_SESSION_KEY,
+  // BOOK_IMPORT_TOKEN. Set them with `npx wrangler secret put <NAME>`.
+}

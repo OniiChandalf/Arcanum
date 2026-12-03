@@ -15,3 +15,6 @@ upload/
 .env.local
 .sites-runtime/
 rule-import/.transaction.lock
+
+.wrangler/
+.dev.vars
