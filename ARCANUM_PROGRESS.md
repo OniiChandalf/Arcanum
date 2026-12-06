@@ -647,5 +647,16 @@ What changed:
 
 Rules status: the three benefits are **SRD-verified, pending sourcebook/errata check by the owner** (`SRD_VERIFIED_PENDING_SOURCEBOOK_ERRATA_CHECK`). The retained PHB page fingerprints for pp. 96/94/97 still match the extracted pages in `public/books/player-s-handbook.json`; this is a fingerprint match, not a fresh reading of the printed book or errata.
 
+Verification (6 Dec 2026, cloud container):
+
+| Check | Result |
+| --- | --- |
+| Baseline on unchanged `main` (`f2a3d95`), `npm test` | 448 passed; `import-lifecycle` and `import-transactions` hit the 300 s per-file limit. Re-run alone: 24/24 (474 s, without per-file isolation) and 17/17 (859 s, 1200 s per-file limit). Baseline total 489/489, same as 21J. |
+| Branch, full regression (`node --test --test-concurrency=1 --test-timeout=1200000 tests/*.test.js`) | **502 passed / 0 failed / 0 cancelled** (489 + 13 new), 1831 s |
+| Production build | Passed; Worker SHA-256 `0f319169…9600`, byte-identical to `main` (the adapter is not yet imported by the frontend) |
+| `audit/pilot-runtime-boundary.test.mjs` / `audit/import-release-readiness.test.mjs` | 3/3 and 3/3 |
+
+The per-file limit was raised to 1200 s only because this container is slower than the earlier host; no test assertion or watchdog changed. Making the two import test files faster remains worthwhile. Desktop/mobile browser checks were not needed: no UI changed.
+
 Not done in this increment (contract steps still open): no UI wiring, so the editor, creation wizard, saves and initiative are unchanged and the flag has no consumer yet; citation attachment to the existing explanation rows; selection-time use of the verified null prerequisite; open-editor freshness re-check in the UI; acceptance tests through the real creation/editor paths. Large-scale imports remain NOT READY. No signing with a production key, no real catalog change, no character or deployment change.
 
