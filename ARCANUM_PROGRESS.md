@@ -681,3 +681,24 @@ Verification (6 Dec 2026): full regression on top of 22A, 510/511 in one seriali
 
 Not covered: ranger combat style feats (style choice is not stored), cleric War domain feats, Duelist 9 Deflect Arrows (weapon-conditional), weapon proficiencies (per weapon), non-core/supplement classes (for example the existing legacy virtual Weapon Finesse for swashbucklers remains name-based and unverified), prestige-class entry checks, historical feat acquisition order.
 
+
+## Version 22C · prestige class entry qualification (Duelist) · 6 December 2026
+
+Re-implementation of the lost Duelist entry milestone on top of 22A/22B (`071803e`). No old specification was available; scope chosen by the coordinator on the owner's go-ahead: a general, data-driven entry check with the Duelist as the first record.
+
+What changed:
+
+- `src/engine/prerequisites.js`: new `skill` operation (`{op:'skill', skill, name, minimum}`) that compares skill ranks, not modifiers. Cross-class half ranks count as halves (PHB p. 62: "two 1/2 ranks make 1 rank"). A missing or malformed rank snapshot yields `review`.
+- `src/engine/class-entry.js` and `src/rules-data/class-entry-requirements.json`: reviewed entry records keyed by exact class ID and class reference entry, using the shared prerequisite tree. A custom class or a class with a different reference entry gets no automatic result. Base, NPC and custom classes and classes already held need no entry check.
+- Timing rule from DMG p. 176 (quoted): requirements are checked before the first step of advancement. The check therefore uses the character before the new level; the new level's BAB, skill ranks, feats and ability increase do not count.
+- Duelist record (DMG p. 185, quoted): BAB +6; Perform 3 ranks, Tumble 5 ranks; Dodge, Mobility, Weapon Finesse.
+- `src/rules.js`: `classEntryReport(ch, classId)` builds the snapshot (BAB, abilities, ranks, feat facts from 22B). The legacy name-based supplement feats (swashbuckler Weapon Finesse, Wild Talent, Dragontouched) are now one list, `legacyVirtualFeats`; `hasFeat` behaves exactly as before, while entry checks see these feats only as `review`.
+- Level-up dialog: for the first level of a prestige class with a record, the requirement tree, DMG citation and limitations are shown. If anything is missing or needs review, Continue stays disabled until "My DM allows this class" is ticked (same pattern as the feat picker). Prestige classes without a record keep the previous non-blocking review notice; the notice no longer appears for later levels of a class already held.
+- Build preflight: entry records are schema-checked and every quoted passage must still appear on its fingerprinted DMG page.
+- `tests/class-entry.test.js`: 11 cases (data validation and mutations, skill ranks incl. half ranks, qualified rogue 8, each requirement missing on its own, cross-class fighter, timing, unverified same-name and legacy feats, class kinds, no mutation, two bundled-app level-up tests).
+
+Rules status: Duelist requirements are **SRD-verified, pending sourcebook/errata check by the owner** (`SRD_VERIFIED_PENDING_SOURCEBOOK_ERRATA_CHECK`). They agree with the bundled SRD entry and d20srd.org, and the quote matches the DMG extracted page text (fingerprint, not a fresh reading of the printed book). No 3.5 DMG errata were available to check.
+
+Limitations: Perform has no stored category, so any Perform ranks count (a DM may require one category). Only the next level-up is checked; existing duelists and the creation wizard's class plan are not checked (ENTRY-001). DM overrides are not saved on the character, same as the feat picker. Found while verifying: seven SRD prestige classes, including the duelist, have wrong skill points per level in `src/srd-classes.json` (DATA-003); not changed here.
+
+Verification (6 Dec 2026, cloud container): full regression `node --test --test-concurrency=1 --test-timeout=1200000 tests/*.test.js` on the 22C code commit: **522 passed / 0 failed / 0 cancelled** (511 from 22B + 11 new), 1974 s, exit 0. A fresh baseline on unchanged `main` was not re-run; the 22B result on the same base is used. Production build passed (`npm run build`, including the new entry-record preflight). Browser check with Chromium (desktop 1366×900 and iPhone 13 emulation) on a rogue 8 missing Weapon Finesse: the entry report renders with the DMG p. 185 citation, Continue is disabled until the DM override is ticked, no page errors.
