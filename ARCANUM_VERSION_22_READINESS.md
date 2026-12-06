@@ -1,5 +1,7 @@
 # Arcanum 3.5 · Version 21K readiness decision
 
+> Status 6 Dec 2026: the first implementation increment (read-only derivation and lookup, no UI) is re-implemented as Version 22A; see `ARCANUM_PROGRESS.md`. Contract steps 4–6 beyond that remain open.
+
 Reviewed `7f2190e` on 3 November 2026.
 
 | Decision | Verdict | Authorized scope |

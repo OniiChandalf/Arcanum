@@ -17,7 +17,8 @@ The production-facing approved reference projection is `src/rules-data/imported-
 | `pipeline.mjs` | Extraction adapters, explicit per-record stage results, source-review receipts, references/conflicts and review decisions |
 | `catalog.mjs` | Approved-only immutable transactions, no-op repeat imports, revision journal, latest-import rollback, safe publication projection |
 | `io.mjs` | Local file boundaries, existing catalog comparison adapter, manifest loading, build-time integrity checks |
-| `scripts/import-rules.mjs` | CLI preview, stage, approve/reject, dry-run, import, rollback, verify |
+| `scripts/import-rules.mjs` | CLI preview, stage, approve/reject, dry-run, import, rollback, verify, bindings, verify-bindings |
+| `runtime-bindings.mjs` | Version 22A: offline derivation of the sanitized feat runtime view from authorized history |
 | `rule-import/pilot/` | Three JSON proposals, input manifest and explicit source-review receipts |
 | `rule-import/staging/` | Persisted assessed batch and final approval receipt |
 | `rule-import/catalog.json` | Import/rollback audit journal and approved records; not frontend data |
@@ -82,6 +83,17 @@ node scripts/import-rules.mjs verify
 Use `reject` instead of `approve` to record rejection, including for a failed batch. Correct source/proposal/conflict errors and restage; never edit a staged result to bypass checks. Review names/notes are explicit local development metadata. This CLI is not exposed to players and does not pretend the existing shared table password establishes separate DM roles.
 
 The no-op pilot import is recorded as revision 1: **0 additions / 3 preserved**. Repeating its import is NOOP. A fresh preview also compares equal. Stable IDs and saved character references are untouched.
+
+## Feat runtime view (Version 22A)
+
+`src/rules-data/feat-runtime-bindings.json` is a derived, sanitized view of which imported feat comparisons may be attached to an existing engine owner. It is regenerated explicitly and checked by the build preflight:
+
+```sh
+node scripts/import-rules.mjs bindings          # derive and write the view (import lock)
+node scripts/import-rules.mjs verify-bindings   # re-derive and compare, no writes
+```
+
+Run `bindings` after every approve, reject, import or rollback. The build re-derives the view and fails on a stale or altered file. The view never grants anything by itself and contains no source text, reviewer notes, signatures or retained evidence. The derivation and hold reasons are described in `scripts/rule-import/runtime-bindings.mjs`; the runtime contract is in `src/engine/feat-runtime.js`. With the real store (only the pinned legacy checkpoint) all three pilot IDs are held as `LEGACY_CHECKPOINT`, so the view has zero bindings.
 
 ## Rollback and interruption recovery
 
