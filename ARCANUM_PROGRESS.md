@@ -1,6 +1,6 @@
 # Arcanum progress — 2026-10-31
 
-Latest milestone: **Version 22A — read-only feat runtime adapter (re-implementation)**, 2026-12-06. See the final section. Versions 22A–27 from November 2026 were never pushed and are lost; 22A here is rebuilt from `ARCANUM_VERSION_22_READINESS.md`, not from the lost code. Earlier milestone entries remain historical.
+Latest milestone: **Version 22B — feat facts layer and class-granted bonus feats**, 2026-12-06 (follows 22A, the read-only feat runtime adapter re-implementation). See the final section. Versions 22A–27 from November 2026 were never pushed and are lost; 22A here is rebuilt from `ARCANUM_VERSION_22_READINESS.md`, not from the lost code. Earlier milestone entries remain historical.
 
 Recovered the exact original directive from the uploaded text into `ARCANUM_MASTER_PLAN.md`. The interrupted session left substantial uncommitted work; live Site version 4 remained unchanged. Reused those changes instead of restarting the audit. Existing deterministic calculations in `src/rules.js` and persistent JSON reference catalogs were already present; the catalog is not a completely verified mechanical rules database.
 
@@ -659,4 +659,25 @@ Verification (6 Dec 2026, cloud container):
 The per-file limit was raised to 1200 s only because this container is slower than the earlier host; no test assertion or watchdog changed. Making the two import test files faster remains worthwhile. Desktop/mobile browser checks were not needed: no UI changed.
 
 Not done in this increment (contract steps still open): no UI wiring, so the editor, creation wizard, saves and initiative are unchanged and the flag has no consumer yet; citation attachment to the existing explanation rows; selection-time use of the verified null prerequisite; open-editor freshness re-check in the UI; acceptance tests through the real creation/editor paths. Large-scale imports remain NOT READY. No signing with a production key, no real catalog change, no character or deployment change.
+
+## Version 22B · feat facts layer and class-granted bonus feats · 6 December 2026
+
+Second part of the rebuilt 22A scope, chosen by the owner: one place that answers which feats a character has and why, as the base for later prestige-class entry checks (for example the lost Duelist and Wizard/Cleric milestones).
+
+What changed:
+
+- `src/engine/feat-facts.js`: facts from the saved feat list (unchanged, origin `selected`) plus unconditional core-class bonus feats by class level (origin `class-grant`, with grant ID, class, level and PHB pages).
+- `src/rules-data/class-feat-grants.json`: 28 grants. Armor Proficiency (Light/Medium/Heavy), Shield Proficiency and Tower Shield Proficiency per class, ranger Track (1) and Endurance (3), monk Improved Unarmed Strike (1), wizard Scribe Scroll (1). Each grant quotes the PHB feat Special line and/or the class description; a grant exists only where feat text and class text agree.
+- Conflict PRO-001 (bard medium armor): PHB p. 89 feat text lists bards, the bard class on p. 28 does not. The class rule is applied and the conflict is recorded for DM review.
+- `src/rules-data/core-feat-prerequisites.json`: nine new quoted records (Armor Proficiency (Medium), Armor Proficiency (Heavy), Tower Shield Proficiency, Improved Shield Bash, Diehard, Stunning Fist, Deflect Arrows, Improved Grapple, Snatch Arrows), PHB pp. 89, 93, 95, 96, 100, 101.
+- `src/rules.js`: `hasFeat` and the structured prerequisite check see class-granted feats. No derived statistic uses any of the granted feat names, so totals are unchanged.
+- UI: the Features & feats panel lists class feats ("Class bonus feat · PHB p. N", class and level badge); the feat picker marks them FROM CLASS. Saved characters are not changed.
+- Build preflight: every quoted passage must still appear on its cited PHB page and the page fingerprint must match.
+- `tests/feat-facts.test.js`: 9 cases, including a bundled-app test of the sheet and picker.
+
+Rules status: grant and prerequisite texts were read from the PHB extracted page text in `public/books/player-s-handbook.json` and agree with the Revised 3.5 SRD. **Official errata check by the owner is pending.** OCR/extraction errors in the PHB text cannot be ruled out without the printed book.
+
+Verification (6 Dec 2026): full regression on top of 22A, 510/511 in one serialized run (1200 s per-file limit, 1924 s). The single failure was the existing assertion that exactly 8 prerequisite records exist; it was updated to 17 and `tests/prerequisites.test.js` re-run alone: 15/15. Production build passed (37 reference files; the Worker changes because the frontend now bundles the grant data). Browser check with Chromium (desktop 1366×900 and iPhone 13 emulation) on a monk 1: the Feats panel shows "Improved Unarmed Strike · Class bonus feat · PHB p. 41 · MONK 1", no page errors.
+
+Not covered: ranger combat style feats (style choice is not stored), cleric War domain feats, Duelist 9 Deflect Arrows (weapon-conditional), weapon proficiencies (per weapon), non-core/supplement classes (for example the existing legacy virtual Weapon Finesse for swashbucklers remains name-based and unverified), prestige-class entry checks, historical feat acquisition order.
 

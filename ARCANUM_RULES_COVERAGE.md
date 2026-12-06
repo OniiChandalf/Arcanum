@@ -1,6 +1,6 @@
 # Rules coverage
 
-Latest status is the Version 22A section at the end (feat runtime adapter); the latest import-integrity status remains the Version 21G section. Historical counts below are retained; approved data is still separate from executable gameplay support.
+Latest status is the Version 22B section at the end (feat facts and class-granted feats; 22A feat runtime adapter just before it); the latest import-integrity status remains the Version 21G section. Historical counts below are retained; approved data is still separate from executable gameplay support.
 
 ## Baseline, 2026-10-30
 
@@ -368,4 +368,16 @@ The old packaging reproductions are retained. Selection now uses pinned referenc
 | Source verification of the three benefits | SRD-verified; sourcebook and errata check by the owner pending; retained PHB page fingerprints match |
 
 The adapter is not wired into the UI or calculations yet. Imported gameplay consumption remains absent. Supplemental (non-SRD) feats need their own reviewed allowlist entries, owners and tests; the derivation and runtime are keyed by typed ID and registered source, not limited to SRD sources.
+
+## Version 22B — feat facts coverage · 6 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Structured, quoted feat prerequisite records | 8 | 17 |
+| Class-granted bonus feats modelled | 0 | 28 grants over 10 core classes (sorcerer has none) |
+| Recorded rule conflicts for these grants | 0 | 1 (PRO-001, DM review) |
+| Source verification | — | PHB extracted text quoted and fingerprinted, SRD agrees, errata pending |
+| New executable stat effects | — | 0 (grants only affect "has feat" and prerequisite checks) |
+
+Supplemental classes and choice-dependent grants are not covered yet; the data format is keyed by class ID and cited book, so supplement grants can be added as reviewed records.
 

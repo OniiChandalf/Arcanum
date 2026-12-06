@@ -534,5 +534,608 @@
       "tests/prerequisites.test.js",
       "tests/prerequisite-integration.test.js"
     ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "core.feat.armor-proficiency-medium.prerequisites",
+    "name": "Armor Proficiency (Medium)",
+    "kind": "feat-prerequisites",
+    "entryIds": [
+      "feat-armor-proficiency-medium",
+      "player-s-handbook-feat-armor-proficiency-medium"
+    ],
+    "ruleSet": "dnd-3.5",
+    "authority": "official",
+    "scope": "prerequisites-only",
+    "phases": [
+      "selection"
+    ],
+    "source": {
+      "bookId": "player-s-handbook",
+      "title": "Player's Handbook",
+      "edition": "3.5",
+      "pdfId": "player-s-handbook",
+      "pdfPage": 89,
+      "printedPage": 89,
+      "section": "Armor Proficiency (Medium)",
+      "pdfSha256": "37babc167165ea776c720b0af651d0a5a1f84da9f7df810bd8b6eb669c473861",
+      "extractedPageSha256": "ab8e62dd42215efc050bb4eb356e71f93785408fb275e85a17a6c7d01a607cab",
+      "reviewedOn": "2026-12-06",
+      "reviewMethod": "PHB extracted page text read and quoted; page fingerprint matched; SRD feat text agrees; errata check pending (owner)"
+    },
+    "requirements": {
+      "op": "feat",
+      "name": "Armor Proficiency (Light)",
+      "ids": [
+        "feat-feat-descriptions--armor-proficiency-light",
+        "player-s-handbook-feat-armor-proficiency-light"
+      ]
+    },
+    "dependencies": [
+      "feat-feat-descriptions--armor-proficiency-light"
+    ],
+    "exceptions": [],
+    "effects": [],
+    "limitations": [
+      "Feat benefit automation and continued-use rules are outside this record.",
+      "Selection snapshot only; legacy feat acquisition history is unavailable.",
+      "Errata check against the owner's sourcebooks is pending."
+    ],
+    "verification": {
+      "extracted": true,
+      "structurallyValidated": true,
+      "sourceVerified": true,
+      "mechanicallyImplemented": true,
+      "automaticallyTested": true,
+      "integrated": true
+    },
+    "tests": [
+      "tests/feat-facts.test.js"
+    ],
+    "sourceQuote": "Prerequisite: Armor Proficiency (light)."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "core.feat.armor-proficiency-heavy.prerequisites",
+    "name": "Armor Proficiency (Heavy)",
+    "kind": "feat-prerequisites",
+    "entryIds": [
+      "feat-feat-descriptions--armor-proficiency-heavy",
+      "player-s-handbook-feat-armor-proficiency-heavy"
+    ],
+    "ruleSet": "dnd-3.5",
+    "authority": "official",
+    "scope": "prerequisites-only",
+    "phases": [
+      "selection"
+    ],
+    "source": {
+      "bookId": "player-s-handbook",
+      "title": "Player's Handbook",
+      "edition": "3.5",
+      "pdfId": "player-s-handbook",
+      "pdfPage": 89,
+      "printedPage": 89,
+      "section": "Armor Proficiency (Heavy)",
+      "pdfSha256": "37babc167165ea776c720b0af651d0a5a1f84da9f7df810bd8b6eb669c473861",
+      "extractedPageSha256": "ab8e62dd42215efc050bb4eb356e71f93785408fb275e85a17a6c7d01a607cab",
+      "reviewedOn": "2026-12-06",
+      "reviewMethod": "PHB extracted page text read and quoted; page fingerprint matched; SRD feat text agrees; errata check pending (owner)"
+    },
+    "requirements": {
+      "op": "all",
+      "children": [
+        {
+          "op": "feat",
+          "name": "Armor Proficiency (Light)",
+          "ids": [
+            "feat-feat-descriptions--armor-proficiency-light",
+            "player-s-handbook-feat-armor-proficiency-light"
+          ]
+        },
+        {
+          "op": "feat",
+          "name": "Armor Proficiency (Medium)",
+          "ids": [
+            "feat-armor-proficiency-medium",
+            "player-s-handbook-feat-armor-proficiency-medium"
+          ]
+        }
+      ]
+    },
+    "dependencies": [
+      "feat-feat-descriptions--armor-proficiency-light",
+      "feat-armor-proficiency-medium"
+    ],
+    "exceptions": [],
+    "effects": [],
+    "limitations": [
+      "Feat benefit automation and continued-use rules are outside this record.",
+      "Selection snapshot only; legacy feat acquisition history is unavailable.",
+      "Errata check against the owner's sourcebooks is pending."
+    ],
+    "verification": {
+      "extracted": true,
+      "structurallyValidated": true,
+      "sourceVerified": true,
+      "mechanicallyImplemented": true,
+      "automaticallyTested": true,
+      "integrated": true
+    },
+    "tests": [
+      "tests/feat-facts.test.js"
+    ],
+    "sourceQuote": "Prerequisites: Armor Proficiency (light), Armor Proficiency (medium)."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "core.feat.tower-shield-proficiency.prerequisites",
+    "name": "Tower Shield Proficiency",
+    "kind": "feat-prerequisites",
+    "entryIds": [
+      "feat-tower-shield-proficiency",
+      "player-s-handbook-feat-tower-shield-proficiency"
+    ],
+    "ruleSet": "dnd-3.5",
+    "authority": "official",
+    "scope": "prerequisites-only",
+    "phases": [
+      "selection"
+    ],
+    "source": {
+      "bookId": "player-s-handbook",
+      "title": "Player's Handbook",
+      "edition": "3.5",
+      "pdfId": "player-s-handbook",
+      "pdfPage": 101,
+      "printedPage": 101,
+      "section": "Tower Shield Proficiency",
+      "pdfSha256": "37babc167165ea776c720b0af651d0a5a1f84da9f7df810bd8b6eb669c473861",
+      "extractedPageSha256": "f11d6acc8ca68eae18f5b63c5c315a42acd135f7451e8d8669cf21f44d4021ef",
+      "reviewedOn": "2026-12-06",
+      "reviewMethod": "PHB extracted page text read and quoted; page fingerprint matched; SRD feat text agrees; errata check pending (owner)"
+    },
+    "requirements": {
+      "op": "feat",
+      "name": "Shield Proficiency",
+      "ids": [
+        "feat-shield-proficiency",
+        "player-s-handbook-feat-shield-proficiency"
+      ]
+    },
+    "dependencies": [
+      "feat-shield-proficiency"
+    ],
+    "exceptions": [],
+    "effects": [],
+    "limitations": [
+      "Feat benefit automation and continued-use rules are outside this record.",
+      "Selection snapshot only; legacy feat acquisition history is unavailable.",
+      "Errata check against the owner's sourcebooks is pending."
+    ],
+    "verification": {
+      "extracted": true,
+      "structurallyValidated": true,
+      "sourceVerified": true,
+      "mechanicallyImplemented": true,
+      "automaticallyTested": true,
+      "integrated": true
+    },
+    "tests": [
+      "tests/feat-facts.test.js"
+    ],
+    "sourceQuote": "Prerequisite: Shield Proficiency."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "core.feat.improved-shield-bash.prerequisites",
+    "name": "Improved Shield Bash",
+    "kind": "feat-prerequisites",
+    "entryIds": [
+      "feat-improved-shield-bash",
+      "player-s-handbook-feat-improved-shield-bash"
+    ],
+    "ruleSet": "dnd-3.5",
+    "authority": "official",
+    "scope": "prerequisites-only",
+    "phases": [
+      "selection"
+    ],
+    "source": {
+      "bookId": "player-s-handbook",
+      "title": "Player's Handbook",
+      "edition": "3.5",
+      "pdfId": "player-s-handbook",
+      "pdfPage": 96,
+      "printedPage": 96,
+      "section": "Improved Shield Bash",
+      "pdfSha256": "37babc167165ea776c720b0af651d0a5a1f84da9f7df810bd8b6eb669c473861",
+      "extractedPageSha256": "44aa003b92268d7a5e578d20ac603e76968a8a88ebb1e7f7605aa3a8a1f7d206",
+      "reviewedOn": "2026-12-06",
+      "reviewMethod": "PHB extracted page text read and quoted; page fingerprint matched; SRD feat text agrees; errata check pending (owner)"
+    },
+    "requirements": {
+      "op": "feat",
+      "name": "Shield Proficiency",
+      "ids": [
+        "feat-shield-proficiency",
+        "player-s-handbook-feat-shield-proficiency"
+      ]
+    },
+    "dependencies": [
+      "feat-shield-proficiency"
+    ],
+    "exceptions": [],
+    "effects": [],
+    "limitations": [
+      "Feat benefit automation and continued-use rules are outside this record.",
+      "Selection snapshot only; legacy feat acquisition history is unavailable.",
+      "Errata check against the owner's sourcebooks is pending."
+    ],
+    "verification": {
+      "extracted": true,
+      "structurallyValidated": true,
+      "sourceVerified": true,
+      "mechanicallyImplemented": true,
+      "automaticallyTested": true,
+      "integrated": true
+    },
+    "tests": [
+      "tests/feat-facts.test.js"
+    ],
+    "sourceQuote": "Prerequisite: Shield Proficiency."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "core.feat.diehard.prerequisites",
+    "name": "Diehard",
+    "kind": "feat-prerequisites",
+    "entryIds": [
+      "feat-diehard",
+      "player-s-handbook-feat-diehard"
+    ],
+    "ruleSet": "dnd-3.5",
+    "authority": "official",
+    "scope": "prerequisites-only",
+    "phases": [
+      "selection"
+    ],
+    "source": {
+      "bookId": "player-s-handbook",
+      "title": "Player's Handbook",
+      "edition": "3.5",
+      "pdfId": "player-s-handbook",
+      "pdfPage": 93,
+      "printedPage": 93,
+      "section": "Diehard",
+      "pdfSha256": "37babc167165ea776c720b0af651d0a5a1f84da9f7df810bd8b6eb669c473861",
+      "extractedPageSha256": "8c4375e0667ab3888614bf832908daf0cbdd0fbbfba7d2e194d686a09822fc6a",
+      "reviewedOn": "2026-12-06",
+      "reviewMethod": "PHB extracted page text read and quoted; page fingerprint matched; SRD feat text agrees; errata check pending (owner)"
+    },
+    "requirements": {
+      "op": "feat",
+      "name": "Endurance",
+      "ids": [
+        "feat-endurance",
+        "player-s-handbook-feat-endurance"
+      ]
+    },
+    "dependencies": [
+      "feat-endurance"
+    ],
+    "exceptions": [],
+    "effects": [],
+    "limitations": [
+      "Feat benefit automation and continued-use rules are outside this record.",
+      "Selection snapshot only; legacy feat acquisition history is unavailable.",
+      "Errata check against the owner's sourcebooks is pending."
+    ],
+    "verification": {
+      "extracted": true,
+      "structurallyValidated": true,
+      "sourceVerified": true,
+      "mechanicallyImplemented": true,
+      "automaticallyTested": true,
+      "integrated": true
+    },
+    "tests": [
+      "tests/feat-facts.test.js"
+    ],
+    "sourceQuote": "Prerequisite: Endurance."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "core.feat.stunning-fist.prerequisites",
+    "name": "Stunning Fist",
+    "kind": "feat-prerequisites",
+    "entryIds": [
+      "feat-stunning-fist",
+      "player-s-handbook-feat-stunning-fist"
+    ],
+    "ruleSet": "dnd-3.5",
+    "authority": "official",
+    "scope": "prerequisites-only",
+    "phases": [
+      "selection"
+    ],
+    "source": {
+      "bookId": "player-s-handbook",
+      "title": "Player's Handbook",
+      "edition": "3.5",
+      "pdfId": "player-s-handbook",
+      "pdfPage": 101,
+      "printedPage": 101,
+      "section": "Stunning Fist",
+      "pdfSha256": "37babc167165ea776c720b0af651d0a5a1f84da9f7df810bd8b6eb669c473861",
+      "extractedPageSha256": "f11d6acc8ca68eae18f5b63c5c315a42acd135f7451e8d8669cf21f44d4021ef",
+      "reviewedOn": "2026-12-06",
+      "reviewMethod": "PHB extracted page text read and quoted; page fingerprint matched; SRD feat text agrees; errata check pending (owner)"
+    },
+    "requirements": {
+      "op": "all",
+      "children": [
+        {
+          "op": "ability",
+          "ability": "dex",
+          "minimum": 13
+        },
+        {
+          "op": "ability",
+          "ability": "wis",
+          "minimum": 13
+        },
+        {
+          "op": "feat",
+          "name": "Improved Unarmed Strike",
+          "ids": [
+            "feat-improved-unarmed-strike",
+            "player-s-handbook-feat-improved-unarmed-strike"
+          ]
+        },
+        {
+          "op": "bab",
+          "minimum": 8
+        }
+      ]
+    },
+    "dependencies": [
+      "feat-improved-unarmed-strike"
+    ],
+    "exceptions": [],
+    "effects": [],
+    "limitations": [
+      "Feat benefit automation and continued-use rules are outside this record.",
+      "Selection snapshot only; legacy feat acquisition history is unavailable.",
+      "Errata check against the owner's sourcebooks is pending."
+    ],
+    "verification": {
+      "extracted": true,
+      "structurallyValidated": true,
+      "sourceVerified": true,
+      "mechanicallyImplemented": true,
+      "automaticallyTested": true,
+      "integrated": true
+    },
+    "tests": [
+      "tests/feat-facts.test.js"
+    ],
+    "sourceQuote": "Prerequisites: Dex 13, Wis 13, Improved Unarmed Strike, base attack bonus +8."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "core.feat.deflect-arrows.prerequisites",
+    "name": "Deflect Arrows",
+    "kind": "feat-prerequisites",
+    "entryIds": [
+      "feat-deflect-arrows",
+      "player-s-handbook-feat-deflect-arrows"
+    ],
+    "ruleSet": "dnd-3.5",
+    "authority": "official",
+    "scope": "prerequisites-only",
+    "phases": [
+      "selection"
+    ],
+    "source": {
+      "bookId": "player-s-handbook",
+      "title": "Player's Handbook",
+      "edition": "3.5",
+      "pdfId": "player-s-handbook",
+      "pdfPage": 93,
+      "printedPage": 93,
+      "section": "Deflect Arrows",
+      "pdfSha256": "37babc167165ea776c720b0af651d0a5a1f84da9f7df810bd8b6eb669c473861",
+      "extractedPageSha256": "8c4375e0667ab3888614bf832908daf0cbdd0fbbfba7d2e194d686a09822fc6a",
+      "reviewedOn": "2026-12-06",
+      "reviewMethod": "PHB extracted page text read and quoted; page fingerprint matched; SRD feat text agrees; errata check pending (owner)"
+    },
+    "requirements": {
+      "op": "all",
+      "children": [
+        {
+          "op": "ability",
+          "ability": "dex",
+          "minimum": 13
+        },
+        {
+          "op": "feat",
+          "name": "Improved Unarmed Strike",
+          "ids": [
+            "feat-improved-unarmed-strike",
+            "player-s-handbook-feat-improved-unarmed-strike"
+          ]
+        }
+      ]
+    },
+    "dependencies": [
+      "feat-improved-unarmed-strike"
+    ],
+    "exceptions": [],
+    "effects": [],
+    "limitations": [
+      "Feat benefit automation and continued-use rules are outside this record.",
+      "Selection snapshot only; legacy feat acquisition history is unavailable.",
+      "Errata check against the owner's sourcebooks is pending."
+    ],
+    "verification": {
+      "extracted": true,
+      "structurallyValidated": true,
+      "sourceVerified": true,
+      "mechanicallyImplemented": true,
+      "automaticallyTested": true,
+      "integrated": true
+    },
+    "tests": [
+      "tests/feat-facts.test.js"
+    ],
+    "sourceQuote": "Prerequisites: Dex 13, Improved Unarmed Strike."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "core.feat.improved-grapple.prerequisites",
+    "name": "Improved Grapple",
+    "kind": "feat-prerequisites",
+    "entryIds": [
+      "feat-improved-grapple",
+      "player-s-handbook-feat-improved-grapple"
+    ],
+    "ruleSet": "dnd-3.5",
+    "authority": "official",
+    "scope": "prerequisites-only",
+    "phases": [
+      "selection"
+    ],
+    "source": {
+      "bookId": "player-s-handbook",
+      "title": "Player's Handbook",
+      "edition": "3.5",
+      "pdfId": "player-s-handbook",
+      "pdfPage": 95,
+      "printedPage": 95,
+      "section": "Improved Grapple",
+      "pdfSha256": "37babc167165ea776c720b0af651d0a5a1f84da9f7df810bd8b6eb669c473861",
+      "extractedPageSha256": "a658659aaad70a843d8a2b0cca2f24f21ee78e587268c4487a1480c9ba5dca7b",
+      "reviewedOn": "2026-12-06",
+      "reviewMethod": "PHB extracted page text read and quoted; page fingerprint matched; SRD feat text agrees; errata check pending (owner)"
+    },
+    "requirements": {
+      "op": "all",
+      "children": [
+        {
+          "op": "ability",
+          "ability": "dex",
+          "minimum": 13
+        },
+        {
+          "op": "feat",
+          "name": "Improved Unarmed Strike",
+          "ids": [
+            "feat-improved-unarmed-strike",
+            "player-s-handbook-feat-improved-unarmed-strike"
+          ]
+        }
+      ]
+    },
+    "dependencies": [
+      "feat-improved-unarmed-strike"
+    ],
+    "exceptions": [],
+    "effects": [],
+    "limitations": [
+      "Feat benefit automation and continued-use rules are outside this record.",
+      "Selection snapshot only; legacy feat acquisition history is unavailable.",
+      "Errata check against the owner's sourcebooks is pending."
+    ],
+    "verification": {
+      "extracted": true,
+      "structurallyValidated": true,
+      "sourceVerified": true,
+      "mechanicallyImplemented": true,
+      "automaticallyTested": true,
+      "integrated": true
+    },
+    "tests": [
+      "tests/feat-facts.test.js"
+    ],
+    "sourceQuote": "Prerequisites: Dex 13, Improved Unarmed Strike."
+  },
+  {
+    "schemaVersion": 1,
+    "id": "core.feat.snatch-arrows.prerequisites",
+    "name": "Snatch Arrows",
+    "kind": "feat-prerequisites",
+    "entryIds": [
+      "feat-snatch-arrows",
+      "player-s-handbook-feat-snatch-arrows"
+    ],
+    "ruleSet": "dnd-3.5",
+    "authority": "official",
+    "scope": "prerequisites-only",
+    "phases": [
+      "selection"
+    ],
+    "source": {
+      "bookId": "player-s-handbook",
+      "title": "Player's Handbook",
+      "edition": "3.5",
+      "pdfId": "player-s-handbook",
+      "pdfPage": 100,
+      "printedPage": 100,
+      "section": "Snatch Arrows",
+      "pdfSha256": "37babc167165ea776c720b0af651d0a5a1f84da9f7df810bd8b6eb669c473861",
+      "extractedPageSha256": "bda6b0d8eb05cea3831de4e1ba142a567acd928b01de8e433caebfaa85479e60",
+      "reviewedOn": "2026-12-06",
+      "reviewMethod": "PHB extracted page text read and quoted; page fingerprint matched; SRD feat text agrees; errata check pending (owner)"
+    },
+    "requirements": {
+      "op": "all",
+      "children": [
+        {
+          "op": "ability",
+          "ability": "dex",
+          "minimum": 15
+        },
+        {
+          "op": "feat",
+          "name": "Deflect Arrows",
+          "ids": [
+            "feat-deflect-arrows",
+            "player-s-handbook-feat-deflect-arrows"
+          ]
+        },
+        {
+          "op": "feat",
+          "name": "Improved Unarmed Strike",
+          "ids": [
+            "feat-improved-unarmed-strike",
+            "player-s-handbook-feat-improved-unarmed-strike"
+          ]
+        }
+      ]
+    },
+    "dependencies": [
+      "feat-deflect-arrows",
+      "feat-improved-unarmed-strike"
+    ],
+    "exceptions": [],
+    "effects": [],
+    "limitations": [
+      "Feat benefit automation and continued-use rules are outside this record.",
+      "Selection snapshot only; legacy feat acquisition history is unavailable.",
+      "Errata check against the owner's sourcebooks is pending."
+    ],
+    "verification": {
+      "extracted": true,
+      "structurallyValidated": true,
+      "sourceVerified": true,
+      "mechanicallyImplemented": true,
+      "automaticallyTested": true,
+      "integrated": true
+    },
+    "tests": [
+      "tests/feat-facts.test.js"
+    ],
+    "sourceQuote": "Prerequisites: Dex 15, Deflect Arrows, Improved Unarmed Strike."
   }
 ]

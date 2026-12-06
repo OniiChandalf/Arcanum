@@ -17,6 +17,7 @@
 | SAVE-001 | Open | `readStore` falls back to empty state for invalid JSON/unknown version. Future schema migration must preserve recoverable originals. No schema-version change in milestone 1. |
 | UI-001 | Fixed in milestone 1 | Existing feat picker displays singular Prerequisite but not plural Prerequisites in its summary; singular and plural metadata now both display. |
 | DOC-001 | Fixed in milestone 1 | Older RULES-COVERAGE.md says owner-private and leads with 35 PDFs. Current access is a public dispatcher with a password gate and 37 PDFs. Clarify legacy counts. |
+| PRO-001 | Open · DM review | PHB p. 89 (Armor Proficiency (medium), Special) and the SRD feat text list bards as automatically having Armor Proficiency (medium). The 3.5 bard class (PHB p. 28, SRD) grants only light armor and shields. Version 22B applies the more specific class rule: no medium-armor grant for bards. Recorded in `src/rules-data/class-feat-grants.json` (`conflicts`). DM decides; a house ruling would be a campaign override, not errata. |
 | FULL-001 | Unsupported | XP progression, racial HD, full encumbrance, natural attack/two-weapon sequences, full templates/polymorph, companions and automated special effects need further work. |
 
 No official errata have been identified as separate inputs in the current catalog. Conflicts remain unresolved until the relevant rule, scope, citations and decision are recorded. A DM override is a campaign decision, not an official erratum.
