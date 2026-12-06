@@ -677,5 +677,7 @@ What changed:
 
 Rules status: grant and prerequisite texts were read from the PHB extracted page text in `public/books/player-s-handbook.json` and agree with the Revised 3.5 SRD. **Official errata check by the owner is pending.** OCR/extraction errors in the PHB text cannot be ruled out without the printed book.
 
+Verification (6 Dec 2026): full regression on top of 22A, 510/511 in one serialized run (1200 s per-file limit, 1924 s). The single failure was the existing assertion that exactly 8 prerequisite records exist; it was updated to 17 and `tests/prerequisites.test.js` re-run alone: 15/15. Production build passed (37 reference files; the Worker changes because the frontend now bundles the grant data). Browser check with Chromium (desktop 1366×900 and iPhone 13 emulation) on a monk 1: the Feats panel shows "Improved Unarmed Strike · Class bonus feat · PHB p. 41 · MONK 1", no page errors.
+
 Not covered: ranger combat style feats (style choice is not stored), cleric War domain feats, Duelist 9 Deflect Arrows (weapon-conditional), weapon proficiencies (per weapon), non-core/supplement classes (for example the existing legacy virtual Weapon Finesse for swashbucklers remains name-based and unverified), prestige-class entry checks, historical feat acquisition order.
 
