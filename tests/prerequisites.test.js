@@ -68,7 +68,7 @@ test('prerequisite evaluation is pure and scores are monotonic at the verified t
  for(let score=1;score<=40;score++)assert.equal(evaluateFeatRule(entry('Power Attack'),{abilities:{str:score},feats:[],bab:0}).status,score>=13?'met':'unmet');
 });
 test('rule catalog validates and every citation, alias and source hash resolves',()=>{
- assert.deepEqual(validateFeatRules(records),[]);assert.equal(records.length,8);
+ assert.deepEqual(validateFeatRules(records),[]);assert.equal(records.length,17); // 8 original + 9 Version 22B records
  const pdfs=JSON.parse(readFileSync(new URL('../src/book-pdfs.json',import.meta.url)));
  const pages=JSON.parse(readFileSync(new URL('../public/books/player-s-handbook.json',import.meta.url))).pages;
  const supplemental=JSON.parse(readFileSync(new URL('../public/book-options.json',import.meta.url)));
