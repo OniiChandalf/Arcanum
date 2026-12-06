@@ -1,0 +1,960 @@
+{
+  "schemaVersion": 1,
+  "kind": "class-feat-grants",
+  "ruleSet": "dnd-3.5",
+  "scope": "Unconditional bonus feats that a core class has at a given class level and that count as having the feat (for example for prerequisites).",
+  "pdf": {
+    "bookId": "player-s-handbook",
+    "pdfSha256": "37babc167165ea776c720b0af651d0a5a1f84da9f7df810bd8b6eb669c473861"
+  },
+  "conflicts": [
+    {
+      "id": "PRO-001",
+      "feat": "Armor Proficiency (Medium)",
+      "classId": "bard",
+      "decision": "NOT_GRANTED_PENDING_DM_REVIEW",
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 89,
+          "extractedPageSha256": "ab8e62dd42215efc050bb4eb356e71f93785408fb275e85a17a6c7d01a607cab",
+          "quote": "Fighters, barbarians, paladins, clerics, druids, and bards automatically have Armor Proficiency (medium) as a bonus feat."
+        },
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 28,
+          "extractedPageSha256": "8b72752af19eab26afe5d851d3f556bedbb1f427481309851316143ee8400944",
+          "quote": "Bards are proficient with light armor and shields (except tower shields)."
+        }
+      ],
+      "note": "The feat text lists bards; the 3.5 bard class grants only light armor. The more specific class rule is applied and no grant is recorded. Flagged for DM review."
+    }
+  ],
+  "excluded": [
+    "Ranger combat style feats (style choice is not stored)",
+    "Duelist 9 Deflect Arrows (conditional on weapon)",
+    "Cleric War domain feats (domain choice not modelled here)",
+    "Weapon proficiencies (stated as proficiency, per-weapon choices)",
+    "Non-core and custom classes"
+  ],
+  "grants": [
+    {
+      "id": "grant.barbarian.armor-proficiency-light",
+      "classId": "barbarian",
+      "level": 1,
+      "feat": {
+        "name": "Armor Proficiency (Light)",
+        "id": "feat-feat-descriptions--armor-proficiency-light",
+        "ids": [
+          "feat-feat-descriptions--armor-proficiency-light",
+          "player-s-handbook-feat-armor-proficiency-light"
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 89,
+          "extractedPageSha256": "ab8e62dd42215efc050bb4eb356e71f93785408fb275e85a17a6c7d01a607cab",
+          "quote": "All characters except wizards, sorcerers, and monks automatically have Armor Proficiency (light) as a bonus feat."
+        },
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 25,
+          "extractedPageSha256": "38f9533b5aa221297603b56205d7279c8e5242af60f090eceec289f6dc16853f",
+          "quote": "A barbarian is proficient with all simple and martial weapons, light armor, medium armor, and shields (except tower shields)."
+        }
+      ],
+      "verification": {
+        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "srd": "class and feat text agree with the Revised 3.5 SRD",
+        "sourcebook": "PHB extracted page text and fingerprint",
+        "errata": "PENDING_OWNER_CHECK"
+      }
+    },
+    {
+      "id": "grant.bard.armor-proficiency-light",
+      "classId": "bard",
+      "level": 1,
+      "feat": {
+        "name": "Armor Proficiency (Light)",
+        "id": "feat-feat-descriptions--armor-proficiency-light",
+        "ids": [
+          "feat-feat-descriptions--armor-proficiency-light",
+          "player-s-handbook-feat-armor-proficiency-light"
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 89,
+          "extractedPageSha256": "ab8e62dd42215efc050bb4eb356e71f93785408fb275e85a17a6c7d01a607cab",
+          "quote": "All characters except wizards, sorcerers, and monks automatically have Armor Proficiency (light) as a bonus feat."
+        },
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 28,
+          "extractedPageSha256": "8b72752af19eab26afe5d851d3f556bedbb1f427481309851316143ee8400944",
+          "quote": "Bards are proficient with light armor and shields (except tower shields)."
+        }
+      ],
+      "verification": {
+        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "srd": "class and feat text agree with the Revised 3.5 SRD",
+        "sourcebook": "PHB extracted page text and fingerprint",
+        "errata": "PENDING_OWNER_CHECK"
+      }
+    },
+    {
+      "id": "grant.cleric.armor-proficiency-light",
+      "classId": "cleric",
+      "level": 1,
+      "feat": {
+        "name": "Armor Proficiency (Light)",
+        "id": "feat-feat-descriptions--armor-proficiency-light",
+        "ids": [
+          "feat-feat-descriptions--armor-proficiency-light",
+          "player-s-handbook-feat-armor-proficiency-light"
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 89,
+          "extractedPageSha256": "ab8e62dd42215efc050bb4eb356e71f93785408fb275e85a17a6c7d01a607cab",
+          "quote": "All characters except wizards, sorcerers, and monks automatically have Armor Proficiency (light) as a bonus feat."
+        },
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 31,
+          "extractedPageSha256": "6a1f87206ddc5ec46056135c022ad8a2643b40c4f6fe064c9a044ab5d9fb80fb",
+          "quote": "Clerics are proficient with all simple weapons, with all types of armor (light, medium, and heavy), and with shields (except tower shields)."
+        }
+      ],
+      "verification": {
+        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "srd": "class and feat text agree with the Revised 3.5 SRD",
+        "sourcebook": "PHB extracted page text and fingerprint",
+        "errata": "PENDING_OWNER_CHECK"
+      }
+    },
+    {
+      "id": "grant.druid.armor-proficiency-light",
+      "classId": "druid",
+      "level": 1,
+      "feat": {
+        "name": "Armor Proficiency (Light)",
+        "id": "feat-feat-descriptions--armor-proficiency-light",
+        "ids": [
+          "feat-feat-descriptions--armor-proficiency-light",
+          "player-s-handbook-feat-armor-proficiency-light"
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 89,
+          "extractedPageSha256": "ab8e62dd42215efc050bb4eb356e71f93785408fb275e85a17a6c7d01a607cab",
+          "quote": "All characters except wizards, sorcerers, and monks automatically have Armor Proficiency (light) as a bonus feat."
+        },
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 34,
+          "extractedPageSha256": "b757053d9027df277de2d7e246d232da5401868b5795a0808fadebcdfc688ca8",
+          "quote": "Druids are proficient with light and medium armor but are prohibited from wearing metal armor"
+        }
+      ],
+      "verification": {
+        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "srd": "class and feat text agree with the Revised 3.5 SRD",
+        "sourcebook": "PHB extracted page text and fingerprint",
+        "errata": "PENDING_OWNER_CHECK"
+      }
+    },
+    {
+      "id": "grant.fighter.armor-proficiency-light",
+      "classId": "fighter",
+      "level": 1,
+      "feat": {
+        "name": "Armor Proficiency (Light)",
+        "id": "feat-feat-descriptions--armor-proficiency-light",
+        "ids": [
+          "feat-feat-descriptions--armor-proficiency-light",
+          "player-s-handbook-feat-armor-proficiency-light"
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 89,
+          "extractedPageSha256": "ab8e62dd42215efc050bb4eb356e71f93785408fb275e85a17a6c7d01a607cab",
+          "quote": "All characters except wizards, sorcerers, and monks automatically have Armor Proficiency (light) as a bonus feat."
+        },
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 38,
+          "extractedPageSha256": "f83d829411efd8cdd6ad6b2d1fda6e49581777b77fbfd0c6b49e778894ed17ad",
+          "quote": "A fighter is proficient with all simple and martial weapons and with all armor (heavy, medium, and light) and shields (including tower shields)."
+        }
+      ],
+      "verification": {
+        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "srd": "class and feat text agree with the Revised 3.5 SRD",
+        "sourcebook": "PHB extracted page text and fingerprint",
+        "errata": "PENDING_OWNER_CHECK"
+      }
+    },
+    {
+      "id": "grant.paladin.armor-proficiency-light",
+      "classId": "paladin",
+      "level": 1,
+      "feat": {
+        "name": "Armor Proficiency (Light)",
+        "id": "feat-feat-descriptions--armor-proficiency-light",
+        "ids": [
+          "feat-feat-descriptions--armor-proficiency-light",
+          "player-s-handbook-feat-armor-proficiency-light"
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 89,
+          "extractedPageSha256": "ab8e62dd42215efc050bb4eb356e71f93785408fb275e85a17a6c7d01a607cab",
+          "quote": "All characters except wizards, sorcerers, and monks automatically have Armor Proficiency (light) as a bonus feat."
+        },
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 44,
+          "extractedPageSha256": "120c1c8f5bfb27af575bd097a0010b540630dc494a014d8fe673f3f97a4fd7a7",
+          "quote": "Paladins are proficient with all simple and martial weapons, with all types of armor (heavy, medium, and light), and with shields (except tower shields)."
+        }
+      ],
+      "verification": {
+        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "srd": "class and feat text agree with the Revised 3.5 SRD",
+        "sourcebook": "PHB extracted page text and fingerprint",
+        "errata": "PENDING_OWNER_CHECK"
+      }
+    },
+    {
+      "id": "grant.ranger.armor-proficiency-light",
+      "classId": "ranger",
+      "level": 1,
+      "feat": {
+        "name": "Armor Proficiency (Light)",
+        "id": "feat-feat-descriptions--armor-proficiency-light",
+        "ids": [
+          "feat-feat-descriptions--armor-proficiency-light",
+          "player-s-handbook-feat-armor-proficiency-light"
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 89,
+          "extractedPageSha256": "ab8e62dd42215efc050bb4eb356e71f93785408fb275e85a17a6c7d01a607cab",
+          "quote": "All characters except wizards, sorcerers, and monks automatically have Armor Proficiency (light) as a bonus feat."
+        },
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 47,
+          "extractedPageSha256": "f5d955e9f5009c1fa21e2fd814298d61e619455b46064ae8bbbde73e10c7d22f",
+          "quote": "A ranger is proficient with all simple and martial weapons, and with light armor and shields (except tower shields)."
+        }
+      ],
+      "verification": {
+        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "srd": "class and feat text agree with the Revised 3.5 SRD",
+        "sourcebook": "PHB extracted page text and fingerprint",
+        "errata": "PENDING_OWNER_CHECK"
+      }
+    },
+    {
+      "id": "grant.rogue.armor-proficiency-light",
+      "classId": "rogue",
+      "level": 1,
+      "feat": {
+        "name": "Armor Proficiency (Light)",
+        "id": "feat-feat-descriptions--armor-proficiency-light",
+        "ids": [
+          "feat-feat-descriptions--armor-proficiency-light",
+          "player-s-handbook-feat-armor-proficiency-light"
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 89,
+          "extractedPageSha256": "ab8e62dd42215efc050bb4eb356e71f93785408fb275e85a17a6c7d01a607cab",
+          "quote": "All characters except wizards, sorcerers, and monks automatically have Armor Proficiency (light) as a bonus feat."
+        },
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 50,
+          "extractedPageSha256": "3b2640fafbe4fecbca1b8e7be0acbc3abffcf359916682e749db9e659e70aa2c",
+          "quote": "Rogues are proficient with light armor, but not with shields."
+        }
+      ],
+      "verification": {
+        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "srd": "class and feat text agree with the Revised 3.5 SRD",
+        "sourcebook": "PHB extracted page text and fingerprint",
+        "errata": "PENDING_OWNER_CHECK"
+      }
+    },
+    {
+      "id": "grant.barbarian.armor-proficiency-medium",
+      "classId": "barbarian",
+      "level": 1,
+      "feat": {
+        "name": "Armor Proficiency (Medium)",
+        "id": "feat-armor-proficiency-medium",
+        "ids": [
+          "feat-armor-proficiency-medium",
+          "player-s-handbook-feat-armor-proficiency-medium"
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 89,
+          "extractedPageSha256": "ab8e62dd42215efc050bb4eb356e71f93785408fb275e85a17a6c7d01a607cab",
+          "quote": "Fighters, barbarians, paladins, clerics, druids, and bards automatically have Armor Proficiency (medium) as a bonus feat."
+        },
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 25,
+          "extractedPageSha256": "38f9533b5aa221297603b56205d7279c8e5242af60f090eceec289f6dc16853f",
+          "quote": "A barbarian is proficient with all simple and martial weapons, light armor, medium armor, and shields (except tower shields)."
+        }
+      ],
+      "verification": {
+        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "srd": "class and feat text agree with the Revised 3.5 SRD",
+        "sourcebook": "PHB extracted page text and fingerprint",
+        "errata": "PENDING_OWNER_CHECK"
+      }
+    },
+    {
+      "id": "grant.cleric.armor-proficiency-medium",
+      "classId": "cleric",
+      "level": 1,
+      "feat": {
+        "name": "Armor Proficiency (Medium)",
+        "id": "feat-armor-proficiency-medium",
+        "ids": [
+          "feat-armor-proficiency-medium",
+          "player-s-handbook-feat-armor-proficiency-medium"
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 89,
+          "extractedPageSha256": "ab8e62dd42215efc050bb4eb356e71f93785408fb275e85a17a6c7d01a607cab",
+          "quote": "Fighters, barbarians, paladins, clerics, druids, and bards automatically have Armor Proficiency (medium) as a bonus feat."
+        },
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 31,
+          "extractedPageSha256": "6a1f87206ddc5ec46056135c022ad8a2643b40c4f6fe064c9a044ab5d9fb80fb",
+          "quote": "Clerics are proficient with all simple weapons, with all types of armor (light, medium, and heavy), and with shields (except tower shields)."
+        }
+      ],
+      "verification": {
+        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "srd": "class and feat text agree with the Revised 3.5 SRD",
+        "sourcebook": "PHB extracted page text and fingerprint",
+        "errata": "PENDING_OWNER_CHECK"
+      }
+    },
+    {
+      "id": "grant.druid.armor-proficiency-medium",
+      "classId": "druid",
+      "level": 1,
+      "feat": {
+        "name": "Armor Proficiency (Medium)",
+        "id": "feat-armor-proficiency-medium",
+        "ids": [
+          "feat-armor-proficiency-medium",
+          "player-s-handbook-feat-armor-proficiency-medium"
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 89,
+          "extractedPageSha256": "ab8e62dd42215efc050bb4eb356e71f93785408fb275e85a17a6c7d01a607cab",
+          "quote": "Fighters, barbarians, paladins, clerics, druids, and bards automatically have Armor Proficiency (medium) as a bonus feat."
+        },
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 34,
+          "extractedPageSha256": "b757053d9027df277de2d7e246d232da5401868b5795a0808fadebcdfc688ca8",
+          "quote": "Druids are proficient with light and medium armor but are prohibited from wearing metal armor"
+        }
+      ],
+      "verification": {
+        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "srd": "class and feat text agree with the Revised 3.5 SRD",
+        "sourcebook": "PHB extracted page text and fingerprint",
+        "errata": "PENDING_OWNER_CHECK"
+      }
+    },
+    {
+      "id": "grant.fighter.armor-proficiency-medium",
+      "classId": "fighter",
+      "level": 1,
+      "feat": {
+        "name": "Armor Proficiency (Medium)",
+        "id": "feat-armor-proficiency-medium",
+        "ids": [
+          "feat-armor-proficiency-medium",
+          "player-s-handbook-feat-armor-proficiency-medium"
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 89,
+          "extractedPageSha256": "ab8e62dd42215efc050bb4eb356e71f93785408fb275e85a17a6c7d01a607cab",
+          "quote": "Fighters, barbarians, paladins, clerics, druids, and bards automatically have Armor Proficiency (medium) as a bonus feat."
+        },
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 38,
+          "extractedPageSha256": "f83d829411efd8cdd6ad6b2d1fda6e49581777b77fbfd0c6b49e778894ed17ad",
+          "quote": "A fighter is proficient with all simple and martial weapons and with all armor (heavy, medium, and light) and shields (including tower shields)."
+        }
+      ],
+      "verification": {
+        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "srd": "class and feat text agree with the Revised 3.5 SRD",
+        "sourcebook": "PHB extracted page text and fingerprint",
+        "errata": "PENDING_OWNER_CHECK"
+      }
+    },
+    {
+      "id": "grant.paladin.armor-proficiency-medium",
+      "classId": "paladin",
+      "level": 1,
+      "feat": {
+        "name": "Armor Proficiency (Medium)",
+        "id": "feat-armor-proficiency-medium",
+        "ids": [
+          "feat-armor-proficiency-medium",
+          "player-s-handbook-feat-armor-proficiency-medium"
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 89,
+          "extractedPageSha256": "ab8e62dd42215efc050bb4eb356e71f93785408fb275e85a17a6c7d01a607cab",
+          "quote": "Fighters, barbarians, paladins, clerics, druids, and bards automatically have Armor Proficiency (medium) as a bonus feat."
+        },
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 44,
+          "extractedPageSha256": "120c1c8f5bfb27af575bd097a0010b540630dc494a014d8fe673f3f97a4fd7a7",
+          "quote": "Paladins are proficient with all simple and martial weapons, with all types of armor (heavy, medium, and light), and with shields (except tower shields)."
+        }
+      ],
+      "verification": {
+        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "srd": "class and feat text agree with the Revised 3.5 SRD",
+        "sourcebook": "PHB extracted page text and fingerprint",
+        "errata": "PENDING_OWNER_CHECK"
+      }
+    },
+    {
+      "id": "grant.cleric.armor-proficiency-heavy",
+      "classId": "cleric",
+      "level": 1,
+      "feat": {
+        "name": "Armor Proficiency (Heavy)",
+        "id": "feat-feat-descriptions--armor-proficiency-heavy",
+        "ids": [
+          "feat-feat-descriptions--armor-proficiency-heavy",
+          "player-s-handbook-feat-armor-proficiency-heavy"
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 89,
+          "extractedPageSha256": "ab8e62dd42215efc050bb4eb356e71f93785408fb275e85a17a6c7d01a607cab",
+          "quote": "Fighters, paladins, and clerics automatically have Armor Proficiency (heavy) as a bonus feat."
+        },
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 31,
+          "extractedPageSha256": "6a1f87206ddc5ec46056135c022ad8a2643b40c4f6fe064c9a044ab5d9fb80fb",
+          "quote": "Clerics are proficient with all simple weapons, with all types of armor (light, medium, and heavy), and with shields (except tower shields)."
+        }
+      ],
+      "verification": {
+        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "srd": "class and feat text agree with the Revised 3.5 SRD",
+        "sourcebook": "PHB extracted page text and fingerprint",
+        "errata": "PENDING_OWNER_CHECK"
+      }
+    },
+    {
+      "id": "grant.fighter.armor-proficiency-heavy",
+      "classId": "fighter",
+      "level": 1,
+      "feat": {
+        "name": "Armor Proficiency (Heavy)",
+        "id": "feat-feat-descriptions--armor-proficiency-heavy",
+        "ids": [
+          "feat-feat-descriptions--armor-proficiency-heavy",
+          "player-s-handbook-feat-armor-proficiency-heavy"
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 89,
+          "extractedPageSha256": "ab8e62dd42215efc050bb4eb356e71f93785408fb275e85a17a6c7d01a607cab",
+          "quote": "Fighters, paladins, and clerics automatically have Armor Proficiency (heavy) as a bonus feat."
+        },
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 38,
+          "extractedPageSha256": "f83d829411efd8cdd6ad6b2d1fda6e49581777b77fbfd0c6b49e778894ed17ad",
+          "quote": "A fighter is proficient with all simple and martial weapons and with all armor (heavy, medium, and light) and shields (including tower shields)."
+        }
+      ],
+      "verification": {
+        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "srd": "class and feat text agree with the Revised 3.5 SRD",
+        "sourcebook": "PHB extracted page text and fingerprint",
+        "errata": "PENDING_OWNER_CHECK"
+      }
+    },
+    {
+      "id": "grant.paladin.armor-proficiency-heavy",
+      "classId": "paladin",
+      "level": 1,
+      "feat": {
+        "name": "Armor Proficiency (Heavy)",
+        "id": "feat-feat-descriptions--armor-proficiency-heavy",
+        "ids": [
+          "feat-feat-descriptions--armor-proficiency-heavy",
+          "player-s-handbook-feat-armor-proficiency-heavy"
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 89,
+          "extractedPageSha256": "ab8e62dd42215efc050bb4eb356e71f93785408fb275e85a17a6c7d01a607cab",
+          "quote": "Fighters, paladins, and clerics automatically have Armor Proficiency (heavy) as a bonus feat."
+        },
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 44,
+          "extractedPageSha256": "120c1c8f5bfb27af575bd097a0010b540630dc494a014d8fe673f3f97a4fd7a7",
+          "quote": "Paladins are proficient with all simple and martial weapons, with all types of armor (heavy, medium, and light), and with shields (except tower shields)."
+        }
+      ],
+      "verification": {
+        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "srd": "class and feat text agree with the Revised 3.5 SRD",
+        "sourcebook": "PHB extracted page text and fingerprint",
+        "errata": "PENDING_OWNER_CHECK"
+      }
+    },
+    {
+      "id": "grant.barbarian.shield-proficiency",
+      "classId": "barbarian",
+      "level": 1,
+      "feat": {
+        "name": "Shield Proficiency",
+        "id": "feat-shield-proficiency",
+        "ids": [
+          "feat-shield-proficiency",
+          "player-s-handbook-feat-shield-proficiency"
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 100,
+          "extractedPageSha256": "bda6b0d8eb05cea3831de4e1ba142a567acd928b01de8e433caebfaa85479e60",
+          "quote": "Barbarians, bards, clerics, druids, fighters, paladins, and rangers automatically have Shield Proficiency as a bonus feat."
+        },
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 25,
+          "extractedPageSha256": "38f9533b5aa221297603b56205d7279c8e5242af60f090eceec289f6dc16853f",
+          "quote": "A barbarian is proficient with all simple and martial weapons, light armor, medium armor, and shields (except tower shields)."
+        }
+      ],
+      "verification": {
+        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "srd": "class and feat text agree with the Revised 3.5 SRD",
+        "sourcebook": "PHB extracted page text and fingerprint",
+        "errata": "PENDING_OWNER_CHECK"
+      }
+    },
+    {
+      "id": "grant.bard.shield-proficiency",
+      "classId": "bard",
+      "level": 1,
+      "feat": {
+        "name": "Shield Proficiency",
+        "id": "feat-shield-proficiency",
+        "ids": [
+          "feat-shield-proficiency",
+          "player-s-handbook-feat-shield-proficiency"
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 100,
+          "extractedPageSha256": "bda6b0d8eb05cea3831de4e1ba142a567acd928b01de8e433caebfaa85479e60",
+          "quote": "Barbarians, bards, clerics, druids, fighters, paladins, and rangers automatically have Shield Proficiency as a bonus feat."
+        },
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 28,
+          "extractedPageSha256": "8b72752af19eab26afe5d851d3f556bedbb1f427481309851316143ee8400944",
+          "quote": "Bards are proficient with light armor and shields (except tower shields)."
+        }
+      ],
+      "verification": {
+        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "srd": "class and feat text agree with the Revised 3.5 SRD",
+        "sourcebook": "PHB extracted page text and fingerprint",
+        "errata": "PENDING_OWNER_CHECK"
+      }
+    },
+    {
+      "id": "grant.cleric.shield-proficiency",
+      "classId": "cleric",
+      "level": 1,
+      "feat": {
+        "name": "Shield Proficiency",
+        "id": "feat-shield-proficiency",
+        "ids": [
+          "feat-shield-proficiency",
+          "player-s-handbook-feat-shield-proficiency"
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 100,
+          "extractedPageSha256": "bda6b0d8eb05cea3831de4e1ba142a567acd928b01de8e433caebfaa85479e60",
+          "quote": "Barbarians, bards, clerics, druids, fighters, paladins, and rangers automatically have Shield Proficiency as a bonus feat."
+        },
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 31,
+          "extractedPageSha256": "6a1f87206ddc5ec46056135c022ad8a2643b40c4f6fe064c9a044ab5d9fb80fb",
+          "quote": "Clerics are proficient with all simple weapons, with all types of armor (light, medium, and heavy), and with shields (except tower shields)."
+        }
+      ],
+      "verification": {
+        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "srd": "class and feat text agree with the Revised 3.5 SRD",
+        "sourcebook": "PHB extracted page text and fingerprint",
+        "errata": "PENDING_OWNER_CHECK"
+      }
+    },
+    {
+      "id": "grant.druid.shield-proficiency",
+      "classId": "druid",
+      "level": 1,
+      "feat": {
+        "name": "Shield Proficiency",
+        "id": "feat-shield-proficiency",
+        "ids": [
+          "feat-shield-proficiency",
+          "player-s-handbook-feat-shield-proficiency"
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 100,
+          "extractedPageSha256": "bda6b0d8eb05cea3831de4e1ba142a567acd928b01de8e433caebfaa85479e60",
+          "quote": "Barbarians, bards, clerics, druids, fighters, paladins, and rangers automatically have Shield Proficiency as a bonus feat."
+        },
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 34,
+          "extractedPageSha256": "b757053d9027df277de2d7e246d232da5401868b5795a0808fadebcdfc688ca8",
+          "quote": "Druids are proficient with shields (except tower shields) but must use only wooden ones."
+        }
+      ],
+      "verification": {
+        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "srd": "class and feat text agree with the Revised 3.5 SRD",
+        "sourcebook": "PHB extracted page text and fingerprint",
+        "errata": "PENDING_OWNER_CHECK"
+      }
+    },
+    {
+      "id": "grant.fighter.shield-proficiency",
+      "classId": "fighter",
+      "level": 1,
+      "feat": {
+        "name": "Shield Proficiency",
+        "id": "feat-shield-proficiency",
+        "ids": [
+          "feat-shield-proficiency",
+          "player-s-handbook-feat-shield-proficiency"
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 100,
+          "extractedPageSha256": "bda6b0d8eb05cea3831de4e1ba142a567acd928b01de8e433caebfaa85479e60",
+          "quote": "Barbarians, bards, clerics, druids, fighters, paladins, and rangers automatically have Shield Proficiency as a bonus feat."
+        },
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 38,
+          "extractedPageSha256": "f83d829411efd8cdd6ad6b2d1fda6e49581777b77fbfd0c6b49e778894ed17ad",
+          "quote": "A fighter is proficient with all simple and martial weapons and with all armor (heavy, medium, and light) and shields (including tower shields)."
+        }
+      ],
+      "verification": {
+        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "srd": "class and feat text agree with the Revised 3.5 SRD",
+        "sourcebook": "PHB extracted page text and fingerprint",
+        "errata": "PENDING_OWNER_CHECK"
+      }
+    },
+    {
+      "id": "grant.paladin.shield-proficiency",
+      "classId": "paladin",
+      "level": 1,
+      "feat": {
+        "name": "Shield Proficiency",
+        "id": "feat-shield-proficiency",
+        "ids": [
+          "feat-shield-proficiency",
+          "player-s-handbook-feat-shield-proficiency"
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 100,
+          "extractedPageSha256": "bda6b0d8eb05cea3831de4e1ba142a567acd928b01de8e433caebfaa85479e60",
+          "quote": "Barbarians, bards, clerics, druids, fighters, paladins, and rangers automatically have Shield Proficiency as a bonus feat."
+        },
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 44,
+          "extractedPageSha256": "120c1c8f5bfb27af575bd097a0010b540630dc494a014d8fe673f3f97a4fd7a7",
+          "quote": "Paladins are proficient with all simple and martial weapons, with all types of armor (heavy, medium, and light), and with shields (except tower shields)."
+        }
+      ],
+      "verification": {
+        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "srd": "class and feat text agree with the Revised 3.5 SRD",
+        "sourcebook": "PHB extracted page text and fingerprint",
+        "errata": "PENDING_OWNER_CHECK"
+      }
+    },
+    {
+      "id": "grant.ranger.shield-proficiency",
+      "classId": "ranger",
+      "level": 1,
+      "feat": {
+        "name": "Shield Proficiency",
+        "id": "feat-shield-proficiency",
+        "ids": [
+          "feat-shield-proficiency",
+          "player-s-handbook-feat-shield-proficiency"
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 100,
+          "extractedPageSha256": "bda6b0d8eb05cea3831de4e1ba142a567acd928b01de8e433caebfaa85479e60",
+          "quote": "Barbarians, bards, clerics, druids, fighters, paladins, and rangers automatically have Shield Proficiency as a bonus feat."
+        },
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 47,
+          "extractedPageSha256": "f5d955e9f5009c1fa21e2fd814298d61e619455b46064ae8bbbde73e10c7d22f",
+          "quote": "A ranger is proficient with all simple and martial weapons, and with light armor and shields (except tower shields)."
+        }
+      ],
+      "verification": {
+        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "srd": "class and feat text agree with the Revised 3.5 SRD",
+        "sourcebook": "PHB extracted page text and fingerprint",
+        "errata": "PENDING_OWNER_CHECK"
+      }
+    },
+    {
+      "id": "grant.fighter.tower-shield-proficiency",
+      "classId": "fighter",
+      "level": 1,
+      "feat": {
+        "name": "Tower Shield Proficiency",
+        "id": "feat-tower-shield-proficiency",
+        "ids": [
+          "feat-tower-shield-proficiency",
+          "player-s-handbook-feat-tower-shield-proficiency"
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 101,
+          "extractedPageSha256": "f11d6acc8ca68eae18f5b63c5c315a42acd135f7451e8d8669cf21f44d4021ef",
+          "quote": "Fighters automatically have Tower Shield Proficiency as a bonus feat."
+        },
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 38,
+          "extractedPageSha256": "f83d829411efd8cdd6ad6b2d1fda6e49581777b77fbfd0c6b49e778894ed17ad",
+          "quote": "A fighter is proficient with all simple and martial weapons and with all armor (heavy, medium, and light) and shields (including tower shields)."
+        }
+      ],
+      "verification": {
+        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "srd": "class and feat text agree with the Revised 3.5 SRD",
+        "sourcebook": "PHB extracted page text and fingerprint",
+        "errata": "PENDING_OWNER_CHECK"
+      }
+    },
+    {
+      "id": "grant.ranger.track",
+      "classId": "ranger",
+      "level": 1,
+      "feat": {
+        "name": "Track",
+        "id": "feat-track",
+        "ids": [
+          "feat-track",
+          "player-s-handbook-feat-track"
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 101,
+          "extractedPageSha256": "f11d6acc8ca68eae18f5b63c5c315a42acd135f7451e8d8669cf21f44d4021ef",
+          "quote": "A ranger automatically has Track as a bonus feat."
+        },
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 47,
+          "extractedPageSha256": "f5d955e9f5009c1fa21e2fd814298d61e619455b46064ae8bbbde73e10c7d22f",
+          "quote": "Track: A ranger gains Track (see page 101) as a bonus feat."
+        }
+      ],
+      "verification": {
+        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "srd": "class and feat text agree with the Revised 3.5 SRD",
+        "sourcebook": "PHB extracted page text and fingerprint",
+        "errata": "PENDING_OWNER_CHECK"
+      }
+    },
+    {
+      "id": "grant.ranger.endurance",
+      "classId": "ranger",
+      "level": 3,
+      "feat": {
+        "name": "Endurance",
+        "id": "feat-endurance",
+        "ids": [
+          "feat-endurance",
+          "player-s-handbook-feat-endurance"
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 94,
+          "extractedPageSha256": "12c8a8034ee7e36499576a0f1b5375f75b30ef493674054a800de3cfd916f63c",
+          "quote": "A ranger automatically gains Endurance as a bonus feat at 3rd level"
+        },
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 48,
+          "extractedPageSha256": "c779675c7e8be45a0159b949feae4b2535bedc72b93f7a7290b8abc71272e8b4",
+          "quote": "Endurance: A ranger gains Endurance (see page 93) as a bonus feat at 3rd level."
+        }
+      ],
+      "verification": {
+        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "srd": "class and feat text agree with the Revised 3.5 SRD",
+        "sourcebook": "PHB extracted page text and fingerprint",
+        "errata": "PENDING_OWNER_CHECK"
+      }
+    },
+    {
+      "id": "grant.monk.improved-unarmed-strike",
+      "classId": "monk",
+      "level": 1,
+      "feat": {
+        "name": "Improved Unarmed Strike",
+        "id": "feat-improved-unarmed-strike",
+        "ids": [
+          "feat-improved-unarmed-strike",
+          "player-s-handbook-feat-improved-unarmed-strike"
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 97,
+          "extractedPageSha256": "eef5198cf5406417e0b8e7a361f8f3159a4d968f4cbcb2df35ce04b15264b168",
+          "quote": "A monk automatically gains Improved Unarmed Strike as a bonus feat at 1st level."
+        },
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 41,
+          "extractedPageSha256": "011d4b6c8fd7421fb66b5d4e338245568a12737ce9d06049be94d06c6443bb39",
+          "quote": "At 1st level, a monk gains Improved Unarmed Strike as a bonus feat."
+        }
+      ],
+      "verification": {
+        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "srd": "class and feat text agree with the Revised 3.5 SRD",
+        "sourcebook": "PHB extracted page text and fingerprint",
+        "errata": "PENDING_OWNER_CHECK"
+      }
+    },
+    {
+      "id": "grant.wizard.scribe-scroll",
+      "classId": "wizard",
+      "level": 1,
+      "feat": {
+        "name": "Scribe Scroll",
+        "id": "feat-scribe-scroll",
+        "ids": [
+          "feat-scribe-scroll",
+          "player-s-handbook-feat-scribe-scroll"
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 57,
+          "extractedPageSha256": "8a2be8c7a55f1232d4e78d4ef025b5c743e96fc3bdff5c5ddf124b55a029c8b4",
+          "quote": "Scribe Scroll: At 1st level, a wizard gains Scribe Scroll as a bonus feat."
+        }
+      ],
+      "verification": {
+        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "srd": "class and feat text agree with the Revised 3.5 SRD",
+        "sourcebook": "PHB extracted page text and fingerprint",
+        "errata": "PENDING_OWNER_CHECK"
+      }
+    }
+  ]
+}
