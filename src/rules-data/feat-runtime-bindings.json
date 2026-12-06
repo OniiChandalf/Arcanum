@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "kind": "feat-runtime-bindings",
+  "generation": {
+    "catalogRevision": 1,
+    "reviewSequence": 0,
+    "generationHash": "d5cfbc6a10545d4736898baec9a48106bf8f90bae2dce74965668fcbf0f5cfe6",
+    "registryHash": "5182ceb2d5a14e491a5fea18e47b733a805cacab6a2e7ae47fe0f4fe5f9267bf"
+  },
+  "bindings": [],
+  "held": [
+    {
+      "id": "feat-improved-initiative",
+      "code": "LEGACY_CHECKPOINT",
+      "reason": "Only the pinned historical checkpoint covers this ID; it confers no runtime authority."
+    },
+    {
+      "id": "feat-great-fortitude",
+      "code": "LEGACY_CHECKPOINT",
+      "reason": "Only the pinned historical checkpoint covers this ID; it confers no runtime authority."
+    },
+    {
+      "id": "feat-iron-will",
+      "code": "LEGACY_CHECKPOINT",
+      "reason": "Only the pinned historical checkpoint covers this ID; it confers no runtime authority."
+    }
+  ]
+}
