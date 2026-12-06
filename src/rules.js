@@ -16,6 +16,7 @@ import psionicClasses from './psionic-classes.json' with { type: 'json' };
 import additionalRaces from './book-races.json' with { type: 'json' };
 import {RACE_OPTIONS, WARLOCK_KNOWN, WARLOCK_BLAST, ADEPT_KNOWN, PP_TABLES, swashbucklerLevel} from './book-mechanics.js';
 import {evaluateFeatRule,ruleForFeat} from './engine/feat-rules.js';
+import {featFacts,grantedFeats,hasGrantedFeat} from './engine/feat-facts.js';
 import {unmetRequirements} from './engine/prerequisites.js';
 
 export const ABILITIES = ['str','dex','con','int','wis','cha'];
@@ -166,7 +167,7 @@ export function distributeSkillPoints(ch,idx=null,custom=[]){
 }
 export function classLevelLimit(id,custom=[]){const c=getClass(id,custom);return CORE_CLASSES.includes(id)?50:c.maxLevel||c.rows?.length||20;}
 export function featNames(ch){return (ch.feats||[]).map(f=>f.name.toLowerCase());}
-export const hasFeat=(ch,name)=>featNames(ch).includes(name.toLowerCase())||(name==='Weapon Finesse'&&classLevels(ch).swashbuckler>0)||(name==='Wild Talent'&&(classLevels(ch)['divine-mind']>0||classLevels(ch).soulknife>0))||(name==='Dragontouched'&&classLevels(ch)['dragonfire-adept']>0);
+export const hasFeat=(ch,name)=>featNames(ch).includes(name.toLowerCase())||hasGrantedFeat(classLevels(ch),name)||(name==='Weapon Finesse'&&classLevels(ch).swashbuckler>0)||(name==='Wild Talent'&&(classLevels(ch)['divine-mind']>0||classLevels(ch).soulknife>0))||(name==='Dragontouched'&&classLevels(ch)['dragonfire-adept']>0);
 export function featSlots(ch){
  const lv=ch.levels.length,cls=classLevels(ch),f=cls.fighter||0,w=cls.wizard||0,m=cls.monk||0;
  const classChoices=Object.entries(cls).filter(([k])=>!CORE_CLASSES.includes(k)&&k!=='scout').reduce((n,[k,v])=>n+(getClass(k).rows||[]).slice(0,v).filter(r=>/bonus (?:metamagic |psionic )?feat/i.test(r.special)).length,0);
@@ -341,9 +342,11 @@ export function rollDice(expression,rng=Math.random){
  for(let term of terms){const sign=term.startsWith('-')?-1:1;term=term.replace(/^[-+]/,'');if(term.includes('d')){const [ns,ds]=term.split('d'),n=Number(ns||1),s=Number(ds);if(n<1||s<2||s>1000||(diceCount+=n)>100)throw new Error('Use 1–100 dice with 2–1000 sides.');const rolls=Array.from({length:n},()=>Math.floor(rng()*s)+1);total+=sign*rolls.reduce((a,b)=>a+b,0);detail.push({sign,rolls,sides:s});}else{const value=Number(term);total+=sign*value;detail.push({sign,value});}}
  return {expression:normalized,total,detail};
 }
+// Unconditional core-class bonus feats (Version 22B feat facts layer).
+export function classGrantedFeats(ch){return grantedFeats(classLevels(ch));}
 export function featPrerequisiteReport(ch,entry,custom=[]){
  const d=derive(ch,custom);
- return evaluateFeatRule(entry,{abilities:d.abilities,bab:d.bab,feats:ch.feats});
+ return evaluateFeatRule(entry,{abilities:d.abilities,bab:d.bab,feats:featFacts(ch,classLevels(ch)).all});
 }
 export function featProblems(ch,entry,custom=[]){
  if(ruleForFeat(entry))return unmetRequirements(featPrerequisiteReport(ch,entry,custom).trace);
