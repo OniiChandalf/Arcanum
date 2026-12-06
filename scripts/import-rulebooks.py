@@ -1,4 +1,4 @@
-"""Populate the Site's private R2 files; credentials are supplied on hidden stdin."""
+"""Populate the deployment's private R2 files; credentials are supplied on hidden stdin."""
 import concurrent.futures
 import hashlib
 import json
