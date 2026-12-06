@@ -1,6 +1,6 @@
 # Rules coverage
 
-Latest status is the Version 22B section at the end (feat facts and class-granted feats; 22A feat runtime adapter just before it); the latest import-integrity status remains the Version 21G section. Historical counts below are retained; approved data is still separate from executable gameplay support.
+Latest status is the Version 22C section at the end (prestige class entry checks; 22B feat facts and 22A feat runtime adapter just before it); the latest import-integrity status remains the Version 21G section. Historical counts below are retained; approved data is still separate from executable gameplay support.
 
 ## Baseline, 2026-10-30
 
@@ -381,3 +381,15 @@ The adapter is not wired into the UI or calculations yet. Imported gameplay cons
 
 Supplemental classes and choice-dependent grants are not covered yet; the data format is keyed by class ID and cited book, so supplement grants can be added as reviewed records.
 
+
+## Version 22C — prestige class entry coverage · 6 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Prestige classes with a structured, quoted entry check | 0 | 1 (Duelist, DMG p. 185) |
+| Prestige classes without a check (level-up shows a review notice, as before) | all | all others |
+| Prerequisite operations | all, any, ability, bab, feat | + skill (ranks) |
+| Source verification | — | SRD agrees; DMG extracted text quoted and fingerprinted; errata pending owner check |
+| New executable stat effects | — | 0 (entry checks only gate the level-up dialog) |
+
+Further prestige classes are added as data records in `src/rules-data/class-entry-requirements.json`. Classes whose requirements need operations not yet supported (alignment, spellcasting ability such as "able to cast 3rd-level arcane spells", class features such as sneak attack, languages, special or roleplay requirements) need new reviewed operations first; until then they stay at "review".
