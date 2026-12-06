@@ -1,5 +1,7 @@
 import {validateImportCatalog} from './rule-import/io.mjs';
+import {verifyFeatRuntimeView} from './rule-import/runtime-bindings.mjs';
 validateImportCatalog();
+verifyFeatRuntimeView();
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {featPrerequisiteRules,validateFeatRules} from '../src/engine/feat-rules.js';

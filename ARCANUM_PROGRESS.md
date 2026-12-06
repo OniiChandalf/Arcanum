@@ -1,6 +1,6 @@
 # Arcanum progress — 2026-10-31
 
-Latest milestone: **Version 21G — source lineage, original bytes and manifest generations**, 2026-11-02. See the final section and the 21G addendum in `ARCANUM_IMPORT_FINAL_AUDIT.md`; earlier milestone entries remain historical.
+Latest milestone: **Version 22A — read-only feat runtime adapter (re-implementation)**, 2026-12-06. See the final section. Versions 22A–27 from November 2026 were never pushed and are lost; 22A here is rebuilt from `ARCANUM_VERSION_22_READINESS.md`, not from the lost code. Earlier milestone entries remain historical.
 
 Recovered the exact original directive from the uploaded text into `ARCANUM_MASTER_PLAN.md`. The interrupted session left substantial uncommitted work; live Site version 4 remained unchanged. Reused those changes instead of restarting the audit. Existing deterministic calculations in `src/rules.js` and persistent JSON reference catalogs were already present; the catalog is not a completely verified mechanical rules database.
 
@@ -632,3 +632,31 @@ The old packaging reproductions are retained. Selection now uses pinned referenc
 At `7f2190e`, **READY FOR BOUNDED VERSION 22** for local development/testing of three read-only pilot bindings. **NOT READY — ADDITIONAL VALIDATION REQUIRED** for large-scale imports. The real generation contains three preserved legacy NOOP comparisons and zero added or projected rules. The historical receipt supplies no runtime grant. A fresh disposable signed file-bound review retained the exact three comparisons without adding an effect owner. Rejection and rollback invalidated old authority. An adapter must validate current preserved-event authority and exact existing IDs and must withhold the overlay for the real checkpoint alone.
 
 Fresh verification passed 80/80 existing targeted cases and 3/3 review probes. Current store verification and all 37 reference pins passed. The 489/489 regression, 16/16 original audit, 23/23 21D audit, 3/3 H gates, 14/14 packaging cases and two identical builds are retained results from identical application/test inputs. See `ARCANUM_VERSION_22_READINESS.md` for the runtime contract, source/identity boundaries and required implementation tests. Review documents and a disposable audit probe only. No gameplay, character, live import or deployment change.
+
+## Version 22A · read-only feat runtime adapter · 6 December 2026
+
+Re-implementation on baseline 21K (`e42caec`, plus the Cloudflare configuration commit `f2a3d95`). The original 22A–27 work was lost unpushed; no old specification exists. Scope follows the first increment recommended by `ARCANUM_VERSION_22_READINESS.md`: prove the unavailable result for the real store and the positive result for a disposable signed fixture before any UI wiring.
+
+What changed:
+
+- `src/engine/feat-runtime.js`: pure runtime. Validates a sanitized view against an exact allowlist (Improved Initiative +4 initiative, Great Fortitude +2 Fortitude, Iron Will +2 Will, all untyped, each naming its existing engine owner). `lookup('feat', id, {expectedGeneration})` returns an eligible binding or `unavailable` with a code. Disabled by default (`FEAT_RUNTIME_DEFAULT_ENABLED=false`); a malformed view, unknown ID, other category, stale generation or same-name PHB/custom row yields `unavailable`. It never adds a modifier, parses text or evaluates imported code.
+- `scripts/rule-import/runtime-bindings.mjs`: offline derivation under the import lock. Replays signed history and global identity ownership, then per allowlisted ID requires a retained schema-3 file-bound NOOP comparison that is not rolled back, a signed approval that is still the latest recorded decision, the exact allowlisted mechanics with a verified null prerequisite, an unchanged unique current owner (definition and full catalog-entry hash versus the reviewed inventory), current source lineage, retained source bytes and publication rights. A PHB page is cited only if its retained page fingerprint still matches the extracted page. Otherwise the ID is held with a reason code.
+- `src/rules-data/feat-runtime-bindings.json`: the committed view. Real store: **0 bindings**, all three IDs held as `LEGACY_CHECKPOINT`.
+- Import CLI: `bindings` (derive and write) and `verify-bindings`. The build preflight (`scripts/validate-rules-data.mjs`) re-derives the view and fails on a stale or altered file. `io.mjs` now exports `verifyManifestSourcePaths` (no behavior change).
+- `tests/feat-runtime.test.js`: 13 cases. Real store unavailable and committed view current; default-disabled; signed fixture binds exactly three owners with SRD and PHB 96/94/97 citations; no source text, notes, signatures or evidence in the view; exact typed IDs only; later rejection revokes; rollback returns to the legacy checkpoint; owner drift holds only the affected ID; source drift, unverifiable bytes and unresolved rights hold; unverifiable cross-check drops only that citation; tampered retained evidence yields no view; ten malformed-view mutations are rejected as a whole; allowlisted owners exist in today's engine and apply exactly once.
+
+Rules status: the three benefits are **SRD-verified, pending sourcebook/errata check by the owner** (`SRD_VERIFIED_PENDING_SOURCEBOOK_ERRATA_CHECK`). The retained PHB page fingerprints for pp. 96/94/97 still match the extracted pages in `public/books/player-s-handbook.json`; this is a fingerprint match, not a fresh reading of the printed book or errata.
+
+Verification (6 Dec 2026, cloud container):
+
+| Check | Result |
+| --- | --- |
+| Baseline on unchanged `main` (`f2a3d95`), `npm test` | 448 passed; `import-lifecycle` and `import-transactions` hit the 300 s per-file limit. Re-run alone: 24/24 (474 s, without per-file isolation) and 17/17 (859 s, 1200 s per-file limit). Baseline total 489/489, same as 21J. |
+| Branch, full regression (`node --test --test-concurrency=1 --test-timeout=1200000 tests/*.test.js`) | **502 passed / 0 failed / 0 cancelled** (489 + 13 new), 1831 s |
+| Production build | Passed; Worker SHA-256 `0f319169…9600`, byte-identical to `main` (the adapter is not yet imported by the frontend) |
+| `audit/pilot-runtime-boundary.test.mjs` / `audit/import-release-readiness.test.mjs` | 3/3 and 3/3 |
+
+The per-file limit was raised to 1200 s only because this container is slower than the earlier host; no test assertion or watchdog changed. Making the two import test files faster remains worthwhile. Desktop/mobile browser checks were not needed: no UI changed.
+
+Not done in this increment (contract steps still open): no UI wiring, so the editor, creation wizard, saves and initiative are unchanged and the flag has no consumer yet; citation attachment to the existing explanation rows; selection-time use of the verified null prerequisite; open-editor freshness re-check in the UI; acceptance tests through the real creation/editor paths. Large-scale imports remain NOT READY. No signing with a production key, no real catalog change, no character or deployment change.
+

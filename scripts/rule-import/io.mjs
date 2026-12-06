@@ -51,7 +51,7 @@ export function loadInputs(manifestPath,{bindManifest=false}={}){
  // only the file-ingestion CLI retains claims about these exact input paths.
  return {...(bindManifest?{manifest:input}:{}),records:readJSON(manifest.records),reviews:manifest.reviews?readJSON(manifest.reviews):[],registry,documents,inventory:inventoryWithCatalog(existingInventory(),catalog)};
 }
-function verifyManifestSourcePaths(batch){
+export function verifyManifestSourcePaths(batch){
  const proof=batch.evidence.manifest;
  if(proof?.input.kind!=='file')return;
  for(const file of proof.input.definition.documents){

@@ -5,6 +5,7 @@ import {loadInputs,readJSON,writeJSON,existingInventory,validateImportCatalog,st
 import {digest} from './rule-import/registry.mjs';
 import {inventoryWithCatalog,validateHistory} from './rule-import/catalog.mjs';
 import {withImportLock,commitTransaction,recoverTransaction} from './rule-import/transaction.mjs';
+import {writeFeatRuntimeView,verifyFeatRuntimeView} from './rule-import/runtime-bindings.mjs';
 export function main(args){return withImportLock(()=>run(args));}
 function writeExports(catalog,projection){
  writeJSON('src/rules-data/imported-rules.json',projection);
@@ -69,6 +70,9 @@ function run(args){
   validateImportCatalog();return {action:'ROLLED_BACK',revision:catalog.revision};
  }
  if(command==='verify')return validateImportCatalog();
- throw Error('Usage: preview|stage manifest [stage.json]; approve|reject stage.json receipt.json reviewer note; dry-run|import stage.json receipt.json; rollback revision reviewer note; recover; verify');
+ // Derived read-only runtime view (Version 22A). Never signs or imports.
+ if(command==='bindings')return writeFeatRuntimeView();
+ if(command==='verify-bindings')return verifyFeatRuntimeView();
+ throw Error('Usage: preview|stage manifest [stage.json]; approve|reject stage.json receipt.json reviewer note; dry-run|import stage.json receipt.json; rollback revision reviewer note; recover; verify; bindings; verify-bindings');
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){try{console.log(JSON.stringify(main(process.argv.slice(2)),null,2));}catch(e){console.error(e.message);process.exitCode=1;}}

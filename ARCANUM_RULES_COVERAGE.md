@@ -1,6 +1,6 @@
 # Rules coverage
 
-Latest import-integrity status is the Version 21G section at the end. Historical counts below are retained; approved data is still separate from executable gameplay support.
+Latest status is the Version 22A section at the end (feat runtime adapter); the latest import-integrity status remains the Version 21G section. Historical counts below are retained; approved data is still separate from executable gameplay support.
 
 ## Baseline, 2026-10-30
 
@@ -355,3 +355,17 @@ Implementation scope is packaging only. Existing rule/source/approval preflight 
 Checkpoint `4f7aeb46a42c5baa40bf91c059827f2340cd0d85` passed **14/14** packaging checks, **489/489** complete regressions (one serialized run, 1639.381 s), original audit **16/16**, 21D **23/23** and unchanged 21H **3/3**, with no failed/skipped/cancelled cases. Two final isolated production builds passed and produced identical manifests, all 37 reference files and both dist files. Every copied reference matched its recorded hash. The Worker remains `0f319169ce03f9c6d5a6927b02f5f48ccd602efcfca064d6a3a9303535c69600`. Real-store verification passed at revision 1 / zero additions. Memory-event counters did not increase. No deployment or application/importer data change.
 
 The old packaging reproductions are retained. Selection now uses pinned references and in-memory compiler output; handoff verifies only the two authorized dist files. Trusted source/toolchain review and serialized builds/uploads remain required. Outputs must be used only after success. Ready for the next independent bounded Version 22 readiness decision, without certifying the adapter or bulk imports. See `ARCANUM_BUILD_PACKAGING.md` for the exact file list/contract and `audit/evidence/version-21j.json` for commands, hashes and complete build inventories. No following milestone was begun.
+
+## Version 22A — feat runtime adapter coverage · 6 December 2026
+
+| Measure | Count |
+| --- | --- |
+| Rulebooks ingested / structured records | Unchanged |
+| Allowlisted runtime feat bindings | 3 possible (Improved Initiative, Great Fortitude, Iron Will) |
+| Active bindings, real store | **0** (pinned legacy checkpoint only) |
+| Active bindings, disposable signed fixture (tests only) | 3 |
+| New executable mechanics | 0 (bindings only point at existing engine owners) |
+| Source verification of the three benefits | SRD-verified; sourcebook and errata check by the owner pending; retained PHB page fingerprints match |
+
+The adapter is not wired into the UI or calculations yet. Imported gameplay consumption remains absent. Supplemental (non-SRD) feats need their own reviewed allowlist entries, owners and tests; the derivation and runtime are keyed by typed ID and registered source, not limited to SRD sources.
+
