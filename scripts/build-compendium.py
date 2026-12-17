@@ -119,7 +119,8 @@ for p in sorted(SRC.rglob('*.html')):
             if rows:
                 text=clean_text(f)
                 hd=re.search(r'Hit Die: d(\d+)',text)
-                sp=re.search(r'Skill Points at Each Additional Level: (\d+)',text)
+                # Base classes say "Each Additional Level"; DMG/SRD prestige classes say "Each Level" (DATA-003).
+                sp=re.search(r'Skill Points at Each (?:Additional )?Level: (\d+)',text)
                 cs=re.search(r'class skills.*?are (.*?)Skill Points at',text,re.I)
                 classes[h['id']]={'id':h['id'],'name':name,'hitDie':int(hd.group(1)) if hd else 6,'skillPoints':int(sp.group(1)) if sp else 2,'rows':rows,'core':name in CLASS_NAMES,'classSkillsText':cs.group(1).split('Domains and Class Skills:')[0] if cs else '', 'referenceId':eid}
                 tables=f.find_all('table')
