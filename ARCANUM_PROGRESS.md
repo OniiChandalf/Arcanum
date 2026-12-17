@@ -1,6 +1,6 @@
 # Arcanum progress — 2026-10-31
 
-Latest milestone: **Version 22B — feat facts layer and class-granted bonus feats**, 2026-12-06 (follows 22A, the read-only feat runtime adapter re-implementation). See the final section. Versions 22A–27 from November 2026 were never pushed and are lost; 22A here is rebuilt from `ARCANUM_VERSION_22_READINESS.md`, not from the lost code. Earlier milestone entries remain historical.
+Latest milestone: **Version 22D — SRD prestige class skill points (DATA-003)**, 2026-12-17 (follows 22C prestige class entry checks, 22B feat facts layer and 22A feat runtime adapter). See the final section. Versions 22A–27 from November 2026 were never pushed and are lost; 22A here is rebuilt from `ARCANUM_VERSION_22_READINESS.md`, not from the lost code. Earlier milestone entries remain historical.
 
 Recovered the exact original directive from the uploaded text into `ARCANUM_MASTER_PLAN.md`. The interrupted session left substantial uncommitted work; live Site version 4 remained unchanged. Reused those changes instead of restarting the audit. Existing deterministic calculations in `src/rules.js` and persistent JSON reference catalogs were already present; the catalog is not a completely verified mechanical rules database.
 
@@ -702,3 +702,19 @@ Rules status: Duelist requirements are **SRD-verified, pending sourcebook/errata
 Limitations: Perform has no stored category, so any Perform ranks count (a DM may require one category). Only the next level-up is checked; existing duelists and the creation wizard's class plan are not checked (ENTRY-001). DM overrides are not saved on the character, same as the feat picker. Found while verifying: seven SRD prestige classes, including the duelist, have wrong skill points per level in `src/srd-classes.json` (DATA-003); not changed here.
 
 Verification (6 Dec 2026, cloud container): full regression `node --test --test-concurrency=1 --test-timeout=1200000 tests/*.test.js` on the 22C code commit: **522 passed / 0 failed / 0 cancelled** (511 from 22B + 11 new), 1974 s, exit 0. A fresh baseline on unchanged `main` was not re-run; the 22B result on the same base is used. Production build passed (`npm run build`, including the new entry-record preflight). Browser check with Chromium (desktop 1366×900 and iPhone 13 emulation) on a rogue 8 missing Weapon Finesse: the entry report renders with the DMG p. 185 citation, Continue is disabled until the DM override is ticked, no page errors.
+
+## Version 22D · SRD prestige class skill points (DATA-003) · 17 December 2026
+
+Small data fix on top of 22C (`9aba218`), requested by the owner after 22C reported the issue.
+
+What changed:
+
+- `src/srd-classes.json`: skill points per level corrected for seven DMG/SRD prestige classes: arcane archer, arcane trickster, assassin, duelist, horizon walker, loremaster 2 → 4; shadowdancer 2 → 6. The other eight DMG prestige classes (archmage, blackguard, dragon disciple, dwarven defender, eldritch knight, hierophant, mystic theurge, thaumaturgist) and all base/NPC classes already matched and are unchanged.
+- `scripts/build-compendium.py`: root cause. The class parser only recognized "Skill Points at Each Additional Level" (base-class wording) and defaulted to 2 for the prestige-class wording "Skill Points at Each Level". It now accepts both, so a regeneration reproduces the corrected values (the script was not re-run; SRC-005).
+- `tests/prestige-skill-points.test.js`: 6 tests. Hard-coded DMG values for all 15 prestige classes (catalog and runtime `getClass`); every SRD class compared against the bundled SRD text; every prestige value found on its extracted DMG page; earned points per prestige level (elf, human, Int penalty, minimum 1); a saved fighter 6 / duelist 1 keeps its ranks after export/import, gains 2 unspent points at the duelist level and is not blocked at the next level-up; a DM skill-history confirmation recorded under the old budget is kept and reported as stale. Five of the six tests fail on the old data; the DMG text test checks the source evidence only.
+
+Sources: Revised 3.5 SRD class entries (bundled `public/compendium.json`) and the extracted DMG page text, pp. 176-196. Both agree for all 15 classes. This is a check of the extracted text, not a fresh reading of the printed book; no 3.5 DMG errata were available.
+
+Effect on saved characters: no migration and no stored data changed. Earned skill points are computed from class data, so characters with levels in the seven classes now show 2 (shadowdancer 4) more earned points per such level; those points appear as unspent and can be allocated through the existing skill editor. The skill-history review lists them as unspent, as for any other level with unallocated points, so a previously fully verified history shows as partially verified until they are spent. A DM skill-history confirmation is tied to the recorded budgets; for affected characters it is kept on the character but reported as stale and has to be confirmed again by the DM.
+
+Limitations: `src/book-classes.json` still lists loremaster with 2 (shadowed at runtime by the SRD entry, DATA-002). Supplement prestige classes were not reviewed here.

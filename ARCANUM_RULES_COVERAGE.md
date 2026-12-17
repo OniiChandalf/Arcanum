@@ -1,6 +1,6 @@
 # Rules coverage
 
-Latest status is the Version 22C section at the end (prestige class entry checks; 22B feat facts and 22A feat runtime adapter just before it); the latest import-integrity status remains the Version 21G section. Historical counts below are retained; approved data is still separate from executable gameplay support.
+Latest status is the Version 22D section at the end (prestige class skill points; 22C prestige class entry checks, 22B feat facts and 22A feat runtime adapter just before it); the latest import-integrity status remains the Version 21G section. Historical counts below are retained; approved data is still separate from executable gameplay support.
 
 ## Baseline, 2026-10-30
 
@@ -393,3 +393,14 @@ Supplemental classes and choice-dependent grants are not covered yet; the data f
 | New executable stat effects | — | 0 (entry checks only gate the level-up dialog) |
 
 Further prestige classes are added as data records in `src/rules-data/class-entry-requirements.json`. Classes whose requirements need operations not yet supported (alignment, spellcasting ability such as "able to cast 3rd-level arcane spells", class features such as sneak attack, languages, special or roleplay requirements) need new reviewed operations first; until then they stay at "review".
+
+## Version 22D — SRD prestige class skill points · 17 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| DMG prestige classes in `src/srd-classes.json` whose skill points match the source | 8 of 15 | 15 of 15 |
+| SRD classes (base, NPC, prestige) whose catalog skill points are checked by a test against the bundled SRD text | 0 | 27 of 27 |
+| DMG prestige classes checked by a test against the extracted DMG page text | 0 | 15 of 15 |
+| Source verification | — | SRD text and extracted DMG text agree for all 15; printed book and errata not re-read |
+
+Supplement classes in `src/book-classes.json` (275 entries) were not reviewed in this step. A quick scan found the loremaster duplicate with 2 points (shadowed at runtime by the SRD entry); it was not a full review of the other entries.
