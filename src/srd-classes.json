@@ -4679,7 +4679,7 @@
     "id": "arcane-archer",
     "name": "Arcane Archer",
     "hitDie": 8,
-    "skillPoints": 2,
+    "skillPoints": 4,
     "rows": [
       {
         "level": 1,
@@ -4800,7 +4800,7 @@
     "id": "arcane-trickster",
     "name": "Arcane Trickster",
     "hitDie": 4,
-    "skillPoints": 2,
+    "skillPoints": 4,
     "rows": [
       {
         "level": 1,
@@ -5018,7 +5018,7 @@
     "id": "assassin",
     "name": "Assassin",
     "hitDie": 6,
-    "skillPoints": 2,
+    "skillPoints": 4,
     "rows": [
       {
         "level": 1,
@@ -5563,7 +5563,7 @@
     "id": "duelist",
     "name": "Duelist",
     "hitDie": 10,
-    "skillPoints": 2,
+    "skillPoints": 4,
     "rows": [
       {
         "level": 1,
@@ -6012,7 +6012,7 @@
     "id": "horizon-walker",
     "name": "Horizon Walker",
     "hitDie": 8,
-    "skillPoints": 2,
+    "skillPoints": 4,
     "rows": [
       {
         "level": 1,
@@ -6133,7 +6133,7 @@
     "id": "loremaster",
     "name": "Loremaster",
     "hitDie": 4,
-    "skillPoints": 2,
+    "skillPoints": 4,
     "rows": [
       {
         "level": 1,
@@ -6395,7 +6395,7 @@
     "id": "shadowdancer",
     "name": "Shadowdancer",
     "hitDie": 8,
-    "skillPoints": 2,
+    "skillPoints": 6,
     "rows": [
       {
         "level": 1,
