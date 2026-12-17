@@ -18,6 +18,7 @@ import {RACE_OPTIONS, WARLOCK_KNOWN, WARLOCK_BLAST, ADEPT_KNOWN, PP_TABLES, swas
 import {evaluateFeatRule,ruleForFeat} from './engine/feat-rules.js';
 import {featFacts,grantedFeats,hasGrantedFeat} from './engine/feat-facts.js';
 import {unmetRequirements} from './engine/prerequisites.js';
+import {evaluateClassEntry,needsEntryCheck} from './engine/class-entry.js';
 
 export const ABILITIES = ['str','dex','con','int','wis','cha'];
 export const ABILITY_NAMES = {str:'Strength',dex:'Dexterity',con:'Constitution',int:'Intelligence',wis:'Wisdom',cha:'Charisma'};
@@ -167,7 +168,12 @@ export function distributeSkillPoints(ch,idx=null,custom=[]){
 }
 export function classLevelLimit(id,custom=[]){const c=getClass(id,custom);return CORE_CLASSES.includes(id)?50:c.maxLevel||c.rows?.length||20;}
 export function featNames(ch){return (ch.feats||[]).map(f=>f.name.toLowerCase());}
-export const hasFeat=(ch,name)=>featNames(ch).includes(name.toLowerCase())||hasGrantedFeat(classLevels(ch),name)||(name==='Weapon Finesse'&&classLevels(ch).swashbuckler>0)||(name==='Wild Talent'&&(classLevels(ch)['divine-mind']>0||classLevels(ch).soulknife>0))||(name==='Dragontouched'&&classLevels(ch)['dragonfire-adept']>0);
+// Legacy name-based feats from supplement classes. They predate the reviewed
+// grant data and are unverified: hasFeat keeps honouring them for existing
+// calculations, while structured checks see them only as 'review' facts.
+const LEGACY_VIRTUAL_FEATS=[['Weapon Finesse',['swashbuckler']],['Wild Talent',['divine-mind','soulknife']],['Dragontouched',['dragonfire-adept']]];
+export function legacyVirtualFeats(ch){const cls=classLevels(ch);return LEGACY_VIRTUAL_FEATS.filter(([,classes])=>classes.some(k=>cls[k]>0)).map(([name,classes])=>({id:'legacy-virtual:'+slug(name),name,choice:'',origin:'legacy-virtual',classIds:classes.filter(k=>cls[k]>0)}));}
+export const hasFeat=(ch,name)=>featNames(ch).includes(name.toLowerCase())||hasGrantedFeat(classLevels(ch),name)||legacyVirtualFeats(ch).some(f=>f.name===name);
 export function featSlots(ch){
  const lv=ch.levels.length,cls=classLevels(ch),f=cls.fighter||0,w=cls.wizard||0,m=cls.monk||0;
  const classChoices=Object.entries(cls).filter(([k])=>!CORE_CLASSES.includes(k)&&k!=='scout').reduce((n,[k,v])=>n+(getClass(k).rows||[]).slice(0,v).filter(r=>/bonus (?:metamagic |psionic )?feat/i.test(r.special)).length,0);
@@ -347,6 +353,16 @@ export function classGrantedFeats(ch){return grantedFeats(classLevels(ch));}
 export function featPrerequisiteReport(ch,entry,custom=[]){
  const d=derive(ch,custom);
  return evaluateFeatRule(entry,{abilities:d.abilities,bab:d.bab,feats:featFacts(ch,classLevels(ch)).all});
+}
+// Prestige class entry (DMG p. 176): requirements are checked against the
+// character before the new level, so `ch` must not yet contain that level.
+// Returns null when the class needs no entry check at this point.
+export function classEntryReport(ch,classId,custom=[]){
+ const cls=getClass(classId,custom),before=classLevels(ch)[classId]||0;
+ if(!allClasses(custom)[classId]||!needsEntryCheck(cls,before))return null;
+ const d=derive(ch,custom),feats=featFacts(ch,classLevels(ch)).all;
+ const legacy=legacyVirtualFeats(ch).filter(v=>!feats.some(f=>f.name.toLowerCase()===v.name.toLowerCase()));
+ return {...evaluateClassEntry(classId,cls,{abilities:d.abilities,bab:d.bab,ranks:ranksOf(ch),feats:[...feats,...legacy]}),classId,characterLevel:ch.levels.length};
 }
 export function featProblems(ch,entry,custom=[]){
  if(ruleForFeat(entry))return unmetRequirements(featPrerequisiteReport(ch,entry,custom).trace);

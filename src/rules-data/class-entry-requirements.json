@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "kind": "class-entry-requirements",
+  "ruleSet": "dnd-3.5",
+  "scope": "Requirements a character must meet before taking the first level of a prestige class. Evaluated against the character as it stands before the new level is added.",
+  "timing": {
+    "rule": "Requirements are checked before the first step of advancement (choosing the class). Feats, skill ranks and ability increases gained with the new level itself do not count.",
+    "sources": [
+      {
+        "bookId": "dungeon-master-s-guide",
+        "pdfPage": 176,
+        "printedPage": 176,
+        "extractedPageSha256": "49b0ce0d02ca1f8e5e3bd67ebb20df2d568c19dae607a8cf79daf71433ad3b62",
+        "quote": "If a character does not meet the requirements for a prestige class before that first step, that character cannot take the first level of that prestige class."
+      }
+    ]
+  },
+  "pdf": {
+    "bookId": "dungeon-master-s-guide",
+    "pdfSha256": "c9eb62e85fc9b873f0060c73aa867d22c3858a925a5a144762687a1298f43eab"
+  },
+  "records": [
+    {
+      "id": "dmg.prestige.duelist.entry",
+      "classId": "duelist",
+      "classReferenceId": "class-duelist",
+      "name": "Duelist",
+      "requirements": {
+        "op": "all",
+        "children": [
+          {"op": "bab", "minimum": 6},
+          {"op": "skill", "skill": "perform", "name": "Perform", "minimum": 3},
+          {"op": "skill", "skill": "tumble", "name": "Tumble", "minimum": 5},
+          {"op": "feat", "name": "Dodge", "ids": ["feat-dodge", "player-s-handbook-feat-dodge"]},
+          {"op": "feat", "name": "Mobility", "ids": ["feat-mobility", "player-s-handbook-feat-mobility"]},
+          {"op": "feat", "name": "Weapon Finesse", "ids": ["feat-weapon-finesse", "player-s-handbook-feat-weapon-finesse"]}
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "dungeon-master-s-guide",
+          "pdfPage": 185,
+          "printedPage": 185,
+          "section": "Duelist · Requirements",
+          "extractedPageSha256": "b46f3e33ba7b4055e95898dfaef0eec4101b48724c39f3d18d3ed7ba3d4c1b38",
+          "quote": "To qualify to become a duelist, a character must fulfill all the following criteria. Base Attack Bonus: +6. Skills: Perform 3 ranks, Tumble 5 ranks. Feats: Dodge, Mobility, Weapon Finesse."
+        }
+      ],
+      "srd": {
+        "referenceId": "class-duelist",
+        "url": "https://www.d20srd.org/srd/prestigeClasses/duelist.htm",
+        "agrees": true,
+        "checkedOn": "2026-12-06"
+      },
+      "verification": {
+        "status": "SRD_VERIFIED_PENDING_SOURCEBOOK_ERRATA_CHECK",
+        "srd": "Requirements agree with the Revised 3.5 SRD (bundled compendium entry class-duelist and d20srd.org).",
+        "sourcebook": "DMG extracted page text and fingerprint; not a fresh reading of the printed book.",
+        "errata": "PENDING_OWNER_CHECK"
+      },
+      "limitations": [
+        "Perform has no stored category in Arcanum; ranks in the single Perform skill are counted. A DM may require the 3 ranks to be in one Perform category.",
+        "Only the next level-up is checked. Existing characters who already have duelist levels are not re-checked historically, because feat acquisition order is not stored.",
+        "Feats granted by supplement classes through legacy name matching (for example the swashbuckler's Weapon Finesse) are shown for review rather than credited."
+      ]
+    }
+  ]
+}

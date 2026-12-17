@@ -7,7 +7,7 @@ export function validateRequirement(root){
  function visit(node,depth=0){
   if(++nodes>128||depth>12){errors.push('Requirement tree exceeds supported limits.');return;}
   if(!node||typeof node!=='object'||Array.isArray(node)){errors.push('Requirement must be an object.');return;}
-  const fields={all:['op','children'],any:['op','children'],ability:['op','ability','minimum'],bab:['op','minimum'],feat:['op','name','ids','choice']};
+  const fields={all:['op','children'],any:['op','children'],ability:['op','ability','minimum'],bab:['op','minimum'],feat:['op','name','ids','choice'],skill:['op','skill','name','minimum']};
   const keys=Object.hasOwn(fields,node.op)?fields[node.op]:null;
   if(keys&&Object.keys(node).some(k=>!keys.includes(k)))errors.push('Unsupported requirement field.');
   if(['all','any'].includes(node.op)){
@@ -16,6 +16,9 @@ export function validateRequirement(root){
   }else if(node.op==='ability'||node.op==='bab'){
    if(node.op==='ability'&&!abilities.includes(node.ability))errors.push('Unknown ability.');
    if(!Number.isFinite(node.minimum)||!Number.isInteger(node.minimum)||node.minimum<0)errors.push('Minimum must be a nonnegative integer.');
+  }else if(node.op==='skill'){
+   if(typeof node.skill!=='string'||!/^[a-z0-9-]+$/.test(node.skill)||typeof node.name!=='string'||!node.name.trim())errors.push('Skill identity is incomplete.');
+   if(!Number.isFinite(node.minimum)||!Number.isInteger(node.minimum)||node.minimum<1)errors.push('Skill rank minimum must be a positive integer.');
   }else if(node.op==='feat'){
    if(typeof node.name!=='string'||!node.name.trim()||!Array.isArray(node.ids)||!node.ids.length||node.ids.some(id=>typeof id!=='string'||!id))errors.push('Feat identity is incomplete.');
    if(node.choice!==undefined&&(typeof node.choice!=='string'||!node.choice.trim()))errors.push('Feat choice is invalid.');
@@ -37,6 +40,14 @@ export function evaluatePrerequisite(requirement,facts={}){
    const actual=node.op==='ability'?facts.abilities?.[node.ability]:facts.bab;
    const label=node.op==='ability'?node.ability.toUpperCase()+' '+node.minimum:'BAB +'+node.minimum;
    return {op:node.op,label,required:node.minimum,actual:Number.isFinite(actual)?actual:null,status:!Number.isFinite(actual)?'review':actual>=node.minimum?'met':'unmet',reason:!Number.isFinite(actual)?'This snapshot has no usable value.':'Current value: '+actual};
+  }
+  if(node.op==='skill'){
+   // Ranks, not modifiers: cross-class half ranks count as halves (PHB 62).
+   const label=node.name+' '+node.minimum+' ranks';
+   if(!facts.ranks||typeof facts.ranks!=='object')return {op:node.op,label,required:node.minimum,actual:null,status:'review',reason:'The snapshot has no skill ranks.'};
+   const actual=Number(facts.ranks[node.skill]??0);
+   if(!Number.isFinite(actual)||actual<0)return {op:node.op,label,required:node.minimum,actual:null,status:'review',reason:'The recorded ranks are not a valid number.'};
+   return {op:node.op,label,required:node.minimum,actual,status:actual>=node.minimum?'met':'unmet',reason:'Current ranks: '+actual};
   }
   const label=node.name+(node.choice?' ('+node.choice+')':'');
   if(!Array.isArray(facts.feats))return {op:node.op,label,status:'review',reason:'The snapshot has no feat list.'};

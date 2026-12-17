@@ -29,3 +29,14 @@ for(const [id,s] of quoted){
  else if(!squash(text).includes(squash(s.quote)))quoteErrors.push('Quoted rule text not found on cited page: '+id);
 }
 if(quoteErrors.length){console.error(quoteErrors.join('\n'));process.exitCode=1;}else console.log('Validated '+classFeatGrants.grants.length+' class feat grants and '+quoted.length+' quoted source passages.');
+// Prestige class entry records: schema plus every quoted passage must still
+// appear on the exact extracted sourcebook page it cites.
+import {classEntryRequirements,validateClassEntryRequirements} from '../src/engine/class-entry.js';
+const entryErrors=[...validateClassEntryRequirements(classEntryRequirements)];
+const entryQuotes=[...classEntryRequirements.timing.sources.map(s=>['entry-timing',s]),...classEntryRequirements.records.flatMap(r=>r.sources.map(s=>[r.id,s]))];
+for(const [id,s] of entryQuotes){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)entryErrors.push('Source page changed; review required: '+id);
+ else if(!squash(text).includes(squash(s.quote)))entryErrors.push('Quoted rule text not found on cited page: '+id);
+}
+if(entryErrors.length){console.error(entryErrors.join('\n'));process.exitCode=1;}else console.log('Validated '+classEntryRequirements.records.length+' class entry records and '+entryQuotes.length+' quoted source passages.');
