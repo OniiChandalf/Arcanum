@@ -64,7 +64,7 @@
     "knowledge-the-planes"
    ],
    "excluded": {
-    "knowledge-psionics": "Knowledge (psionics) is not a PHB skill. Whether the Knowledge domain's 'all Knowledge skills' includes it is not settled by the PHB; DM review (issue DOM-001)."
+    "knowledge-psionics": "Knowledge (psionics) is not a PHB skill and is not credited by the Knowledge domain. Owner decision 23 Dec 2026: psionics is not used in this campaign (issue DOM-001)."
    }
   }
  },
