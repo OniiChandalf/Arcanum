@@ -1,0 +1,4 @@
+# Build inputs and reference data are pinned by SHA-256 (scripts/build/reference-inputs.json,
+# rule-import fingerprints). Line-ending conversion on checkout (e.g. core.autocrlf on Windows)
+# changes those bytes and breaks the build, so keep every file byte-for-byte as committed.
+* -text
