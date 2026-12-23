@@ -1,6 +1,6 @@
 # Rules coverage
 
-Latest status is the Version 22D section at the end (prestige class skill points; 22C prestige class entry checks, 22B feat facts and 22A feat runtime adapter just before it); the latest import-integrity status remains the Version 21G section. Historical counts below are retained; approved data is still separate from executable gameplay support.
+Latest status is the Version 22E section at the end (cleric domain class skills; 22D prestige class skill points, 22C prestige class entry checks, 22B feat facts and 22A feat runtime adapter just before it); the latest import-integrity status remains the Version 21G section. Historical counts below are retained; approved data is still separate from executable gameplay support.
 
 ## Baseline, 2026-10-30
 
@@ -404,3 +404,15 @@ Further prestige classes are added as data records in `src/rules-data/class-entr
 | Source verification | — | SRD text and extracted DMG text agree for all 15; printed book and errata not re-read |
 
 Supplement classes in `src/book-classes.json` (275 entries) were not reviewed in this step. A quick scan found the loremaster duplicate with 2 points (shadowed at runtime by the SRD entry); it was not a full review of the other entries.
+
+## Version 22E — cleric domain class skills · 23 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| PHB cleric domains recorded as structured, quoted data | 0 of 22 | 22 of 22 (pp. 185-189) |
+| Domains whose class-skill grant is applied | 0 | 5 of 5 (Animal, Knowledge, Plant, Travel, Trickery) |
+| Domain choice stored on the character | no (free-text book option only) | `clericDomains`, optional |
+| Choice checks | — | count, duplicates, unknown IDs, alignment domains, domains without cleric levels |
+| Source verification | — | PHB extracted text and bundled SRD cleric entry agree; printed book and errata not re-read |
+
+Supplement domains, the deity domain table, other granted powers, domain spells and domain spell slots remain unsupported or manual. Conditional class-skill grants from other sources (not domains) remain outside the represented base lists.
