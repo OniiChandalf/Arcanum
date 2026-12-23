@@ -3,18 +3,19 @@ import concurrent.futures
 import hashlib
 import json
 from pathlib import Path
+import getpass
 import sys
-import termios
 import urllib.parse
 
 import requests
 
+prompt = 'Ready for private import JSON on stdin (input is hidden).'
 if sys.stdin.isatty():
-    settings = termios.tcgetattr(sys.stdin)
-    settings[3] &= ~termios.ECHO
-    termios.tcsetattr(sys.stdin, termios.TCSANOW, settings)
-print('Ready for private import JSON on stdin (input is hidden).', flush=True)
-config = json.loads(sys.stdin.readline())
+    # getpass hides typed input on POSIX terminals and on the Windows console.
+    config = json.loads(getpass.getpass(prompt + '\n'))
+else:
+    print(prompt, flush=True)
+    config = json.loads(sys.stdin.readline())
 origin = config['url'].rstrip('/')
 headers = {}
 if config.get('bypass_token'):
