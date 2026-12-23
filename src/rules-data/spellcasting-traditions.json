@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "kind": "spellcasting-traditions",
+  "ruleSet": "dnd-3.5",
+  "scope": "Which spellcasting classes cast arcane and which cast divine spells, and what 'able to cast Nth-level spells' means for prestige class and feat requirements. Only classes listed here are credited automatically; any other spellcasting class is shown for DM review.",
+  "ableToCast": {
+    "rule": "A character is able to cast spells of a given level when one of its spellcasting classes gives it at least one spell of that level per day (base spells, bonus spells for a high ability score, domain or specialist slots) and its spellcasting ability score is at least 10 + the spell level. A table entry of 0 counts only if the ability score grants a bonus spell of that level. Spell-like abilities and invocations never meet such a requirement.",
+    "sources": [
+      {
+        "bookId": "player-s-handbook",
+        "pdfPage": 23,
+        "printedPage": 23,
+        "section": "Class descriptions · Spells per Day",
+        "extractedPageSha256": "f7e4ccf12e5f840c5277d90a3c41182a8cf1e655c51012fbf9eeead8560ba392",
+        "quote": "If the entry is “0,” the character may cast spells of that level only if he or she is entitled to bonus spells because of a high ability score tied to spellcasting."
+      },
+      {
+        "bookId": "player-s-handbook",
+        "pdfPage": 56,
+        "printedPage": 56,
+        "section": "Wizard · Spells",
+        "extractedPageSha256": "384a6c05fa4bc00a771d9f87683a76bcc4bf91c44703376759376e8fb53b9e60",
+        "quote": "To learn, prepare, or cast a spell, the wizard must have an Intelligence score equal to at least 10 + the spell level (Int 10 for 0-level spells, Int 11 for 1st-level spells, and so forth)."
+      },
+      {
+        "bookId": "complete-arcane",
+        "pdfPage": 72,
+        "printedPage": 72,
+        "section": "Spellcasting Level",
+        "extractedPageSha256": "7efdd54504090ef516d832631b7c62a0fe21660de6fba4caa499225c65a56aa2",
+        "quote": "As such, requirements for feats and prestige classes based on specifi c levels of spells cast (“Able to cast 3rd-level arcane spells,” for example) cannot be met by spell-like abilities or invocations—not even spell-like abilities or invocations that allow a character to use a specifi c arcane spell of the appropriate level or higher."
+      }
+    ]
+  },
+  "classes": [
+    {
+      "classId": "bard",
+      "classReferenceId": "class-bard",
+      "name": "Bard",
+      "tradition": "arcane",
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 305,
+          "printedPage": 305,
+          "section": "Glossary · arcane spells",
+          "extractedPageSha256": "08df8b7392fd4151fb925d21c3519be8869fb826a0614e6f137ade1476cc4eda",
+          "quote": "arcane spells: Arcane spells involve the direct manipulation of mystic energies. Bards, sorcerers, and wizards cast arcane spells."
+        }
+      ]
+    },
+    {
+      "classId": "sorcerer",
+      "classReferenceId": "class-sorcerer",
+      "name": "Sorcerer",
+      "tradition": "arcane",
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 305,
+          "printedPage": 305,
+          "section": "Glossary · arcane spells",
+          "extractedPageSha256": "08df8b7392fd4151fb925d21c3519be8869fb826a0614e6f137ade1476cc4eda",
+          "quote": "arcane spells: Arcane spells involve the direct manipulation of mystic energies. Bards, sorcerers, and wizards cast arcane spells."
+        }
+      ]
+    },
+    {
+      "classId": "wizard",
+      "classReferenceId": "class-wizard",
+      "name": "Wizard",
+      "tradition": "arcane",
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 305,
+          "printedPage": 305,
+          "section": "Glossary · arcane spells",
+          "extractedPageSha256": "08df8b7392fd4151fb925d21c3519be8869fb826a0614e6f137ade1476cc4eda",
+          "quote": "arcane spells: Arcane spells involve the direct manipulation of mystic energies. Bards, sorcerers, and wizards cast arcane spells."
+        }
+      ]
+    },
+    {
+      "classId": "cleric",
+      "classReferenceId": "class-cleric",
+      "name": "Cleric",
+      "tradition": "divine",
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 307,
+          "printedPage": 307,
+          "section": "Glossary · divine spells",
+          "extractedPageSha256": "201eb9b689f6510dddfdace9849b216079386738a7f316527a8507de75b81f41",
+          "quote": "divine spells: Spells of religious origin powered by faith or by a deity. Clerics, druids, paladins, and rangers cast divine spells."
+        }
+      ]
+    },
+    {
+      "classId": "druid",
+      "classReferenceId": "class-druid",
+      "name": "Druid",
+      "tradition": "divine",
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 307,
+          "printedPage": 307,
+          "section": "Glossary · divine spells",
+          "extractedPageSha256": "201eb9b689f6510dddfdace9849b216079386738a7f316527a8507de75b81f41",
+          "quote": "divine spells: Spells of religious origin powered by faith or by a deity. Clerics, druids, paladins, and rangers cast divine spells."
+        }
+      ]
+    },
+    {
+      "classId": "paladin",
+      "classReferenceId": "class-paladin",
+      "name": "Paladin",
+      "tradition": "divine",
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 307,
+          "printedPage": 307,
+          "section": "Glossary · divine spells",
+          "extractedPageSha256": "201eb9b689f6510dddfdace9849b216079386738a7f316527a8507de75b81f41",
+          "quote": "divine spells: Spells of religious origin powered by faith or by a deity. Clerics, druids, paladins, and rangers cast divine spells."
+        }
+      ]
+    },
+    {
+      "classId": "ranger",
+      "classReferenceId": "class-ranger",
+      "name": "Ranger",
+      "tradition": "divine",
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 307,
+          "printedPage": 307,
+          "section": "Glossary · divine spells",
+          "extractedPageSha256": "201eb9b689f6510dddfdace9849b216079386738a7f316527a8507de75b81f41",
+          "quote": "divine spells: Spells of religious origin powered by faith or by a deity. Clerics, druids, paladins, and rangers cast divine spells."
+        }
+      ]
+    },
+    {
+      "classId": "assassin",
+      "classReferenceId": "class-assassin",
+      "name": "Assassin",
+      "tradition": "arcane",
+      "sources": [
+        {
+          "bookId": "dungeon-master-s-guide",
+          "pdfPage": 181,
+          "printedPage": 181,
+          "section": "Assassin · Spells",
+          "extractedPageSha256": "280e5b41c7411e9f08c1dfbff848c666c79e6ef389f88adf8f296e263d342488",
+          "quote": "Spells: Beginning at 1st level, an assassin gains the ability to cast a number of arcane spells. To cast a spell, an assassin must have an Intelligence score of at least 10 + the spell’s level, so an assassin with an Intelligence of 10 or lower cannot cast these spells."
+        }
+      ]
+    },
+    {
+      "classId": "blackguard",
+      "classReferenceId": "class-blackguard",
+      "name": "Blackguard",
+      "tradition": "divine",
+      "sources": [
+        {
+          "bookId": "dungeon-master-s-guide",
+          "pdfPage": 182,
+          "printedPage": 182,
+          "section": "Blackguard · Spells",
+          "extractedPageSha256": "9653faaaff8a06780f38cc596b2cd3bc618e529ea9e8e6917cf6f418f690b51b",
+          "quote": "Spells: A blackguard has the ability to cast a small number of divine spells. To cast a black- guard spell, a blackguard must have a Wisdom score of at least 10 + the spell’s level, so a black- guard with a Wisdom of 10 or lower cannot cast these spells."
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "status": "SOURCEBOOK_VERIFIED_PENDING_ERRATA",
+    "sourcebook": "PHB glossary (pp. 305, 307) and DMG class text (pp. 181, 182) from the extracted page text with fingerprints; not a fresh reading of the printed books.",
+    "srd": "Each listed class's entry in the bundled Revised 3.5 SRD compendium (class-<id>) states the same tradition, for example 'A wizard casts arcane spells'.",
+    "errata": "PENDING_OWNER_CHECK"
+  },
+  "limitations": [
+    "Supplement spellcasting classes (for example beguiler, duskblade, warmage, wu jen, favored soul, spirit shaman) are not listed yet. Their spells are shown for DM review instead of being credited or rejected.",
+    "Spell slots come from the character sheet, which counts temporary ability score effects. A requirement met only through a temporary ability increase is not flagged separately.",
+    "Racial spell-like abilities are not stored; by Complete Arcane p. 72 they could not meet a spell level requirement anyway."
+  ]
+}

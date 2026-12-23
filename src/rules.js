@@ -19,6 +19,7 @@ import {evaluateFeatRule,ruleForFeat} from './engine/feat-rules.js';
 import {featFacts,grantedFeats,hasGrantedFeat} from './engine/feat-facts.js';
 import {unmetRequirements} from './engine/prerequisites.js';
 import {evaluateClassEntry,needsEntryCheck} from './engine/class-entry.js';
+import {spellcastingFact} from './engine/spellcasting.js';
 import {clericDomainRules,domainClassSkillGrants,clericDomainIssues,clericDomainImportErrors,domainSkillIds,domainRecord,domainGrantsApply} from './engine/cleric-domains.js';
 
 export const ABILITIES = ['str','dex','con','int','wis','cha'];
@@ -386,7 +387,16 @@ export function classEntryReport(ch,classId,custom=[]){
  if(!allClasses(custom)[classId]||!needsEntryCheck(cls,before))return null;
  const d=derive(ch,custom),feats=featFacts(ch,classLevels(ch)).all;
  const legacy=legacyVirtualFeats(ch).filter(v=>!feats.some(f=>f.name.toLowerCase()===v.name.toLowerCase()));
- return {...evaluateClassEntry(classId,cls,{abilities:d.abilities,bab:d.bab,ranks:ranksOf(ch),feats:[...feats,...legacy]}),classId,characterLevel:ch.levels.length};
+ const spellcasting=spellcastingFacts(ch,custom);
+ return {...evaluateClassEntry(classId,cls,{abilities:d.abilities,bab:d.bab,ranks:ranksOf(ch),feats:[...feats,...legacy],spellcasting}),classId,characterLevel:ch.levels.length};
+}
+// One fact per spellcasting class (including levels added by prestige class
+// spellcasting advancement): the highest spell level it can cast now, from
+// the same spell slot table the Spells tab uses, and its tradition when that
+// is reviewed data (src/rules-data/spellcasting-traditions.json).
+export function spellcastingFacts(ch,custom=[]){
+ const d=derive(ch,custom);
+ return Object.keys(d.casterLevels).filter(k=>d.casterLevels[k]>0).map(k=>spellcastingFact(k,getClass(k,custom),spellSlots(ch,k,custom)));
 }
 export function featProblems(ch,entry,custom=[]){
  if(ruleForFeat(entry))return unmetRequirements(featPrerequisiteReport(ch,entry,custom).trace);

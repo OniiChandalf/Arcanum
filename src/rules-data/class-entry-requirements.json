@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "class-entry-requirements",
   "ruleSet": "dnd-3.5",
-  "scope": "Requirements a character must meet before taking the first level of a prestige class. Evaluated against the character as it stands before the new level is added.",
+  "scope": "Requirements a character must meet before taking the first level of a prestige class. Evaluated against the character as it stands before the new level is added. Spellcasting requirements use src/rules-data/spellcasting-traditions.json.",
   "timing": {
     "rule": "Requirements are checked before the first step of advancement (choosing the class). Feats, skill ranks and ability increases gained with the new level itself do not count.",
     "sources": [
@@ -62,6 +62,48 @@
         "Perform has no stored category in Arcanum; ranks in the single Perform skill are counted. A DM may require the 3 ranks to be in one Perform category.",
         "Only the next level-up is checked. Existing characters who already have duelist levels are not re-checked historically, because feat acquisition order is not stored.",
         "Feats granted by supplement classes through legacy name matching (for example the swashbuckler's Weapon Finesse) are shown for review rather than credited."
+      ]
+    },
+    {
+      "id": "dmg.prestige.mystic-theurge.entry",
+      "classId": "mystic-theurge",
+      "classReferenceId": "class-mystic-theurge",
+      "name": "Mystic Theurge",
+      "requirements": {
+        "op": "all",
+        "children": [
+          {"op": "skill", "skill": "knowledge-arcana", "name": "Knowledge (arcana)", "minimum": 6},
+          {"op": "skill", "skill": "knowledge-religion", "name": "Knowledge (religion)", "minimum": 6},
+          {"op": "spellcasting", "tradition": "divine", "minimumLevel": 2},
+          {"op": "spellcasting", "tradition": "arcane", "minimumLevel": 2}
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "dungeon-master-s-guide",
+          "pdfPage": 192,
+          "printedPage": 192,
+          "section": "Mystic Theurge · Requirements",
+          "extractedPageSha256": "48d43c4b5069ef3066927e93c1c05d0ea325b30ec101209ee5b123f73fbdc52a",
+          "quote": "To qualify to become a mystic theurge, a character must fulfill all the following criteria. Skills: Knowledge (arcana) 6 ranks, Knowledge (religion) 6 ranks. Spells: Able to cast 2nd-level divine spells and 2nd-level arcane spells."
+        }
+      ],
+      "srd": {
+        "referenceId": "class-mystic-theurge",
+        "url": "https://www.d20srd.org/srd/prestigeClasses/mysticTheurge.htm",
+        "agrees": true,
+        "checkedOn": "2026-12-24"
+      },
+      "verification": {
+        "status": "SRD_VERIFIED_PENDING_SOURCEBOOK_ERRATA_CHECK",
+        "srd": "Requirements agree with the bundled Revised 3.5 SRD compendium entry class-mystic-theurge. d20srd.org was not reachable from this session.",
+        "sourcebook": "DMG extracted page text and fingerprint; not a fresh reading of the printed book.",
+        "errata": "PENDING_OWNER_CHECK"
+      },
+      "limitations": [
+        "Spellcasting is read from the character sheet's spell slots: a class counts once it has at least one spell per day of that level, including bonus spells for a high ability score, and meets the ability minimum.",
+        "Supplement spellcasting classes (for example favored soul, beguiler, warmage) are not yet reviewed for their tradition and are shown for DM review.",
+        "Only the next level-up is checked. Existing characters who already have mystic theurge levels are not re-checked."
       ]
     }
   ]

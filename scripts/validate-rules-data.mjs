@@ -55,3 +55,15 @@ for(const [id,s,next] of domainQuotes){
  else if(next&&!page.slice(at+quote.length).trimStart().startsWith(next))domainErrors.push('Quote is not the complete granted-power section: '+id);
 }
 if(domainErrors.length){console.error(domainErrors.join('\n'));process.exitCode=1;}else console.log('Validated '+clericDomainRules.domains.length+' cleric domain records and '+domainQuotes.length+' quoted source passages.');
+// Spellcasting traditions (arcane/divine) and the able-to-cast rule used by
+// prestige class spellcasting requirements: schema plus quoted passages on
+// their fingerprinted pages.
+import {spellcastingTraditions,validateSpellcastingTraditions} from '../src/engine/spellcasting.js';
+const traditionErrors=[...validateSpellcastingTraditions(spellcastingTraditions)];
+const traditionQuotes=[...spellcastingTraditions.ableToCast.sources.map(s=>['able-to-cast',s]),...spellcastingTraditions.classes.flatMap(c=>c.sources.map(s=>['tradition-'+c.classId,s]))];
+for(const [id,s] of traditionQuotes){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)traditionErrors.push('Source page changed; review required: '+id);
+ else if(!squash(text).includes(squash(s.quote)))traditionErrors.push('Quoted rule text not found on cited page: '+id);
+}
+if(traditionErrors.length){console.error(traditionErrors.join('\n'));process.exitCode=1;}else console.log('Validated '+spellcastingTraditions.classes.length+' spellcasting traditions and '+traditionQuotes.length+' quoted source passages.');
