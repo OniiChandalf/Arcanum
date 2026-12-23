@@ -40,3 +40,18 @@ for(const [id,s] of entryQuotes){
  else if(!squash(text).includes(squash(s.quote)))entryErrors.push('Quoted rule text not found on cited page: '+id);
 }
 if(entryErrors.length){console.error(entryErrors.join('\n'));process.exitCode=1;}else console.log('Validated '+classEntryRequirements.records.length+' class entry records and '+entryQuotes.length+' quoted source passages.');
+// Cleric domains: schema, quoted granted powers on their fingerprinted PHB
+// pages, and each quote must be the complete granted-power section (the
+// page continues with that domain's spell list right after it).
+import {clericDomainRules,validateClericDomainRules} from '../src/engine/cleric-domains.js';
+import {SKILLS} from '../src/rules.js';
+const domainErrors=[...validateClericDomainRules(clericDomainRules,new Set(SKILLS.map(s=>s.id)))];
+const domainQuotes=[...clericDomainRules.selection.sources.map(s=>['domain-selection',s,null]),...clericDomainRules.classSkillRule.sources.map(s=>['domain-class-skills',s,null]),...clericDomainRules.domains.flatMap(d=>d.sources.map(s=>[d.id,s,d.name+' Domain Spells']))];
+for(const [id,s,next] of domainQuotes){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256){domainErrors.push('Source page changed; review required: '+id);continue;}
+ const page=squash(text),quote=squash(s.quote),at=page.indexOf(quote);
+ if(at<0)domainErrors.push('Quoted rule text not found on cited page: '+id);
+ else if(next&&!page.slice(at+quote.length).trimStart().startsWith(next))domainErrors.push('Quote is not the complete granted-power section: '+id);
+}
+if(domainErrors.length){console.error(domainErrors.join('\n'));process.exitCode=1;}else console.log('Validated '+clericDomainRules.domains.length+' cleric domain records and '+domainQuotes.length+' quoted source passages.');
