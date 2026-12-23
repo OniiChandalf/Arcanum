@@ -62,3 +62,7 @@
 .allocation-list .skill-purchase-explanation{font-size:10px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}.skill-advancement-report{font-size:12px;overflow-wrap:anywhere}.skill-advancement-report ul{padding-left:18px;max-height:180px;overflow:auto}
 
 .skill-history-review{margin:10px 0;padding:12px;border:1px solid var(--border);border-radius:5px;font-size:12px;overflow-wrap:anywhere}.skill-history-review summary{cursor:pointer}.skill-history-review[open]{max-height:60vh;overflow:auto}.skill-history-review li{margin:7px 0}.skill-history-review ul{padding-left:18px}
+.domain-picker{margin-top:16px;padding-top:12px;border-top:1px solid var(--border)}
+.domain-picker h4{margin:0 0 4px}
+.domain-picker .notice{margin:8px 0 0}
+.domain-class-skill{font-style:italic}
