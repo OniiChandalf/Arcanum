@@ -19,6 +19,7 @@ import {evaluateFeatRule,ruleForFeat} from './engine/feat-rules.js';
 import {featFacts,grantedFeats,hasGrantedFeat} from './engine/feat-facts.js';
 import {unmetRequirements} from './engine/prerequisites.js';
 import {evaluateClassEntry,needsEntryCheck} from './engine/class-entry.js';
+import {clericDomainRules,domainClassSkillGrants,clericDomainIssues,clericDomainImportErrors,domainSkillIds,domainRecord,domainGrantsApply} from './engine/cleric-domains.js';
 
 export const ABILITIES = ['str','dex','con','int','wis','cha'];
 export const ABILITY_NAMES = {str:'Strength',dex:'Dexterity',con:'Constitution',int:'Intelligence',wis:'Wisdom',cha:'Charisma'};
@@ -108,10 +109,33 @@ export function classSkill(classId,skillId,custom=[]){
   if(sk.name.startsWith('Knowledge') && /knowledge \(all/.test(t))return true;
   return t.includes(sk.name.toLowerCase()) || (['Craft','Perform','Profession'].includes(sk.name) && t.includes(sk.name.toLowerCase()+' ('));
 }
+// Class skill for this character at a level of `classId`: the class list plus
+// any class skills the character's recorded cleric domains add to the cleric
+// list (PHB p. 31). Returns the explanation as well as the result.
+export function classSkillReport(ch,classId,skillId,custom=[]){
+  const base=classSkill(classId,skillId,custom);
+  // Only a character with recorded domains needs the class lookup.
+  const domains=classId===clericDomainRules.classId&&Array.isArray(ch?.clericDomains)&&ch.clericDomains.length?domainClassSkillGrants(ch,classId,allClasses(custom)[classId],skillId):[];
+  return {classSkill:base||domains.length>0,base,domains};
+}
+export function classSkillFor(ch,classId,skillId,custom=[]){return classSkillReport(ch,classId,skillId,custom).classSkill;}
+// Where a skill is a class skill anywhere in the build (sheet marker and
+// whole-build allocation), with the class or domain that makes it one.
+export function characterClassSkill(ch,skillId,custom=[]){
+  const sources=[];
+  for(const id of new Set((ch.levels||[]).map(l=>l.classId))){const r=classSkillReport(ch,id,skillId,custom);if(r.base)sources.push(getClass(id,custom).name);for(const d of r.domains)sources.push(getClass(id,custom).name+' · '+d.name);}
+  return {classSkill:sources.length>0,sources};
+}
+export {clericDomainRules};
+export function domainSkillNames(domain){return domainSkillIds(domain).map(id=>SKILLS.find(s=>s.id===id)?.name||id);}
+export function clericDomainReport(ch,custom=[]){
+  const cls=allClasses(custom).cleric,clericLevels=domainGrantsApply('cleric',cls)?classLevels(ch).cleric||0:0;
+  return {domains:(Array.isArray(ch.clericDomains)?ch.clericDomains:[]).map(id=>domainRecord(id)||{domainId:id,name:id,unknown:true}),issues:clericDomainIssues(ch,clericLevels),rules:clericDomainRules};
+}
 export function ranksOf(ch){const ranks={};for(const l of ch.levels||[])for(const [k,v] of Object.entries(l.skills||{}))ranks[k]=(ranks[k]||0)+Number(v);return ranks;}
-export function maxRank(ch,skillId,custom=[]){return (ch.levels.some(l=>classSkill(l.classId,skillId,custom))?1:0.5)*(ch.levels.length+3);}
+export function maxRank(ch,skillId,custom=[]){return (ch.levels.some(l=>classSkillFor(ch,l.classId,skillId,custom))?1:0.5)*(ch.levels.length+3);}
 export function maxRankAtLevel(ch,skillId,idx,custom=[]){return maxRank({...ch,levels:ch.levels.slice(0,idx+1)},skillId,custom);}
-function skillAdvancementAPI(custom=[]){return {classes:allClasses(custom),customIds:custom.filter(c=>c.kind==='class').map(c=>c.id),skills:SKILLS,race:null,cost:(ch,cls,id)=>skillCost(ch,cls,id,custom),classSkill:(cls,id)=>classSkill(cls,id,custom),ranks:ranksOf,maximum:(ch,id,i)=>maxRankAtLevel(ch,id,i,custom)};}
+function skillAdvancementAPI(custom=[]){return {classes:allClasses(custom),customIds:custom.filter(c=>c.kind==='class').map(c=>c.id),skills:SKILLS,race:null,cost:(ch,cls,id)=>skillCost(ch,cls,id,custom),classSkill:(cls,id,ch)=>classSkillFor(ch,cls,id,custom),ranks:ranksOf,maximum:(ch,id,i)=>maxRankAtLevel(ch,id,i,custom)};}
 function advancementAPI(ch,custom=[]){return {...skillAdvancementAPI(custom),race:raceOf(ch)};}
 export function skillPointIntelligence(ch){return permanentSkillInt(ch,raceOf(ch).adjust);}
 export function skillAdvancementReport(ch,custom=[],options={}){
@@ -130,7 +154,7 @@ export function validateSkillRankPurchase(ch,request,custom=[]){
  return validateSkillPurchase(ch,request,advancementAPI(ch,custom));
 }
 export function skillBudget(ch,idx,custom=[]){return skillLevelLedger(ch,idx,advancementAPI(ch,custom))?.earned||0;}
-export function skillCost(ch,classId,skillId,custom=[]){return classSkill(classId,skillId,custom)||hasFeat(ch,'Able Learner')?1:2;}
+export function skillCost(ch,classId,skillId,custom=[]){return classSkillFor(ch,classId,skillId,custom)||hasFeat(ch,'Able Learner')?1:2;}
 export function skillSpent(ch,idx,custom=[]){const l=ch.levels[idx];return Object.entries(l.skills||{}).reduce((n,[k,v])=>n+v*skillCost(ch,l.classId,k,custom),0)+(ch.skillTricks||[]).filter(t=>t.levelBought===idx).length*2;}
 export function skillSummary(ch,custom=[]){return skillAdvancementReport(ch,custom);}
 export function canBuySkill(ch,idx,skillId,custom=[]){return validateSkillRankPurchase(ch,{levelIndex:idx,skillId},custom).valid;}
@@ -157,7 +181,7 @@ export function distributeSkillPoints(ch,idx=null,custom=[]){
  let next=ch;
  const indices=idx===null?ch.levels.map((_,i)=>i):[idx];
  for(const i of indices){
-  const skills=SKILLS.filter(s=>classSkill(next.levels[i].classId,s.id,custom));
+  const skills=SKILLS.filter(s=>classSkillFor(next,next.levels[i].classId,s.id,custom));
   for(let round=0;round<250;round++){
    let changed=false;
    for(const s of skills){const updated=adjustSkillPurchase(next,s.id,1,i,custom);if(updated!==next){next=updated;changed=true;}}
@@ -387,6 +411,7 @@ export function validation(ch,custom=[]){
   const l=ch.levels[i],before={...ch,levels:ch.levels.slice(0,i)},classLevel=(classLevels(before)[l.classId]||0)+1,row=classRow(l.classId,classLevel,custom);
   if(row.advance)for(let slot=0;slot<(row.dualAdvance?2:1);slot++)if(!advancementChoices(before,l.classId,row,slot,custom).includes(l.advance?.[slot]))warnings.push(`Level ${i+1}: choose an eligible class for casting or manifesting advancement.`);
  }
+ for(const i of clericDomainReport(ch,custom).issues)warnings.push(i.message);
  if(cl.paladin&&al!=='lawful good')warnings.push('Paladin requires lawful good alignment.');
  if(cl.monk&&!al.startsWith('lawful'))warnings.push('Monk requires lawful alignment.');
  if((cl.barbarian||cl.bard)&&al.startsWith('lawful'))warnings.push('Bard and barbarian require nonlawful alignment.');
@@ -402,6 +427,7 @@ export function validateImport(data,custom=[]){
  const classes=allClasses(custom),skillIds=new Set(SKILLS.map(s=>s.id));
  for(const l of data.levels){if(!l||typeof l.classId!=='string'||!Object.hasOwn(classes,l.classId)||!Number.isFinite(l.hpRoll)||l.hpRoll<1||l.hpRoll>100)throw new Error('Invalid or unavailable class level. Import its custom class definition too.');if(l.skills&&(typeof l.skills!=='object'||Array.isArray(l.skills)))throw new Error('Invalid skill data.');for(const [k,v] of Object.entries(l.skills||{}))if(!skillIds.has(k)||!Number.isFinite(v)||v<0||v>100)throw new Error('Invalid skill ranks.');if(l.advance&&(!Array.isArray(l.advance)||l.advance.some(k=>!CASTER[k]&&!classes[k]?.psionic&&!['warlock','dragonfire-adept'].includes(k))))throw new Error('Invalid casting or manifesting advancement.');}
  for(const k of ['feats','inventory','spells','powers','conditions','effects','trackers','bookFeatures','skillTricks'])if(data[k]&&(!Array.isArray(data[k])||data[k].length>2000||data[k].some(v=>!v)))throw new Error('Invalid '+k+' data.');
+ if(clericDomainImportErrors(data.clericDomains).length)throw new Error('Invalid cleric domain data.');
  const safe={...defaultCharacter(),...data};
  if(safe.abilityLosses!==undefined&&(!Array.isArray(safe.abilityLosses)||safe.abilityLosses.length>2000||safe.abilityLosses.some(l=>abilityLossErrors(l).length)))throw new Error('Invalid ability loss data.');
  for(const item of [...safe.effects,...safe.inventory])for(const b of item.bonuses||[])if((ABILITIES.includes(b?.stat)||b?.stat==='initiative'||b?.stat==='skills'||b?.stat?.startsWith('skill:')||b?.stat?.startsWith('skill-group:')||b?.abilityRuleId||b?.initiativeRuleId)&&(modifierInputErrors(b,CONDITIONS.map(c=>c.id)).length||(b.when!==undefined&&(!b.when||typeof b.when!=='object'||Array.isArray(b.when)||Object.values(b.when).some(v=>!['string','boolean','number'].includes(typeof v))))))throw new Error('Invalid ability modifier data.');

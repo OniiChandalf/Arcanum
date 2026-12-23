@@ -55,7 +55,7 @@ export function validateSkillPurchase(ch,request,api){
  if(!Number.isInteger(points)||points<1)return fail('Spend a positive whole number of skill points.');
  const ledger=skillLevelLedger(ch,index,api);
  if(!ledger.recordedIntelligence||!ledger.hasLedger||!ledger.allowance)return fail('Historical data requires review: '+ledger.issues[0].message);
- const classSkill=api.classSkill(l.classId,id),cost=api.cost(ch,l.classId,id),rankGain=points/cost;
+ const classSkill=api.classSkill(l.classId,id,ch),cost=api.cost(ch,l.classId,id),rankGain=points/cost;
  if(claimedClassSkill!==undefined&&claimedClassSkill!==classSkill)return fail(`Level ${index+1}: ${skill.name} is ${classSkill?'a class':'a cross-class'} skill for ${l.classId}; purchase cost uses the class advanced at this level.`);
  if(claimedCost!==undefined&&claimedCost!==cost||claimedRanks!==undefined&&claimedRanks!==rankGain)return fail(`Level ${index+1}: incorrect purchase cost. ${points} point${points===1?'':'s'} buys ${rankGain} ${skill.name} rank${rankGain===1?'':'s'} (${cost} points per rank).`);
  if(ledger.issues.some(i=>['rank-data','purchase-cost'].includes(i.code)))return fail(`Level ${index+1}: existing purchase data requires review before adding ranks.`);

@@ -19,7 +19,10 @@ export function skillTimingIssues(ch){return unverifiedSkillLevels(ch).map(level
 export function skillHistoryBasis(ch,audit){
  // Canonical data comparison, not a signature or proof of DM identity.
  const sorted=o=>Object.entries(o||{}).sort(([a],[b])=>a.localeCompare(b));
- return JSON.stringify({raceId:ch.raceId,levels:ch.levels.map(l=>({classId:l.classId,intAtLevel:l.intAtLevel??null,hasLedger:!!l.skills&&typeof l.skills==='object'&&!Array.isArray(l.skills),skills:l.skills===undefined?null:sorted(l.skills)})),costExceptions:(ch.feats||[]).filter(f=>f.name.toLowerCase()==='able learner').map(f=>f.name.toLowerCase()).sort(),tricks:(ch.skillTricks||[]).map(t=>[t.id,t.levelBought]).sort(),unverifiedLevels:unverifiedSkillLevels(ch),budgets:audit.levels.map(l=>[l.earned,l.spent,l.classVerification])});
+ return JSON.stringify({raceId:ch.raceId,levels:ch.levels.map(l=>({classId:l.classId,intAtLevel:l.intAtLevel??null,hasLedger:!!l.skills&&typeof l.skills==='object'&&!Array.isArray(l.skills),skills:l.skills===undefined?null:sorted(l.skills)})),costExceptions:(ch.feats||[]).filter(f=>f.name.toLowerCase()==='able learner').map(f=>f.name.toLowerCase()).sort(),tricks:(ch.skillTricks||[]).map(t=>[t.id,t.levelBought]).sort(),
+  // Domain class skills change purchase costs. Added only when recorded, so
+  // confirmations of characters without domains keep their basis.
+  ...(Array.isArray(ch.clericDomains)&&ch.clericDomains.length?{clericDomains:[...ch.clericDomains].sort()}:{}),unverifiedLevels:unverifiedSkillLevels(ch),budgets:audit.levels.map(l=>[l.earned,l.spent,l.classVerification])});
 }
 export function classifySkillHistory(ch,audit,totals){
  const unknown=unverifiedSkillLevels(ch),metadataErrors=skillHistoryMetadataErrors(ch);
