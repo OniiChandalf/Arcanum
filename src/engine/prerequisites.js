@@ -7,7 +7,7 @@ export function validateRequirement(root){
  function visit(node,depth=0){
   if(++nodes>128||depth>12){errors.push('Requirement tree exceeds supported limits.');return;}
   if(!node||typeof node!=='object'||Array.isArray(node)){errors.push('Requirement must be an object.');return;}
-  const fields={all:['op','children'],any:['op','children'],ability:['op','ability','minimum'],bab:['op','minimum'],feat:['op','name','ids','choice'],skill:['op','skill','name','minimum'],spellcasting:['op','tradition','minimumLevel']};
+  const fields={all:['op','children'],any:['op','children'],ability:['op','ability','minimum'],bab:['op','minimum'],feat:['op','name','ids','choice','choiceLabel','reviewChoices'],race:['op','name','ids','reviewNames'],skill:['op','skill','name','minimum'],spellcasting:['op','tradition','minimumLevel'],martialWeapons:['op']};
   const keys=Object.hasOwn(fields,node.op)?fields[node.op]:null;
   if(keys&&Object.keys(node).some(k=>!keys.includes(k)))errors.push('Unsupported requirement field.');
   if(['all','any'].includes(node.op)){
@@ -22,9 +22,16 @@ export function validateRequirement(root){
   }else if(node.op==='spellcasting'){
    if(!['arcane','divine'].includes(node.tradition))errors.push('Spellcasting tradition must be arcane or divine.');
    if(!Number.isInteger(node.minimumLevel)||node.minimumLevel<0||node.minimumLevel>9)errors.push('Spell level must be an integer from 0 to 9.');
+  }else if(node.op==='martialWeapons'){
+   // No parameters: proficiency with all martial weapons.
   }else if(node.op==='feat'){
    if(typeof node.name!=='string'||!node.name.trim()||!Array.isArray(node.ids)||!node.ids.length||node.ids.some(id=>typeof id!=='string'||!id))errors.push('Feat identity is incomplete.');
    if(node.choice!==undefined&&(typeof node.choice!=='string'||!node.choice.trim()))errors.push('Feat choice is invalid.');
+   if(node.choiceLabel!==undefined&&(node.choice===undefined||typeof node.choiceLabel!=='string'||!node.choiceLabel.trim()))errors.push('Feat choice label is invalid.');
+   if(node.reviewChoices!==undefined&&(node.choice===undefined||!Array.isArray(node.reviewChoices)||!node.reviewChoices.length||node.reviewChoices.some(c=>typeof c!=='string'||!c.trim())))errors.push('Feat review choices are invalid.');
+  }else if(node.op==='race'){
+   if(typeof node.name!=='string'||!node.name.trim()||!Array.isArray(node.ids)||!node.ids.length||node.ids.some(id=>typeof id!=='string'||!id))errors.push('Race identity is incomplete.');
+   if(node.reviewNames!==undefined&&(!Array.isArray(node.reviewNames)||!node.reviewNames.length||node.reviewNames.some(n=>typeof n!=='string'||!n.trim())))errors.push('Race review names are invalid.');
   }else errors.push('Unsupported requirement operation: '+String(node.op));
  }
  visit(root);return errors;
@@ -53,11 +60,30 @@ export function evaluatePrerequisite(requirement,facts={}){
    return {op:node.op,label,required:node.minimum,actual,status:actual>=node.minimum?'met':'unmet',reason:'Current ranks: '+actual};
   }
   if(node.op==='spellcasting')return evaluateSpellcasting(node,facts);
-  const label=node.name+(node.choice?' ('+node.choice+')':'');
+  if(node.op==='race'){
+   // facts.race: {id, name, bookId}. Only the listed IDs of the core race
+   // list (no bookId) are credited; a race whose name contains one of
+   // reviewNames as a whole word (for example "Wood Elf") needs DM review.
+   const race=facts.race;
+   if(!race||typeof race.id!=='string')return {op:node.op,label:node.name,status:'review',reason:'The race is unknown or not in the race list.'};
+   if(node.ids.includes(race.id)&&!race.bookId)return {op:node.op,label:node.name,status:'met',actual:race.name,reason:'Race: '+race.name+'.'};
+   const words=normalized(race.name).split(/[^a-z]+/).filter(Boolean);
+   const lookalike=(node.reviewNames||[]).some(n=>words.includes(normalized(n)));
+   return {op:node.op,label:node.name,status:lookalike?'review':'unmet',actual:race.name,reason:lookalike?'Race: '+race.name+'. Whether it counts is a DM decision.':'Race: '+race.name+'.'};
+  }
+  if(node.op==='martialWeapons'){
+   // facts.martialWeapons: {status, reason} from src/engine/weapon-proficiency.js.
+   const fact=facts.martialWeapons,label='Proficient with all martial weapons';
+   if(!fact||!['met','unmet','review'].includes(fact.status))return {op:node.op,label,status:'review',reason:'The snapshot has no weapon proficiency information.'};
+   return {op:node.op,label,status:fact.status,reason:String(fact.reason||'')};
+  }
+  const label=node.name+(node.choice?' ('+(node.choiceLabel||node.choice)+')':'');
   if(!Array.isArray(facts.feats))return {op:node.op,label,status:'review',reason:'The snapshot has no feat list.'};
   const matches=facts.feats.filter(f=>f&&node.ids.includes(f.id)&&normalized(f.name)===normalized(node.name));
   const qualified=matches.find(f=>!node.choice||normalized(f.choice)===normalized(node.choice));
   if(qualified)return {op:node.op,label,status:'met',reason:'Selected feat'+(node.choice?' choice matches.':'.'),actual:qualified.choice||qualified.name};
+  const reviewChoice=node.reviewChoices?matches.find(f=>node.reviewChoices.some(c=>normalized(c)===normalized(f.choice))):null;
+  if(reviewChoice)return {op:node.op,label,status:'review',reason:'The selected choice may count for this requirement; DM decision.',actual:reviewChoice.choice};
   const uncertain=matches.some(f=>node.choice&&!f.choice)||facts.feats.some(f=>f&&normalized(f.name)===normalized(node.name)&&!node.ids.includes(f.id));
   return {op:node.op,label,status:uncertain?'review':'unmet',reason:uncertain?'A matching feat has an unverified source or missing choice.':'Required feat'+(node.choice?' and choice':'')+' not selected.',actual:matches.map(f=>f.choice||f.name).join(', ')||null};
  }

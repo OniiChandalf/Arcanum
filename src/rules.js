@@ -20,6 +20,7 @@ import {featFacts,grantedFeats,hasGrantedFeat} from './engine/feat-facts.js';
 import {unmetRequirements} from './engine/prerequisites.js';
 import {evaluateClassEntry,needsEntryCheck} from './engine/class-entry.js';
 import {spellcastingFact} from './engine/spellcasting.js';
+import {martialWeaponFact} from './engine/weapon-proficiency.js';
 import {clericDomainRules,domainClassSkillGrants,clericDomainIssues,clericDomainImportErrors,domainSkillIds,domainRecord,domainGrantsApply} from './engine/cleric-domains.js';
 
 export const ABILITIES = ['str','dex','con','int','wis','cha'];
@@ -387,8 +388,9 @@ export function classEntryReport(ch,classId,custom=[]){
  if(!allClasses(custom)[classId]||!needsEntryCheck(cls,before))return null;
  const d=derive(ch,custom),feats=featFacts(ch,classLevels(ch)).all;
  const legacy=legacyVirtualFeats(ch).filter(v=>!feats.some(f=>f.name.toLowerCase()===v.name.toLowerCase()));
- const spellcasting=spellcastingFacts(ch,custom);
- return {...evaluateClassEntry(classId,cls,{abilities:d.abilities,bab:d.bab,ranks:ranksOf(ch),feats:[...feats,...legacy],spellcasting}),classId,characterLevel:ch.levels.length};
+ const spellcasting=spellcastingFacts(ch,custom),race=RACES.find(r=>r.id===ch.raceId);
+ const martialWeapons=martialWeaponFact(classLevels(ch),id=>getClass(id,custom),feats);
+ return {...evaluateClassEntry(classId,cls,{abilities:d.abilities,bab:d.bab,ranks:ranksOf(ch),feats:[...feats,...legacy],spellcasting,martialWeapons,race:race?{id:race.id,name:race.name,bookId:race.bookId||null}:null}),classId,characterLevel:ch.levels.length};
 }
 // One fact per spellcasting class (including levels added by prestige class
 // spellcasting advancement): the highest spell level it can cast now, from

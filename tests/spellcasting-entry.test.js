@@ -10,6 +10,7 @@ import * as R from '../src/rules.js';
 import {classEntryRequirements,validateClassEntryRequirements} from '../src/engine/class-entry.js';
 import {spellcastingTraditions,validateSpellcastingTraditions,traditionForClass,highestCastableLevel,spellcastingFact} from '../src/engine/spellcasting.js';
 import {evaluatePrerequisite,validateRequirement,unmetRequirements} from '../src/engine/prerequisites.js';
+import {martialWeaponProficiency,validateMartialWeaponProficiency,martialWeaponFact} from '../src/engine/weapon-proficiency.js';
 
 const squash=s=>String(s).replace(/’/g,"'").replace(/\s+/g,' ').trim();
 const books=new Map();
@@ -156,6 +157,101 @@ test('checking spellcasting entry never changes the character',()=>{
  const ch=theurge(),before=structuredClone(ch);
  R.classEntryReport(ch,'mystic-theurge');R.spellcastingFacts(ch);
  assert.deepEqual(ch,before);
+});
+
+// Eldritch knight (DMG p. 188) and arcane archer (DMG p. 176).
+const feat=(slug,name,choice='')=>({id:'player-s-handbook-feat-'+slug,name,choice,bonusFrom:'general'});
+function knight({fighter=1,wizard=5,int=14,feats=[],raceId='human',first='fighter'}={}){
+ const rows=first==='fighter'?[...levels(first,fighter,{},10),...levels('wizard',wizard)]:[...levels(first,fighter,{},8),...levels('wizard',wizard)];
+ return {...R.defaultCharacter(),name:'Knight candidate',raceId,baseAbilities:{str:14,dex:12,con:12,int,wis:10,cha:10},levels:rows,feats};
+}
+const ARCHER_FEATS=[feat('point-blank-shot','Point Blank Shot'),feat('precise-shot','Precise Shot'),feat('weapon-focus','Weapon Focus','gear-longbow')];
+function archer({raceId='elf',fighter=6,wizard=1,int=12,feats=ARCHER_FEATS}={}){
+ return {...R.defaultCharacter(),name:'Archer candidate',raceId,baseAbilities:{str:12,dex:16,con:12,int,wis:10,cha:10},levels:[...levels('fighter',fighter,{},10),...levels('wizard',wizard)],feats};
+}
+
+test('martial weapon proficiency data is valid, quoted and agrees with the bundled SRD classes',async()=>{
+ assert.deepEqual(validateMartialWeaponProficiency(martialWeaponProficiency),[]);
+ assert.deepEqual(martialWeaponProficiency.allMartial.map(c=>c.classId),['barbarian','fighter','paladin','ranger','arcane-archer','blackguard','duelist','dwarven-defender']);
+ const compendium=JSON.parse(await readFile(new URL('../public/compendium.json',import.meta.url)));
+ for(const s of [...martialWeaponProficiency.rule.sources,...martialWeaponProficiency.allMartial.flatMap(c=>c.sources),...martialWeaponProficiency.notAllMartial.flatMap(c=>c.sources)]){
+  const text=await page(s.bookId,s.pdfPage);
+  assert.equal(createHash('sha256').update(text).digest('hex'),s.extractedPageSha256);
+  assert.ok(squash(text).includes(squash(s.quote)),s.quote);
+ }
+ for(const [list,grants] of [[martialWeaponProficiency.allMartial,true],[martialWeaponProficiency.notAllMartial,false]])for(const c of list){
+  const text=squash(compendium.find(e=>e.id===c.classReferenceId).text),at=text.indexOf('Weapon and Armor Proficiency:');
+  // The bundled SRD text for these five omits the proficiency paragraph; the PHB quote above covers them.
+  if(['bard','cleric','druid','monk','sorcerer'].includes(c.classId)&&at<0)continue;
+  assert.ok(at>=0,c.classId);
+  assert.equal(/all simple and martial weapons/.test(text.slice(at,at+160)),grants,c.classId);
+ }
+ assert.ok(validateMartialWeaponProficiency({...martialWeaponProficiency,notAllMartial:[...martialWeaponProficiency.notAllMartial,martialWeaponProficiency.allMartial[0]]}).length,'a class cannot be in both lists');
+ assert.ok(validateMartialWeaponProficiency({...martialWeaponProficiency,rule:{sources:[]}}).length);
+});
+
+test('martial weapon proficiency comes only from reviewed classes; feats and unreviewed classes need review',()=>{
+ const get=id=>R.getClass(id);
+ assert.equal(martialWeaponFact({fighter:1,wizard:5},get).status,'met');
+ assert.equal(martialWeaponFact({wizard:6},get).status,'unmet');
+ assert.equal(martialWeaponFact({cleric:1,wizard:5},get).status,'unmet');
+ assert.equal(martialWeaponFact({wizard:5},get,[feat('martial-weapon-proficiency','Martial Weapon Proficiency','gear-longsword')]).status,'review');
+ const hex=martialWeaponFact({hexblade:1,wizard:5},get);
+ assert.equal(hex.status,'review');assert.match(hex.reason,/Hexblade/);
+ assert.equal(martialWeaponFact({fighter:1},()=>({id:'fighter',name:'Fighter',custom:true,referenceId:'class-fighter'})).status,'review','a custom look-alike is not credited');
+ assert.equal(evaluatePrerequisite({op:'martialWeapons'},{}).status,'review');
+ assert.ok(validateRequirement({op:'martialWeapons',group:'x'}).length);
+});
+
+test('a fighter 1 / wizard 5 qualifies for eldritch knight; each gap is reported',()=>{
+ const report=R.classEntryReport(knight(),'eldritch-knight');
+ assert.equal(report.status,'met');assert.equal(report.rule.id,'dmg.prestige.eldritch-knight.entry');
+ assert.deepEqual(report.trace.children.map(c=>[c.label,c.status]),[['Proficient with all martial weapons','met'],['Able to cast 3rd-level arcane spells','met']]);
+ assert.deepEqual(labels(R.classEntryReport(knight({wizard:4}),'eldritch-knight')),['Able to cast 3rd-level arcane spells']);
+ assert.deepEqual(labels(R.classEntryReport(knight({int:12}),'eldritch-knight')),['Able to cast 3rd-level arcane spells'],'Int 12 is below 10 + 3');
+ assert.deepEqual(labels(R.classEntryReport(knight({first:'cleric'}),'eldritch-knight')),['Proficient with all martial weapons']);
+ assert.deepEqual(labels(R.classEntryReport(knight({first:'wizard',fighter:1}),'eldritch-knight')),['Proficient with all martial weapons']);
+ assert.deepEqual(labels(R.classEntryReport(knight({first:'cleric',raceId:'elf'}),'eldritch-knight')),['Proficient with all martial weapons'],'elven weapon proficiency is not all martial weapons');
+ assert.equal(R.classEntryReport(knight({first:'cleric',feats:[feat('martial-weapon-proficiency','Martial Weapon Proficiency','gear-longsword')]}),'eldritch-knight').status,'review');
+ // A sorcerer 6 (3rd-level spells) / barbarian 1 qualifies the same way.
+ const sorc={...knight(),baseAbilities:{str:14,dex:12,con:12,int:10,wis:10,cha:16},levels:[...levels('barbarian',1,{},12),...levels('sorcerer',6)]};
+ assert.equal(R.classEntryReport(sorc,'eldritch-knight').status,'met');
+});
+
+test('an elf fighter 6 / wizard 1 with the archery feats qualifies for arcane archer; each gap is reported',()=>{
+ const report=R.classEntryReport(archer(),'arcane-archer');
+ assert.equal(report.status,'met');assert.equal(report.rule.id,'dmg.prestige.arcane-archer.entry');
+ assert.deepEqual(report.trace.children.map(c=>[c.label,c.status]),[['Elf or half-elf','met'],['BAB +6','met'],['Point Blank Shot','met'],['Precise Shot','met'],['At least one requirement','met'],['Able to cast 1st-level arcane spells','met']]);
+ assert.equal(R.classEntryReport(archer({raceId:'half-elf'}),'arcane-archer').status,'met');
+ assert.deepEqual(labels(R.classEntryReport(archer({raceId:'human'}),'arcane-archer')),['Elf or half-elf']);
+ assert.deepEqual(labels(R.classEntryReport(archer({raceId:'mongrelfolk',int:14}),'arcane-archer')),['Elf or half-elf'],'a name that merely contains the letters is not a review case');
+ assert.equal(R.classEntryReport({...archer(),raceId:'no-such-race'},'arcane-archer').status,'review');
+ assert.deepEqual(labels(R.classEntryReport(archer({fighter:5}),'arcane-archer')),['BAB +6']);
+ assert.deepEqual(labels(R.classEntryReport(archer({int:10}),'arcane-archer')),['Able to cast 1st-level arcane spells'],'Int 10 casts only 0-level spells');
+ assert.deepEqual(labels(R.classEntryReport(archer({wizard:0,fighter:7}),'arcane-archer')),['Able to cast 1st-level arcane spells']);
+ assert.deepEqual(labels(R.classEntryReport(archer({feats:ARCHER_FEATS.slice(1)}),'arcane-archer')),['Point Blank Shot']);
+ const shortbow=[...ARCHER_FEATS.slice(0,2),feat('weapon-focus','Weapon Focus','gear-shortbow')];
+ assert.equal(R.classEntryReport(archer({feats:shortbow}),'arcane-archer').status,'met');
+ const longsword=[...ARCHER_FEATS.slice(0,2),feat('weapon-focus','Weapon Focus','gear-longsword')];
+ assert.deepEqual(labels(R.classEntryReport(archer({feats:longsword}),'arcane-archer')),['One of: Weapon Focus (longbow); Weapon Focus (shortbow)']);
+ const composite=[...ARCHER_FEATS.slice(0,2),feat('weapon-focus','Weapon Focus','gear-longbow-composite')];
+ const review=R.classEntryReport(archer({feats:composite}),'arcane-archer');
+ assert.equal(review.status,'review','composite bows are a DM decision, not a silent pass or fail');
+ assert.equal(review.trace.children[4].children[0].actual,'gear-longbow-composite');
+});
+
+test('race and feat choice requirement fields are validated',()=>{
+ const race={op:'race',name:'Elf or half-elf',ids:['elf','half-elf'],reviewNames:['elf']};
+ assert.deepEqual(validateRequirement(race),[]);
+ for(const bad of [{...race,ids:[]},{...race,name:''},{...race,reviewNames:[]},{...race,extra:1}])assert.ok(validateRequirement(bad).length,JSON.stringify(bad));
+ assert.equal(evaluatePrerequisite(race,{race:{id:'wood-elf',name:'Wood Elf',bookId:'monster-manual'}}).status,'review');
+ assert.equal(evaluatePrerequisite(race,{race:{id:'elf',name:'Elf',bookId:'some-book'}}).status,'review','a supplement race reusing a core ID is not credited');
+ assert.equal(evaluatePrerequisite({...race,reviewNames:undefined},{race:{id:'wood-elf',name:'Wood Elf',bookId:'x'}}).status,'unmet');
+ const wf={op:'feat',name:'Weapon Focus',ids:['feat-weapon-focus'],choice:'gear-longbow',choiceLabel:'longbow',reviewChoices:['gear-longbow-composite']};
+ assert.deepEqual(validateRequirement(wf),[]);
+ assert.ok(validateRequirement({...wf,choice:undefined}).length,'review choices need a choice');
+ assert.ok(validateRequirement({op:'feat',name:'Dodge',ids:['feat-dodge'],choiceLabel:'x'}).length);
+ assert.ok(validateRequirement({...wf,reviewChoices:[]}).length);
 });
 
 const bundle=await build({entryPoints:[new URL('../src/main.jsx',import.meta.url).pathname],bundle:true,write:false,format:'iife',loader:{'.css':'empty'},define:{'process.env.NODE_ENV':'"production"'}});

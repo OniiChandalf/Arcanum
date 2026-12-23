@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "kind": "martial-weapon-proficiency",
+  "ruleSet": "dnd-3.5",
+  "scope": "Whether a character is proficient with all martial weapons, as required by the eldritch knight (DMG p. 188). A class listed under allMartial grants it from its first level. A class listed under notAllMartial is reviewed and does not. Any other class, and any Martial Weapon Proficiency feat (one weapon per feat, PHB p. 97), leads to DM review when no listed class grants it.",
+  "rule": {
+    "rule": "Classes that grant proficiency with all simple and martial weapons do so as a class feature; a Martial Weapon Proficiency feat covers one weapon each time it is taken.",
+    "sources": [
+      {
+        "bookId": "player-s-handbook",
+        "pdfPage": 97,
+        "printedPage": 97,
+        "section": "Martial Weapon Proficiency · Special",
+        "extractedPageSha256": "eef5198cf5406417e0b8e7a361f8f3159a4d968f4cbcb2df35ce04b15264b168",
+        "quote": "Special: Barbarians, fighters, paladins, and rangers are proficient with all martial weapons. They need not select this feat. You can gain Martial Weapon Proficiency multiple times. Each time you take the feat, it applies to a new type of weapon."
+      }
+    ]
+  },
+  "allMartial": [
+    {
+      "classId": "barbarian",
+      "classReferenceId": "class-barbarian",
+      "name": "Barbarian",
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 25,
+          "printedPage": 25,
+          "section": "Barbarian · Weapon and Armor Proficiency",
+          "extractedPageSha256": "38f9533b5aa221297603b56205d7279c8e5242af60f090eceec289f6dc16853f",
+          "quote": "A barbarian is proficient with all simple and martial weapons, light armor, medium armor, and shields (except tower shields)."
+        }
+      ]
+    },
+    {
+      "classId": "fighter",
+      "classReferenceId": "class-fighter",
+      "name": "Fighter",
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 38,
+          "printedPage": 38,
+          "section": "Fighter · Weapon and Armor Proficiency",
+          "extractedPageSha256": "f83d829411efd8cdd6ad6b2d1fda6e49581777b77fbfd0c6b49e778894ed17ad",
+          "quote": "A fighter is proficient with all simple and martial weapons and with all armor (heavy, medium, and light) and shields (including tower shields)."
+        }
+      ]
+    },
+    {
+      "classId": "paladin",
+      "classReferenceId": "class-paladin",
+      "name": "Paladin",
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 44,
+          "printedPage": 44,
+          "section": "Paladin · Weapon and Armor Proficiency",
+          "extractedPageSha256": "120c1c8f5bfb27af575bd097a0010b540630dc494a014d8fe673f3f97a4fd7a7",
+          "quote": "Paladins are proficient with all simple and martial weapons, with all types of armor (heavy, medium, and light), and with shields (except tower shields)."
+        }
+      ]
+    },
+    {
+      "classId": "ranger",
+      "classReferenceId": "class-ranger",
+      "name": "Ranger",
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 47,
+          "printedPage": 47,
+          "section": "Ranger · Weapon and Armor Proficiency",
+          "extractedPageSha256": "f5d955e9f5009c1fa21e2fd814298d61e619455b46064ae8bbbde73e10c7d22f",
+          "quote": "A ranger is proficient with all simple and martial weapons, and with light armor and shields (except tower shields)."
+        }
+      ]
+    },
+    {
+      "classId": "arcane-archer",
+      "classReferenceId": "class-arcane-archer",
+      "name": "Arcane Archer",
+      "sources": [
+        {
+          "bookId": "dungeon-master-s-guide",
+          "pdfPage": 177,
+          "printedPage": 177,
+          "section": "Arcane Archer · Weapon and Armor Proficiency",
+          "extractedPageSha256": "9e28ccf2405a80801aa652ce74be0e6af0266db018cb54b77511744ef1285db6",
+          "quote": "An arcane archer is profi- cient with all simple and martial weapons, light armor, medium armor, and shields."
+        }
+      ]
+    },
+    {
+      "classId": "blackguard",
+      "classReferenceId": "class-blackguard",
+      "name": "Blackguard",
+      "sources": [
+        {
+          "bookId": "dungeon-master-s-guide",
+          "pdfPage": 182,
+          "printedPage": 182,
+          "section": "Blackguard · Weapon and Armor Proficiency",
+          "extractedPageSha256": "9653faaaff8a06780f38cc596b2cd3bc618e529ea9e8e6917cf6f418f690b51b",
+          "quote": "Blackguards are proficient with all simple and martial weapons, with all types of armor, and with shields."
+        }
+      ]
+    },
+    {
+      "classId": "duelist",
+      "classReferenceId": "class-duelist",
+      "name": "Duelist",
+      "sources": [
+        {
+          "bookId": "dungeon-master-s-guide",
+          "pdfPage": 185,
+          "printedPage": 185,
+          "section": "Duelist · Weapon and Armor Proficiency",
+          "extractedPageSha256": "b46f3e33ba7b4055e95898dfaef0eec4101b48724c39f3d18d3ed7ba3d4c1b38",
+          "quote": "The duelist is proficient with all simple and martial weapons, but no type of armor or shield."
+        }
+      ]
+    },
+    {
+      "classId": "dwarven-defender",
+      "classReferenceId": "class-dwarven-defender",
+      "name": "Dwarven Defender",
+      "sources": [
+        {
+          "bookId": "dungeon-master-s-guide",
+          "pdfPage": 186,
+          "printedPage": 186,
+          "section": "Dwarven Defender · Weapon and Armor Proficiency",
+          "extractedPageSha256": "69d3cb77f5a86177e8c0d38653570cc1225704ab7bf974e82298c64c33c9fcb4",
+          "quote": "A dwarven defender is proficient with all simple and martial weapons, all types of armor, and shields."
+        }
+      ]
+    }
+  ],
+  "notAllMartial": [
+    {
+      "classId": "bard",
+      "classReferenceId": "class-bard",
+      "name": "Bard",
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 28,
+          "printedPage": 28,
+          "section": "Bard · Weapon and Armor Proficiency",
+          "extractedPageSha256": "8b72752af19eab26afe5d851d3f556bedbb1f427481309851316143ee8400944",
+          "quote": "A bard is proficient with all simple weapons, plus the longsword, rapier, sap, short sword, shortbow, and whip."
+        }
+      ]
+    },
+    {
+      "classId": "cleric",
+      "classReferenceId": "class-cleric",
+      "name": "Cleric",
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 31,
+          "printedPage": 31,
+          "section": "Cleric · Weapon and Armor Proficiency",
+          "extractedPageSha256": "6a1f87206ddc5ec46056135c022ad8a2643b40c4f6fe064c9a044ab5d9fb80fb",
+          "quote": "Clerics are proficient with all simple weapons, with all types of armor (light, medium, and heavy), and with shields (except tower shields)."
+        }
+      ]
+    },
+    {
+      "classId": "druid",
+      "classReferenceId": "class-druid",
+      "name": "Druid",
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 34,
+          "printedPage": 34,
+          "section": "Druid · Weapon and Armor Proficiency",
+          "extractedPageSha256": "b757053d9027df277de2d7e246d232da5401868b5795a0808fadebcdfc688ca8",
+          "quote": "Druids are proficient with the following weapons: club, dagger, dart, quarterstaff, scimitar, sickle, shortspear, sling, and spear."
+        }
+      ]
+    },
+    {
+      "classId": "monk",
+      "classReferenceId": "class-monk",
+      "name": "Monk",
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 40,
+          "printedPage": 40,
+          "section": "Monk · Weapon and Armor Proficiency",
+          "extractedPageSha256": "13ea2369c5d5d671980eeeff9272ef33ac57b43009e6b7a989a47533974b2867",
+          "quote": "Monks are proficient with certain basic peasant weapons and some special weapons that are part of monk training."
+        }
+      ]
+    },
+    {
+      "classId": "rogue",
+      "classReferenceId": "class-rogue",
+      "name": "Rogue",
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 50,
+          "printedPage": 50,
+          "section": "Rogue · Weapon and Armor Proficiency",
+          "extractedPageSha256": "3b2640fafbe4fecbca1b8e7be0acbc3abffcf359916682e749db9e659e70aa2c",
+          "quote": "Rogues are proficient with all simple weapons, plus the hand cross- bow, rapier, sap, shortbow, and short sword."
+        }
+      ]
+    },
+    {
+      "classId": "sorcerer",
+      "classReferenceId": "class-sorcerer",
+      "name": "Sorcerer",
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 54,
+          "printedPage": 54,
+          "section": "Sorcerer · Weapon and Armor Proficiency",
+          "extractedPageSha256": "011865b500154c8aba0e21fc2dc6ecf98eb64d2a10ba0ee0cd3bf7a36e2cf105",
+          "quote": "Sorcerers are proficient with all simple weapons."
+        }
+      ]
+    },
+    {
+      "classId": "wizard",
+      "classReferenceId": "class-wizard",
+      "name": "Wizard",
+      "sources": [
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 56,
+          "printedPage": 56,
+          "section": "Wizard · Weapon and Armor Proficiency",
+          "extractedPageSha256": "384a6c05fa4bc00a771d9f87683a76bcc4bf91c44703376759376e8fb53b9e60",
+          "quote": "Wizards are proficient with the club, dagger, heavy crossbow, light crossbow, and quarterstaff, but not with any type of armor or shield."
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "status": "SOURCEBOOK_VERIFIED_PENDING_ERRATA",
+    "sourcebook": "PHB and DMG class 'Weapon and Armor Proficiency' lines from the extracted page text with fingerprints; not a fresh reading of the printed books.",
+    "errata": "PENDING_OWNER_CHECK"
+  },
+  "limitations": [
+    "Supplement and other DMG prestige classes are not classified yet and lead to DM review.",
+    "Racial weapon familiarity and proficiencies (for example the elf's longsword and bows) never cover all martial weapons and are not considered.",
+    "Ex-class status is not modeled. An ex-paladin keeps weapon proficiencies (PHB p. 44), so this does not change the result for the PHB classes."
+  ]
+}
