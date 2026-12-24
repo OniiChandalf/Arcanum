@@ -480,3 +480,50 @@ Unsupported: weights of armor and weapons sized for non-Medium wearers, carrying
 | Source verification | — | PHB and DMG extracted text and owner's PDFs; PHB 02/17/2006 and DMG 3/2004 errata checked (no entry applies) |
 
 Encounter awards (DMG Table 2-6), story awards, level loss (death, energy drain), racial Hit Dice and favored classes of supplement races remain manual or unsupported.
+
+## Combat options and full-attack sequences · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Fighting defensively, total defense (incl. 5 Tumble ranks synergy) | manual effect | applied to attacks and dodge AC (PHB pp. 140, 142–143, 85) |
+| Combat Expertise, Power Attack | manual effect | applied with the BAB cap, the 5-point Combat Expertise cap, melee only, Power Attack ×2 two-handed and no damage with light weapons except unarmed strikes (PHB pp. 92, 98) |
+| Charge | manual | +2 on one melee attack, −2 AC, ranged attacks and extra attacks unavailable (PHB pp. 154–155) |
+| Two-weapon fighting | not modelled | Table 8–10 penalties, Two-Weapon Fighting, Improved and Greater Two-Weapon Fighting extra off-hand attacks, ½ Strength bonus on off-hand damage (PHB pp. 160, 134, 95–96) |
+| Flurry of blows, Greater Flurry | not modelled | −2/−1/0 by monk level, second extra attack at 11th, monk weapons only, lost in armor or with a medium/heavy load (PHB pp. 40–41) |
+| Rapid Shot | not modelled | extra ranged attack, −2 on each (PHB p. 99) |
+| Attack sequence per weapon | BAB iteratives only | explicit sequence per weapon, used by roll buttons, roll inspector and saved rolls |
+| One-handed weapon held in two hands | not modelled | 1-1/2 × Strength bonus and Power Attack ×2 for the chosen weapon; nothing for light weapons (PHB pp. 98, 113, 134) |
+| Quoted, fingerprinted passages | 0 | 26 (PHB, Rules Compendium) |
+| Source verification | — | all quotes re-checked against a fresh extraction of the owner's PHB PDF; PHB errata (02/17/2006) checked: the p. 99 entry (Run) and the p. 155 entry (overrun on a charge) change none of these rules |
+
+Unsupported (CBT-005): double weapons, Manyshot and Improved Rapid Shot, Spring Attack, Whirlwind Attack, Cleave, Two-Weapon Defense, shield-hand checks for two-handed grip, round tracking (CBT-004).
+
+## Conditions with automated effects · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Conditions on the sheet | 12 | 27 (adds cowering, dazzled, deafened, disabled, dying, fascinated, flat-footed, grappling, helpless, invisible, paralyzed, pinned, stable, staggered, unconscious) |
+| Implied conditions | none | unconscious and paralyzed → helpless; dying and stable → unconscious; pinned → grappling |
+| Attack modifiers | fear, sickened, entangled, prone | + dazzled −1, invisible +2 (vs. sighted), grappling −4 (light weapons and unarmed only); panicked keeps −2 per Rules Compendium p. 53 (CND-003) |
+| Attack availability | none | no actions / unable to attack disables attack buttons; staggered and disabled allow one attack; prone allows only crossbows and shuriken among ranged weapons; fatigued, exhausted, entangled cannot charge; grappling forbids two-weapon fighting |
+| AC | blinded, stunned | + cowering −2 and no Dex; flat-footed no Dex (uncanny dodge keeps it); helpless and pinned Dex −5, dodge lost; helpless −4 against melee in the AC context check |
+| Initiative, skills, speed | fear, sickened | + deafened −4 initiative; dazzled −1 Search/Spot; fascinated −4 Listen/Spot; blinded −4 Search; disabled half speed |
+| Quoted, fingerprinted passages | — | 29 (PHB glossary and combat chapter, DMG p. 300, Rules Compendium pp. 5, 35, 53) |
+| Source verification | — | fresh extraction of the owner's PHB, DMG and Rules Compendium PDFs; PHB 2006 and DMG 2004 errata checked (no condition entries) |
+
+Unsupported (CND-002, CND-005): paralyzed Strength/Dexterity 0 outside AC, blinded skill penalties other than Search, deafened Listen and spell failure, energy drain and negative levels, confusion behaviour, condition durations.
+
+## Natural attacks · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Natural weapons on the sheet | not modelled | listed per character (bite, claw, gore, slam, sting, tentacle, other; damage dice; count; primary flag), validated on import |
+| Attacks per natural weapon | — | one per weapon and per count, no iterative attacks from a high BAB (RC p. 100) |
+| Primary and secondary | — | primary at full bonus with full Strength, 1-1/2 × Strength bonus for a sole natural attack; secondary −5 and ½ Strength bonus; Strength penalty always in full (RC p. 100, MM p. 6) |
+| Multiattack, Improved Multiattack | — | secondary −2 (MM p. 304) or 0 with ½ Strength kept (Draconomicon p. 70); prerequisite reported |
+| Natural and manufactured weapons | — | weapon keeps its iteratives with no two-weapon penalty, all natural attacks secondary (RC p. 100, MM pp. 299, 311) |
+| Interaction | — | Power Attack adds damage (PHB p. 98), Weapon Finesse applies (PHB p. 102), grappling −4 and one natural weapon (PHB p. 156, RC p. 101), charge +2, total defense, two-weapon penalties not applied |
+| Quoted, fingerprinted passages | 0 | 16 (Rules Compendium, PHB, Monster Manual, Draconomicon) |
+| Source verification | — | RC, PHB and Draconomicon quotes re-checked against a fresh extraction of the owner's PDFs; Monster Manual quotes only against the stored book text (no MM PDF in the staged folder) |
+
+Unsupported (NAT-004 to NAT-006): limb/hand checks, special attacks (rake, pounce, rend, improved grab, constrict), Weapon Focus and Improved Natural Attack for natural weapons, size-scaled damage dice, monster entries as data.

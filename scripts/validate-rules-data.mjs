@@ -136,3 +136,36 @@ for(const [key,s] of Object.entries(experienceRules.thresholds.tableSources)){
 // Beyond the table: DMG p. 206 example (31st level needs 465,000 XP).
 if(xpForLevel(31)!==465000)xpErrors.push('Beyond-table XP formula disagrees with the DMG p. 206 example.');
 if(xpErrors.length){console.error(xpErrors.join('\n'));process.exitCode=1;}else console.log('Validated '+experienceRules.thresholds.table.length+' XP thresholds, '+experienceRules.favoredClasses.length+' favored classes and '+xpQuotes.length+' quoted source passages.');
+
+// Combat options: schema and every quoted passage on its fingerprinted page.
+import {combatOptionRules,validateCombatOptionRules,combatOptionQuotes} from '../src/engine/combat-options.js';
+const combatErrors=[...validateCombatOptionRules(combatOptionRules)];
+const combatSources=combatOptionQuotes(combatOptionRules);
+for(const [id,s] of combatSources){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)combatErrors.push('Source page changed; review required: '+id);
+ else if(!squash(text).includes(squash(s.quote)))combatErrors.push('Quoted rule text not found on cited page: '+id);
+}
+if(combatErrors.length){console.error(combatErrors.join('\n'));process.exitCode=1;}else console.log('Validated '+Object.keys(combatOptionRules.options).length+' combat options and '+combatSources.length+' quoted source passages.');
+
+// Conditions: schema and every quoted passage on its fingerprinted page.
+import {conditionRules,validateConditionRules,conditionQuotes} from '../src/engine/conditions.js';
+const conditionErrors=[...validateConditionRules(conditionRules)];
+const conditionSources=conditionQuotes(conditionRules);
+for(const [id,s] of conditionSources){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)conditionErrors.push('Source page changed; review required: '+id);
+ else if(!squash(text).includes(squash(s.quote)))conditionErrors.push('Quoted rule text not found on cited page: '+id);
+}
+if(conditionErrors.length){console.error(conditionErrors.join('\n'));process.exitCode=1;}else console.log('Validated '+conditionRules.conditions.length+' condition entries and '+conditionSources.length+' quoted source passages.');
+
+// Natural attacks: schema and every quoted passage on its fingerprinted page.
+import {naturalAttackRules,validateNaturalAttackRules,naturalAttackQuotes} from '../src/engine/natural-attacks.js';
+const naturalErrors=[...validateNaturalAttackRules(naturalAttackRules)];
+const naturalSources=naturalAttackQuotes(naturalAttackRules);
+for(const [id,s] of naturalSources){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)naturalErrors.push('Source page changed; review required: '+id);
+ else if(!squash(text).includes(squash(s.quote)))naturalErrors.push('Quoted rule text not found on cited page: '+id);
+}
+if(naturalErrors.length){console.error(naturalErrors.join('\n'));process.exitCode=1;}else console.log('Validated natural attack rules and '+naturalSources.length+' quoted source passages.');

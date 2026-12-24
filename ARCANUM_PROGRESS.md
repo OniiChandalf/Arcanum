@@ -954,3 +954,89 @@ Rules status: **verified** (`VERIFIED`, errata `CHECKED`). All 21 quotes, the th
 Limitations: encounter awards (DMG Table 2-6), story awards and level loss (death, energy drain) are not automated; a DM correction records them. Racial Hit Dice are not modeled. Favored classes of supplement races are not recorded yet. Prestige classes are left out of the multiclass penalty by the owner's ruling (XP-001), not by a book rule. PHB Bergwin example inconsistency: XP-002.
 
 Verification (24 Dec 2026, cloud container): new test file 14/14. Full regression `npm test`: 512 passed / 0 failed; the two slow import files (import-lifecycle, import-transactions) hit the 300 s per-file limit under the full run and were re-run in isolation with `--test-timeout=1200000`: 41/41 passed. Together 553 tests (539 from 22E + 14 new), 0 failures. Production build (`npm run build`, including the rules-data preflight) passed. Browser check with Chromium via Vite (desktop 1440×950 and iPhone 13 emulation): character cards with "Level up ready", XP strip, XP dialog with multiclass penalty preview, level-up XP warning with DM override, untracked character; no page errors.
+
+## Combat options and full-attack sequences · 24 December 2026 (version label assigned at merge)
+
+Requested by the coordinator after PR 14 (encumbrance) merged: reorder the D&D Beyond gap list by what the character sheet still lacks for play at the table, and build the next block, full attacks and combat options. Built on `main` at `d72e3f4` (22H). The revised gap list, D&D Beyond research with sources and the owner's target picture are in `ARCANUM_DDB_GAP_ANALYSIS.md`.
+
+Starting state: attacks had only BAB-derived iterative attacks. Two-weapon fighting, flurry of blows, Rapid Shot, Power Attack, Combat Expertise, fighting defensively, total defense and charge had to be entered as manual effects, without their caps, exclusions or the off-hand Strength rule.
+
+What changed:
+
+- `src/rules-data/combat-options.json`: values and 21 quoted PHB passages, each pinned to its extracted page fingerprint: fighting defensively (p. 140, Tumble synergy p. 85), total defense (p. 142), Combat Expertise (p. 92), Power Attack (p. 98), charge (p. 155), Table 8–10 two-weapon penalties (p. 160), off-hand Strength (p. 134), Two-Weapon Fighting and its improved and greater forms (pp. 95–96), flurry of blows and the monk weapons (pp. 40–41), Rapid Shot (p. 99). Interpretations CBT-001 to CBT-004.
+- `src/engine/combat-options.js`: `normalizeCombatOptions`, `combatOptionImportErrors`, `evaluateCombatOptions` (AC rows, problems, and per weapon: attack rows, damage bonus, attack sequence, availability, Strength multiplier), schema validation and quote listing.
+- `src/engine/attacks.js`: `evaluateAttack` and `attackRoll` accept an explicit attack sequence (flurry and Rapid Shot attacks at the highest bonus, off-hand attacks, a single charge attack); without one the BAB iteratives apply as before.
+- `src/rules.js`: `derive` adds the dodge/untyped AC rows and exposes `d.combat`; `weaponStats` applies attack rows, Power Attack damage, off-hand ½ Strength and the sequence, and reports `offHand` and `unavailable`. Import validation accepts the optional `combatOptions` field and rejects malformed values.
+- UI: "Combat options" panel at the top of the Combat tab (toggles, Power Attack and Combat Expertise amounts capped by BAB, off-hand weapon choice, summary with sources, problems, "Clear all"). Attack rows show "Off hand" and why a weapon is unavailable; roll buttons follow the sequence and are disabled when the weapon cannot attack. The roll inspector shows the sequence.
+- Build preflight: schema and all 21 quotes on their fingerprinted pages.
+- Tests: `tests/combat-options.test.js` (10 cases: fighting defensively with and without 5 Tumble ranks, flat-footed loss; total defense exclusions; Combat Expertise feat, caps, melee only, stacking with fighting defensively; Power Attack one-handed, two-handed, light, unarmed strike, ranged; charge; all four Table 8–10 rows, ITWF/GTWF off-hand sequence, ½ Strength, invalid off-hands, rolling by index; flurry at 1st, 5th, 9th and 11th level, quarterstaff, non-monk weapon, armor; Rapid Shot; unchanged characters and import validation; quotes) and `tests/combat-options-ui.test.js` (bundled app: fighting defensively changes AC and attack buttons, off-hand weapon, Power Attack damage, persistence, Clear all).
+
+Effect on saved characters: none. Characters without `combatOptions` keep every statistic and attack bonus.
+
+Limitations: CBT-001 to CBT-005 in `ARCANUM_RULES_ISSUES.md` (grip not recorded, Strength penalty on the off hand, options do not expire by round, natural attacks and further feats not modelled).
+
+Rules status: values and quotes checked against the extracted PHB page text (pages above); the build preflight re-checks every quote and page fingerprint. Independent book check (book-check thread, 24 Dec 2026): all 21 original quotes match their fingerprints, the stored text and a fresh extraction of the owner's PHB PDF. The official PHB errata (02/17/2006) touch two cited pages without changing these rules (p. 99 rewrites Run; p. 155 removes overrun from the bull rush paragraph of a charge). Its findings were applied: CBT-002 resolved with Rules Compendium p. 151, and the PHB p. 98 sentence on one-handed weapons wielded in two hands is now quoted and implemented as the "Two hands" option (CBT-001 resolved), with PHB pp. 113 and 134 for 1-1/2 × Strength. 26 quoted passages in total. Monk flurry values were compared with PHB Table 3–10 (e.g. +8/+8/+8/+3 at 11th level).
+
+Verification (24 Dec 2026, cloud container): new tests 11/11 (10 engine, 1 bundled app). Full `npm test` on the first code commits: 610 passed, 6 failed, 1 file cancelled. The 6 failures (rule-import, prerequisite-integration, skill-history) compared two `derive` results with `deepStrictEqual` and failed because `d.combat` held a per-call closure; `d.combat` is now plain data and the per-weapon effects come from `combatWeaponEffects(d.combat, weapon)`. The 6 tests then passed, together with the affected suites (attacks, attack UI, rules, encumbrance, rules audit, combat options: 146/146). The cancelled file `import-transactions` hit the 300 s limit as before and passed alone with `--test-timeout=1200000`: 17/17. Total **633 passed / 0 failed**. `npm run build` (including the rules-data preflight: 8 combat options, 21 quotes) passed. Browser check with Chromium via Vite (desktop 1400×1000, mobile 390×844) on a 6th-level fighter with longsword, short sword and longbow, fighting defensively, Power Attack 2 and the short sword in the off hand: AC 14 (+2 dodge), longsword +1/−4 for 1d8+5, short sword (off hand) +1 for 1d6+1, longbow marked unavailable; no page errors. Nothing deployed.
+
+## Conditions with automated effects · 24 December 2026 (same pull request as combat options)
+
+Gap A2 of `ARCANUM_DDB_GAP_ANALYSIS.md`. Requested by the coordinator while the owner was away: continue with the missing conditions as separate commits on the combat options pull request.
+
+Starting state: twelve conditions (shaken, frightened, panicked, sickened, fatigued, exhausted, entangled, prone, blinded, stunned, dazed, nauseated) with numeric effects spread across the ability, AC, save, skill and initiative code; no effect on which attacks a character could make, except that spellcasting was blocked for dazed, stunned and nauseated. 
+
+What changed:
+
+- `src/rules-data/conditions.json`: 15 new conditions and additional effects for 9 existing ones, 27 quoted passages pinned to page fingerprints (PHB pp. 151, 153, 156, 157, 306–314; DMG p. 300; Rules Compendium p. 35), interpretations CND-001 to CND-005.
+- `src/engine/conditions.js`: `expandConditions` (implied conditions), `evaluateConditions` (attack, AC, initiative and skill rows, lost Dexterity, Dexterity −5 for AC, half speed, action limits, ranged limits while prone, grapple limits, no charge) and `conditionWeaponEffects`, plus schema validation and quote listing. Results are plain data on `d.conditionEffects`.
+- `src/rules.js`: `derive` uses the expanded condition set everywhere it used the selected conditions, adds the new rows, and passes "cannot charge", "single action" and "no two weapons" to the combat options; `weaponStats` disables attacks or limits them to one attack. Panicked keeps its −2 on attack rolls (Rules Compendium p. 53, CND-003).
+- `src/engine/armor-class.js`: optional `dexterityOverride` (helpless, pinned) and the helpless −4 against melee in the selected AC context.
+- `src/engine/combat-options.js`: charge ignored when the character cannot charge (a character limited to one action can still charge, PHB p. 155); two-weapon fighting, flurry and Rapid Shot ignored when only one action is allowed; no off-hand weapon while grappling.
+- UI: the Conditions panel lists the 15 new conditions with descriptions and shows included conditions (for example "Helpless (included)" under Unconscious). Spellcasting is also blocked for cowering, unconscious and fascinated.
+- Build preflight: schema and all 27 quotes on their fingerprinted pages.
+- Tests: `tests/conditions.test.js` (15 cases) and a bundled-app case in `tests/combat-options-ui.test.js` (unconscious: AC −7 for Dex 14, attack buttons disabled, helpless shown as included; staggered: one attack).
+
+Effect on saved characters: characters without conditions are unchanged. Stored condition lists are not rewritten; implications are derived.
+
+Limitations: CND-001 to CND-005 in `ARCANUM_RULES_ISSUES.md`.
+
+Verification (24 Dec 2026, cloud container): new tests 16/16 (15 engine, 1 bundled app), together with the two-hands case 12 combat-option engine tests. Full `npm test` on the condition commits: 633 passed / 0 failed / 1 file cancelled (`import-transactions`, 300 s limit as before; passed alone with `--test-timeout=1200000`: 17/17). Total **650 passed / 0 failed**. A later commit only changed two action texts (pinned, paralyzed); the condition and combat suites passed again after it (28/28). `npm run build` with the rules-data preflight (24 condition entries, 27 quotes; 9 combat options, 26 quotes) passed. Browser check with Chromium via Vite (desktop 1400×1000, mobile 390×844), fighter with the longsword in two hands, Power Attack 2, dazzled and pinned: AC 5 (Dexterity −5), longsword +6/+1 for 1d8+8, all attacks disabled with "Pinned", grappling shown as included; no page errors. Nothing deployed.
+
+Book check of the conditions (book-check thread, 24 Dec 2026, PR head `ad7b6c7`): all 27 quotes match their fingerprints, the stored text and a fresh extraction of the owner's PHB, DMG and Rules Compendium PDFs; the effects match the quotes. PHB errata (2006) touch pp. 151 and 157 only for soft cover and overrun; the DMG errata (2004) have nothing on p. 300; neither mentions a condition. Two findings applied: panicked keeps the −2 on attack rolls per Rules Compendium p. 53, which takes precedence (p. 5), reverting the earlier removal (CND-003); and CND-001 (pinned) is resolved in favour of the current handling. The panicked entry now quotes Rules Compendium pp. 5 and 53 as well (29 condition quotes). Condition, combat and rules suites after the change: 51/51; preflight passed.
+
+## Natural attacks in the attack list · 24 December 2026 (version label assigned at merge)
+
+Requested by the coordinator after the book check of the combat options and conditions: build the missing natural attacks (primary and secondary attacks, Multiattack, combining with weapons) from the books, on a separate branch stacked on the combat options pull request (`dd79a1c`).
+
+Starting state: no natural weapon data on characters. CBT-005 and FULL-001 listed natural attack sequences as unsupported.
+
+What changed:
+
+- `src/rules-data/natural-attacks.json`: secondary penalties (−5, Multiattack −2, Improved Multiattack 0), Strength factors, weapon types and 16 quoted passages pinned to page fingerprints: Rules Compendium pp. 100–101 (attacks, primary and secondary, combining weapons, grappling), PHB pp. 98, 102, Monster Manual pp. 6, 299, 304, Draconomicon p. 70. Interpretations NAT-001 to NAT-006.
+- `src/engine/natural-attacks.js`: `normalizeNaturalAttacks`, `naturalAttackImportErrors`, `evaluateNaturalAttacks` (role, secondary penalty row, Strength factor and one-attack sequence per weapon, prerequisite notes), `naturalStrengthDamage`, schema validation and the quote list for the preflight.
+- `src/rules.js`: `naturalAttackStats` runs each natural weapon through `weaponStats` as a light melee weapon, so ability, size, effects, combat options and condition limits apply as for other weapons. `weaponStats` treats natural weapons as proficient, uses the natural sequence and Strength factor and adds the secondary penalty row. Import validation accepts `naturalAttacks`.
+- `src/engine/combat-options.js`: Power Attack adds damage to natural weapon attacks (PHB p. 98); two-weapon penalties do not apply to them.
+- UI: "Natural attacks" panel in the Combat tab under Attacks: add (name, type, damage, count, primary), mark primary, remove, roll each attack and its damage, "Full attack with a manufactured weapon too", notes for unmet prerequisites, charge, single attacks and grappling.
+- Build preflight: schema and all 16 quotes on their fingerprinted pages.
+- Tests: `tests/natural-attacks.test.js` (10 engine and sheet cases, 1 bundled app case).
+
+Effect on saved characters: none. Characters without `naturalAttacks` keep every statistic; the panel shows an empty state.
+
+Limitations: NAT-001 to NAT-006 in `ARCANUM_RULES_ISSUES.md`.
+
+Rules status: RC, PHB and Draconomicon quotes checked against a fresh extraction of the owner's PDFs; Monster Manual quotes only against the stored book text. Savage Species versions of these feats are not used (the book is hidden, SRC-006 on its own pull request). No errata entries for PHB p. 98 or p. 102 apply.
+## Savage Species hidden (owner decision) · 24 December 2026
+
+The owner decided on 24 Dec 2026 that Savage Species, a D&D 3.0 book, is ignored at this table, and asked to hide its content in the app rather than delete it.
+
+What changed:
+
+- `src/rules-data/hidden-sourcebooks.json`: list of hidden books with date and reason; currently only `savage-species`. Removing the entry shows the book again.
+- `src/rules.js`: `sourceAllowed` refuses entries of a hidden book whatever a stored `enabledBooks` list says; new `bookHidden` and `sourceHidden`. Every builder picker that already used `sourceAllowed` or `preferredOptions` (feats, spells, classes, races, gear, powers, invocations, skill tricks, book options) stops offering the book's content.
+- `src/books.jsx`: the library, its search and the PDF count leave hidden books out; the reader still opens them, so source links of content a character already has keep working.
+- `src/book-panels.jsx`: the compendium leaves hidden entries out, including under "All sources" and in the source filter.
+- `src/main.jsx`: the character edit dialog lists a hidden book's race only if the character already has it (Savage Species adds no race to `book-races.json`, so this is a safeguard).
+
+Not changed: nothing is deleted. The 495 catalog entries in `public/book-options.json`, the 9 classes in `src/book-classes.json`, `public/books/savage-species.json`, the PDF and the registry entries stay. Saved characters that already use a Savage Species class, feat or spell keep it: lookups by ID, derivation, the sheet and the class picker for the current value do not filter hidden books.
+
+Tests: new `tests/hidden-sourcebooks.test.js` (4 cases: the list, no option offered even with a stored enabled list, a saved wizard/sybil character still derives, and a bundled-app check that the library, book search and compendium show nothing from the book while that character's sheet still opens). The app check was confirmed to fail with an empty hidden list.

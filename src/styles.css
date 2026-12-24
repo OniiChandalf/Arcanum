@@ -100,3 +100,14 @@
 .xp-history h4,.modal-body h4 svg{vertical-align:middle}
 @media(max-width:650px){.xp-strip{margin-top:-8px;padding:9px 11px;font-size:10px}.xp-figures strong{font-size:13px}.xp-strip>.text-link{margin-left:0}.card-ready{top:30px;left:10px;font-size:6px;padding:3px 5px}.xp-history li{grid-template-columns:70px 1fr auto}}
 @media print{.xp-strip{display:none}}
+.combat-options-body{padding:12px 19px 4px}.combat-options-grid{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}.combat-options-grid .checkbox-label{margin:6px 0}.combat-options-grid .checkbox-label small{font-size:9px}.combat-number{display:flex;align-items:center;gap:7px;font-size:11px;color:#66735c}.combat-number input{width:58px;min-height:30px;padding:4px 6px}.combat-number select{min-height:30px;padding:4px 22px 4px 8px;width:auto;font-size:11px}.combat-number small{font-size:9px;color:#6a7161}.combat-options-summary{margin:10px 0 6px;padding-left:18px;font-size:10px;color:#54624c;line-height:1.7}
+
+/* Natural attacks panel */
+.natural-attacks .natural-edit{display:inline-flex;align-items:center;gap:6px;margin-left:8px}
+.natural-attacks .natural-form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;padding:12px 20px}
+.natural-attacks>.checkbox-label{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 20px}
+.natural-attacks .natural-form label{display:flex;flex-direction:column;gap:2px;font-size:12px}
+.natural-attacks .natural-form label.checkbox-label{flex-direction:row;align-items:center}
+.natural-attacks .natural-form input:not([type=checkbox]),.natural-attacks .natural-form select{min-width:0;width:110px}
+.natural-attacks .natural-note{display:flex;align-items:center;gap:6px;margin:6px 20px;font-size:12px}
+.natural-attacks .form-error{flex-basis:100%;color:var(--danger,#b42318);margin:0;font-size:12px}

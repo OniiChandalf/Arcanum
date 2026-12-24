@@ -1,0 +1,12 @@
+{
+ "schemaVersion": 1,
+ "kind": "hidden-sourcebooks",
+ "scope": "Sourcebooks the owner decided not to use. Their content stays in the catalog and in the repository but is not offered anywhere in the app: no library card, no compendium entries, no builder options. Existing characters that already use something from a hidden book keep it and are calculated as before. Remove a book from this list to show it again.",
+ "books": [
+  {
+   "bookId": "savage-species",
+   "decidedOn": "2026-12-24",
+   "reason": "Owner decision: Savage Species is a D&D 3.0 book and is ignored at this table."
+  }
+ ]
+}

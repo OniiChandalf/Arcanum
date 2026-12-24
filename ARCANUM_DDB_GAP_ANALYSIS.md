@@ -1,53 +1,99 @@
 # Arcanum vs. D&D Beyond: gaps that matter at the table
 
-Date: 24 December 2026. Basis: `main` at `43720ca` (Version 22E) plus the open
-pull requests #8–#10, the code in `src/`, `ARCANUM_ARCHITECTURE_AUDIT.md`,
-`ARCANUM_RULES_COVERAGE.md` and `ARCANUM_RULES_ISSUES.md` (FULL-001). The D&D
-Beyond side lists only the player- and DM-facing capabilities commonly known
-to exist there (character builder, sheet with dice, campaigns, encounters,
-compendium, homebrew); it is a comparison of capabilities, not of content or
-presentation, and no D&D Beyond material was used.
+First version: 24 December 2026 (basis `43720ca`, Version 22E). Revised the
+same day after the owner's answers and a closer look at D&D Beyond. Basis of
+this revision: `main` at `d72e3f4` (Version 22H, experience points) plus the
+combat options work on this branch.
+
+The comparison is of capabilities, not of content or presentation. No D&D
+Beyond material was copied; the sources below are D&D Beyond's own public
+announcements and help pages, read on 24 December 2026.
+
+## Target picture (owner, 24 December 2026)
+
+What sets D&D Beyond apart is that the group plays *through* the digital
+character sheet, together, in one session:
+
+- Each player plays from their own sheet. Players do not necessarily see each
+  other's sheets; **only the DM sees every sheet**.
+- **Everyone sees the rolls.**
+- The DM has a **room in which to build and switch scenes**, with images and
+  battle maps.
+
+The owner's order: **finish the basics first** ("erstmal das Grundsätzliche
+fertig bauen"), then the shared session. Shared storage is not started yet; the
+plan for it is kept on hold.
+
+## What D&D Beyond offers (researched)
+
+| Area | What it does | Source |
+|---|---|---|
+| Character sheet sections | Actions (weapon and spell attacks, other actions), limited-use features with short/long rest resets, spells (manage/prepare, slots, save DC, attack bonus), inventory (with party inventory, encumbrance, currency), features and traits, proficiencies, notes, extras (companions, summoned creatures) | [Sheet Sections](https://dndbeyond-support.wizards.com/hc/en-us/articles/7747193946388-Sheet-Sections) |
+| Overall product | Builder, digital sheet, digital dice that can be shared, Game Log, campaigns where the DM sees all sheets, encounter builder, monster rolling, content sharing, Maps VTT, mobile app | [What is D&D Beyond](https://www.dndbeyond.com/resources/1793-what-is-d-d-beyond) (Aug 2024) |
+| Game Log | Rolls from sheets appear in real time for everyone in the campaign | [Game Log announcement](https://www.dndbeyond.com/posts/939-share-your-dice-results-with-the-brand-new-game?page=8) (Feb 2021) |
+| Roll visibility | Each roll can go to Everyone, Self only, or the DM only | [Keep your rolls secret](https://www.dndbeyond.com/changelog/1013-keep-your-rolls-secret) (Jun 2021) |
+| Encounters | Encounter builder with difficulty, automatic initiative, HP tracking, linked to the campaign, autosave; no condition tracking at launch | [Encounters for all users](https://www.dndbeyond.com/posts/1135-free-for-all-users-build-d-d-encounters-and-track) (Dec 2021) |
+| Maps (VTT) | Maps, tokens from character sheets, fog of war, measuring, game log, initiative tracker synced with sheet HP, spectator mode; players join free | [Navigating Maps](https://www.dndbeyond.com/posts/1816-the-official-d-d-vtt-navigating-maps-on-d-d-beyond), [Combat tracking in Maps](https://www.dndbeyond.com/posts/1841-roll-for-initiative-combat-tracking-comes-to-the) (Oct 2024) |
+| Maps roadmap | Ongoing improvements to the VTT | [The road ahead](https://www.dndbeyond.com/posts/2120-the-road-ahead-join-our-journey-to-improve-the?page=2) (Dec 2025) |
 
 ## What Arcanum already covers
 
 - Character builder (point buy, elite array, manual scores), ordered multiclass
   levels, level-up dialog, HP rolls, skill points with historical INT and
   cross-class costs, feat picker with structured prerequisites for a first
-  batch, prestige class entry checks (Duelist; more in PR #9).
+  batch, prestige class entry checks.
 - Character sheet: abilities, AC/touch/flat-footed with an inspector, saves,
-  initiative, attacks, skills with task contexts, conditions (12), active
-  effects with typed stacking, HP management, rest, spell slots and
-  preparation, psionics, invocations, notes, print sheet, dice log.
+  initiative, attacks with a roll inspector, skills with task contexts, twelve
+  conditions, active effects with typed stacking, HP management, rest, spell
+  slots and preparation with save DCs and cleric domain slots, psionics,
+  invocations, manual per-day resources (Rage, turning, custom), notes, print
+  sheet, local dice log.
+- Experience points and level thresholds (Version 22H).
+- Encumbrance by weight, opt-in per character because the group plays without
+  it (`encumbrance.mode: 'apply'`; default is track only).
+- **Combat options and full-attack sequences (this branch):** fighting
+  defensively, total defense, Combat Expertise, Power Attack, charge,
+  two-weapon fighting with the feat chain, flurry of blows, Rapid Shot, two-handed grip.
+- **Conditions (this branch):** 27 conditions with automated effects on AC,
+  attacks, initiative, skills, speed and which attacks are possible.
 - Inventory with equipment catalog, custom items, charges.
-- Compendium (SRD + 15,017 sourcebook references) and the original PDFs behind
-  the shared table password.
-- Custom content (classes, items) and JSON import/export.
+- Compendium (SRD + sourcebook references) and the original PDFs behind the
+  shared table password. Custom content and JSON import/export.
 
-## Gaps, ordered by benefit at the table
+## Gaps, ordered: basics of the sheet first, then the shared session
 
-| # | Gap | Why it matters at the table | Needs an owner decision? |
+### A. Still missing on the character sheet for play at the table
+
+| # | Gap | Why it matters at the table | Owner decision? |
 |---|---|---|---|
-| 1 | **Shared, server-side characters and a party view for the DM.** Characters live only in each browser's `localStorage`; the DM cannot open players' sheets, nothing syncs between devices, a cleared browser loses the character. | This is the core of D&D Beyond's campaign feature and the most visible difference. | **Yes.** Needs a Cloudflare storage binding (D1 or KV) in the owner's account, a notion of who owns which character under the shared password (or per-player sign-in), and a migration path from the existing local saves. |
-| 2 | **Encumbrance by weight.** The sheet summed item weight but did not apply carrying capacity, load, coin weight or their effects on speed, Dex cap, check penalties and running (FULL-001). | Affects speed, AC and skills of weak or heavily loaded characters every session; core PHB rule. | No. **Implemented on this branch** (see `ARCANUM_PROGRESS.md`). |
-| 3 | **Experience points and level thresholds.** No XP field, no PHB Table 3–2 thresholds, no "ready to level" signal, no XP awards. | Every session ends with XP in 3.5. | Small decision: XP vs. milestone levelling for the group; the data itself is deterministic. |
-| 4 | **Combat tracker for the DM** (initiative order, rounds, durations of effects and conditions). Effects have no duration clock. | Runs every fight; D&D Beyond offers an encounter/combat tool. | Partly: depends on #1 for player data; monsters beyond the Monster Manual are blocked until the import architecture review. |
-| 5 | **Full-attack sequences**: two-weapon fighting penalties, natural attacks, flurry of blows, iterative attacks with off-hand. | Common for fighters, rangers, monks; currently manual. | No. Pure rules work (PHB combat chapter, monk class, Monster Manual natural attacks; pages to be verified). |
-| 6 | **More conditions with automated effects** (dazzled, deafened, flat-footed, grappling, helpless, invisible, paralyzed, pinned, staggered, disabled/dying, energy drained, ...). Twelve exist today. | Conditions change numbers mid-fight. | No. DMG condition summary (pages to be verified). |
-| 7 | **Spellcasting depth**: domain spells and domain slots (DOM-002), spell DCs per spell, metamagic slot adjustment, spell durations. | Clerics and wizards at every table. | No, but large; depends on spellcasting data review. |
-| 8 | **Companions**: animal companion, familiar, special mount, cohort sheets. | Druids, rangers, wizards, paladins. | No, but needs a creature stat model (racial HD, natural armor channels MOD-002). |
-| 9 | **Racial Hit Dice, level adjustment advancement, templates.** | Monstrous PCs (Savage Species); rarer at most tables. | No, but foundational for #8. |
+| A1 | **Full attack and combat options.** Two-weapon penalties, flurry of blows, Rapid Shot, Power Attack, Combat Expertise, fighting defensively, total defense and charge were manual. | Used by fighters, rangers, monks and most melee characters every round. | No. **Built on this branch.** Natural attacks remain open (need a creature/natural weapon model, see A5). |
+| A2 | **More conditions with automated effects.** Twelve exist; missing among others: dazzled, deafened, flat-footed, grappling, helpless, invisible, paralyzed, pinned, staggered, disabled, dying, energy drained, cowering. | Conditions change numbers mid-fight. | No. **Built on this branch:** 15 new conditions with implied conditions and action limits (DMG pp. 300–301, PHB glossary, Rules Compendium p. 35); open points CND-001 to CND-005. Energy drain (negative levels) remains. |
+| A3 | **Class features with per-day uses that reset on rest.** Resources exist but are entered by hand; maximum uses (Rage, turn undead, smite evil, bardic music, wild shape, stunning fist) are not derived from class levels and abilities. | Every class with limited-use features; D&D Beyond derives these. | No. Class tables in the PHB; pages to be verified. |
+| A4 | **Spellcasting depth.** Domain spell lists (DOM-002), per-spell DCs with Spell Focus and racial bonuses, metamagic slot adjustment, spell durations, caster level checks. | Clerics, wizards and sorcerers at every table. | No, but large; depends on a spellcasting data review. |
+| A5 | **Companions and natural attacks.** Animal companion, familiar, special mount, cohort; natural weapons and their primary/secondary penalties. | Druids, rangers, wizards, paladins; monstrous PCs. | No, but needs a creature stat model (racial HD, natural armor channels MOD-002). |
+| A6 | **Racial Hit Dice, level adjustment, templates.** | Rarer at this table; Savage Species is ignored by owner decision. | No, foundational for A5. |
 
-## Why encumbrance was built first
+### B. The shared session (after the basics)
 
-The largest gap (#1) changes hosting, data ownership and access, which is the
-owner's decision. Encumbrance is the most table-relevant gap that is fully
-specified by the PHB and the Rules Compendium, can be verified against the
-extracted pages, touches no files of the parallel pull requests except two
-append-only documents and the build preflight, and preserves existing saves
-(new fields are optional).
+| # | Gap | Why it matters | Owner decision? |
+|---|---|---|---|
+| B1 | **Shared, server-side characters.** Characters live in each browser's `localStorage`; nothing syncs and a cleared browser loses them. | Precondition for everything in B. | **Yes**: storage in the owner's Cloudflare account (D1 free tier: 5 M reads/day, 100 k writes/day, 5 GB, [pricing](https://developers.cloudflare.com/d1/platform/pricing/)), who owns which character, migration of local saves. Plan on hold: "Arcanum: shared characters and DM party view — plan" (Claude Doc). |
+| B2 | **Shared game log.** Rolls from each sheet visible to everyone, with roll targets Everyone / Self / DM. | The owner's "everyone sees the rolls". | Depends on B1. |
+| B3 | **DM party view.** The DM opens every sheet; players see only their own. | The owner's "only the DM sees other sheets". | Depends on B1; needs a DM role under the shared password. |
+| B4 | **Combat tracker for the DM.** Initiative order, rounds, effect and condition durations, monster HP. | Runs every fight. | Depends on B1 for player data; monsters beyond the Monster Manual are blocked until the import architecture review. |
+| B5 | **Scenes and battle maps.** DM room to build and switch scenes with images and maps, tokens. | The owner's target picture; D&D Beyond Maps. | Large; after B1–B4. Needs image storage (R2 already in use for PDFs). |
+
+## Why combat options were built now
+
+They are the most table-relevant remaining gap on the sheet that is fully
+specified by the PHB, can be verified against the extracted pages, needs no
+owner decision and preserves existing saves (the new `combatOptions` field is
+optional). Encumbrance (built earlier) and experience points (Version 22H) are
+done.
 
 ## Suggested next steps
 
-1. Owner decision on shared storage and party view (#1).
-2. XP tracking (#3) once the group's levelling style is known.
-3. Full-attack sequences (#5) and the remaining PHB/DMG conditions (#6).
+1. Derived per-day uses (A3); energy drain as negative levels (rest of A2).
+2. Spellcasting depth (A4) after a spellcasting data review.
+3. When the basics are in place: owner decision on shared storage (B1), then
+   B2 and B3 together, then B4 and B5.

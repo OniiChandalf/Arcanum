@@ -1,0 +1,214 @@
+{
+ "schemaVersion": 1,
+ "kind": "natural-attacks",
+ "ruleSet": "dnd-3.5",
+ "scope": "Natural weapons a character lists on the sheet (bite, claw, gore, slam, sting, tentacle or another type) and how they join the attack list: one attack per natural weapon with no iterative attacks, primary and secondary attacks, Multiattack and Improved Multiattack, and natural weapons alongside a manufactured weapon in a full attack. The player enters each natural weapon from the race, template or monster entry; damage dice are not looked up from size.",
+ "secondaryPenalty": {
+  "normal": -5,
+  "multiattack": -2,
+  "improvedMultiattack": 0
+ },
+ "strength": {
+  "soleWeaponMultiplier": 1.5,
+  "secondaryMultiplier": 0.5
+ },
+ "types": [
+  "bite",
+  "claw",
+  "gore",
+  "slam",
+  "sting",
+  "tentacle",
+  "other"
+ ],
+ "feats": {
+  "multiattack": [
+   "Multiattack"
+  ],
+  "improvedMultiattack": [
+   "Improved Multiattack"
+  ]
+ },
+ "rules": {
+  "attacks": [
+   {
+    "bookId": "rules-compendium",
+    "pdfPage": 101,
+    "printedPage": 100,
+    "section": "Natural Attacks · Attacks",
+    "extractedPageSha256": "5b2e2b039d4752b2f605ae605317bb4972d38ec6d37dda8e883bb51e9df59b98",
+    "quote": "Creatures don't receive additional attacks from a high base at- tack bonus when using natural weapons."
+   },
+   {
+    "bookId": "rules-compendium",
+    "pdfPage": 101,
+    "printedPage": 100,
+    "section": "Natural Attacks · Attacks",
+    "extractedPageSha256": "5b2e2b039d4752b2f605ae605317bb4972d38ec6d37dda8e883bb51e9df59b98",
+    "quote": "a creature can make one bite attack, one attack per claw or ten- tacle, one gore attack, one sting at- tack, or one slam attack."
+   },
+   {
+    "bookId": "rules-compendium",
+    "pdfPage": 101,
+    "printedPage": 100,
+    "section": "Natural Attacks · Attacks",
+    "extractedPageSha256": "5b2e2b039d4752b2f605ae605317bb4972d38ec6d37dda8e883bb51e9df59b98",
+    "quote": "Unless otherwise noted, a natural weapon threatens a critical hit on a natural attack roll of 20."
+   },
+   {
+    "bookId": "rules-compendium",
+    "pdfPage": 101,
+    "printedPage": 100,
+    "section": "Natural Attacks · Attacks",
+    "extractedPageSha256": "5b2e2b039d4752b2f605ae605317bb4972d38ec6d37dda8e883bb51e9df59b98",
+    "quote": "Refer to the individ- ual monster descriptions, which take precedence over these general rules."
+   }
+  ],
+  "primary": [
+   {
+    "bookId": "rules-compendium",
+    "pdfPage": 101,
+    "printedPage": 100,
+    "section": "Natural Attacks · Primary and Secondary",
+    "extractedPageSha256": "5b2e2b039d4752b2f605ae605317bb4972d38ec6d37dda8e883bb51e9df59b98",
+    "quote": "A creature's primary natural weapon is its most effective natural weapon, and the creature uses its full attack bonus with that weapon. It applies its full Strength modifi er on damage with its primary weapon—or 1-1/2 × its Strength bonus if it has only one natural weapon. A Strength penalty on damage rolls applies whenever a creature uses a natural weapon, but it isn't multiplied."
+   }
+  ],
+  "secondary": [
+   {
+    "bookId": "rules-compendium",
+    "pdfPage": 101,
+    "printedPage": 100,
+    "section": "Natural Attacks · Primary and Secondary",
+    "extractedPageSha256": "5b2e2b039d4752b2f605ae605317bb4972d38ec6d37dda8e883bb51e9df59b98",
+    "quote": "Attacks with secondary natural weapons are made with a –5 penalty on the attack roll, no matter how many the creature has. This penalty applies even when the creature makes a single attack with a secondary natural weapon, even as an attack of opportunity. A creature applies 1/2 its Strength bonus to damage dealt by a secondary natural weapon (but its full Strength penalty), even when the secondary natural weapon is used alone as a single attack."
+   }
+  ],
+  "combining": [
+   {
+    "bookId": "rules-compendium",
+    "pdfPage": 101,
+    "printedPage": 100,
+    "section": "Natural Attacks · Combining Weapons",
+    "extractedPageSha256": "5b2e2b039d4752b2f605ae605317bb4972d38ec6d37dda8e883bb51e9df59b98",
+    "quote": "the manufactured weapon attack is considered the prima- ry attack unless the creature's description indicates otherwise, and any natural weapons the creature also uses are considered secondary. These secondary attacks don't interfere with the primary attack, but they take the usual penalty for being second- ary attacks, even if the natural weapon used is normally the creature's primary natu- ral weapon."
+   },
+   {
+    "bookId": "monster-manual",
+    "pdfPage": 299,
+    "printedPage": 299,
+    "section": "Natural and Manufactured Weapons",
+    "extractedPageSha256": "db00f091865ebf4a67c07f743f11e563a02d18652b0f8a9680c9727108cf8cd0",
+    "quote": "it usually uses its manufactured weapon as its primary attack (and receives multi- ple attacks with that weapon, if its base attack bonus is +6 or higher), and uses its natural weapons as secondary attacks (–5 penalty on attack rolls, and 1/2 Strength bonus on damage rolls)."
+   }
+  ],
+  "grapple": [
+   {
+    "bookId": "rules-compendium",
+    "pdfPage": 102,
+    "printedPage": 101,
+    "section": "Special Attacks · Rake",
+    "extractedPageSha256": "0b17f27bd13f5ae00f9a3d8e88d43991c1bca4da4eacfccf7379908581d31155",
+    "quote": "Normally, a monster can attack with only one of its natural weapons when grappling"
+   }
+  ],
+  "light": [
+   {
+    "bookId": "player-s-handbook",
+    "pdfPage": 102,
+    "printedPage": 102,
+    "section": "Weapon Finesse · Special",
+    "extractedPageSha256": "7fb1159fcdd1c6ae58d4df8ff80662f49ed2f6c2ca92798dcd691994b931288d",
+    "quote": "Natural weapons are always considered light weapons."
+   }
+  ],
+  "powerAttack": [
+   {
+    "bookId": "player-s-handbook",
+    "pdfPage": 98,
+    "printedPage": 98,
+    "section": "Power Attack · Special",
+    "extractedPageSha256": "a1453ccbe59bc489ee72beab11fadb26efbacda13be6c79bb3c096648d34a310",
+    "quote": "You can't add the bonus from Power Attack to the damage dealt with a light weapon (except with unarmed strikes or natural weapon attacks), even though the penalty on attack rolls still applies."
+   }
+  ],
+  "critical": [
+   {
+    "bookId": "monster-manual",
+    "pdfPage": 6,
+    "printedPage": 6,
+    "section": "Introduction · Damage",
+    "extractedPageSha256": "e2686f7abcdd4dbed275204a151298d8d524909226763e5ad02b200816cf80a0",
+    "quote": "Unless noted otherwise, creatures using natural weapons deal double damage on critical hits."
+   }
+  ],
+  "multiattack": [
+   {
+    "bookId": "monster-manual",
+    "pdfPage": 304,
+    "printedPage": 304,
+    "section": "Multiattack · Benefit",
+    "extractedPageSha256": "37aef2351f9d8bac1a610ad4b01bd105ac82cd3f0a5873a0de782eda65c328c8",
+    "quote": "The creature's secondary attacks with natural weapons take only a –2 penalty."
+   },
+   {
+    "bookId": "monster-manual",
+    "pdfPage": 304,
+    "printedPage": 304,
+    "section": "Multiattack · Prerequisite",
+    "extractedPageSha256": "37aef2351f9d8bac1a610ad4b01bd105ac82cd3f0a5873a0de782eda65c328c8",
+    "quote": "Prerequisite: Three or more natural attacks."
+   }
+  ],
+  "improvedMultiattack": [
+   {
+    "bookId": "draconomicon",
+    "pdfPage": 70,
+    "printedPage": 70,
+    "section": "Improved Multiattack · Benefit",
+    "extractedPageSha256": "e9262b87d39a47b18aaaa35ffaaa2a5f8afa9081e2efacd2df3fdd9b33dd9f84",
+    "quote": "Your secondary attacks with natural weapons have no penalty on the attack roll. You still add only 1/2 your Strength bonus, if any, to damage dealt."
+   },
+   {
+    "bookId": "draconomicon",
+    "pdfPage": 70,
+    "printedPage": 70,
+    "section": "Improved Multiattack · Prerequisites",
+    "extractedPageSha256": "e9262b87d39a47b18aaaa35ffaaa2a5f8afa9081e2efacd2df3fdd9b33dd9f84",
+    "quote": "Prerequisites: Three or more natural weapons, Multi- attack."
+   }
+  ]
+ },
+ "interpretations": [
+  {
+   "id": "NAT-001",
+   "rule": "The player marks which natural weapons are primary (one weapon, or a pair or set such as two claws). If none is marked, the first listed natural weapon is primary. Monster entries take precedence over the general rules (Rules Compendium p. 100); the sheet does not read monster entries, so the player follows the entry when marking.",
+   "status": "interpretation"
+  },
+  {
+   "id": "NAT-002",
+   "rule": "The 1-1/2 times Strength bonus applies only when the character has exactly one natural attack in total (one weapon, count 1) and does not combine it with a manufactured weapon. A pair of claws is two natural attacks and adds the full Strength bonus each.",
+   "status": "interpretation"
+  },
+  {
+   "id": "NAT-003",
+   "rule": "Multiattack is recognised by the feat name (Monster Manual p. 304). The 3.0 versions in Monsters of Faerûn and the Epic Level Handbook are treated as the 3.5 Monster Manual feat. Improved Multiattack (Draconomicon p. 70) removes the secondary penalty; hidden books are filtered out of the feat picker, not here. Prerequisites (three or more natural attacks) are checked and reported, not enforced on the sheet.",
+   "status": "interpretation"
+  },
+  {
+   "id": "NAT-004",
+   "rule": "Combining with a manufactured weapon is a per-round choice. The sheet does not check which hand holds the weapon, so the player leaves out a claw or slam whose limb is holding the weapon or a shield.",
+   "status": "limitation"
+  },
+  {
+   "id": "NAT-005",
+   "rule": "On a charge, under a single-attack limit, or while grappling (Rules Compendium p. 101), the character makes one natural attack. The sheet shows every natural weapon with a note; the player rolls only one of them.",
+   "status": "limitation"
+  },
+  {
+   "id": "NAT-006",
+   "rule": "Natural weapons are treated as proficient for every character with them (Monster Manual creature type traits, pp. 305-311). Weapon Focus, Weapon Specialization and Improved Natural Attack for a natural weapon are not applied yet.",
+   "status": "limitation"
+  }
+ ]
+}
