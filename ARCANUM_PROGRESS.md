@@ -1061,3 +1061,13 @@ Effect on saved characters: no stored data changes. Characters of these classes 
 Rules status: quotes checked against the extracted page text by the build preflight; not yet checked against the PDFs or errata by the book-check thread.
 
 Limitations: RES-001 to RES-004 in `ARCANUM_RULES_ISSUES.md`.
+
+## Negative levels (energy drain) · 24 December 2026 (same pull request as class feature uses)
+
+The rest of gap A2: energy drain was listed in the condition summary but not modelled.
+
+What changed: `src/rules-data/negative-levels.json` (per-level penalties, 6 quotes: Rules Compendium p. 49, DMG p. 293, PHB p. 136; NEG-001 to NEG-003), `src/engine/negative-levels.js` (plain rows for attacks, saves, skills and initiative, ability check, hit point and effective level totals, slain flag, reminders), `src/rules.js` (rows applied in `derive` and `weaponStats`; maximum hit points lowered; optional `negativeLevels` validated on import), UI (number field "Negative levels" in the Conditions panel with a summary and a slain warning; caster level on the Spells tab shows the reduction), build preflight block. Tests: `tests/negative-levels.test.js` (4 cases) and a bundled-app case in `tests/class-resources-ui.test.js`.
+
+Effect on saved characters: none without negative levels.
+
+Limitations: NEG-001 to NEG-003.

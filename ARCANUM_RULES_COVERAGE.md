@@ -539,3 +539,13 @@ Unsupported (NAT-004 to NAT-006): limb/hand checks, special attacks (rake, pounc
 | Source verification | — | extracted page text; printed books, PDFs and errata not re-read in this session |
 
 Unsupported (RES-004): prestige and supplement class features, domain powers, feats from other books, ex-class ability loss.
+
+## Negative levels (energy drain) · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Negative levels on the character | not stored | optional `negativeLevels` count, entered in the Conditions panel |
+| Penalties applied | none | −1 per level on attacks, saves, skill checks, ability checks and initiative; −5 maximum hit points per level; caster level shown −1 per level; slain warning at negative levels equal to level |
+| Quoted, fingerprinted passages | — | 6 (Rules Compendium p. 49, DMG p. 293, PHB p. 136) |
+
+Unsupported (NEG-002): other level-based numbers, the lost spell and slot, removal saves and level loss.

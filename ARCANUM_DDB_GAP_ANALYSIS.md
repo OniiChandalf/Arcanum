@@ -67,7 +67,7 @@ plan for it is kept on hold.
 | # | Gap | Why it matters at the table | Owner decision? |
 |---|---|---|---|
 | A1 | **Full attack and combat options.** Two-weapon penalties, flurry of blows, Rapid Shot, Power Attack, Combat Expertise, fighting defensively, total defense and charge were manual. | Used by fighters, rangers, monks and most melee characters every round. | No. **Built on this branch.** Natural attacks remain open (need a creature/natural weapon model, see A5). |
-| A2 | **More conditions with automated effects.** Twelve exist; missing among others: dazzled, deafened, flat-footed, grappling, helpless, invisible, paralyzed, pinned, staggered, disabled, dying, energy drained, cowering. | Conditions change numbers mid-fight. | No. **Built on this branch:** 15 new conditions with implied conditions and action limits (DMG pp. 300–301, PHB glossary, Rules Compendium p. 35); open points CND-001 to CND-005. Energy drain (negative levels) remains. |
+| A2 | **More conditions with automated effects.** Twelve exist; missing among others: dazzled, deafened, flat-footed, grappling, helpless, invisible, paralyzed, pinned, staggered, disabled, dying, energy drained, cowering. | Conditions change numbers mid-fight. | No. **Built on this branch:** 15 new conditions with implied conditions and action limits (DMG pp. 300–301, PHB glossary, Rules Compendium p. 35); open points CND-001 to CND-005. Energy drain: negative levels with their penalties are built in the same pull request as A3 (NEG-001 to NEG-003). |
 | A3 | **Class features with per-day uses that reset on rest.** Resources exist but are entered by hand; maximum uses (Rage, turn undead, smite evil, bardic music, wild shape, stunning fist) are not derived from class levels and abilities. | Every class with limited-use features; D&D Beyond derives these. | No. **Built (own pull request):** 13 PHB features with uses per day or week derived from levels, abilities and feats; restored by a full rest. Prestige and supplement classes, domain powers and feats from other books remain (RES-004). |
 | A4 | **Spellcasting depth.** Domain spell lists (DOM-002), per-spell DCs with Spell Focus and racial bonuses, metamagic slot adjustment, spell durations, caster level checks. | Clerics, wizards and sorcerers at every table. | No, but large; depends on a spellcasting data review. |
 | A5 | **Companions and natural attacks.** Animal companion, familiar, special mount, cohort; natural weapons and their primary/secondary penalties. | Druids, rangers, wizards, paladins; monstrous PCs. | No, but needs a creature stat model (racial HD, natural armor channels MOD-002). |
@@ -93,7 +93,6 @@ done.
 
 ## Suggested next steps
 
-1. Energy drain as negative levels (rest of A2).
-2. Spellcasting depth (A4) after a spellcasting data review.
-3. When the basics are in place: owner decision on shared storage (B1), then
+1. Spellcasting depth (A4) after a spellcasting data review.
+2. When the basics are in place: owner decision on shared storage (B1), then
    B2 and B3 together, then B4 and B5.
