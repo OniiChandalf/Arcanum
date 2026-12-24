@@ -20,10 +20,10 @@ function character(classes,{raceId='human',experience}={}){
  return ch;
 }
 
-test('rule data is valid, sourced and pending the owner errata check',()=>{
+test('rule data is valid, sourced and errata-checked',()=>{
  assert.deepEqual(validateExperienceRules(experienceRules),[]);
- assert.equal(experienceRules.verification.status,'SOURCEBOOK_VERIFIED_PENDING_ERRATA');
- assert.equal(experienceRules.verification.errata,'PENDING_OWNER_CHECK');
+ assert.equal(experienceRules.verification.status,'VERIFIED');
+ assert.equal(experienceRules.verification.errata,'CHECKED');
  assert.deepEqual(experienceRules.favoredClasses.map(f=>[f.raceId,f.favored==='any'?'any':f.favored.classId]),[['human','any'],['dwarf','fighter'],['elf','wizard'],['gnome','bard'],['half-elf','any'],['half-orc','barbarian'],['halfling','rogue']]);
  const bad=[
   {...experienceRules,thresholds:{...experienceRules.thresholds,table:experienceRules.thresholds.table.map(r=>r.level===5?{...r,xp:5000}:r)}},

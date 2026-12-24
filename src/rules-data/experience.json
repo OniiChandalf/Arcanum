@@ -422,10 +422,10 @@
   }
  ],
  "verification": {
-  "status": "SOURCEBOOK_VERIFIED_PENDING_ERRATA",
-  "errata": "PENDING_OWNER_CHECK",
+  "status": "VERIFIED",
+  "errata": "CHECKED",
   "checked": "2026-12-24",
-  "notes": "All quotes and table rows checked against the extracted PHB and DMG pages cited. No official errata was available in this session."
+  "notes": "All quotes and table rows checked against the extracted PHB and DMG pages cited and against a fresh text extraction of the owner's PDFs. Official errata checked: PHB v.3.5 errata 02/17/2006 (SHA-256 ec2e9cd6…1c82) and DMG v.3.5 errata 3/2004 (76debbfd…d33c) touch no cited page and do not mention XP, multiclass penalties, favored classes, ECL, level adjustment or prestige classes."
  },
  "limitations": [
   "Prestige classes and custom classes: none of the available sourcebooks states whether they count for the multiclass XP penalty (issue XP-001). When counting them changes the result, the penalty requires a DM ruling.",

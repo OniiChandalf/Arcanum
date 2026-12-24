@@ -428,6 +428,6 @@ Supplement domains, the deity domain table, other granted powers, domain spells 
 | XP spending limit (PHB pp. 88, 140) | — | applied |
 | Multiclass XP penalty (PHB p. 60) | — | applied for base classes and the 7 PHB races; DM ruling when a prestige or custom class or an unrecorded favored class changes the result (XP-001) |
 | Level-up check against XP | — | warning plus DM override when the XP is short |
-| Source verification | — | PHB and DMG extracted text; errata not checked |
+| Source verification | — | PHB and DMG extracted text and owner's PDFs; PHB 02/17/2006 and DMG 3/2004 errata checked (no entry applies) |
 
 Encounter awards (DMG Table 2-6), story awards, level loss (death, energy drain), racial Hit Dice and favored classes of supplement races remain manual or unsupported.
