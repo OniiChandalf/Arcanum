@@ -608,3 +608,16 @@ Unsupported (TCH-001 to TCH-003): weapon feats and options on touch spells, ray 
 | Quoted, fingerprinted passages | — | 3 (PHB pp. 57, 180; Rules Compendium p. 123) plus 2 for dual-school save DCs |
 
 Unsupported (SPC-002): prohibited schools; metamagic in the specialist slot.
+
+## Spontaneous casting · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Cleric cure or inflict conversion | reminder only (DSP-004) | "Convert" on a prepared spell with a use left: pick a cure (good) or inflict (evil) spell of that level or lower; the prepared spell is used and the converted spell is rolled and shown |
+| Druid summon nature's ally conversion | not supported | same flow with summon nature's ally spells (PHB p. 35) |
+| Neutral cleric energy choice | not recorded | recorded once per character (PHB p. 33) |
+| Class spell lists with the PHB enabled | PHB core spells missing (SLV-001) | every PHB entry gives the SRD class levels (574 checked); 3 misplaced Level lines corrected from their pages |
+| Quoted, fingerprinted passages | — | 3 (PHB pp. 32, 33, 35) plus 4 for class abbreviations and level corrections (PHB pp. 174, 196, 232, 301) |
+
+Unsupported (SPN-002, SPN-003): conversion of domain, specialist or metamagic preparations; metamagic on a converted spell; the turn or rebuke name.
+

@@ -1137,3 +1137,12 @@ What changed: dual-school spells count as both schools for Spell Focus, Greater 
 Effect on saved characters: none until a specialist spell is chosen; choices are stored in the optional `specialistSlots` object.
 
 Limitations: SPC-001, SPC-002.
+
+## Spontaneous casting and class spell lists · 24 December 2026 (same commit group as the specialist slots)
+
+What changed: `src/rules.js` maps the PHB class abbreviations of book spell entries (PHB p. 174) and corrects three misplaced Level lines from their own pages (SLV-001; `src/rules-data/spell-class-abbreviations.json`, 4 quotes). Before, class spell lists missed every PHB core spell while the PHB was enabled. `src/rules-data/spontaneous-casting.json` (3 quotes: PHB pp. 32, 33, 35; SPN-001 to SPN-004), `src/engine/spontaneous-casting.js` (cure, inflict or summon nature's ally kind from class and alignment, conversion options of the same level or lower, import validation), `src/spontaneous-panel.jsx` (conversion dialog), `src/main.jsx` ("Convert" button on prepared cleric and druid spells, energy choice for neutral clerics, the lost spell is used and the new spell is rolled), `src/rules.js` (optional `spontaneousEnergy` validated on import), build preflight blocks. Tests: `tests/spell-class-abbreviations.test.js` (3 cases), `tests/spontaneous-casting.test.js` (3 cases), `tests/spontaneous-casting-ui.test.js` (3 bundled-app cases).
+
+Effect on saved characters: none until a neutral cleric records a choice in the optional `spontaneousEnergy` field. Characters that already hold PHB spell entries now see those spells at their class level.
+
+Limitations: SPN-002, SPN-003; the PHB entries for aid, fly and web are still missing from the book data (DATA-006 in the PR 23 source review).
+
