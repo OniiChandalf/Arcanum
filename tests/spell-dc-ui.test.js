@@ -72,4 +72,12 @@ test('caster level checks roll d20 + caster level, with Spell Penetration agains
  await until(()=>rolls().length===1,'roll saved');
  assert.equal(rolls()[0].label,'Wizard caster level check vs. spell resistance');
  assert.equal(rolls()[0].expression,'1d20+5');
+ // Touch attacks for spells: wizard 3 has BAB +1, Str 8 (−1), Dex 12 (+1).
+ assert.equal(normalize(button(document,'Roll melee touch attack').textContent),'Melee touch +0');
+ const ranged=button(document,'Roll ranged touch attack');
+ assert.equal(normalize(ranged.textContent),'Ranged touch +2');
+ assert.equal(ranged.getAttribute('title'),'+1 Base attack bonus, +1 Dexterity');
+ ranged.click();
+ await until(()=>rolls().length===2,'touch attack roll saved');
+ assert.equal(rolls()[0].label,'Ranged touch attack (spell)');
 });
