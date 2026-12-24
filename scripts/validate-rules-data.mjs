@@ -57,15 +57,17 @@ for(const [id,s,next] of domainQuotes){
 if(domainErrors.length){console.error(domainErrors.join('\n'));process.exitCode=1;}else console.log('Validated '+clericDomainRules.domains.length+' cleric domain records and '+domainQuotes.length+' quoted source passages.');
 // Supplement class skill lists (DATA-005): schema, fingerprinted source page and
 // the quoted Class Skills paragraph on that page.
-import {BOOKS as classSkillBooks,validateBookClassSkills} from '../src/engine/book-class-skills.js';
+import {BOOKS as classSkillBooks,validateBookClassSkills,recordSources} from '../src/engine/book-class-skills.js';
 const classSkillErrors=[];let classSkillCount=0;
 for(const book of classSkillBooks){
  classSkillErrors.push(...validateBookClassSkills(book,new Set(SKILLS.map(s=>s.id))));
  for(const r of book.records){
   classSkillCount++;
-  const text=await pageText(book.bookId,r.pdfPage);
-  if(!text||createHash('sha256').update(text).digest('hex')!==r.extractedPageSha256)classSkillErrors.push('Source page changed; review required: '+book.bookId+' '+r.classId);
-  else if(!squash(text).includes(squash(r.quote)))classSkillErrors.push('Quoted class skills not found on cited page: '+book.bookId+' '+r.classId);
+  for(const part of recordSources(r)){
+   const text=await pageText(book.bookId,part.pdfPage);
+   if(!text||createHash('sha256').update(text).digest('hex')!==part.extractedPageSha256)classSkillErrors.push('Source page changed; review required: '+book.bookId+' '+r.classId+' p'+part.pdfPage);
+   else if(!squash(text).includes(squash(part.quote)))classSkillErrors.push('Quoted class skills not found on cited page: '+book.bookId+' '+r.classId+' p'+part.pdfPage);
+  }
  }
 }
 if(classSkillErrors.length){console.error(classSkillErrors.join('\n'));process.exitCode=1;}else console.log('Validated '+classSkillCount+' supplement class skill lists from '+classSkillBooks.length+' book(s).');
