@@ -58,3 +58,17 @@ test('class feature uses are derived, spent, saved and restored by a full rest',
  await until(()=>ctx.stored().resourceUses===undefined,'weekly reset');
  assert.equal(ctx.stored().notes,'Preserve this character.');
 });
+
+test('negative levels are entered in the Conditions panel and lower hit points and saves',async t=>{
+ const ctx=await app(t,paladin()),{document,w}=ctx;
+ button(document,'Combat').click();
+ const input=await until(()=>document.querySelector('input[aria-label="Negative levels"]'),'negative levels field');
+ const hp=()=>normalize(document.querySelector('.hp-box').textContent);
+ const before=hp();
+ Object.getOwnPropertyDescriptor(w.HTMLInputElement.prototype,'value').set.call(input,'2');input.dispatchEvent(new w.Event('input',{bubbles:true}));
+ await until(()=>ctx.stored().negativeLevels===2,'stored');
+ await until(()=>normalize(document.querySelector('.negative-levels').textContent).includes('−10 maximum hit points'),'summary');
+ assert.notEqual(hp(),before);
+ Object.getOwnPropertyDescriptor(w.HTMLInputElement.prototype,'value').set.call(input,'0');input.dispatchEvent(new w.Event('input',{bubbles:true}));
+ await until(()=>ctx.stored().negativeLevels===undefined,'cleared');
+});
