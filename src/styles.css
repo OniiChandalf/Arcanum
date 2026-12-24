@@ -141,3 +141,4 @@
 .prohibited-schools label{display:flex;align-items:center;gap:6px;cursor:pointer}
 .spell-prohibited{color:#9a4a3a;font-weight:600}
 @media (max-width:560px){.class-resources>div{flex-wrap:wrap;row-gap:8px}.class-resources>div>strong{flex-basis:100%}}
+.spell-cl{white-space:nowrap;font-weight:600}

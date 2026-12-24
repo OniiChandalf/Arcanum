@@ -313,3 +313,14 @@ for(const [id,s] of prohibitedSources){
  else if(!squash(text).includes(squash(s.quote)))prohibitedErrors.push('Quoted rule text not found on cited page: '+id+' p. '+s.pdfPage);
 }
 if(prohibitedErrors.length){console.error(prohibitedErrors.join('\n'));process.exitCode=1;}else console.log('Validated prohibited schools and '+prohibitedSources.length+' quoted source passages.');
+
+// Domain caster level bonuses: schema and every quoted passage on its fingerprinted page.
+import {domainCasterLevelRules,validateDomainCasterLevelRules,domainCasterLevelQuotes} from '../src/engine/domain-caster-level.js';
+const dclErrors=[...validateDomainCasterLevelRules(domainCasterLevelRules)];
+const dclSources=domainCasterLevelQuotes(domainCasterLevelRules);
+for(const [id,s] of dclSources){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)dclErrors.push('Source page changed; review required: '+id+' p. '+s.pdfPage);
+ else if(!squash(text).includes(squash(s.quote)))dclErrors.push('Quoted rule text not found on cited page: '+id+' p. '+s.pdfPage);
+}
+if(dclErrors.length){console.error(dclErrors.join('\n'));process.exitCode=1;}else console.log('Validated domain caster level bonuses and '+dclSources.length+' quoted source passages.');

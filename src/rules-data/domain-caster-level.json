@@ -1,0 +1,133 @@
+{
+ "schemaVersion": 1,
+ "kind": "domain-caster-level",
+ "ruleSet": "dnd-3.5",
+ "scope": "Cleric domain granted powers that raise the caster level of a kind of spell (PHB pp. 186-187), matched against the spell's School line.",
+ "domains": [
+  {
+   "domainId": "chaos",
+   "name": "Chaos domain",
+   "match": {
+    "descriptor": "chaotic"
+   },
+   "source": {
+    "bookId": "player-s-handbook",
+    "pdfPage": 186,
+    "printedPage": 186,
+    "section": "Chaos Domain · Granted Power",
+    "extractedPageSha256": "36375628cd49d8a15650751abe15f890da8b26fad6167784e75d0bb505888a27",
+    "quote": "You cast chaos spells at +1 caster level."
+   }
+  },
+  {
+   "domainId": "evil",
+   "name": "Evil domain",
+   "match": {
+    "descriptor": "evil"
+   },
+   "source": {
+    "bookId": "player-s-handbook",
+    "pdfPage": 186,
+    "printedPage": 186,
+    "section": "Evil Domain · Granted Power",
+    "extractedPageSha256": "36375628cd49d8a15650751abe15f890da8b26fad6167784e75d0bb505888a27",
+    "quote": "You cast evil spells at +1 caster level."
+   }
+  },
+  {
+   "domainId": "good",
+   "name": "Good domain",
+   "match": {
+    "descriptor": "good"
+   },
+   "source": {
+    "bookId": "player-s-handbook",
+    "pdfPage": 187,
+    "printedPage": 187,
+    "section": "Good Domain · Granted Power",
+    "extractedPageSha256": "c79be278e25c9d5e14a7b7e5ff5ae99f7a395c20673c8c3b6f69f366332984cd",
+    "quote": "You cast good spells at +1 caster level."
+   }
+  },
+  {
+   "domainId": "healing",
+   "name": "Healing domain",
+   "match": {
+    "subschool": "healing"
+   },
+   "source": {
+    "bookId": "player-s-handbook",
+    "pdfPage": 187,
+    "printedPage": 187,
+    "section": "Healing Domain · Granted Power",
+    "extractedPageSha256": "c79be278e25c9d5e14a7b7e5ff5ae99f7a395c20673c8c3b6f69f366332984cd",
+    "quote": "You cast healing spells at +1 caster level."
+   }
+  },
+  {
+   "domainId": "knowledge",
+   "name": "Knowledge domain",
+   "match": {
+    "school": "divination"
+   },
+   "source": {
+    "bookId": "player-s-handbook",
+    "pdfPage": 187,
+    "printedPage": 187,
+    "section": "Knowledge Domain · Granted Power",
+    "extractedPageSha256": "c79be278e25c9d5e14a7b7e5ff5ae99f7a395c20673c8c3b6f69f366332984cd",
+    "quote": "You cast divination spells at +1 caster level."
+   }
+  },
+  {
+   "domainId": "law",
+   "name": "Law domain",
+   "match": {
+    "descriptor": "lawful"
+   },
+   "source": {
+    "bookId": "player-s-handbook",
+    "pdfPage": 187,
+    "printedPage": 187,
+    "section": "Law Domain · Granted Power",
+    "extractedPageSha256": "c79be278e25c9d5e14a7b7e5ff5ae99f7a395c20673c8c3b6f69f366332984cd",
+    "quote": "You cast law spells at +1 caster level."
+   }
+  }
+ ],
+ "sources": [
+  {
+   "bookId": "player-s-handbook",
+   "pdfPage": 174,
+   "printedPage": 174,
+   "section": "Spell Descriptions · Descriptor",
+   "extractedPageSha256": "2fcb527ad5d8682ee2815e578e6e75b1a23b483ecb72c2e0f40ad25e469b0932",
+   "quote": "The descriptors are acid, air, chaotic, cold, darkness, death, earth, electricity, evil, fear, fire, force, good, language-dependent, lawful, light, mind-affecting, sonic, and water."
+  },
+  {
+   "bookId": "player-s-handbook",
+   "pdfPage": 173,
+   "printedPage": 173,
+   "section": "Spell Descriptions · Conjuration · Healing",
+   "extractedPageSha256": "5e4f938f034b4179d7acc217b4041ee879cfdddbaf6c590d3af989e6e53c4d97",
+   "quote": "Healing: Certain divine conjurations heal creatures or even bring them back to life. These include cure spells."
+  }
+ ],
+ "interpretations": [
+  {
+   "id": "DCL-001",
+   "rule": "Chaos, evil, good and law spells are spells with the chaotic, evil, good or lawful descriptor (PHB p. 174); healing spells are spells of the healing subschool (PHB p. 173); divination spells are spells of the divination school. The bonus applies to every spell the character casts, whatever class casts it, as the granted power text names no class.",
+   "status": "interpretation"
+  },
+  {
+   "id": "DCL-002",
+   "rule": "A spell that matches both recorded domains (for example a lawful divination for a Law and Knowledge cleric) gets +1 from each; whether the two increases stack needs a DM ruling.",
+   "status": "open"
+  },
+  {
+   "id": "DCL-003",
+   "rule": "The bonus is shown and used for worked-out durations on each spell row and panel. The caster level check buttons of the Spells tab keep the class caster level; for a matching spell the player adds the +1 shown on the row.",
+   "status": "limitation"
+  }
+ ]
+}
