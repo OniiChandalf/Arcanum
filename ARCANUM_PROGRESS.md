@@ -836,3 +836,18 @@ What changed:
 Not done: errata for Complete Divine were not checked.
 
 Verification (24 Dec 2026, cloud container): new test file 5/5; part 1 test file 7/7; affected suites (both class-skill test files, skills, rules, class entry, cleric domains, creation, sourcebooks) 119/119; `node scripts/validate-rules-data.mjs` passes (41 lists from 2 books).
+
+## Version 22G · supplement class skill lists (DATA-005), part 3: Complete Adventurer · 24 December 2026
+
+What changed:
+
+- `src/rules-data/class-skills/complete-adventurer.json`: 25 records for the 26 Complete Adventurer classes without a catalog list (pp. 23-93). Same method as parts 1 and 2: quotes from the fingerprinted page text, compared with a fresh text extraction of the owner's PDF (SHA-256 `157a5bdb…`, the file registered in `sourcebook-registry.json`); PDF pages 45 and 79 were read as page images. Seven paragraphs were located by hand (ligature "infi ltrator", hyphenated "abil- ity", "The class skills of the master of many forms", the exemplar sentence).
+- Shadowmind is a psionic prestige class (Autohypnosis, Knowledge (psionics), Psicraft): no record, listed under the new optional `excludedClasses` with its reason (DOM-001). It stays without class skills.
+- Exemplar: "All skills are class skills for an exemplar." The record lists every Arcanum skill except the three psionic ones; a skill added later is not added automatically (a test compares the list with `SKILLS`).
+- Fochlucan lyrist, ollam and spymaster list Speak Language (not credited). Fochlucan lyrist and ollam list "Knowledge (all skills, taken individually)" (ten PHB Knowledge skills).
+- `src/engine/book-class-skills.js`: imports the book; validates `excludedClasses`; the paragraph check accepts the exemplar form and line-break hyphens; Psicraft and Use Psionic Device are now rejected like Knowledge (psionics).
+- `tests/book-class-skills-complete-adventurer.test.js`: 5 cases (coverage with the shadowmind exclusion, hand-written lists for 11 classes, exemplar, quotes on pages, rejected records, runtime cost and maximum for fighter 5 / streetfighter 1).
+
+Not done: errata for Complete Adventurer were not checked.
+
+Verification (24 Dec 2026, cloud container): affected suites (the three class-skill test files, skills, rules, class entry, cleric domains, creation, sourcebooks) 124/124; `node scripts/validate-rules-data.mjs` passes (66 lists from 3 books).
