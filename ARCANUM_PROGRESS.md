@@ -1125,3 +1125,5 @@ What changed: `src/rules-data/spell-touch-attacks.json` (6 quotes: Rules Compend
 Effect on saved characters: none (nothing stored).
 
 Limitations: TCH-001 to TCH-003.
+
+Verification of the spellcasting blocks (24 Dec 2026, cloud container). Full `npm test` after the save DC, domain and metamagic blocks: 662 passed / 0 failed with `import-lifecycle` and `import-transactions` cancelled at the 300 s limit; both passed alone with a longer timeout (41/41). After the caster level check, duration and touch attack blocks, every other test file passed again on `b1211eb`: **674 passed / 0 failed**; the two slow import files do not use the sheet or the spell code. `npm run build` with the rules-data preflight (5, 27, 15, 6, 4 and 6 new quotes) passed. Browser check with Chromium via Vite (desktop 1400×1000, mobile 390×844): gnome wizard DCs, cleric domain slots, metamagic dialog and preparations, caster level and touch attack buttons, worked-out durations; no page errors, no horizontal overflow. Nothing merged or deployed.
