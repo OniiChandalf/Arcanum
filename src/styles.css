@@ -134,3 +134,5 @@
 .spell-row .spell-dc{white-space:nowrap}
 .spell-row .spell-dc em{white-space:normal}
 .specialist-slots{margin-top:0}
+.spontaneous-choice{display:flex;flex-wrap:wrap;gap:8px}
+.spontaneous-options .spell-row{padding:10px 0}

@@ -272,6 +272,17 @@ for(const [id,s] of specialistSources){
 }
 if(specialistErrors.length){console.error(specialistErrors.join('\n'));process.exitCode=1;}else console.log('Validated specialist wizard slots and '+specialistSources.length+' quoted source passages.');
 
+// Spontaneous casting: schema and every quoted passage on its fingerprinted page.
+import {spontaneousCastingRules,validateSpontaneousCastingRules,spontaneousCastingQuotes} from '../src/engine/spontaneous-casting.js';
+const spontaneousErrors=[...validateSpontaneousCastingRules(spontaneousCastingRules)];
+const spontaneousSources=spontaneousCastingQuotes(spontaneousCastingRules);
+for(const [id,s] of spontaneousSources){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)spontaneousErrors.push('Source page changed; review required: '+id+' p. '+s.pdfPage);
+ else if(!squash(text).includes(squash(s.quote)))spontaneousErrors.push('Quoted rule text not found on cited page: '+id+' p. '+s.pdfPage);
+}
+if(spontaneousErrors.length){console.error(spontaneousErrors.join('\n'));process.exitCode=1;}else console.log('Validated spontaneous casting and '+spontaneousSources.length+' quoted source passages.');
+
 // Spell class abbreviations: the PHB Level-line abbreviations on their fingerprinted page.
 const abbreviationRules=JSON.parse(await readFile(new URL('../src/rules-data/spell-class-abbreviations.json',import.meta.url),'utf8'));
 const abbreviationErrors=[];

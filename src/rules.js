@@ -9,6 +9,7 @@ import {evaluateNegativeLevels,negativeLevelImportErrors} from './engine/negativ
 import {domainSlotImportErrors} from './engine/domain-spells.js';
 import {metamagicImportErrors} from './engine/metamagic.js';
 import {specialistSlotImportErrors} from './engine/specialist-slots.js';
+import {spontaneousEnergyImportErrors} from './engine/spontaneous-casting.js';
 import spellClassAbbreviations from './rules-data/spell-class-abbreviations.json' with {type:'json'};
 const spellLevelCorrections=new Map(spellClassAbbreviations.levelCorrections.map(c=>[c.entryId,c.levels]));
 import {spellTouchAttackEvaluation} from './engine/spell-touch-attacks.js';
@@ -526,6 +527,7 @@ export function validateImport(data,custom=[]){
  if(domainSlotImportErrors(data.domainSlots).length)throw new Error('Invalid domain spell slots.');
  if(metamagicImportErrors(data.metamagicPrepared).length)throw new Error('Invalid prepared metamagic spells.');
  if(specialistSlotImportErrors(data.specialistSlots).length)throw new Error('Invalid specialist slots.');
+ if(spontaneousEnergyImportErrors(data.spontaneousEnergy).length)throw new Error('Invalid spontaneous casting choice.');
  if(naturalAttackImportErrors(data.naturalAttacks).length)throw new Error('Invalid natural attacks.');
  if(data.encumbrance!==undefined&&(!data.encumbrance||typeof data.encumbrance!=='object'||Array.isArray(data.encumbrance)||Object.keys(data.encumbrance).some(k=>!['mode','countCoins'].includes(k))||data.encumbrance.mode!==undefined&&!ENCUMBRANCE_MODES.includes(data.encumbrance.mode)||data.encumbrance.countCoins!==undefined&&typeof data.encumbrance.countCoins!=='boolean'))throw new Error('Invalid encumbrance settings.');
  if(experienceImportErrors(data.experience).length)throw new Error('Invalid experience point data.');
