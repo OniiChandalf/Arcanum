@@ -191,3 +191,14 @@ for(const [id,s] of negativeSources){
  else if(!squash(text).includes(squash(s.quote)))negativeErrors.push('Quoted rule text not found on cited page: '+id+' p. '+s.pdfPage);
 }
 if(negativeErrors.length){console.error(negativeErrors.join('\n'));process.exitCode=1;}else console.log('Validated negative level penalties and '+negativeSources.length+' quoted source passages.');
+
+// Spell save DCs: schema and every quoted passage on its fingerprinted page.
+import {spellSaveDcRules,validateSpellSaveDcRules,spellSaveDcQuotes} from '../src/engine/spell-dc.js';
+const spellDcErrors=[...validateSpellSaveDcRules(spellSaveDcRules)];
+const spellDcSources=spellSaveDcQuotes(spellSaveDcRules);
+for(const [id,s] of spellDcSources){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)spellDcErrors.push('Source page changed; review required: '+id+' p. '+s.pdfPage);
+ else if(!squash(text).includes(squash(s.quote)))spellDcErrors.push('Quoted rule text not found on cited page: '+id+' p. '+s.pdfPage);
+}
+if(spellDcErrors.length){console.error(spellDcErrors.join('\n'));process.exitCode=1;}else console.log('Validated spell save DC rules and '+spellDcSources.length+' quoted source passages.');

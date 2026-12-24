@@ -1,0 +1,95 @@
+{
+ "schemaVersion": 1,
+ "kind": "spell-save-dc",
+ "ruleSet": "dnd-3.5",
+ "scope": "Save DC of each spell on the Spells tab: 10 + the spell's level for the casting class + the class's casting ability modifier, plus recorded school feats and the gnome illusion trait. Metamagic, magic items and spell-specific DC changes are not included.",
+ "base": 10,
+ "formulaSources": [
+  {
+   "bookId": "rules-compendium",
+   "pdfPage": 114,
+   "printedPage": 113,
+   "section": "Saving Throws · Against Spells",
+   "extractedPageSha256": "b1d14278ac1d2860ba195117bf60fbdda995b1903c008aa3f5ea685692334926",
+   "quote": "Spell saving throw DC = 10 + the level of the spell + the bonus for the spellcaster's relevant ability score A spell's level can vary depending on your class. Always use the spell level applicable to your class."
+  },
+  {
+   "bookId": "player-s-handbook",
+   "pdfPage": 177,
+   "printedPage": 177,
+   "section": "Spell Descriptions · Saving Throw Difficulty Class",
+   "extractedPageSha256": "df01487330dab757bbe0462a7c16ddace453acf72969b1193fe9ea36523c7724",
+   "quote": "A saving throw against your spell has a DC of 10 + the level of the spell + your bonus for the rel- evant ability (Intelligence for a wizard, Charisma for a sorcerer or bard, or Wisdom for a cleric, druid, paladin, or ranger)."
+  }
+ ],
+ "feats": [
+  {
+   "name": "Spell Focus",
+   "bonus": 1,
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 100,
+     "printedPage": 100,
+     "section": "Spell Focus",
+     "extractedPageSha256": "bda6b0d8eb05cea3831de4e1ba142a567acd928b01de8e433caebfaa85479e60",
+     "quote": "Benefit: Add +1 to the Difficulty Class for all saving throws against spells from the school of magic you select. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new school of magic."
+    }
+   ]
+  },
+  {
+   "name": "Greater Spell Focus",
+   "bonus": 1,
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 94,
+     "printedPage": 94,
+     "section": "Greater Spell Focus",
+     "extractedPageSha256": "12c8a8034ee7e36499576a0f1b5375f75b30ef493674054a800de3cfd916f63c",
+     "quote": "Benefit: Add +1 to the Difficulty Class for all saving throws against spells from the school of magic you select. This bonus stacks with the bonus from Spell Focus. Special: You can gain this feat multiple times. Its effects do not stack."
+    }
+   ]
+  }
+ ],
+ "racial": [
+  {
+   "raceId": "gnome",
+   "name": "Gnome",
+   "school": "Illusion",
+   "bonus": 1,
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 17,
+     "printedPage": 17,
+     "section": "Gnome Racial Traits",
+     "extractedPageSha256": "99d875df740b8fb839f89678bdddf7c6e1d8c31c4858f04ab2ba14390015ad00",
+     "quote": "Add +1 to the Difficulty Class for all saving throws against illusion spells cast by gnomes. Their innate familiarity with these effects make their illusions more difficult to see through. This adjustment stacks with those from similar effects, such as the Spell Focus feat."
+    }
+   ]
+  }
+ ],
+ "interpretations": [
+  {
+   "id": "SDC-001",
+   "rule": "A spell's school is the first word of its School line (for example Conjuration in \"Conjuration (Creation) [Acid]\"). A feat counts when its recorded school choice names that school.",
+   "status": "interpretation"
+  },
+  {
+   "id": "SDC-002",
+   "rule": "The same school feat recorded twice for one school counts once, because its effects do not stack (PHB pp. 94, 100). Greater Spell Focus counts as recorded even when Spell Focus for that school is missing; the feat prerequisite report flags that case.",
+   "status": "interpretation"
+  },
+  {
+   "id": "SDC-003",
+   "rule": "Only the Player's Handbook gnome (race gnome) gets the illusion DC bonus. Supplement races with similar traits are not yet recorded, and the bonus is not applied to spell-like abilities.",
+   "status": "limitation"
+  },
+  {
+   "id": "SDC-004",
+   "rule": "Metamagic (Heighten Spell raises the effective spell level), magic items, prestige class features and spell-specific DC rules are not included; the DM or player adjusts those.",
+   "status": "limitation"
+  }
+ ]
+}
