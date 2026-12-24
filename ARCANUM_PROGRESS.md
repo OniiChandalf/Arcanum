@@ -1091,7 +1091,7 @@ What changed:
 - `public/book-options.json`: 15,017 → 15,020 entries; PHB spells 602 → 605. `scripts/build/reference-inputs.json`: size and SHA-256 updated (reviewed reference change). `src/book-manifest.json`: PHB spell count 605.
 - Tests: new `tests/phb-spell-catalog.test.js` (4 cases: IDs unique and the new entries present; every SRD spell has a PHB entry except phantom trap/Leomund's trap; all PHB/SRD pairs agree on school and every class and domain level; the repaired entries match the statistics printed after their heading). All four fail on the previous catalog.
 
-Effect on saved characters: none; no ID changed. With the PHB enabled the spell picker now offers aid, fly and web from the PHB, and acid splash, flesh to stone and waves of fatigue at their printed level.
+Effect on saved characters: none; no ID changed. The catalog now has aid, fly and web as PHB entries and the printed levels for acid splash, flesh to stone and waves of fatigue. (On main the class spell lists do not show PHB entries yet, because `spellLevel` does not map the PHB class abbreviations; PR 23 fixes that, SLV-001.)
 
 Deployment note: `book-options.json` is a reference file served from R2; after merging, the reference upload step is needed (see `ARCANUM_DEPLOYMENT_CLOUDFLARE.md`).
 
