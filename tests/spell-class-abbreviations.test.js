@@ -41,6 +41,11 @@ test('the three PHB entries with a neighbouring Level line use their cited PHB l
  assert.equal(level('player-s-handbook-spell-flesh-to-stone','sorcerer'),6);
  assert.equal(level('player-s-handbook-spell-flesh-to-stone','travel'),undefined);
  assert.equal(level('player-s-handbook-spell-waves-of-fatigue','wizard'),5);
+ // Once the catalog entry is repaired, its own Level line is used as it is.
+ const repaired={...entries.find(e=>e.id==='player-s-handbook-spell-acid-splash')};repaired.meta={...repaired.meta,Level:'Sor/Wiz 0',levels:{sor:0,wiz:0}};
+ assert.equal(R.spellLevel(repaired,'wizard'),0);
+ const changed={...repaired,meta:{...repaired.meta,levels:{sor:1,wiz:1}}};
+ assert.equal(R.spellLevel(changed,'wizard'),1,'no silent override of repaired data');
  // Every PHB entry that shares a name with an SRD spell now has the SRD class levels.
  const abbr={brd:'bard',clr:'cleric',drd:'druid',pal:'paladin',rgr:'ranger',sor:'sorcerer',wiz:'wizard'};
  const srd=new Map(entries.filter(e=>!e.bookId&&e.kind==='spell').map(e=>[e.name.toLowerCase().replace(/’/g,"'"),e]));

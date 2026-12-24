@@ -12,7 +12,7 @@ import {specialistSlotImportErrors} from './engine/specialist-slots.js';
 import {spontaneousEnergyImportErrors} from './engine/spontaneous-casting.js';
 import {spellProhibitedSchools,prohibitedSchoolImportErrors} from './engine/prohibited-schools.js';
 import spellClassAbbreviations from './rules-data/spell-class-abbreviations.json' with {type:'json'};
-const spellLevelCorrections=new Map(spellClassAbbreviations.levelCorrections.map(c=>[c.entryId,c.levels]));
+const spellLevelCorrections=new Map(spellClassAbbreviations.levelCorrections.map(c=>[c.entryId,c]));
 import {spellTouchAttackEvaluation} from './engine/spell-touch-attacks.js';
 import {evaluateEncumbrance,effectiveArmorCategory,reducedSpeed,runMultiplier,speedExemptRace,ENCUMBRANCE_MODES} from './engine/encumbrance.js';
 import {createInitiativeEvaluation,evaluateInitiative,IMPROVED_INITIATIVE} from './engine/initiative.js';
@@ -100,8 +100,8 @@ export const sourceAllowed=(entry,enabled)=>!entry.bookId||!bookHidden(entry.boo
 // Prohibited schools of a specialist wizard that rule out this spell (PHB p. 57; RC p. 123), lower case.
 export function spellProhibited(ch,entry,classId){return classId==='wizard'&&ch?.school?spellProhibitedSchools(entry?.meta?.School,ch.prohibitedSchools):[];}
 export function spellLevel(entry,classId){
- // Three PHB entries carry the Level line of a neighbouring spell (DATA-006); their cited PHB page gives the corrected levels.
- const corrected=spellLevelCorrections.get(entry.id);if(corrected)return corrected[classId];
+ // Three PHB entries carry the Level line of a neighbouring spell (DATA-006); while they still do, their cited PHB page gives the levels.
+ const corrected=spellLevelCorrections.get(entry.id);if(corrected&&entry.meta?.Level===corrected.wrongLevelLine)return corrected.levels[classId];
  const explicit=entry.meta?.levels?.[classId];if(explicit!==undefined)return explicit;
  // Book entries keep the PHB abbreviations of their Level line (PHB p. 174: "Sor/Wiz 3").
  const abbreviated=entry.meta?.levels?.[spellClassAbbreviations.abbreviations[classId]];if(abbreviated!==undefined)return abbreviated;

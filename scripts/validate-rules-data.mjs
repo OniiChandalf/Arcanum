@@ -297,6 +297,7 @@ for(const c of abbreviationRules.levelCorrections||[]){
  const s=c.source,text=await pageText(s.bookId,s.pdfPage);
  if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)abbreviationErrors.push('Source page changed; review required: level correction '+c.entryId);
  else if(!squash(text).includes(squash(s.quote)))abbreviationErrors.push('Quoted Level line not found on cited page: '+c.entryId);
+ if(typeof c.wrongLevelLine!=='string'||!c.wrongLevelLine)abbreviationErrors.push('Level correction without the wrong Level line it replaces: '+c.entryId);
  const line=s.quote.match(/Level: Sor\/Wiz (\d)$/);
  if(!line||c.levels.sorcerer!==+line[1]||c.levels.wizard!==+line[1])abbreviationErrors.push('Level correction does not match its quoted Level line: '+c.entryId);
 }
