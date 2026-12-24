@@ -1083,3 +1083,13 @@ What changed: `src/rules-data/spell-save-dc.json` (formula, school feats and the
 Effect on saved characters: none stored. A character with two Spell Focus entries for the same school now shows one +1 instead of two.
 
 Limitations: SDC-001 to SDC-004. The per-slot DC in the slot summary stays 10 + slot level + ability modifier (no school feats).
+
+## Domain spells and domain slots · 24 December 2026 (same pull request as class feature uses)
+
+Second block of gap A4 and part of DOM-002: the cleric's +1 domain slot per spell level had to be tracked with a custom resource tracker.
+
+What changed: `src/rules-data/domain-spells.json` (the 22 PHB domain spell lists, each quoted from PHB pp. 185–189 with its compendium spell id and footnotes such as "Cast as a good spell only."; 4 slot rule quotes from PHB pp. 32 and 180; DSP-001 to DSP-005), `src/engine/domain-spells.js` (options of the slot level or lower, slot rows from the regular cleric slots, prepare, spend, refresh, import validation), `src/domain-slots-panel.jsx` (Domain spell slots panel on the Spells tab: choose, school and save DC, cast, "Used"), `src/main.jsx` (panel for prepared clerics, Refresh spells and full rest restore the slots, footnote and messages updated, spellcasting conditions block domain casting too), `src/rules.js` (optional `domainSlots` validated on import), build preflight block (quotes, page fingerprints, compendium links, every recorded cleric domain has spells). Tests: `tests/domain-spells.test.js` (5 cases, including a cross-check of all 198 PHB domain spell levels against the compendium's domain levels), `tests/domain-spells-ui.test.js` (2 bundled-app cases).
+
+Effect on saved characters: none until a domain spell is chosen; the choices are stored in the optional `domainSlots` object.
+
+Limitations: DSP-002 to DSP-004; domain granted powers other than class skills stay manual (DOM-002).

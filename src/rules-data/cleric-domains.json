@@ -542,6 +542,6 @@
   "The deity's domain list (PHB Table 3-7) is not checked; Arcanum does not store a deity.",
   "Domains granted by prestige classes or feats and domain changes after 1st cleric level are not modeled. Changing the recorded domains re-evaluates the whole skill history with the new domains.",
   "Ex-cleric status (PHB p. 33) is not tracked; whether an ex-cleric keeps domain class skills needs a DM ruling.",
-  "Other granted powers, domain spells and domain spell slots remain manual."
+  "Other granted powers remain manual. Domain spells and domain spell slots are recorded in domain-spells.json."
  ]
 }

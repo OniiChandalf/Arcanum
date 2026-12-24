@@ -558,3 +558,13 @@ Unsupported (NEG-002): other level-based numbers, the lost spell and slot, remov
 | Quoted, fingerprinted passages | — | 5 (Rules Compendium p. 113; PHB pp. 17, 94, 100, 177) |
 
 Unsupported (SDC-003, SDC-004): supplement racial DC traits, metamagic, items, prestige class features and spell-specific DC rules.
+
+## Domain spells and domain slots · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Domain spell lists | compendium spells carry domain levels; not used by the sheet | 22 PHB domains × 9 levels recorded with quotes and compendium links (`src/rules-data/domain-spells.json`) |
+| Domain spell slot | shown as "+1 domain" with a pointer to a custom tracker | one slot per castable level from 1st; choose a spell of that level or lower from the two recorded domains, cast it, restore it on refresh or rest |
+| Quoted, fingerprinted passages | — | 27 (PHB pp. 32, 180, 185–189) |
+
+Unsupported (DSP-002 to DSP-004): slots kept for lower-level spells when Wisdom is too low, supplement domains, spontaneous cure or inflict conversion.
