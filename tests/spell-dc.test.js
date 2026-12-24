@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {evaluateSpellSaveDc,spellAllowsNoSave,spellSchool,spellDcExplanation,validateSpellSaveDcRules,spellSaveDcRules,spellSaveDcQuotes} from '../src/engine/spell-dc.js';
+import {evaluateSpellSaveDc,spellAllowsNoSave,spellSchool,spellSchools,spellDcExplanation,validateSpellSaveDcRules,spellSaveDcRules,spellSaveDcQuotes} from '../src/engine/spell-dc.js';
 
 test('spell save DC is 10 + spell level + casting ability modifier (RC p. 113, PHB p. 177)',()=>{
  const r=evaluateSpellSaveDc({spellLevel:3,abilityMod:4,abilityName:'Intelligence',school:'Evocation [Fire]'});
@@ -41,7 +41,7 @@ test('school parsing and bad input are handled deterministically',()=>{
 test('spell save DC data is complete and every quote names its page',()=>{
  assert.deepEqual(validateSpellSaveDcRules(spellSaveDcRules),[]);
  const quotes=spellSaveDcQuotes(spellSaveDcRules);
- assert.equal(quotes.length,5);
+ assert.equal(quotes.length,7);
  for(const [,s] of quotes){assert.ok(s.quote&&s.extractedPageSha256&&s.pdfPage);}
  assert.deepEqual(validateSpellSaveDcRules({kind:'spell-save-dc',schemaVersion:1,base:11,formulaSources:[],feats:[],racial:[]}),['Spell save DC base must be 10.','Missing formula sources.']);
 });
@@ -53,4 +53,16 @@ test('only a Saving Throw line of exactly None hides the DC',()=>{
  assert.equal(spellAllowsNoSave('None or Will negates (harmless)'),false);
  assert.equal(spellAllowsNoSave('Will negates'),false);
  assert.equal(spellAllowsNoSave(undefined),false,'unknown lines keep the DC');
+});
+
+test('a dual-school spell belongs to both schools; a school feat counts once (RC p. 123)',()=>{
+ assert.deepEqual(spellSchools('Evocation/Transmutation [Cold]'),['evocation','transmutation']);
+ assert.deepEqual(spellSchools('Conjuration (Teleportation)/'),['conjuration']);
+ assert.deepEqual(spellSchools('Illusion (Figment)'),['illusion']);
+ const line='Conjuration/Evocation [Fire]';
+ assert.equal(evaluateSpellSaveDc({spellLevel:2,abilityMod:3,school:line,feats:[{name:'Spell Focus',choice:'Evocation'}]}).dc,16,'Spell Focus for the second school applies');
+ const both=evaluateSpellSaveDc({spellLevel:2,abilityMod:3,school:line,feats:[{name:'Spell Focus',choice:'Conjuration'},{name:'Spell Focus',choice:'Evocation'}]});
+ assert.equal(both.dc,16,'Spell Focus for both schools adds only +1');
+ assert.deepEqual(both.rows.filter(r=>r.extra).map(r=>r.label),['Spell Focus (Conjuration)']);
+ assert.equal(evaluateSpellSaveDc({spellLevel:2,abilityMod:3,school:'Divination/Illusion',raceId:'gnome'}).dc,16,'gnome illusion trait applies to an illusion dual-school spell');
 });

@@ -10,13 +10,15 @@ const short={'player-s-handbook':'PHB','rules-compendium':'RC'};
 const cite=s=>(short[s.bookId]||s.bookId)+' '+(s.printedPage??s.pdfPage);
 
 // First word of a School line: "Conjuration (Creation) [Acid]" -> "conjuration".
-export function spellSchool(schoolLine){
- const m=/^\s*([A-Za-z]+)/.exec(String(schoolLine||''));
- return m?m[1].toLowerCase():'';
+export function spellSchool(schoolLine){return spellSchools(schoolLine)[0]||'';}
+// Every school of a School line; a dual-school spell ("Evocation/Transmutation
+// [Cold]") belongs to both schools (Rules Compendium p. 123).
+export function spellSchools(schoolLine){
+ return [...new Set(String(schoolLine||'').split('/').map(part=>/^\s*([A-Za-z]+)/.exec(part)?.[1]?.toLowerCase()).filter(Boolean))];
 }
 // facts: {spellLevel, abilityMod, abilityName, school (School line), feats [{name, choice}], raceId}
 export function evaluateSpellSaveDc({spellLevel=0,abilityMod=0,abilityName='ability',school='',feats=[],raceId=''}={}){
- const level=Number.isInteger(spellLevel)&&spellLevel>=0?spellLevel:0,mod=Number.isFinite(abilityMod)?abilityMod:0,schoolId=spellSchool(school);
+ const level=Number.isInteger(spellLevel)&&spellLevel>=0?spellLevel:0,mod=Number.isFinite(abilityMod)?abilityMod:0,schools=spellSchools(school),schoolId=schools[0]||'';
  const base=rules.formulaSources[0];
  const rows=[
   {label:'Base',value:rules.base,source:cite(base),sourceRef:ref(base)},
@@ -24,13 +26,14 @@ export function evaluateSpellSaveDc({spellLevel=0,abilityMod=0,abilityName='abil
   {label:abilityName+' modifier',value:mod,source:cite(base),sourceRef:ref(base)}];
  if(schoolId){
   for(const f of rules.feats){
-   // Taking the feat again for the same school does not stack (PHB pp. 94, 100).
-   const has=(feats||[]).some(x=>x&&x.name===f.name&&String(x.choice||'').trim().toLowerCase()===schoolId);
-   if(has)rows.push({extra:true,label:f.name+' ('+schoolId[0].toUpperCase()+schoolId.slice(1)+')',value:f.bonus,source:cite(f.sources[0]),sourceRef:ref(f.sources[0])});
+   // Taking the feat again for the same school does not stack (PHB pp. 94, 100),
+   // nor does a feat for both schools of a dual-school spell (RC p. 123).
+   const match=schools.find(id=>(feats||[]).some(x=>x&&x.name===f.name&&String(x.choice||'').trim().toLowerCase()===id));
+   if(match)rows.push({extra:true,label:f.name+' ('+match[0].toUpperCase()+match.slice(1)+')',value:f.bonus,source:cite(f.sources[0]),sourceRef:ref(f.sources[0])});
   }
-  for(const r of rules.racial)if(r.raceId===raceId&&r.school.toLowerCase()===schoolId)rows.push({extra:true,label:r.name+' '+r.school.toLowerCase()+' spells',value:r.bonus,source:cite(r.sources[0]),sourceRef:ref(r.sources[0])});
+  for(const r of rules.racial)if(r.raceId===raceId&&schools.includes(r.school.toLowerCase()))rows.push({extra:true,label:r.name+' '+r.school.toLowerCase()+' spells',value:r.bonus,source:cite(r.sources[0]),sourceRef:ref(r.sources[0])});
  }
- return {dc:rows.reduce((t,r)=>t+r.value,0),school:schoolId,rows};
+ return {dc:rows.reduce((t,r)=>t+r.value,0),school:schoolId,schools,rows};
 }
 // A spell whose Saving Throw line is just "None" allows no save, so no DC is shown.
 export function spellAllowsNoSave(savingThrowLine){return /^\s*none\.?\s*$/i.test(String(savingThrowLine??''));}
@@ -47,5 +50,5 @@ export function validateSpellSaveDcRules(r=rules){
  return errors;
 }
 export function spellSaveDcQuotes(r=rules){
- return [...r.formulaSources,...r.feats.flatMap(f=>f.sources),...r.racial.flatMap(x=>x.sources)].map(s=>['spell-save-dc',s]);
+ return [...r.formulaSources,...(r.dualSchoolSources||[]),...r.feats.flatMap(f=>f.sources),...r.racial.flatMap(x=>x.sources)].map(s=>['spell-save-dc',s]);
 }

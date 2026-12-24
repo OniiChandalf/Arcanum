@@ -1082,7 +1082,7 @@ What changed: `src/rules-data/spell-save-dc.json` (formula, school feats and the
 
 Effect on saved characters: none stored. A character with two Spell Focus entries for the same school now shows one +1 instead of two.
 
-A spell whose Saving Throw line is exactly "None" now shows "No save" instead of a DC (SDC-005).
+A spell whose Saving Throw line is exactly "None" now shows "No save" instead of a DC (SDC-005). Dual-school spells from supplements ("Conjuration/Evocation [Fire]") count as both schools for school feats, once only (Rules Compendium p. 123; 2 more quotes, 7 in total).
 
 Limitations: SDC-001 to SDC-005. The per-slot DC in the slot summary stays 10 + slot level + ability modifier (no school feats).
 
