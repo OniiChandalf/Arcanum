@@ -14,9 +14,9 @@ export function evaluateClassResources(facts){
  const out=[];
  for(const r of rules.resources){
   const f=r.formula;let max=0,detail='';
-  if(f.kind==='steps'){const lv=cls[f.classId]||0;max=stepValue(f.steps,lv);detail=r.name+' at '+ordinal(lv)+' level';}
-  else if(f.kind==='classLevel'){const lv=cls[f.classId]||0;if(lv>=(f.minLevel||1)){max=lv*(f.multiplier||1);detail=(f.multiplier>1?f.multiplier+' × ':'')+'class level '+lv;}}
-  else if(f.kind==='classLevelTimesAbility'){const lv=cls[f.classId]||0,score=abilities[f.ability]||0,mod=mods[f.ability]||0;if(lv>=f.minLevel&&score>=f.minScore&&mod>0){max=lv*mod;detail='level '+lv+' × '+f.ability.toUpperCase()+' bonus '+mod;}}
+  if(f.kind==='steps'){const lv=cls[f.classId]||0;max=stepValue(f.steps,lv);detail=f.classId+' level '+lv;}
+  else if(f.kind==='classLevel'){const lv=cls[f.classId]||0;if(lv>=(f.minLevel||1)){max=lv*(f.multiplier||1);detail=(f.multiplier>1?f.multiplier+' × ':'')+f.classId+' level '+lv;}}
+  else if(f.kind==='classLevelTimesAbility'){const lv=cls[f.classId]||0,score=abilities[f.ability]||0,mod=mods[f.ability]||0;if(lv>=f.minLevel&&score>=f.minScore&&mod>0){max=lv*mod;detail=f.classId+' level '+lv+' × '+f.ability.toUpperCase()+' bonus '+mod;}}
   else if(f.kind==='turning'){
    const from=f.classes.filter(c=>(cls[c.classId]||0)>=c.minLevel);
    if(from.length){const feats=featCount(f.feat),mod=mods[f.ability]||0;max=Math.max(0,f.base+mod+feats*f.perFeat);detail=f.base+' + '+f.ability.toUpperCase()+' modifier '+(mod>=0?'+':'')+mod+(feats?' + '+feats+' × '+f.perFeat+' ('+f.feat+')':'');}
@@ -28,7 +28,6 @@ export function evaluateClassResources(facts){
  }
  return out;
 }
-function ordinal(n){const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0]);}
 
 // Stored uses: {resourceId: spent}. Returns a clean copy limited to known ids.
 export function normalizeResourceUses(raw){
