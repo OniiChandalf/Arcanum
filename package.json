@@ -5,10 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "node scripts/validate-rules-data.mjs && node scripts/build-worker.mjs",
+    "build": "node scripts/validate-rules-data.mjs && node scripts/check-catalog-ids.mjs && node scripts/build-worker.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "test": "node --test --test-concurrency=1 --test-timeout=300000 tests/*.test.js",
     "verify:rules": "node scripts/validate-rules-data.mjs",
+    "verify:catalog": "node scripts/check-catalog-ids.mjs",
     "deploy": "npm run build && wrangler deploy",
     "cf:dev": "wrangler dev --local"
   },

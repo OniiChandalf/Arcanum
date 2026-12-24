@@ -1053,4 +1053,11 @@ Fixed on the way: SAVE-001. Damaged or unknown-version browser saves are copied 
 
 Verification: full regression on unchanged `main` 665/665; on the branch 676/676 (665 + 11 new), one serialized run each with a 1200 s per-file limit; production build passed. No browser check beyond the jsdom app tests: the only UI change is a notice shown for unreadable saves.
 
-Next (owner decision): which of PDF-only, indexed reference or structured monster data the import should deliver; then the P0 items in the review (per-book append-only build, catalog ID gate, registry entries, DATA-001).
+Next (owner decision): which of PDF-only, indexed reference or structured monster data the import should deliver; then the remaining P0 items in the review (per-book append-only build, registry entries).
+
+Follow-up the same day, chosen by the coordinator from the review's P0 list:
+
+- DATA-001 (recommendation 5): a class ID missing from the catalog now resolves to an explicit "Unknown class (id)" placeholder instead of a silent Fighter; the build review lists the affected levels. The placeholder keeps the Fighter base attack, saves and hit die, so saved characters compute as before. `tests/unknown-class.test.js` (8 cases). Open for the DM/owner: whether an unknown class should contribute nothing instead.
+- Catalog ID gate (recommendation 3, IMP-005; IMP-003 in part): `npm run build` runs `scripts/check-catalog-ids.mjs` against the 17,156 IDs recorded in `scripts/build/catalog-ids.json`; removed or re-typed IDs need a reviewed `retired` record, new IDs must be recorded, duplicates fail. `build-books.py` now reports dropped same-ID entries in `src/book-manifest.json` (`collapsedDuplicates`), which the gate requires to be acknowledged. No catalog was rebuilt. `tests/catalog-ids.test.js` (9 cases).
+
+Verification of the follow-up: full regression 693/693 (676 + 8 + 9 new), one serialized run with a 1200 s per-file limit; `npm run build` passed with the new gate. A scratch copy with one compendium spell removed made the gate and `--record` both fail. Not run: `build-books.py` end to end, since that regenerates the catalog.

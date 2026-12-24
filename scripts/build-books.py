@@ -15,6 +15,10 @@ _spec=importlib.util.spec_from_file_location("extract_books",Path(__file__).with
 _extractor=importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_extractor)
 BOOKS,slug=_extractor.BOOKS,_extractor.slug
+_dedupe_spec=importlib.util.spec_from_file_location("catalog_dedupe",Path(__file__).with_name("catalog_dedupe.py"))
+_dedupe=importlib.util.module_from_spec(_dedupe_spec)
+_dedupe_spec.loader.exec_module(_dedupe)
+collapse_duplicates=_dedupe.collapse_duplicates
 
 CACHE=Path('.qa/books-v2')
 OUT=Path('public/books')
@@ -276,10 +280,10 @@ def main():
   else:book=json.loads(path.read_text())
   extracted=extract_options(book);classes,classentries=extract_classes(book)
   extracted.extend(classentries)
-  unique={}
-  for e in extracted:
-   if e['id'] not in unique or len(e['text'])>len(unique[e['id']]['text']):unique[e['id']]=e
+  # Same-ID entries: keep the longest as before, but report every dropped one.
+  unique,collapsed=collapse_duplicates(extracted)
   extracted=list(unique.values())
+  for c in collapsed:print(title,'collapsed duplicate ID',c['id'],'kept PDF p.',c['kept']['pdfPage'],'dropped',[(d['name'],d['pdfPage']) for d in c['dropped']],flush=True)
   # Bookmark references provide navigable coverage of chapters lacking named headings.
   for t in book['toc']:
    if t['depth']>3 or len(t['name'])<3 or re.match(r'^(?:Map:|Table |Front Cover|Back Cover|If |THX|support|the ppl|buy it|our support|---)',t['name'],re.I):continue
@@ -299,6 +303,7 @@ def main():
   counts=dict(Counter(e['kind'] for e in extracted))
   manifest={k:v for k,v in book.items() if k not in ['pages','file']}
   manifest.update(counts=counts,ocrPages=sum(p['ocr'] for p in pages),automation={'classes':len(classes),'spells':counts.get('spell',0),'feats':counts.get('feat',0),'items':counts.get('magic item',0)})
+  if collapsed:manifest['collapsedDuplicates']=collapsed
   books.append(manifest)
   print(title,counts,'classes',len(classes),flush=True)
  Path('public/book-options.json').write_text(json.dumps(options,ensure_ascii=False,separators=(',',':')))

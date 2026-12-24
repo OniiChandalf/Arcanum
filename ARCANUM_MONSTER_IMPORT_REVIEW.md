@@ -86,9 +86,9 @@ Misclassification also goes the other way in the shipped Monster Manual data: Ab
 
 1. **Owner decision on the goal** (A, B or C). A is independent of everything below.
 2. **Per-book, append-only import.** Extract and build a single new book without touching the page files, entries or class data of existing books. Pin the extraction toolchain (Python packages, PyMuPDF and Tesseract versions) and record the versions and the source PDF hash with each generated book file.
-3. **Catalog ID stability gate in the build.** Compare the new catalog with the previous one: no existing ID may disappear or change kind or book without a reviewed mapping; report every collapsed duplicate (F3) instead of discarding it.
+3. **Catalog ID stability gate in the build.** Compare the new catalog with the previous one: no existing ID may disappear or change kind or book without a reviewed mapping; report every collapsed duplicate (F3) instead of discarding it. *Done in this pull request, see below.*
 4. **Register the four books** in `src/rules-data/sourcebook-registry.json` with their hashes, page counts and edition evidence: MM II as 3.0, MM III–V as 3.5 pending review. Retrieve and register the official MM II 3.5 update file and any MM III–V errata before mechanics from these books are used.
-5. **Replace the Fighter fallback** for unknown class IDs with an explicit "unknown class" state (DATA-001), so a catalog change can never silently recalculate a saved character.
+5. **Replace the Fighter fallback** for unknown class IDs with an explicit "unknown class" state (DATA-001), so a catalog change can never silently recalculate a saved character. *Done in this pull request, except the open DM/owner question noted below.*
 
 ### P1 · For indexed reference books (B)
 
@@ -108,6 +108,8 @@ Misclassification also goes the other way in the shipped Monster Manual data: Ab
 ## Changes in this pull request
 
 - **SAVE-001 fixed (F11).** New `src/storage.js`: stored text is classified as current, empty, damaged, unknown version or newer version. Damaged or unknown-version data is copied unchanged to `arcanum35-v1-unreadable-backup` (an earlier different backup is never overwritten) before the session may save. Data from a newer version is left untouched and the session does not save, so the newer app still finds it. If the backup cannot be written, saving is blocked as well. A notice explains the situation and offers the stored data as a download; the sheet shows "Save unavailable" while saving is blocked. The recovery export of the error screen now contains the stored data instead of a substituted empty store. A current version-1 store behaves exactly as before; the storage key is unchanged and no saved character is migrated. `tests/storage.test.js`: 7 unit tests and 4 tests through the bundled app.
+- **DATA-001 partly fixed (recommendation 5).** `getClass` no longer returns the Fighter record for a class ID missing from the catalog. The ID resolves to an explicit placeholder shown as "Unknown class (id)", without a Fighter rules link, and the build review lists the affected character levels. Those levels keep the Fighter base attack, saves and hit die they always had, so no saved character's numbers change; whether an unknown class should contribute nothing instead is left to the DM/owner. `tests/unknown-class.test.js`: 8 tests, one through the bundled app.
+- **Catalog ID gate (recommendation 3; IMP-005 fixed, IMP-003 partly fixed).** `npm run build` now runs `scripts/check-catalog-ids.mjs` against `scripts/build/catalog-ids.json`, which records the 17,156 catalog IDs shipped today (book options, compendium, classes, races). The build fails when a recorded ID disappears or changes its kind or book without a reviewed `retired` record, when an ID is duplicated, when new IDs are not yet recorded, or when the book builder reports a collapsed duplicate that is not acknowledged. `build-books.py` keeps its choice of the longest same-ID entry but now prints and records every dropped entry (`collapsedDuplicates` in `src/book-manifest.json`) through the new `scripts/catalog_dedupe.py`. No catalog was rebuilt. `tests/catalog-ids.test.js`: 9 tests.
 - This review document, new entries in `ARCANUM_RULES_ISSUES.md` (IMP-001 to IMP-007, SRC-007, SRC-008, CRE-001; SAVE-001 marked fixed) and a progress entry.
 
 ## Verification
@@ -120,6 +122,11 @@ Misclassification also goes the other way in the shipped Monster Manual data: Ab
 | Full regression on unchanged `main` (`10907e7`), `node --test --test-concurrency=1 --test-timeout=1200000 tests/*.test.js` | **665 passed / 0 failed / 0 cancelled**, 30.1 min |
 | Full regression on this branch, same command | **676 passed / 0 failed / 0 cancelled** (665 + 11 new), 30.1 min |
 | `npm run build` on this branch | passed: preflight validated all quoted passages, Worker built with 37 reference files |
+| New `tests/unknown-class.test.js` (DATA-001) | 8 passed / 0 failed |
+| New `tests/catalog-ids.test.js` (catalog ID gate) | 9 passed / 0 failed |
+| Gate on a scratch copy with one compendium spell removed | build check and `--record` both refused with exit 1, naming the missing ID |
+| Full regression on this branch with DATA-001 and the gate, same command | **693 passed / 0 failed / 0 cancelled** (676 + 8 + 9 new), 31.3 min |
+| `npm run build` with DATA-001 and the gate | passed: preflight, "Catalog IDs stable: 17156 recorded IDs present", Worker built with 37 reference files |
 
 ## Outside sources consulted
 
