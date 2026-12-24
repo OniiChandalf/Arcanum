@@ -432,6 +432,7 @@
    "description": "Helpless; effective Strength and Dexterity 0; only purely mental actions.",
    "effects": {
     "actions": "none",
+    "actionsReason": "only purely mental actions",
     "notes": [
      "Effective Strength and Dexterity are 0; the sheet applies the helpless AC rules but does not rewrite the ability scores."
     ]
@@ -457,6 +458,7 @@
    "effects": {
     "dexForAc": -5,
     "actions": "none",
+    "actionsReason": "only actions the pinning creature allows",
     "notes": [
      "−4 to AC against opponents other than the one pinning you.",
      "You can try to escape the pin in place of an attack."
