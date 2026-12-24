@@ -10,8 +10,10 @@
 import bookOfExaltedDeeds from '../rules-data/class-skills/book-of-exalted-deeds.json' with {type:'json'};
 import completeDivine from '../rules-data/class-skills/complete-divine.json' with {type:'json'};
 import completeAdventurer from '../rules-data/class-skills/complete-adventurer.json' with {type:'json'};
+import eberronCampaignSetting from '../rules-data/class-skills/eberron-campaign-setting.json' with {type:'json'};
+import completeArcane from '../rules-data/class-skills/complete-arcane.json' with {type:'json'};
 
-export const BOOKS=[bookOfExaltedDeeds,completeDivine,completeAdventurer];
+export const BOOKS=[bookOfExaltedDeeds,completeDivine,completeAdventurer,eberronCampaignSetting,completeArcane];
 const ID=/^[a-z0-9][a-z0-9-]*$/;
 const STATUS=['SOURCE_VERIFIED'];
 // "The X's class skills (and the key ability for each skill) are",
