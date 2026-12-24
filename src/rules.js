@@ -8,6 +8,7 @@ import {evaluateClassResources,resourceUseImportErrors} from './engine/class-res
 import {evaluateNegativeLevels,negativeLevelImportErrors} from './engine/negative-levels.js';
 import {domainSlotImportErrors} from './engine/domain-spells.js';
 import {metamagicImportErrors} from './engine/metamagic.js';
+import {spellTouchAttackEvaluation} from './engine/spell-touch-attacks.js';
 import {evaluateEncumbrance,effectiveArmorCategory,reducedSpeed,runMultiplier,speedExemptRace,ENCUMBRANCE_MODES} from './engine/encumbrance.js';
 import {createInitiativeEvaluation,evaluateInitiative,IMPROVED_INITIATIVE} from './engine/initiative.js';
 import {modifierInputErrors} from './engine/modifier-input.js';
@@ -417,6 +418,15 @@ export function weaponStats(ch,w,custom=[]){
  const dmgMod=strength+(w.enhancement||0)+spec+bonus(ch,'damage')+d.damagePenalty+insightful+combat.damage;
  const damage=String(d.race.size==='Small'?w.damageSmall||w.damage:w.damage||'1d3').split('/')[0];
  return {attack,attackEvaluation,attackTrace,iterative:(sequence||baseSequence).map(adj=>attack+adj),damage:damage+(dmgMod?signed(dmgMod):''),damageMod:dmgMod,insightful,proficient,ranged,offHand:combat.offHand,unavailable,powerAttackDamage:combat.damage};
+}
+// Melee and ranged touch attacks for spells (Rules Compendium p. 16, PHB pp. 141,
+// 175): the attack roll rules without a weapon's feats, enhancement or options.
+export function spellTouchAttacks(ch,custom=[]){
+ const d=derive(ch,custom),c=d.conditionEffects||{};
+ const facts={bab:d.bab,mods:d.mods,size:d.size,epicAttack:d.epicAttack,collected:collectAttackModifiers(ch),attackPenalty:d.attackPenalty,negativeRows:d.negativeLevels.attackRows,conditionRows:c.attackRows||[],conditions:c.active||[]};
+ const notice=c.actions&&c.actions.level!=='single'?c.actions.reason:c.grapple?'Grappling: casting and touch attacks in a grapple follow the grapple rules; resolve with the DM.':'';
+ const one=kind=>{const evaluation=spellTouchAttackEvaluation(kind,facts),trace=evaluateAttack(evaluation);return {evaluation,trace,total:trace.total};};
+ return {melee:one('melee'),ranged:one('ranged'),notice};
 }
 // Natural weapons as attack rows (Rules Compendium pp. 100-101): one attack per
 // natural weapon, no iterative attacks; see engine/natural-attacks.js.

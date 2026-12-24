@@ -249,3 +249,14 @@ for(const [id,s] of durationSources){
  else if(!squash(text).includes(squash(s.quote)))durationErrors.push('Quoted rule text not found on cited page: '+id+' p. '+s.pdfPage);
 }
 if(durationErrors.length){console.error(durationErrors.join('\n'));process.exitCode=1;}else console.log('Validated spell duration rules and '+durationSources.length+' quoted source passages.');
+
+// Spell touch attacks: schema and every quoted passage on its fingerprinted page.
+import {spellTouchAttackRules,validateSpellTouchAttackRules,spellTouchAttackQuotes} from '../src/engine/spell-touch-attacks.js';
+const touchErrors=[...validateSpellTouchAttackRules(spellTouchAttackRules)];
+const touchSources=spellTouchAttackQuotes(spellTouchAttackRules);
+for(const [id,s] of touchSources){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)touchErrors.push('Source page changed; review required: '+id+' p. '+s.pdfPage);
+ else if(!squash(text).includes(squash(s.quote)))touchErrors.push('Quoted rule text not found on cited page: '+id+' p. '+s.pdfPage);
+}
+if(touchErrors.length){console.error(touchErrors.join('\n'));process.exitCode=1;}else console.log('Validated spell touch attacks and '+touchSources.length+' quoted source passages.');
