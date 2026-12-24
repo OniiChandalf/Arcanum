@@ -202,3 +202,17 @@ for(const [id,s] of spellDcSources){
  else if(!squash(text).includes(squash(s.quote)))spellDcErrors.push('Quoted rule text not found on cited page: '+id+' p. '+s.pdfPage);
 }
 if(spellDcErrors.length){console.error(spellDcErrors.join('\n'));process.exitCode=1;}else console.log('Validated spell save DC rules and '+spellDcSources.length+' quoted source passages.');
+
+// Domain spells: schema, compendium links and every quoted passage on its fingerprinted page.
+import {domainSpellRules,validateDomainSpellRules,domainSpellQuotes} from '../src/engine/domain-spells.js';
+import {clericDomainRules as domainSpellClericRules} from '../src/engine/cleric-domains.js';
+const domainCompendium=JSON.parse(await readFile(new URL('../public/compendium.json',import.meta.url),'utf8'));
+const domainSpellErrors=[...validateDomainSpellRules(domainSpellRules,new Set(domainCompendium.filter(e=>e.kind==='spell').map(e=>e.id)))];
+for(const d of domainSpellClericRules.domains)if(!domainSpellRules.domains.some(x=>x.domainId===d.domainId))domainSpellErrors.push('Recorded cleric domain without domain spells: '+d.domainId);
+const domainSpellSources=domainSpellQuotes(domainSpellRules);
+for(const [id,s] of domainSpellSources){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)domainSpellErrors.push('Source page changed; review required: '+id+' p. '+s.pdfPage);
+ else if(!squash(text).includes(squash(s.quote)))domainSpellErrors.push('Quoted rule text not found on cited page: '+id+' p. '+s.pdfPage);
+}
+if(domainSpellErrors.length){console.error(domainSpellErrors.join('\n'));process.exitCode=1;}else console.log('Validated domain spells of '+domainSpellRules.domains.length+' domains and '+domainSpellSources.length+' quoted source passages.');

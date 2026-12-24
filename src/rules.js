@@ -6,6 +6,7 @@ import {evaluateNaturalAttacks,naturalStrengthDamage,naturalAttackImportErrors} 
 import {evaluateConditions,conditionWeaponEffects,addedConditions} from './engine/conditions.js';
 import {evaluateClassResources,resourceUseImportErrors} from './engine/class-resources.js';
 import {evaluateNegativeLevels,negativeLevelImportErrors} from './engine/negative-levels.js';
+import {domainSlotImportErrors} from './engine/domain-spells.js';
 import {evaluateEncumbrance,effectiveArmorCategory,reducedSpeed,runMultiplier,speedExemptRace,ENCUMBRANCE_MODES} from './engine/encumbrance.js';
 import {createInitiativeEvaluation,evaluateInitiative,IMPROVED_INITIATIVE} from './engine/initiative.js';
 import {modifierInputErrors} from './engine/modifier-input.js';
@@ -504,6 +505,7 @@ export function validateImport(data,custom=[]){
  if(combatOptionImportErrors(data.combatOptions).length)throw new Error('Invalid combat options.');
  if(resourceUseImportErrors(data.resourceUses).length)throw new Error('Invalid resource uses.');
  if(negativeLevelImportErrors(data.negativeLevels).length)throw new Error('Invalid negative levels.');
+ if(domainSlotImportErrors(data.domainSlots).length)throw new Error('Invalid domain spell slots.');
  if(naturalAttackImportErrors(data.naturalAttacks).length)throw new Error('Invalid natural attacks.');
  if(data.encumbrance!==undefined&&(!data.encumbrance||typeof data.encumbrance!=='object'||Array.isArray(data.encumbrance)||Object.keys(data.encumbrance).some(k=>!['mode','countCoins'].includes(k))||data.encumbrance.mode!==undefined&&!ENCUMBRANCE_MODES.includes(data.encumbrance.mode)||data.encumbrance.countCoins!==undefined&&typeof data.encumbrance.countCoins!=='boolean'))throw new Error('Invalid encumbrance settings.');
  if(experienceImportErrors(data.experience).length)throw new Error('Invalid experience point data.');
