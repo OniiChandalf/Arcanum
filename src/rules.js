@@ -19,6 +19,7 @@ import {evaluateFeatRule,ruleForFeat} from './engine/feat-rules.js';
 import {featFacts,grantedFeats,hasGrantedFeat} from './engine/feat-facts.js';
 import {unmetRequirements} from './engine/prerequisites.js';
 import {evaluateClassEntry,needsEntryCheck} from './engine/class-entry.js';
+import {experienceStatus,multiclassXpPenalty,penaltyClassKind,experienceImportErrors,isTracked} from './engine/experience.js';
 import {clericDomainRules,domainClassSkillGrants,clericDomainIssues,clericDomainImportErrors,domainSkillIds,domainRecord,domainGrantsApply} from './engine/cleric-domains.js';
 
 export const ABILITIES = ['str','dex','con','int','wis','cha'];
@@ -189,6 +190,15 @@ export function distributeSkillPoints(ch,idx=null,custom=[]){
   }
  }
  return next;
+}
+// Experience points (PHB pp. 22, 58, 60; DMG pp. 172, 206). ECL is class
+// levels plus level adjustment, the same value derive() reports.
+export function effectiveCharacterLevel(ch){return (ch.levels||[]).length+(raceOf(ch).levelAdjustment||0);}
+export function experienceReport(ch,custom=[]){
+ const ecl=effectiveCharacterLevel(ch),status=experienceStatus(isTracked(ch)?ch.experience:null,ecl);
+ if(!status.tracked)return status;
+ const levels=classLevels(ch),kinds=Object.fromEntries(Object.keys(levels).map(id=>[id,penaltyClassKind({...getClass(id,custom),id,custom:custom.some(e=>e.kind==='class'&&e.id===id)})]));
+ return {...status,penalty:multiclassXpPenalty(levels,kinds,raceOf(ch).id),classKinds:kinds};
 }
 export function classLevelLimit(id,custom=[]){const c=getClass(id,custom);return CORE_CLASSES.includes(id)?50:c.maxLevel||c.rows?.length||20;}
 export function featNames(ch){return (ch.feats||[]).map(f=>f.name.toLowerCase());}
@@ -428,6 +438,7 @@ export function validateImport(data,custom=[]){
  for(const l of data.levels){if(!l||typeof l.classId!=='string'||!Object.hasOwn(classes,l.classId)||!Number.isFinite(l.hpRoll)||l.hpRoll<1||l.hpRoll>100)throw new Error('Invalid or unavailable class level. Import its custom class definition too.');if(l.skills&&(typeof l.skills!=='object'||Array.isArray(l.skills)))throw new Error('Invalid skill data.');for(const [k,v] of Object.entries(l.skills||{}))if(!skillIds.has(k)||!Number.isFinite(v)||v<0||v>100)throw new Error('Invalid skill ranks.');if(l.advance&&(!Array.isArray(l.advance)||l.advance.some(k=>!CASTER[k]&&!classes[k]?.psionic&&!['warlock','dragonfire-adept'].includes(k))))throw new Error('Invalid casting or manifesting advancement.');}
  for(const k of ['feats','inventory','spells','powers','conditions','effects','trackers','bookFeatures','skillTricks'])if(data[k]&&(!Array.isArray(data[k])||data[k].length>2000||data[k].some(v=>!v)))throw new Error('Invalid '+k+' data.');
  if(clericDomainImportErrors(data.clericDomains).length)throw new Error('Invalid cleric domain data.');
+ if(experienceImportErrors(data.experience).length)throw new Error('Invalid experience point data.');
  const safe={...defaultCharacter(),...data};
  if(safe.abilityLosses!==undefined&&(!Array.isArray(safe.abilityLosses)||safe.abilityLosses.length>2000||safe.abilityLosses.some(l=>abilityLossErrors(l).length)))throw new Error('Invalid ability loss data.');
  for(const item of [...safe.effects,...safe.inventory])for(const b of item.bonuses||[])if((ABILITIES.includes(b?.stat)||b?.stat==='initiative'||b?.stat==='skills'||b?.stat?.startsWith('skill:')||b?.stat?.startsWith('skill-group:')||b?.abilityRuleId||b?.initiativeRuleId)&&(modifierInputErrors(b,CONDITIONS.map(c=>c.id)).length||(b.when!==undefined&&(!b.when||typeof b.when!=='object'||Array.isArray(b.when)||Object.values(b.when).some(v=>!['string','boolean','number'].includes(typeof v))))))throw new Error('Invalid ability modifier data.');
