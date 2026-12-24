@@ -1051,4 +1051,6 @@ Evidence: the owner's MM I–V PDFs, read-only; a dry run of the repository's ow
 
 Fixed on the way: SAVE-001. Damaged or unknown-version browser saves are copied to a backup key before the session may save; saves from a newer version are left untouched and the session does not save; the recovery export contains the stored data. New `src/storage.js` and `tests/storage.test.js` (11 cases). Current saves behave as before; no migration.
 
+Verification: full regression on unchanged `main` 665/665; on the branch 676/676 (665 + 11 new), one serialized run each with a 1200 s per-file limit; production build passed. No browser check beyond the jsdom app tests: the only UI change is a notice shown for unreadable saves.
+
 Next (owner decision): which of PDF-only, indexed reference or structured monster data the import should deliver; then the P0 items in the review (per-book append-only build, catalog ID gate, registry entries, DATA-001).

@@ -117,7 +117,9 @@ Misclassification also goes the other way in the shipped Monster Manual data: Ab
 | New `tests/storage.test.js` | 11 passed / 0 failed |
 | All test files that bundle the app (24 files incl. the new one, without the slow `rule-import`) | 128 passed / 0 failed |
 | Reproduction on unchanged `main` (scratch probe through the bundled app) | version-2 store and damaged store both replaced by an empty store on load; on this branch the version-2 store is unchanged and the damaged store is kept as a backup |
-| Full regression and production build | see the pull request description |
+| Full regression on unchanged `main` (`10907e7`), `node --test --test-concurrency=1 --test-timeout=1200000 tests/*.test.js` | **665 passed / 0 failed / 0 cancelled**, 30.1 min |
+| Full regression on this branch, same command | **676 passed / 0 failed / 0 cancelled** (665 + 11 new), 30.1 min |
+| `npm run build` on this branch | passed: preflight validated all quoted passages, Worker built with 37 reference files |
 
 ## Outside sources consulted
 
