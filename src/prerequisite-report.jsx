@@ -1,6 +1,9 @@
 import React from 'react';
+import {equipCatalog} from './rules.js';
+// Feat choices are stored as IDs (for example a weapon's equipment ID); show their names.
+const choiceName=value=>String(value).split(', ').map(v=>equipCatalog.find(e=>e.id===v)?.name||v).join(', ');
 export function RequirementNode({node}){
- return <li className={'requirement-'+node.status}><span className="requirement-status">{node.status==='met'?'Met':node.status==='unmet'?'Missing':'Review'}</span><strong>{node.label}</strong>{node.reason&&<p>{node.reason}</p>}{node.op==='feat'&&node.actual&&<p>Selected: {node.actual}</p>}{node.children?.length>0&&<ul>{node.children.map((child,i)=><RequirementNode key={i} node={child}/>)}</ul>}</li>;
+ return <li className={'requirement-'+node.status}><span className="requirement-status">{node.status==='met'?'Met':node.status==='unmet'?'Missing':'Review'}</span><strong>{node.label}</strong>{node.reason&&<p>{node.reason}</p>}{node.op==='feat'&&node.actual&&<p>Selected: {choiceName(node.actual)}</p>}{node.children?.length>0&&<ul>{node.children.map((child,i)=><RequirementNode key={i} node={child}/>)}</ul>}</li>;
 }
 export function PrerequisiteReport({report,level}){
  if(!report.rule)return <p className="notice slim prerequisite-review">Some prerequisites may require manual review. This feat has no verified structured prerequisite check yet.</p>;

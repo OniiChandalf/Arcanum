@@ -78,9 +78,13 @@
   "note": "The bundled Revised 3.5 SRD cleric entry ('Domains and Class Skills') names the same five domains and the same skills."
  },
  "verification": {
-  "status": "SRD_VERIFIED_PENDING_SOURCEBOOK_ERRATA_CHECK",
-  "sourcebook": "PHB extracted page text and fingerprints (pp. 31, 32, 185-189); not a fresh reading of the printed book.",
-  "errata": "PENDING_OWNER_CHECK"
+  "status": "VERIFIED",
+  "sourcebook": "Owner's PHB PDF (same SHA-256 as pdfSha256): all 26 quotes match a fresh text extraction of that PDF (2026-12-24); pp. 31 and 187 were also read as page images. Earlier check: PHB extracted page text and fingerprints.",
+  "errata": "CHECKED",
+  "errataSources": [
+   "Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast)"
+  ],
+  "errataResult": "No entry for cleric domains, granted powers or cleric class skills."
  },
  "domains": [
   {

@@ -1,0 +1,853 @@
+{
+ "schemaVersion": 1,
+ "kind": "book-class-skills",
+ "ruleSet": "dnd-3.5",
+ "bookId": "complete-adventurer",
+ "title": "Complete Adventurer",
+ "pdfSha256": "157a5bdb3c12fd891dbe23969e89ddde26f6e5d3dfaa1774d716ff95eab43ca4",
+ "scope": "Class skill lists of supplement classes whose catalog entry in src/book-classes.json has none (issue DATA-005). Each list quotes the class's Class Skills paragraph.",
+ "skillMapping": {
+  "knowledgeAll": "\"Knowledge (all skills taken individually)\" is the ten PHB Knowledge skills. Knowledge (psionics) is not credited: psionics is out of scope (owner decision, DOM-001).",
+  "categories": "Arcanum has one Craft, one Perform and one Profession skill without categories. A listed category (for example Craft (alchemy)) makes the whole skill a class skill; each such case is noted on the record.",
+  "unrepresented": "Speak Language is not a skill in Arcanum. Skills that do not exist in 3.5 (for example 3.0 Alchemy or Read/Write Language) are listed as unrepresented and not converted."
+ },
+ "errata": "No errata for this book were checked.",
+ "limitations": [
+  "Shadowmind (pp. 73-75) has no catalog list but is a psionic prestige class (its list includes Autohypnosis, Knowledge (psionics) and Psicraft from the Expanded Psionics Handbook); psionics is out of scope (DOM-001), so it has no record and stays without class skills.",
+  "Exemplar: \"All skills are class skills for an exemplar.\" The record lists every Arcanum skill except the psionic ones; a skill added to Arcanum later is not added automatically.",
+  "Page images were read for PDF pages 45 and 79 only."
+ ],
+ "records": [
+  {
+   "classId": "animal-lord",
+   "referenceId": "complete-adventurer-class-animal-lord",
+   "pdfPage": 23,
+   "printedPage": 23,
+   "extractedPageSha256": "9231b4c96056644b34b111c5cfd020adb02fde33322967abd3b836f50e54b05d",
+   "quote": "The animal lord’s class skills (and the key ability for each skill) are Climb (Str), Es- cape Artist (Dex), Handle Animal (Cha), Heal (Wis), Hide (Dex), Intimidate (Cha), Jump (Str), Knowl- edge (nature) (Int), Listen (Wis), Move Silently (Dex), Spot (Wis), Survival (Wis), and Swim (Str).",
+   "skills": [
+    "climb",
+    "escape-artist",
+    "handle-animal",
+    "heal",
+    "hide",
+    "intimidate",
+    "jump",
+    "knowledge-nature",
+    "listen",
+    "move-silently",
+    "spot",
+    "survival",
+    "swim"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "beastmaster",
+   "referenceId": "complete-adventurer-class-beastmaster",
+   "pdfPage": 26,
+   "printedPage": 26,
+   "extractedPageSha256": "de9ad8f17b7a391eca62174df275c3cfaf6aaf7c4c886e9d7eb1a3e534ad780d",
+   "quote": "The beastmaster’s class skills (and the key ability for each skill) are Climb (Str), Handle Animal (Cha), Heal (Wis), Hide (Dex), Jump (Str), Knowledge (nature) (Int), Listen (Wis), Ride (Dex), Spot (Wis), Survival (Wis), and Swim (Str).",
+   "skills": [
+    "climb",
+    "handle-animal",
+    "heal",
+    "hide",
+    "jump",
+    "knowledge-nature",
+    "listen",
+    "ride",
+    "spot",
+    "survival",
+    "swim"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "bloodhound",
+   "referenceId": "complete-adventurer-class-bloodhound",
+   "pdfPage": 28,
+   "printedPage": 28,
+   "extractedPageSha256": "64b7faa0fffde68cd6a2968388355dfeea4ea68826a6ccffe2265abcd46f8f10",
+   "quote": "The bloodhound’s class skills (and the key ability for each skill) are Bluff (Cha), Climb (Str), Diplomacy (Cha), Disguise (Cha), Gather Information (Cha), Heal (Wis), Hide (Dex), Intimidate (Cha), Jump (Str), Listen (Wis), Move Silently (Dex), Open Lock (Dex), Ride (Dex), Search (Int), Sense Motive (Wis), Spot (Wis), Survival (Wis), Swim (Str), and Use Rope (Dex).",
+   "skills": [
+    "bluff",
+    "climb",
+    "diplomacy",
+    "disguise",
+    "gather-information",
+    "heal",
+    "hide",
+    "intimidate",
+    "jump",
+    "listen",
+    "move-silently",
+    "open-lock",
+    "ride",
+    "search",
+    "sense-motive",
+    "spot",
+    "survival",
+    "swim",
+    "use-rope"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "daggerspell-mage",
+   "referenceId": "complete-adventurer-class-daggerspell-mage",
+   "pdfPage": 32,
+   "printedPage": 32,
+   "extractedPageSha256": "608d025db80c00d748af2d57b6220c312494743b560337986f3135f9840c522b",
+   "quote": "The daggerspell mage’s class skills (and the key ability for each skill) are Balance (Dex), Climb (Str), Concentration (Con), Craft (Int), Handle Animal (Cha), Heal (Wis), Hide (Dex), Jump (Str), Knowledge (arcana) (Int), Listen (Wis), Move Silently (Dex), Profession (Wis), Ride (Dex), Spellcraft (Int), Spot (Wis), Survival (Wis), Swim (Str), and Tumble (Dex).",
+   "skills": [
+    "balance",
+    "climb",
+    "concentration",
+    "craft",
+    "handle-animal",
+    "heal",
+    "hide",
+    "jump",
+    "knowledge-arcana",
+    "listen",
+    "move-silently",
+    "profession",
+    "ride",
+    "spellcraft",
+    "spot",
+    "survival",
+    "swim",
+    "tumble"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "daggerspell-shaper",
+   "referenceId": "complete-adventurer-class-daggerspell-shaper",
+   "pdfPage": 36,
+   "printedPage": 36,
+   "extractedPageSha256": "20ce7cf9bc21dbdc373e592feb079b10a0527a777d0aeaaa47cc1d41d360c35f",
+   "quote": "The daggerspell shaper’s class skills (and the key ability for each skill) are Balance (Dex), Climb (Str), Concentra- tion (Con), Craft (Int), Handle Animal (Cha), Heal (Wis), Hide (Dex), Jump (Str), Knowledge (nature) (Int), Listen (Wis), Move Silently (Dex), Profession (Wis), Ride (Dex), Spellcraft (Int), Spot (Wis), Survival (Wis), Swim (Str), and Tumble (Dex).",
+   "skills": [
+    "balance",
+    "climb",
+    "concentration",
+    "craft",
+    "handle-animal",
+    "heal",
+    "hide",
+    "jump",
+    "knowledge-nature",
+    "listen",
+    "move-silently",
+    "profession",
+    "ride",
+    "spellcraft",
+    "spot",
+    "survival",
+    "swim",
+    "tumble"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "dread-pirate",
+   "referenceId": "complete-adventurer-class-dread-pirate",
+   "pdfPage": 39,
+   "printedPage": 39,
+   "extractedPageSha256": "57eba94689cf24452511783475415933ac1de77d9623148cd35b6b3d597e7396",
+   "quote": "The dread pirate’s class skills (and the key ability for each skill) are Appraise (Int), Balance (Dex), Bluff (Cha), Climb (Str), Craft (Int), Gather Information (Cha), Intimidate (Cha), Jump (Str), Listen (Wis), Perform (Cha), Profes- sion (Wis), Search (Int), Sense Motive (Wis), Sleight of Hand (Dex), Spot (Wis), Swim (Str), Tumble (Dex), and Use Rope (Dex).",
+   "skills": [
+    "appraise",
+    "balance",
+    "bluff",
+    "climb",
+    "craft",
+    "gather-information",
+    "intimidate",
+    "jump",
+    "listen",
+    "perform",
+    "profession",
+    "search",
+    "sense-motive",
+    "sleight-of-hand",
+    "spot",
+    "swim",
+    "tumble",
+    "use-rope"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "dungeon-delver",
+   "referenceId": "complete-adventurer-class-dungeon-delver",
+   "pdfPage": 42,
+   "printedPage": 42,
+   "extractedPageSha256": "0484169b10d94cc082f1e8e64a3252fdbdc444af03bcae1ec41a6d44291bbe64",
+   "quote": "The dungeon delver’s class skills (and the key ability for each skill) are Appraise (Int), Balance (Dex), Climb (Str), Craft (Int), Disable Device (Int), Hide (Dex), Jump (Str), Knowledge (dungeoneering) (Int), Listen (Wis), Move Silently (Dex), Open Lock (Dex), Search (Int), Spot (Wis), Survival (Wis), Swim (Str), Tumble (Dex), Use Magic Device (Cha), and Use Rope (Dex).",
+   "skills": [
+    "appraise",
+    "balance",
+    "climb",
+    "craft",
+    "disable-device",
+    "hide",
+    "jump",
+    "knowledge-dungeoneering",
+    "listen",
+    "move-silently",
+    "open-lock",
+    "search",
+    "spot",
+    "survival",
+    "swim",
+    "tumble",
+    "use-magic-device",
+    "use-rope"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "exemplar",
+   "referenceId": "complete-adventurer-class-exemplar",
+   "pdfPage": 45,
+   "printedPage": 45,
+   "extractedPageSha256": "c6b298ef29a8eb29264758b725b3b86fc157b030814535a4642cfaaff23465aa",
+   "quote": "All skills are class skills for an exem- plar.",
+   "skills": [
+    "appraise",
+    "balance",
+    "bluff",
+    "climb",
+    "concentration",
+    "craft",
+    "decipher-script",
+    "diplomacy",
+    "disable-device",
+    "disguise",
+    "escape-artist",
+    "forgery",
+    "gather-information",
+    "handle-animal",
+    "heal",
+    "hide",
+    "intimidate",
+    "jump",
+    "knowledge-arcana",
+    "knowledge-architecture-and-engineering",
+    "knowledge-dungeoneering",
+    "knowledge-geography",
+    "knowledge-history",
+    "knowledge-local",
+    "knowledge-nature",
+    "knowledge-nobility-and-royalty",
+    "knowledge-religion",
+    "knowledge-the-planes",
+    "listen",
+    "move-silently",
+    "open-lock",
+    "perform",
+    "profession",
+    "ride",
+    "search",
+    "sense-motive",
+    "sleight-of-hand",
+    "spellcraft",
+    "spot",
+    "survival",
+    "swim",
+    "tumble",
+    "use-magic-device",
+    "use-rope",
+    "autohypnosis"
+   ],
+   "notes": [
+    "“All skills are class skills”: every skill in Arcanum. Psionic skills (Autohypnosis, Knowledge (psionics), Psicraft, Use Psionic Device) are out of scope (DOM-001) and Speak Language is not a skill in Arcanum, so neither is credited."
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "fochlucan-lyrist",
+   "referenceId": "complete-adventurer-class-fochlucan-lyrist",
+   "pdfPage": 48,
+   "printedPage": 48,
+   "extractedPageSha256": "14341a28fcb0972c6d98b97e47d5e333bba535c5a225cdec07b28f4238eb9e6e",
+   "quote": "The Fochlucan lyrist’s class skills (and the key ability for each skill) are Appraise (Int), Bluff (Cha), Concentration (Con), Craft (any) (Int), Decipher Script (Int), Diplomacy (Cha), Disguise (Cha), Gather Information (Cha), Handle Animal (Cha), Heal (Wis), Hide (Dex), Knowledge (all skills, taken individually) (Int), Listen (Wis), Move Silently (Dex), Perform (Cha), Profession (Wis), Ride (Dex), Sense Motive (Wis), Sleight of Hand (Dex), Speak Language (n/a), Spellcraft (Int), Survival (Wis), Swim (Str), and Use Magic Device (Cha).",
+   "skills": [
+    "appraise",
+    "bluff",
+    "concentration",
+    "craft",
+    "decipher-script",
+    "diplomacy",
+    "disguise",
+    "gather-information",
+    "handle-animal",
+    "heal",
+    "hide",
+    "knowledge-arcana",
+    "knowledge-architecture-and-engineering",
+    "knowledge-dungeoneering",
+    "knowledge-geography",
+    "knowledge-history",
+    "knowledge-local",
+    "knowledge-nature",
+    "knowledge-nobility-and-royalty",
+    "knowledge-religion",
+    "knowledge-the-planes",
+    "listen",
+    "move-silently",
+    "perform",
+    "profession",
+    "ride",
+    "sense-motive",
+    "sleight-of-hand",
+    "spellcraft",
+    "survival",
+    "swim",
+    "use-magic-device"
+   ],
+   "unrepresented": [
+    "Speak Language"
+   ],
+   "notes": [
+    "“Craft (any) (Int)”: Arcanum has a single Craft skill without categories; the whole skill counts as a class skill.",
+    "“Knowledge (all skills, taken individually) (Int)”: the ten PHB Knowledge skills; Knowledge (psionics) is not credited because psionics is out of scope (owner decision, DOM-001).",
+    "Speak Language is not a skill in Arcanum (languages are tracked separately)."
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "ghost-faced-killer",
+   "referenceId": "complete-adventurer-class-ghost-faced-killer",
+   "pdfPage": 52,
+   "printedPage": 52,
+   "extractedPageSha256": "0672fafbdc02e9b0ee0542f9694945d8f8c09fedff79800bc70a7341ed18d274",
+   "quote": "The ghost-faced killer’s class skills (and the key abil- ity for each skill) are Bluff (Cha), Climb (Str), Concentration (Con), Hide (Dex), Intimidate (Cha), Jump (Str), Listen (Wis), Move Silently (Dex), Open Lock (Dex), Search (Int), Spot (Wis), Swim (Str), and Tumble (Dex).",
+   "skills": [
+    "bluff",
+    "climb",
+    "concentration",
+    "hide",
+    "intimidate",
+    "jump",
+    "listen",
+    "move-silently",
+    "open-lock",
+    "search",
+    "spot",
+    "swim",
+    "tumble"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "highland-stalker",
+   "referenceId": "complete-adventurer-class-highland-stalker",
+   "pdfPage": 54,
+   "printedPage": 54,
+   "extractedPageSha256": "98d0f1484d2a3bfd4a12b98145ab76b950e44d9139303f051c08b2bad1488ca4",
+   "quote": "The highland stalker’s class skills (and the key ability for each skill) are Balance (Dex), Climb (Str), Craft (Int), Hide (Dex), Jump (Str), Knowledge (geography) (Int), Knowledge (nature) (Int), Listen (Wis), Move Silently (Dex), Search (Int), Spot (Wis), and Survival (Wis).",
+   "skills": [
+    "balance",
+    "climb",
+    "craft",
+    "hide",
+    "jump",
+    "knowledge-geography",
+    "knowledge-nature",
+    "listen",
+    "move-silently",
+    "search",
+    "spot",
+    "survival"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "maester",
+   "referenceId": "complete-adventurer-class-maester",
+   "pdfPage": 57,
+   "printedPage": 57,
+   "extractedPageSha256": "1822d479aad467edcc6abf3153ba094d54f246abcf99ba09e327c0271f8d9554",
+   "quote": "The maester’s class skills (and the key ability for each skill) are Appraise (Int), Concentration (Con), Craft (Int), Disable Device (Int), Knowledge (arcana) (Int), Knowl- edge (architecture and engineering) (Int), Spellcraft (Int), and Use Magic Device (Cha).",
+   "skills": [
+    "appraise",
+    "concentration",
+    "craft",
+    "disable-device",
+    "knowledge-arcana",
+    "knowledge-architecture-and-engineering",
+    "spellcraft",
+    "use-magic-device"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "master-of-many-forms",
+   "referenceId": "complete-adventurer-class-master-of-many-forms",
+   "pdfPage": 59,
+   "printedPage": 59,
+   "extractedPageSha256": "9ac2335aa58f9a6bc30242516c2bd4b89b9990b4a894db937fd78b07ce37c325",
+   "quote": "The class skills of the master of many forms (and the key ability for each skill) are Climb (Str), Concentration (Con), Craft (any) (Int), Diplomacy (Cha), Disguise (Cha), Handle Animal (Cha), Hide (Dex), Jump (Str), Knowledge (nature) (Int), Listen (Wis), Spot (Wis), Swim (Str), and Survival (Wis).",
+   "skills": [
+    "climb",
+    "concentration",
+    "craft",
+    "diplomacy",
+    "disguise",
+    "handle-animal",
+    "hide",
+    "jump",
+    "knowledge-nature",
+    "listen",
+    "spot",
+    "swim",
+    "survival"
+   ],
+   "notes": [
+    "“Craft (any) (Int)”: Arcanum has a single Craft skill without categories; the whole skill counts as a class skill."
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "nightsong-enforcer",
+   "referenceId": "complete-adventurer-class-nightsong-enforcer",
+   "pdfPage": 61,
+   "printedPage": 61,
+   "extractedPageSha256": "48cfa9c992b576e8fdbd725b663fa9c10052a08e64f740277ba358ae02d2a09e",
+   "quote": "The nightsong enforcer’s class skills (and the key ability for each skill) are Balance (Dex), Climb (Str), Disable Device (Int), Disguise (Cha), Escape Artist (Dex), Hide (Dex), Intimidate (Cha), Jump (Str), Listen (Wis), Move Silently (Dex), Open Lock (Dex), Profession (Wis), Ride (Dex), Search (Int), Spot (Wis), Swim (Str), and Tumble (Dex).",
+   "skills": [
+    "balance",
+    "climb",
+    "disable-device",
+    "disguise",
+    "escape-artist",
+    "hide",
+    "intimidate",
+    "jump",
+    "listen",
+    "move-silently",
+    "open-lock",
+    "profession",
+    "ride",
+    "search",
+    "spot",
+    "swim",
+    "tumble"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "nightsong-infiltrator",
+   "referenceId": "complete-adventurer-class-nightsong-infiltrator",
+   "pdfPage": 63,
+   "printedPage": 63,
+   "extractedPageSha256": "e7eb08b36f2ea99010e8fdd74f9816b2a799a5747c35b0b4ce4c61e2c4f04265",
+   "quote": "The nightsong infi ltrator’s class skills (and the key ability for each skill) are Appraise (Int), Balance (Dex), Bluff (Cha), Climb (Str), Craft (Int), Decipher Script (Int), Diplomacy (Cha), Disable Device (Int), Disguise (Cha), Escape Artist (Dex), Forgery (Int), Gather Information (Cha), Hide (Dex), Jump (Str), Listen (Wis), Move Silently (Dex), Open Lock (Dex), Profession (Wis), Ride (Dex), Search (Int), Sleight of Hand (Dex), Spot (Wis), Swim (Str), Tumble (Dex), Use Magic Device (Cha), and Use Rope (Dex).",
+   "skills": [
+    "appraise",
+    "balance",
+    "bluff",
+    "climb",
+    "craft",
+    "decipher-script",
+    "diplomacy",
+    "disable-device",
+    "disguise",
+    "escape-artist",
+    "forgery",
+    "gather-information",
+    "hide",
+    "jump",
+    "listen",
+    "move-silently",
+    "open-lock",
+    "profession",
+    "ride",
+    "search",
+    "sleight-of-hand",
+    "spot",
+    "swim",
+    "tumble",
+    "use-magic-device",
+    "use-rope"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "ollam",
+   "referenceId": "complete-adventurer-class-ollam",
+   "pdfPage": 66,
+   "printedPage": 66,
+   "extractedPageSha256": "75af60a5994a82ebf2bc16d295c3f2fe08c40d37ad5ed0e9f8b9b3d9429385ab",
+   "quote": "The ollam’s class skills (and the key ability for each skill) are Concentration (Con), Craft (Int), Decipher Script (Int), Diplomacy (Cha), Gather Information (Cha), Heal (Wis), Knowledge (all skills, taken individually) (Int), Listen (Wis), Perform (Cha), Search (Int), Sense Motive (Wis), Speak Language (n/a), and Spellcraft (Int).",
+   "skills": [
+    "concentration",
+    "craft",
+    "decipher-script",
+    "diplomacy",
+    "gather-information",
+    "heal",
+    "knowledge-arcana",
+    "knowledge-architecture-and-engineering",
+    "knowledge-dungeoneering",
+    "knowledge-geography",
+    "knowledge-history",
+    "knowledge-local",
+    "knowledge-nature",
+    "knowledge-nobility-and-royalty",
+    "knowledge-religion",
+    "knowledge-the-planes",
+    "listen",
+    "perform",
+    "search",
+    "sense-motive",
+    "spellcraft"
+   ],
+   "unrepresented": [
+    "Speak Language"
+   ],
+   "notes": [
+    "“Knowledge (all skills, taken individually) (Int)”: the ten PHB Knowledge skills; Knowledge (psionics) is not credited because psionics is out of scope (owner decision, DOM-001).",
+    "Speak Language is not a skill in Arcanum (languages are tracked separately)."
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "shadowbane-inquisitor",
+   "referenceId": "complete-adventurer-class-shadowbane-inquisitor",
+   "pdfPage": 68,
+   "printedPage": 68,
+   "extractedPageSha256": "1e5f5696f2fc4c6b6572bc01dc03fd3fda3b8b703d148b26fb20c1654b035fe9",
+   "quote": "The shadowbane inquisitor’s class skills (and the key abil- ity for each skill) are Climb (Str), Concentration (Con), Craft (Int), Decipher Script (Int), Gather Information (Cha), Heal (Wis), Hide (Dex), Jump (Str), Knowledge (religion) (Int), Move Silently (Dex), Profession (Wis), Search (Int), Sense Motive (Wis), and Swim (Str).",
+   "skills": [
+    "climb",
+    "concentration",
+    "craft",
+    "decipher-script",
+    "gather-information",
+    "heal",
+    "hide",
+    "jump",
+    "knowledge-religion",
+    "move-silently",
+    "profession",
+    "search",
+    "sense-motive",
+    "swim"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "shadowbane-stalker",
+   "referenceId": "complete-adventurer-class-shadowbane-stalker",
+   "pdfPage": 72,
+   "printedPage": 72,
+   "extractedPageSha256": "4d29b42bf6de6b5dbdd15e2cb65cd28003764dbe3e411936cc25fdc4143c8034",
+   "quote": "The shadowbane stalker’s class skills (and the key ability for each skill) are Appraise (Int), Balance (Dex), Climb (Str), Concentration (Con), Craft (Int), Decipher Script (Int), Disable Device (Int), Escape Artist (Dex), Gather Information (Cha), Heal (Wis), Hide (Dex), Jump (Str), Knowledge (history) (Int), Knowledge (nature) (Int), Knowledge (religion) (Int), Knowledge (the planes) (Int), Listen (Wis), Move Silently (Dex), Open Lock (Dex), Profession (Wis), Search (Int), Sense Motive (Wis), Sleight of Hand (Dex), Spellcraft (Int), Spot (Wis), Tumble (Dex), Use Magic Device (Cha), and Use Rope (Dex).",
+   "skills": [
+    "appraise",
+    "balance",
+    "climb",
+    "concentration",
+    "craft",
+    "decipher-script",
+    "disable-device",
+    "escape-artist",
+    "gather-information",
+    "heal",
+    "hide",
+    "jump",
+    "knowledge-history",
+    "knowledge-nature",
+    "knowledge-religion",
+    "knowledge-the-planes",
+    "listen",
+    "move-silently",
+    "open-lock",
+    "profession",
+    "search",
+    "sense-motive",
+    "sleight-of-hand",
+    "spellcraft",
+    "spot",
+    "tumble",
+    "use-magic-device",
+    "use-rope"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "spymaster",
+   "referenceId": "complete-adventurer-class-spymaster",
+   "pdfPage": 77,
+   "printedPage": 77,
+   "extractedPageSha256": "4c67e857d15fbda69be3be260227ea9f273cf326e2107d4bf158f73a5b0d44dc",
+   "quote": "The spymaster’s class skills (and the key abil- ity for each skill) are Appraise (Int), Balance (Dex), Bluff (Cha), Climb (Str), Decipher Script (Int), Diplomacy (Cha), Disable Device (Int), Disguise (Cha), Escape Artist (Dex), Forgery (Int), Gather Information (Cha), Hide (Dex), Intimidate (Cha), Jump (Str), Knowledge (geography) (Int), Knowledge (history) (Int), Knowledge (local) (Int), Knowledge (nobility and royalty) (Int), Listen (Wis), Move Silently (Dex), Open Lock (Dex), Search (Int), Sense Motive (Wis), Sleight of Hand (Dex), Speak Language (n/a), Spot (Wis), Swim (Str), Tumble (Dex), Use Magic Device (Cha), and Use Rope (Dex).",
+   "skills": [
+    "appraise",
+    "balance",
+    "bluff",
+    "climb",
+    "decipher-script",
+    "diplomacy",
+    "disable-device",
+    "disguise",
+    "escape-artist",
+    "forgery",
+    "gather-information",
+    "hide",
+    "intimidate",
+    "jump",
+    "knowledge-geography",
+    "knowledge-history",
+    "knowledge-local",
+    "knowledge-nobility-and-royalty",
+    "listen",
+    "move-silently",
+    "open-lock",
+    "search",
+    "sense-motive",
+    "sleight-of-hand",
+    "spot",
+    "swim",
+    "tumble",
+    "use-magic-device",
+    "use-rope"
+   ],
+   "unrepresented": [
+    "Speak Language"
+   ],
+   "notes": [
+    "Speak Language is not a skill in Arcanum (languages are tracked separately)."
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "streetfighter",
+   "referenceId": "complete-adventurer-class-streetfighter",
+   "pdfPage": 79,
+   "printedPage": 79,
+   "extractedPageSha256": "a237f1d33fcb8cea99bcf700dd8c0f3b42355c1d70898128e45641f417181904",
+   "quote": "The streetfighter’s class skills (and the key ability for each skill) are Bluff (Cha), Climb (Str), Disable Device (Int), Hide (Dex), Intimidate (Cha), Jump (Str), Knowledge (local) (Int), Listen (Wis), Move Silently (Dex), Open Lock (Dex), Ride (Dex), Search (Int), Spot (Wis), and Tumble (Dex).",
+   "skills": [
+    "bluff",
+    "climb",
+    "disable-device",
+    "hide",
+    "intimidate",
+    "jump",
+    "knowledge-local",
+    "listen",
+    "move-silently",
+    "open-lock",
+    "ride",
+    "search",
+    "spot",
+    "tumble"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "tempest",
+   "referenceId": "complete-adventurer-class-tempest",
+   "pdfPage": 81,
+   "printedPage": 81,
+   "extractedPageSha256": "11a5dbb869f09d06bc778cd17e8bace08b830a65f5ba505204e79b1b95408332",
+   "quote": "The tempest’s class skills (and the key ability for each skill) are Balance (Dex), Climb (Str), Craft (Int), Jump (Str), Sleight of Hand (Dex), and Tumble (Dex).",
+   "skills": [
+    "balance",
+    "climb",
+    "craft",
+    "jump",
+    "sleight-of-hand",
+    "tumble"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "thief-acrobat",
+   "referenceId": "complete-adventurer-class-thief-acrobat",
+   "pdfPage": 83,
+   "printedPage": 83,
+   "extractedPageSha256": "09e19f608d1b9b4381bf39222ffb56a660eba7ef425dfe907b22f0f333ca6f7b",
+   "quote": "The thief-acrobat’s class skills (and the key ability for each skill) are Appraise (Int), Balance (Dex), Climb (Str), Craft (Int), Disable Device (Int), Escape Artist (Dex), Hide (Dex), Jump (Str), Move Silently (Dex), Open Lock (Dex), Perform (Cha), Search (Int), Tumble (Dex), and Use Rope (Dex).",
+   "skills": [
+    "appraise",
+    "balance",
+    "climb",
+    "craft",
+    "disable-device",
+    "escape-artist",
+    "hide",
+    "jump",
+    "move-silently",
+    "open-lock",
+    "perform",
+    "search",
+    "tumble",
+    "use-rope"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "vigilante",
+   "referenceId": "complete-adventurer-class-vigilante",
+   "pdfPage": 86,
+   "printedPage": 86,
+   "extractedPageSha256": "1ffa1ad437cd1e4923166ff4b71769433e56912954312fa43d90d89d3f373312",
+   "quote": "The vigilante’s class skills (and the key ability for each skill) are Balance (Dex), Climb (Str), Craft (Int), Disable Device (Int), Disguise (Cha), Escape Artist (Dex), Gather Information (Cha), Hide (Dex), Intimidate (Cha), Jump (Str), Knowledge (local) (Int), Move Silently (Dex), Open Lock (Dex), Perform (Cha), Search (Int), Sense Motive (Wis), Tumble (Dex), and Use Rope (Dex).",
+   "skills": [
+    "balance",
+    "climb",
+    "craft",
+    "disable-device",
+    "disguise",
+    "escape-artist",
+    "gather-information",
+    "hide",
+    "intimidate",
+    "jump",
+    "knowledge-local",
+    "move-silently",
+    "open-lock",
+    "perform",
+    "search",
+    "sense-motive",
+    "tumble",
+    "use-rope"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "virtuoso",
+   "referenceId": "complete-adventurer-class-virtuoso",
+   "pdfPage": 89,
+   "printedPage": 89,
+   "extractedPageSha256": "4629b85ac51f44b93410bad381868a2edb01e87589d8e7fde94f45fab6d8f316",
+   "quote": "The virtuoso’s class skills (and the key ability for each skill) are Balance (Dex), Bluff (Cha), Concentration (Con), Craft (Int), Diplomacy (Cha), Disguise (Cha), Escape Artist (Dex), Gather Information (Cha), Intimidate (Cha), Jump (Str), Perform (Cha), Spellcraft (Int), and Tumble (Dex).",
+   "skills": [
+    "balance",
+    "bluff",
+    "concentration",
+    "craft",
+    "diplomacy",
+    "disguise",
+    "escape-artist",
+    "gather-information",
+    "intimidate",
+    "jump",
+    "perform",
+    "spellcraft",
+    "tumble"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "wild-plains-outrider",
+   "referenceId": "complete-adventurer-class-wild-plains-outrider",
+   "pdfPage": 93,
+   "printedPage": 93,
+   "extractedPageSha256": "add433d1b1aa339d181116d1f1d1f585b7eab8c51b1c2efd9024a81cb725b0c7",
+   "quote": "The wild plains outrider’s class skills (and the key ability for each skill) are Balance (Dex), Handle Animal (Cha), Jump (Str), Knowledge (nature) (Int), Listen (Wis), Move Silently (Dex), Ride (Dex), Spot (Wis), Survival (Wis), and Swim (Str).",
+   "skills": [
+    "balance",
+    "handle-animal",
+    "jump",
+    "knowledge-nature",
+    "listen",
+    "move-silently",
+    "ride",
+    "spot",
+    "survival",
+    "swim"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  }
+ ],
+ "excludedClasses": [
+  {
+   "classId": "shadowmind",
+   "reason": "Psionic prestige class; psionics is out of scope (DOM-001)."
+  }
+ ]
+}

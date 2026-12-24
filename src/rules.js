@@ -19,7 +19,10 @@ import {RACE_OPTIONS, WARLOCK_KNOWN, WARLOCK_BLAST, ADEPT_KNOWN, PP_TABLES, swas
 import {evaluateFeatRule,ruleForFeat} from './engine/feat-rules.js';
 import {featFacts,grantedFeats,hasGrantedFeat} from './engine/feat-facts.js';
 import {unmetRequirements} from './engine/prerequisites.js';
+import {bookClassSkillRecord} from './engine/book-class-skills.js';
 import {evaluateClassEntry,needsEntryCheck} from './engine/class-entry.js';
+import {spellcastingFact} from './engine/spellcasting.js';
+import {martialWeaponFact} from './engine/weapon-proficiency.js';
 import {clericDomainRules,domainClassSkillGrants,clericDomainIssues,clericDomainImportErrors,domainSkillIds,domainRecord,domainGrantsApply} from './engine/cleric-domains.js';
 
 export const ABILITIES = ['str','dex','con','int','wis','cha'];
@@ -106,6 +109,9 @@ export function classSkill(classId,skillId,custom=[]){
   const cls=getClass(classId,custom),sk=SKILLS.find(s=>s.id===skillId);
   if(!sk)return false;
   if(cls.classSkills)return cls.classSkills.includes(skillId);
+  // Quoted list for a supplement class whose catalog entry has none (DATA-005).
+  const listed=bookClassSkillRecord(classId,cls);
+  if(listed)return listed.skills.includes(skillId);
   const t=(cls.classSkillsText||'').toLowerCase();
   if(sk.name.startsWith('Knowledge') && /knowledge \(all/.test(t))return true;
   return t.includes(sk.name.toLowerCase()) || (['Craft','Perform','Profession'].includes(sk.name) && t.includes(sk.name.toLowerCase()+' ('));
@@ -394,7 +400,17 @@ export function classEntryReport(ch,classId,custom=[]){
  if(!allClasses(custom)[classId]||!needsEntryCheck(cls,before))return null;
  const d=derive(ch,custom),feats=featFacts(ch,classLevels(ch)).all;
  const legacy=legacyVirtualFeats(ch).filter(v=>!feats.some(f=>f.name.toLowerCase()===v.name.toLowerCase()));
- return {...evaluateClassEntry(classId,cls,{abilities:d.abilities,bab:d.bab,ranks:ranksOf(ch),feats:[...feats,...legacy]}),classId,characterLevel:ch.levels.length};
+ const spellcasting=spellcastingFacts(ch,custom),race=RACES.find(r=>r.id===ch.raceId);
+ const martialWeapons=martialWeaponFact(classLevels(ch),id=>getClass(id,custom),feats);
+ return {...evaluateClassEntry(classId,cls,{abilities:d.abilities,bab:d.bab,ranks:ranksOf(ch),feats:[...feats,...legacy],spellcasting,martialWeapons,alignment:ch.alignment,race:race?{id:race.id,name:race.name,bookId:race.bookId||null}:null}),classId,characterLevel:ch.levels.length};
+}
+// One fact per spellcasting class (including levels added by prestige class
+// spellcasting advancement): the highest spell level it can cast now, from
+// the same spell slot table the Spells tab uses, and its tradition when that
+// is reviewed data (src/rules-data/spellcasting-traditions.json).
+export function spellcastingFacts(ch,custom=[]){
+ const d=derive(ch,custom);
+ return Object.keys(d.casterLevels).filter(k=>d.casterLevels[k]>0).map(k=>spellcastingFact(k,getClass(k,custom),spellSlots(ch,k,custom)));
 }
 export function featProblems(ch,entry,custom=[]){
  if(ruleForFeat(entry))return unmetRequirements(featPrerequisiteReport(ch,entry,custom).trace);

@@ -1,0 +1,220 @@
+{
+ "schemaVersion": 1,
+ "kind": "book-class-skills",
+ "ruleSet": "dnd-3.5",
+ "bookId": "eberron-campaign-setting",
+ "title": "Eberron Campaign Setting",
+ "pdfSha256": "1d1d1c83e7bba94f7e3e8967def180f564d339dedbd8e85b1abcc6bf48a98922",
+ "scope": "Class skill lists of supplement classes whose catalog entry in src/book-classes.json has none (issue DATA-005). Each list quotes the class's Class Skills paragraph.",
+ "skillMapping": {
+  "knowledgeAll": "\"Knowledge (all skills taken individually)\" is the ten PHB Knowledge skills. Knowledge (psionics) is not credited: psionics is out of scope (owner decision, DOM-001).",
+  "categories": "Arcanum has one Craft, one Perform and one Profession skill without categories. A listed category (for example Craft (alchemy)) makes the whole skill a class skill; each such case is noted on the record.",
+  "unrepresented": "Speak Language is not a skill in Arcanum. Skills that do not exist in 3.5 (for example 3.0 Alchemy or Read/Write Language) are listed as unrepresented and not converted."
+ },
+ "errata": "No errata for this book were checked.",
+ "limitations": [
+  "Heir of Siberys (PDF p. 83, printed p. 80): \"Any skill that is a class skill for one of an heir of Siberys’s other classes is a class skill for his heir of Siberys class as well.\" This depends on the character, not a fixed list, so it has no record (see excludedClasses) and needs engine support; until then every skill stays cross-class at heir of Siberys levels.",
+  "Printed page numbers differ from PDF pages in this book (PDF page = printed page + 3).",
+  "Page images were read for PDF pages 83 and 87 only."
+ ],
+ "records": [
+  {
+   "classId": "dragonmark-heir",
+   "referenceId": "eberron-campaign-setting-class-dragonmark-heir",
+   "pdfPage": 77,
+   "printedPage": 74,
+   "extractedPageSha256": "fdd6e6273423f627bdb2c29ef6b5cac69a1a850298652864d0a2c231a32ae526",
+   "quote": "The dragonmark heir’s class skills (and the key ability for each skill) are Appraise (Int), Bluff (Cha), Diplomacy (Cha), Gather Information (Cha), Intimidate (Cha), Knowledge (arcana) (Int), Knowledge (nobility and roy- alty) (Int), Perform (Cha), Ride (Dex), Sense Motive (Wis), Speak Language (n/a), and Spellcraft (Int).",
+   "skills": [
+    "appraise",
+    "bluff",
+    "diplomacy",
+    "gather-information",
+    "intimidate",
+    "knowledge-arcana",
+    "knowledge-nobility-and-royalty",
+    "perform",
+    "ride",
+    "sense-motive",
+    "spellcraft"
+   ],
+   "unrepresented": [
+    "Speak Language"
+   ],
+   "notes": [
+    "Speak Language is not a skill in Arcanum (languages are tracked separately)."
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "eldeen-ranger",
+   "referenceId": "eberron-campaign-setting-class-eldeen-ranger",
+   "pdfPage": 78,
+   "printedPage": 75,
+   "extractedPageSha256": "d1bb91b5c1008a4840db718320a252200c4f0d176cd09f18731b009277330b77",
+   "quote": "The Eldeen ranger’s class skills (and the key ability for each skill) are Climb (Str), Craft (Int), Handle Animal (Cha), Heal (Wis), Hide (Dex), Jump (Str), Knowledge (dungeoneering) (Int), Knowledge (geography) (Int), Knowledge (nature) (Int), Listen (Wis), Move Silently (Dex), Profession (Wis), Ride (Dex), Search (Int), Spot (Wis), Survival (Wis), Swim (Str), and Use Rope (Dex).",
+   "skills": [
+    "climb",
+    "craft",
+    "handle-animal",
+    "heal",
+    "hide",
+    "jump",
+    "knowledge-dungeoneering",
+    "knowledge-geography",
+    "knowledge-nature",
+    "listen",
+    "move-silently",
+    "profession",
+    "ride",
+    "search",
+    "spot",
+    "survival",
+    "swim",
+    "use-rope"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "exorcist-of-the-silver-flame",
+   "referenceId": "eberron-campaign-setting-class-exorcist-of-the-silver-flame",
+   "pdfPage": 80,
+   "printedPage": 77,
+   "extractedPageSha256": "3b0f03f1cf9944b5567c86890877e0fe8f953139ea2d509679820913173d9def",
+   "quote": "The exorcist of the Silver Flame’s class skills (and the key ability for each skill) are Concentration (Con), Craft (Int), Intimidate (Cha), Knowledge (arcana) (Int), Knowledge (the planes) (Int), Knowledge (religion) (Int), Profession (Wis), Sense Motive (Wis), and Spellcraft (Int).",
+   "skills": [
+    "concentration",
+    "craft",
+    "intimidate",
+    "knowledge-arcana",
+    "knowledge-the-planes",
+    "knowledge-religion",
+    "profession",
+    "sense-motive",
+    "spellcraft"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "extreme-explorer",
+   "referenceId": "eberron-campaign-setting-class-extreme-explorer",
+   "pdfPage": 82,
+   "printedPage": 79,
+   "extractedPageSha256": "8a0753622216bb3ededbc70e0eef715f598e13209eb18ff4be1bdfaf2247647c",
+   "quote": "The extreme explorer’s class skills (and the key ability for each skill) are Balance (Dex), Climb (Str), Decipher Script (Int), Disable Device (Int), Escape Artist (Dex), Jump (Str), Knowledge (arcana) (Int), Knowledge (dun- geoneering) (Int), Knowledge (history) (Int), Listen (Wis), Open Lock (Dex), Ride (Dex), Search (Int), Speak Language (n/a), Survival (Wis), Swim (Str), Tumble (Dex), Use Magic Device (Cha), and Use Rope (Dex).",
+   "skills": [
+    "balance",
+    "climb",
+    "decipher-script",
+    "disable-device",
+    "escape-artist",
+    "jump",
+    "knowledge-arcana",
+    "knowledge-dungeoneering",
+    "knowledge-history",
+    "listen",
+    "open-lock",
+    "ride",
+    "search",
+    "survival",
+    "swim",
+    "tumble",
+    "use-magic-device",
+    "use-rope"
+   ],
+   "unrepresented": [
+    "Speak Language"
+   ],
+   "notes": [
+    "Speak Language is not a skill in Arcanum (languages are tracked separately)."
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "master-inquisitive",
+   "referenceId": "eberron-campaign-setting-class-master-inquisitive",
+   "pdfPage": 85,
+   "printedPage": 82,
+   "extractedPageSha256": "851d8d7603305e72a6ccd91120875a819d719a2d796585abc28c0556edee720b",
+   "quote": "The master inquisitive’s class skills (and the key ability for each skill) are Bluff (Cha), Decipher Script (Int), Gather Information (Cha), Knowledge (local) (Int), Listen (Wis), Search (Int), Sense Motive (Wis), and Spot (Wis).",
+   "skills": [
+    "bluff",
+    "decipher-script",
+    "gather-information",
+    "knowledge-local",
+    "listen",
+    "search",
+    "sense-motive",
+    "spot"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "weretouched-master",
+   "referenceId": "eberron-campaign-setting-class-weretouched-master",
+   "pdfPage": 88,
+   "printedPage": 85,
+   "extractedPageSha256": "1cb8a53f9e33209e47ac4f4035ca5604228729f8cd38b28ebdefc4cb1f72e95f",
+   "quote": "The weretouched master’s class skills (and the key ability for each skill) are Balance (Dex), Climb (Str), Handle Animal (Cha), Hide (Dex), Intimidate (Cha), Jump (Str), Knowledge (nature) (Int), Listen (Wis), Move Silently (Dex), Spot (Wis), Survival (Wis), and Swim (Str).",
+   "skills": [
+    "balance",
+    "climb",
+    "handle-animal",
+    "hide",
+    "intimidate",
+    "jump",
+    "knowledge-nature",
+    "listen",
+    "move-silently",
+    "spot",
+    "survival",
+    "swim"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "warforged-juggernaut",
+   "referenceId": "eberron-campaign-setting-class-warforged-juggernaut",
+   "pdfPage": 87,
+   "printedPage": 84,
+   "extractedPageSha256": "109dd6cfaf384ca5d4d9b20286c9cf66b1918708e05839e76c6186eecb6b6807",
+   "quote": "The warforged juggernaut’s class skills (and the key abil- ity for each skill) are Climb (Str), Craft (Int), Intimidate (Cha), Jump (Str), Survival (Wis), and Swim (Str).",
+   "skills": [
+    "climb",
+    "craft",
+    "intimidate",
+    "jump",
+    "survival",
+    "swim"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  }
+ ],
+ "excludedClasses": [
+  {
+   "classId": "heir-of-siberys",
+   "reason": "Class skills are the class skills of the character's other classes (PDF p. 83); needs character-dependent engine support, not a fixed list."
+  }
+ ]
+}

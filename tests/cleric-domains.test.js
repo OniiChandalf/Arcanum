@@ -26,8 +26,9 @@ test('domain data is valid, complete for the PHB and marked pending the owner er
  const grants=Object.fromEntries(d.filter(x=>domainSkillIds(x).length).map(x=>[x.domainId,domainSkillIds(x)]));
  assert.deepEqual(grants,{animal:['knowledge-nature'],knowledge:KNOWLEDGE,plant:['knowledge-nature'],travel:['survival'],trickery:['bluff','disguise','hide']});
  assert.deepEqual(Object.fromEntries(d.filter(x=>x.alignment).map(x=>[x.domainId,x.alignment])),{chaos:'chaotic',evil:'evil',good:'good',law:'lawful'});
- assert.equal(clericDomainRules.verification.status,'SRD_VERIFIED_PENDING_SOURCEBOOK_ERRATA_CHECK');
- assert.equal(clericDomainRules.verification.errata,'PENDING_OWNER_CHECK');
+ assert.equal(clericDomainRules.verification.status,'VERIFIED');
+ assert.equal(clericDomainRules.verification.errata,'CHECKED');
+ assert.deepEqual(clericDomainRules.verification.errataSources,["Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast)"]);
  assert.equal(clericDomainRules.selection.count,2);
 });
 

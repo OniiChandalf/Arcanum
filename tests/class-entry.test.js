@@ -19,11 +19,12 @@ function rogue({levels=8,tumble=5,perform=3,feats=[DODGE,MOBILITY,FINESSE],dex=1
 }
 const labels=report=>unmetRequirements(report.trace);
 
-test('entry data is valid, quoted and marked pending the owner errata check',()=>{
+test('entry data is valid, quoted and marked as sourcebook- and errata-checked',()=>{
  assert.deepEqual(validateClassEntryRequirements(classEntryRequirements),[]);
  const duelist=classEntryRequirements.records.find(r=>r.classId==='duelist');
- assert.equal(duelist.verification.status,'SRD_VERIFIED_PENDING_SOURCEBOOK_ERRATA_CHECK');
- assert.equal(duelist.verification.errata,'PENDING_OWNER_CHECK');
+ assert.equal(duelist.verification.status,'VERIFIED');
+ assert.equal(duelist.verification.errata,'CHECKED');
+ assert.deepEqual(duelist.verification.errataSources,["Dungeon Master's Guide v.3.5 Errata 3/10/04, Version 032004 (Wizards of the Coast)"]);
  assert.deepEqual(duelist.sources.map(s=>[s.bookId,s.pdfPage]),[['dungeon-master-s-guide',185]]);
  assert.match(classEntryRequirements.timing.sources[0].quote,/before that first step/);
  const bad=[
@@ -100,8 +101,8 @@ test('base, NPC, custom and already-held classes need no entry check; unrecorded
  const ch=rogue();
  for(const id of ['fighter','rogue','adept','warlock'])assert.equal(R.classEntryReport(ch,id),null,id);
  assert.equal(R.classEntryReport(ch,'no-such-class'),null);
- const assassin=R.classEntryReport(ch,'assassin');
- assert.equal(assassin.status,'review');assert.equal(assassin.rule,null);
+ const shadowdancer=R.classEntryReport(ch,'shadowdancer');
+ assert.equal(shadowdancer.status,'review');assert.equal(shadowdancer.rule,null);
  const lookalike={id:'duelist',name:'Duelist',core:false,custom:true,referenceId:'class-duelist'};
  assert.equal(entryRuleForClass('duelist',lookalike),null);
  assert.equal(evaluateClassEntry('duelist',{...R.getClass('duelist'),referenceId:'class-other'},{}).rule,null,'a different reference entry gets no automatic result');
@@ -112,7 +113,7 @@ test('base, NPC, custom and already-held classes need no entry check; unrecorded
 
 test('checking entry never changes the character',()=>{
  const ch=rogue(),before=structuredClone(ch);
- R.classEntryReport(ch,'duelist');R.classEntryReport(ch,'assassin');
+ R.classEntryReport(ch,'duelist');R.classEntryReport(ch,'shadowdancer');
  assert.deepEqual(ch,before);
 });
 
@@ -167,7 +168,7 @@ test('a qualified candidate can continue; an unrecorded prestige class keeps the
  assert.match(report.textContent,/requirements met/);
  assert.equal(button(ctx.document,'Continue').disabled,false);
  assert.equal(ctx.document.querySelector('[aria-label="My DM allows this class"]'),null);
- ctx.choose('assassin');
+ ctx.choose('shadowdancer');
  const notice=await until(()=>ctx.document.querySelector('.class-entry-review'),'review notice');
  assert.match(notice.textContent,/no verified automatic entry check/);
  assert.equal(button(ctx.document,'Continue').disabled,false,'unrecorded classes keep the previous non-blocking behaviour');

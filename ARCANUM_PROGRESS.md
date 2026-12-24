@@ -1,6 +1,6 @@
 # Arcanum progress — 2026-10-31
 
-Latest milestone: **Version 22D — SRD prestige class skill points (DATA-003)**, 2026-12-17 (follows 22C prestige class entry checks, 22B feat facts layer and 22A feat runtime adapter). See the final section. Versions 22A–27 from November 2026 were never pushed and are lost; 22A here is rebuilt from `ARCANUM_VERSION_22_READINESS.md`, not from the lost code. Earlier milestone entries remain historical.
+Latest milestone: **Version 22J — prestige class entry checks for spellcasting, alignment and special requirements (part 1: Mystic Theurge, Eldritch Knight, Arcane Archer; part 2: Horizon Walker, Dwarven Defender, Assassin, Blackguard)**, 2026-12-24 (follows 22G supplement class skill lists (DATA-005), 22F sourcebook and errata check of 22A-22E (DATA-004), 22E cleric domain class skills, 22D SRD prestige class skill points (DATA-003), 22C prestige class entry checks, 22B feat facts layer and 22A feat runtime adapter). See the final section. Versions 22A–27 from November 2026 were never pushed and are lost; 22A here is rebuilt from `ARCANUM_VERSION_22_READINESS.md`, not from the lost code. Earlier milestone entries remain historical.
 
 Recovered the exact original directive from the uploaded text into `ARCANUM_MASTER_PLAN.md`. The interrupted session left substantial uncommitted work; live Site version 4 remained unchanged. Reused those changes instead of restarting the audit. Existing deterministic calculations in `src/rules.js` and persistent JSON reference catalogs were already present; the catalog is not a completely verified mechanical rules database.
 
@@ -743,6 +743,168 @@ Rules status: **SRD-verified, pending sourcebook/errata check by the owner** (`S
 Limitations: supplement domains (Complete Divine, Spell Compendium and others) are not recorded yet. The deity's domain list (Table 3-7) is not checked because no deity is stored. Domains from prestige classes or feats, domain changes after 1st cleric level and ex-cleric status are not modeled. Knowledge (psionics) is not credited by the Knowledge domain; the owner decided on 23 Dec 2026 that psionics stays out of scope (DOM-001). Other granted powers, domain spells and domain spell slots stay manual.
 
 Verification (23 Dec 2026, cloud container): new test file 11/11; affected suites (skills, skill advancement, skill history incl. UI, rules, creation, prestige skill points, class entry, feat facts, build packaging) 149/149. Production build passed. Browser check with Chromium (desktop 1366×900 and iPhone 13 emulation) on a human fighter 1 / cleric 1: domain picker renders, after saving Trickery/Travel the cleric-level allocator shows "Bluff · Class skill (Trickery domain) · Max 5", no page errors. Full regression `node --test --test-concurrency=1 --test-timeout=1200000 tests/*.test.js` on the 22E code: **539 passed / 0 failed / 0 cancelled** (528 from 22D + 11 new), exit 0. A fresh baseline on unchanged `main` was not completed; the 22D result plus PR 6 (build and import scripts only) is used as the baseline.
+
+## Version 22F · sourcebook and errata check of 22A-22E · 24 December 2026
+
+Check requested by the owner (plan approved in the project chat on 23 Dec 2026): compare the rules rebuilt in 22A-22E with the owner's own PDFs and the official errata. Until now they had only been checked against extracted book text and the SRD. The owner's rulebook folder was read only; no file there was changed, and no book content was sent to an outside service.
+
+Sources used:
+
+- Owner's PDFs, read on the owner's computer and copied into the session container for reading: Player's Handbook (SHA-256 `37babc16…3861`) and Dungeon Master's Guide (`c9eb62e8…3eab`). Both are byte-identical to the files the existing records cite (`pdfSha256`), so the page numbers in the records are the PDF pages. Every quote was compared with a fresh text extraction (`pdftotext`) of these PDFs; key pages were also read as page images: PHB pp. 31, 89, 93, 94, 96, 187 and DMG p. 185.
+- Official errata: `PHBErrata02172006.pdf` (Player's Handbook v.3.5 Errata, 02/17/2006) and `DMG_Errata032004.pdf` (Dungeon Master's Guide v.3.5 Errata, 3/10/04). Taken from the archived copies of `wizards.com/dnd/files/PHBErrata02062006.zip` and `DMG_Errata032004.zip` (web.archive.org, opened in the built-in browser on the owner's computer with the owner's approval). SHA-256 of the PDF members: `ec2e9cd6…1c82` and `76debbfd…d33c`, identical to the identities already recorded in `src/rules-data/sourcebook-registry.json` (`phb-2006-errata`) and `ability-effects.json`. Both files were read in full.
+
+Results:
+
+| Rules | Owner's PDF | Official errata | Change |
+| --- | --- | --- | --- |
+| 22A Improved Initiative +4, Great Fortitude +2, Iron Will +2 (PHB pp. 96, 94, 97) | agrees | no entry | none; the runtime adapter keeps its verification constant (it is part of the signed derivation and the real store has 0 bindings), see below |
+| 22B 28 class feat grants (PHB pp. 25-57, 89-101) | all 57 quotes found on their pages | no entry; the only proficiency entry (rogue sap, p. 50) is weapon proficiency, which the grants exclude | records marked `SOURCE_VERIFIED` / errata `CHECKED` |
+| 22B nine prerequisite records (PHB pp. 89-101) | prerequisite lines agree | no entry | pending-errata limitation removed |
+| PRO-001 bard medium armor | both conflicting passages present (pp. 28, 89) | not corrected | stays open for the DM; note updated |
+| 22C Duelist entry and timing (DMG pp. 176, 185) | agrees | no entry (DMG Arrow Deflection, p. 218, is a shield property) | record `VERIFIED` / `CHECKED` |
+| 22D skill points of the 15 DMG prestige classes (pp. 176-196) | all 15 agree | no entry | none |
+| 22E PHB domains and class-skill rule (pp. 31, 32, 185-189) | all 26 quotes found | no entry | data `VERIFIED` / `CHECKED` |
+
+The Rules Compendium (owner's PDF) was searched as well; it has no rules on armor proficiency feats, prestige class entry, class skills or domains that would change these results.
+
+Found while checking 22D, fixed here (DATA-004): the supplement class import (`src/book-classes.json`) had taken the hit die or skill points of a neighbouring class for ten prestige classes. A scan of all 275 supplement classes against the stored book text flagged candidates; each correction below was then confirmed on the page image of the owner's PDF:
+
+| Class (book, PDF page) | Hit die | Skill points |
+| --- | --- | --- |
+| Beloved of Valarian (BoED 53-54) | d4 → d10 | 4 → 2 |
+| Exalted Arcanist (BoED 61) | d4 (unchanged) | 2 → 4 |
+| Consecrated Harrier (Complete Divine 28) | d6 → d10 | 2 → 4 |
+| Divine Crusader (CD 33) | d6 → d8 | 2 (unchanged) |
+| Hospitaler (CD 48) | d10 → d8 | 2 (unchanged) |
+| Radiant Servant of Pelor (CD 52) | d10 → d6 | 2 (unchanged) |
+| Shining Blade of Heironeous (CD 63-64) | d8 → d10 | 6 → 2 |
+| Temple Raider of Olidammara (CD 67-68) | d8 → d6 | 2 → 4 |
+| Exorcist of the Silver Flame (ECS p. 77, PDF 80) | d8 (unchanged) | 6 → 2 |
+| Warforged Juggernaut (ECS p. 83, PDF 86) | d8 → d12 | unchanged |
+| Loremaster duplicate (DMG 191) | unchanged | 2 → 4 (SRD entry already wins at runtime) |
+
+The BAB and save tables of these classes were compared with the PDF tables and already agree. `public/book-options.json` (compendium metadata) now shows the same values. Supplement classes are not on the errata list above; no errata for Book of Exalted Deeds, Complete Divine or Eberron Campaign Setting were checked.
+
+Effect on saved characters: no migration and no stored data changed. Skill points earned at levels of these classes are computed from class data, so they change (up for Exalted Arcanist, Consecrated Harrier, Temple Raider; down for Beloved of Valarian, Shining Blade, Exorcist). Where points go down, the existing "skill points over budget" warning appears for that level; ranks are not removed. Stored hit die rolls are kept as they are, so current maximum HP does not change. A stored roll above a smaller new die (Hospitaler, Radiant Servant, Temple Raider) is not flagged by the app yet; the hit die input only clamps new edits.
+
+Not fixed, recorded as DATA-005: 86 supplement classes in `src/book-classes.json` have neither `classSkills` nor `classSkillsText`, so every skill is cross-class at their levels. All ten classes corrected above are among them. This needs a reviewed class-skill transcription per class and is a separate milestone.
+
+Also unchanged: `FEAT_RUNTIME_VERIFICATION` in `src/engine/feat-runtime.js` still reads `SRD_VERIFIED_PENDING_SOURCEBOOK_ERRATA_CHECK`. It is embedded in the signed runtime view derivation; changing it belongs with the next feat-runtime step, not with a data check. The check itself is recorded here.
+
+What changed:
+
+- `src/rules-data/class-feat-grants.json`, `core-feat-prerequisites.json`, `class-entry-requirements.json`, `cleric-domains.json`: verification fields and notes as above, each naming the errata file.
+- `src/book-classes.json`, `public/book-options.json`: DATA-004 values.
+- Tests: `tests/book-class-hit-dice-skill-points.test.js` (5 cases: catalog values, runtime values, page-text evidence per correction, compendium metadata, saved character keeps rolls and gets the corrected budget); status assertions in `class-entry`, `cleric-domains` and `feat-facts` tests updated.
+
+- `scripts/build/reference-inputs.json`: size and SHA-256 of `book-options.json` updated (reviewed reference change, as the build packaging rules require).
+
+Verification (24 Dec 2026, cloud container): affected suites (sourcebooks, prestige skill points, prerequisites, feat facts, class entry, cleric domains, feat runtime, new test file) 87/87. Full regression `node --test --test-concurrency=1 --test-timeout=1200000 tests/*.test.js`: **544 passed / 0 failed / 0 cancelled** (539 from 22E + 5 new), exit 0. The first `npm run build` stopped at the pinned reference check for the changed `book-options.json`; after updating that allowlist row the build passed (37 reference files, 4 embedded resources) and `tests/build-packaging.test.js` passed again (14/14). No browser check: the change is data shown as hit die and skill points, covered by engine tests.
+
+Deployment note: `book-options.json` is a reference file served from R2. After merging, a deploy also needs the reference upload step (`python scripts/import-rulebooks.py`, see `ARCANUM_DEPLOYMENT_CLOUDFLARE.md`), otherwise the compendium keeps showing the old hit die and skill points for these classes. Character calculations use the bundled `src/book-classes.json` and are correct after the Worker deploy alone.
+
+## Version 22G · supplement class skill lists (DATA-005), part 1: Book of Exalted Deeds · 24 December 2026
+
+Follows 22F, which found that 86 supplement classes in `src/book-classes.json` have no class skill list, so `classSkill` treated every skill as cross-class at their levels (double cost, half maximum). Scope set by the coordinator on the owner's instruction to keep working overnight: fill the lists book by book from the owner's PDFs, one pull request per book, psionic classes excluded.
+
+What changed:
+
+- `src/rules-data/class-skills/book-of-exalted-deeds.json`: 21 records, one per Book of Exalted Deeds class (pp. 50-82). Each quotes the class's Class Skills paragraph from the extracted page text (fingerprinted) and lists Arcanum skill IDs. Every quote was also compared with a fresh text extraction of the owner's PDF (SHA-256 `206dde56…0d60`, the file registered in `book-pdfs.json`); pp. 54, 61 and 70 were read as page images.
+- Mapping rules recorded in the file: "Knowledge (all skills taken individually)" is the ten PHB Knowledge skills, Knowledge (psionics) is not credited (DOM-001). Craft, Perform and Profession are single skills in Arcanum, so a listed category makes the whole skill a class skill (noted per record). Speak Language is not a skill in Arcanum. Printed key abilities that differ from the PHB (anointed knight "Heal (Dex)", apostle of peace "Handle Animal (Wis)") are noted; Arcanum keeps the PHB ability.
+- The sentinel of Bharrai paragraph is printed in D&D 3.0 form: Alchemy, Read/Write Language and "exclusive skill". Alchemy and Read/Write Language are recorded as unrepresented and not converted to Craft (alchemy); "exclusive" is ignored (no 3.5 rule). DM review.
+- `src/engine/book-class-skills.js`: schema validation and lookup. A record applies only to the catalog class with the same class ID, book and reference entry, and only while that entry has no list of its own; custom classes with the same ID get nothing. `classSkill` in `src/rules.js` uses it before the text fallback, so cost, multiclass maximum, the purchase validator, automatic distribution and the sheet marker all follow.
+- Build preflight (`scripts/validate-rules-data.mjs`): schema plus every quote on its fingerprinted page.
+- `tests/book-class-skills.test.js`: 7 cases (coverage of exactly the classes without a list, hand-written lists for six classes, quotes on pages, invalid records, runtime cost and maximum, custom/own-list isolation, saved characters).
+
+Effect on saved characters: no migration. Skills listed for these classes now cost 1 point per rank at their levels. Ranks already bought cross-class (half ranks) are kept and reported as a purchase-cost issue in the skill history; a DM confirmation of an affected character goes stale because the recorded budgets change.
+
+Not done: Complete Divine, Complete Adventurer, Eberron Campaign Setting, Complete Arcane and Savage Species classes (follow-up pull requests); errata for the Book of Exalted Deeds were not checked.
+
+Verification (24 Dec 2026, cloud container): new test file 7/7; affected suites (skills incl. UI, skill advancement and history incl. UI, skill tasks, rules, rules audit, creation, class entry, cleric domains, prestige skill points, sourcebooks) 198/198; `node scripts/validate-rules-data.mjs` passes. Full regression and build: see the 22G result line at the end of the last part.
+
+
+## Version 22G · supplement class skill lists (DATA-005), part 2: Complete Divine · 24 December 2026
+
+What changed:
+
+- `src/rules-data/class-skills/complete-divine.json`: 20 records, one per Complete Divine class without a catalog list (pp. 22-75; the three classes with a list are untouched). Each quotes the Class Skills paragraph from the extracted page text (fingerprinted) and was compared with a fresh text extraction of the owner's PDF (SHA-256 `b458841c…8634`, the file registered in `sourcebook-registry.json`); pp. 61 and 62 were read as page images. Five paragraphs were located by hand because the extracted text splits ligatures ("fl ame", "fi st"), uses the short name ("temple raider") or the phrasing "The class skills of a stormlord".
+- Seeker of the Misty Isle: the paragraph starts on p. 61 and continues on p. 62 after Table 2-19. Records can now carry a `continuation` (next page, its own fingerprint and quote); the validator, the build preflight and the tests check both parts.
+- Geomancer lists Scry (Int), a D&D 3.0 skill that 3.5 removed: recorded as unrepresented, not converted, DM review. Evangelist and seeker list Speak Language (not a skill in Arcanum). Evangelist and void disciple list "Knowledge (all skills, taken individually)": the ten PHB Knowledge skills, without Knowledge (psionics).
+- `src/engine/book-class-skills.js`: imports the new book, accepts both paragraph phrasings, validates `continuation`, exports `recordSources`.
+- `tests/book-class-skills-complete-divine.test.js`: 5 cases (coverage, hand-written lists for 13 classes, both quote parts on their pages, invalid continuations, runtime cost and maximum for cleric 5 / sacred fist 1).
+
+Not done: errata for Complete Divine were not checked.
+
+Verification (24 Dec 2026, cloud container): new test file 5/5; part 1 test file 7/7; affected suites (both class-skill test files, skills, rules, class entry, cleric domains, creation, sourcebooks) 119/119; `node scripts/validate-rules-data.mjs` passes (41 lists from 2 books).
+
+## Version 22G · supplement class skill lists (DATA-005), part 3: Complete Adventurer · 24 December 2026
+
+What changed:
+
+- `src/rules-data/class-skills/complete-adventurer.json`: 25 records for the 26 Complete Adventurer classes without a catalog list (pp. 23-93). Same method as parts 1 and 2: quotes from the fingerprinted page text, compared with a fresh text extraction of the owner's PDF (SHA-256 `157a5bdb…`, the file registered in `sourcebook-registry.json`); PDF pages 45 and 79 were read as page images. Seven paragraphs were located by hand (ligature "infi ltrator", hyphenated "abil- ity", "The class skills of the master of many forms", the exemplar sentence).
+- Shadowmind is a psionic prestige class (Autohypnosis, Knowledge (psionics), Psicraft): no record, listed under the new optional `excludedClasses` with its reason (DOM-001). It stays without class skills.
+- Exemplar: "All skills are class skills for an exemplar." The record lists every Arcanum skill except the three psionic ones; a skill added later is not added automatically (a test compares the list with `SKILLS`).
+- Fochlucan lyrist, ollam and spymaster list Speak Language (not credited). Fochlucan lyrist and ollam list "Knowledge (all skills, taken individually)" (ten PHB Knowledge skills).
+- `src/engine/book-class-skills.js`: imports the book; validates `excludedClasses`; the paragraph check accepts the exemplar form and line-break hyphens; Psicraft and Use Psionic Device are now rejected like Knowledge (psionics).
+- `tests/book-class-skills-complete-adventurer.test.js`: 5 cases (coverage with the shadowmind exclusion, hand-written lists for 11 classes, exemplar, quotes on pages, rejected records, runtime cost and maximum for fighter 5 / streetfighter 1).
+
+Not done: errata for Complete Adventurer were not checked.
+
+Verification (24 Dec 2026, cloud container): affected suites (the three class-skill test files, skills, rules, class entry, cleric domains, creation, sourcebooks) 124/124; `node scripts/validate-rules-data.mjs` passes (66 lists from 3 books).
+
+## Version 22G · supplement class skill lists (DATA-005), part 4: Eberron Campaign Setting and Complete Arcane · 24 December 2026
+
+What changed:
+
+- `src/rules-data/class-skills/eberron-campaign-setting.json`: 7 records for the 8 Eberron classes without a catalog list (PDF pp. 77-88, printed pp. 74-85; PDF page = printed page + 3). PDF SHA-256 `1d1d1c83…`, the file registered in `sourcebook-registry.json`. PDF pages 83 and 87 were read as page images. Dragonmark heir and extreme explorer list Speak Language (not credited).
+- Heir of Siberys: "Any skill that is a class skill for one of an heir of Siberys's other classes is a class skill for his heir of Siberys class as well." That depends on the character, so it has no record; it is listed under `excludedClasses` and stays cross-class for every skill until the engine supports the rule (new open item in DATA-005).
+- `src/rules-data/class-skills/complete-arcane.json`: acolyte of the skin (p. 19) and enlightened fist (p. 35), PDF SHA-256 `a8c81b35…`, registered.
+- `src/engine/book-class-skills.js`: imports both books.
+- `tests/book-class-skills-eberron-arcane.test.js`: 5 cases (both books: coverage with the exclusion, hand-written list for every record, quotes on pages; Eberron printed pages and Speak Language; heir of Siberys untouched; runtime cost and maximum for fighter 5 / warforged juggernaut 1).
+
+Not done: errata for these books were not checked; heir of Siberys needs engine support.
+
+Verification (24 Dec 2026, cloud container): affected suites (the four class-skill test files, skills, rules, class entry, cleric domains, creation, sourcebooks) 129/129; `node scripts/validate-rules-data.mjs` passes (75 lists from 5 books).
+
+## Version 22J part 1 · prestige class spellcasting requirements · 24 December 2026
+
+Re-implementation of the lost "Wizard/Cleric entry checks" milestone on top of 22E (`43720ca`). No old specification was available. The owner confirmed on 23 Dec 2026 (decision card in the project thread) that the milestone meant prestige class entry checks with spellcasting requirements such as "able to cast 2nd-level arcane spells", like the Duelist check of 22C, not base-class choices.
+
+Changes:
+
+- `src/rules-data/spellcasting-traditions.json` and `src/engine/spellcasting.js`: reviewed arcane/divine tradition for nine classes, each quoted: bard, sorcerer, wizard (PHB glossary p. 305), cleric, druid, paladin, ranger (PHB glossary p. 307), assassin (DMG p. 181), blackguard (DMG p. 182). The "able to cast" rule quotes PHB p. 23 (a table entry of 0 counts only with a bonus spell), PHB p. 31 (domain spell), PHB p. 56 (ability minimum 10 + spell level), PHB p. 57 (specialist slot) and Complete Arcane p. 72 (spell-like abilities and invocations never meet a spell level requirement; warlocks cannot qualify, CA p. 18). Classes are matched by exact class ID and reference entry, like entry records.
+- `src/engine/prerequisites.js`: new operations `spellcasting` (tradition, minimum spell level), `martialWeapons` and `race` (listed IDs of the core race list; names in `reviewNames` lead to review), and two optional feat fields: `choiceLabel` (display text) and `reviewChoices` (choices that lead to review instead of a silent fail).
+- `src/rules.js`: `spellcastingFacts(ch)` gives, per spellcasting class (including levels added by prestige class spellcasting advancement), the highest spell level it can cast now, read from the same `spellSlots` table the Spells tab uses (base, bonus, domain and specialist slots; ability minimum). `classEntryReport` adds spellcasting, martial weapon proficiency and race facts.
+- `src/rules-data/martial-weapon-proficiency.json` and `src/engine/weapon-proficiency.js`: classes that grant all martial weapons (PHB barbarian, fighter, paladin, ranger; DMG arcane archer, blackguard, duelist, dwarven defender) and reviewed PHB classes that do not (bard, cleric, druid, monk, rogue, sorcerer, wizard), each with its quoted "Weapon and Armor Proficiency" line, plus PHB p. 97 (Martial Weapon Proficiency covers one weapon per feat). Other classes or a Martial Weapon Proficiency feat lead to review.
+- `src/rules-data/class-entry-requirements.json`: three new records. Mystic Theurge (DMG p. 192: Knowledge (arcana) 6, Knowledge (religion) 6, 2nd-level divine and arcane spells), Eldritch Knight (DMG p. 188: all martial weapons, 3rd-level arcane spells), Arcane Archer (DMG p. 176: elf or half-elf, BAB +6, Point Blank Shot, Precise Shot, Weapon Focus (longbow or shortbow), 1st-level arcane spells).
+- UI: no new screens. The existing level-up entry report shows the new requirements with their reasons (for example "Highest arcane spell level you can cast: 2 (Wizard)"); feat choices now show weapon names instead of equipment IDs.
+- Build preflight: tradition and proficiency records are schema-checked and every quote must still appear on its fingerprinted page.
+- `tests/spellcasting-entry.test.js`: 16 cases (data, quotes and SRD agreement; operation validation; reviewed-only credit; bonus, domain and specialist slots and ability minimum; bard 4 with Cha 14 vs 12; paladin 3/4; mystic theurge met and each gap; prestige spellcasting advancement; favored soul review, warlock, custom look-alikes; no mutation; martial proficiency facts; eldritch knight and arcane archer met and each gap incl. composite bows, mongrelfolk, unknown race; bundled-app level-up test with the DM checkbox).
+
+Rules status: the three entry records and the martial weapon proficiency data are **VERIFIED, errata CHECKED**. The book check thread (24 Dec 2026) compared every quote with the stored page text and a fresh text extraction of the owner's PDFs, read DMG pp. 188 and 192 as page images, and searched the PHB errata (2006-02-17) and DMG errata (2004-03): no entry affects these requirements (the PHB p. 50 rogue sap entry is already in the quote). The spellcasting tradition file is sourcebook-verified, errata pending, because Complete Arcane errata (p. 72 quote) were not available; its PHB p. 31 (domain spell) and p. 57 (specialist slot) quotes were added after the check and match the stored page text. The bundled Revised 3.5 SRD agrees; d20srd.org was not reachable from this session.
+
+Limitations: supplement spellcasting classes (favored soul, beguiler, warmage, duskblade, wu jen, spirit shaman and others) have no reviewed tradition and lead to DM review. A requirement met only through a temporary ability increase is not flagged (the sheet's spell slots count temporary effects). Weapon Focus with a composite bow is a DM decision (ENTRY-002). Other DMG prestige classes with spellcasting requirements need operations that do not exist yet: archmage and loremaster (spells known by school or divination spells, metamagic/item creation feat counts), hierophant (any metamagic feat), arcane trickster and thaumaturgist (specific spells, alignment, sneak attack), dragon disciple and Red Wizard (spontaneous casting, languages, region, Tattoo Focus); they keep the review notice (ENTRY-003). ENTRY-001 (only the next level-up is checked; creation wizard not checked) still applies.
+
+Verification (24 Dec 2026, cloud container): new test file 16/16; affected suites (class entry, feat facts, prerequisites, rules, creation, new file) 81/81. Production build passed (`npm run build`, including the new preflight checks). Browser check with Chromium (desktop 1366×900 and iPhone 13 emulation): a fighter 1 / wizard 4 choosing eldritch knight sees "Highest arcane spell level you can cast: 2 (Wizard)" with Continue blocked; an elf fighter 6 / wizard 1 with Weapon Focus (composite longbow) choosing arcane archer sees "review needed" and "Selected: Longbow, composite"; no page errors. Full regression `node --test --test-concurrency=1 --test-timeout=1200000 tests/*.test.js` on the 22J part 1 code: **555 passed / 0 failed / 0 cancelled** (539 from 22E + 16 new), 2045 s, exit 0.
+
+## Version 22J part 2 · DMG prestige class entry checks with alignment and special requirements · 24 December 2026
+
+Follow-up to part 1 on the same branch, after the owner asked on 24 Dec 2026 to continue as far as possible without them. Same data-driven entry check; four more DMG prestige classes.
+
+Changes:
+
+- `src/engine/prerequisites.js`: new operations `alignment` (the record lists the allowed alignments explicitly, for example "Any evil" = lawful evil, neutral evil, chaotic evil; nothing is parsed) and `special` (a requirement that depends on events in play; always "review", so the DM checkbox is needed).
+- `src/rules.js`: the entry snapshot includes the character's alignment.
+- `src/rules-data/class-entry-requirements.json`: Horizon Walker (DMG p. 189: Knowledge (geography) 8, Endurance), Dwarven Defender (p. 186: dwarf, any lawful, BAB +7, Dodge, Endurance, Toughness), Assassin (p. 180: any evil, Disguise 4, Hide 8, Move Silently 8, special: a kill to join), Blackguard (p. 181: any evil, BAB +6, Hide 5, Knowledge (religion) 2, Cleave, Improved Sunder, Power Attack, special: peaceful contact with an evil outsider).
+- Behaviour change: choosing assassin or blackguard at level-up previously showed the non-blocking "no verified automatic entry check" notice. It now shows the full check, and Continue needs the DM checkbox because the special requirement can never be confirmed from the sheet.
+- `tests/class-entry.test.js`: the "unrecorded prestige class" examples now use the shadowdancer instead of the assassin.
+- `tests/prestige-entry-dmg.test.js`: 6 cases (data and SRD agreement, alignment/special operations, each class met and its gaps incl. ranger Endurance grant, dream dwarf review, cross-class half ranks, bundled-app assassin level-up with the DM checkbox).
+
+Rules status: **VERIFIED, errata CHECKED** by the same book check (fresh extraction of the owner's DMG PDF, DMG errata 2004-03 without an entry for these classes); the bundled SRD agrees.
+
+Limitations: only the core dwarf race is credited (dream dwarf and other "dwarf" races go to review). ENTRY-001 still applies. Remaining DMG prestige classes without a check: arcane trickster, archmage, dragon disciple, hierophant, loremaster, shadowdancer, thaumaturgist (ENTRY-003).
+
+Verification (24 Dec 2026, cloud container): new test file 6/6; affected suites (class entry, feat facts, prerequisites, rules, creation, both 22J test files) 87/87. Production build passed. Browser check with Chromium (desktop 1366×900 and iPhone 13 emulation): a neutral evil rogue 5 with the listed ranks choosing assassin sees every checkable requirement met and the special requirement as review; Continue stays blocked until the DM checkbox is ticked; no page errors. Full regression `node --test --test-concurrency=1 --test-timeout=1200000 tests/*.test.js` on the 22J part 2 code: **561 passed / 0 failed / 0 cancelled** (555 from part 1 + 6 new), exit 0.
 
 ## Encumbrance by weight · 24 December 2026 (version label assigned at merge)
 

@@ -1,0 +1,556 @@
+{
+ "schemaVersion": 1,
+ "kind": "book-class-skills",
+ "ruleSet": "dnd-3.5",
+ "bookId": "complete-divine",
+ "title": "Complete Divine",
+ "pdfSha256": "b458841c18bf22555467dfab04df47efe8f1ea85e795da367fc3b2e859898634",
+ "scope": "Class skill lists of supplement classes whose catalog entry in src/book-classes.json has none (issue DATA-005). Each list quotes the class's Class Skills paragraph.",
+ "skillMapping": {
+  "knowledgeAll": "\"Knowledge (all skills taken individually)\" is the ten PHB Knowledge skills. Knowledge (psionics) is not credited: psionics is out of scope (owner decision, DOM-001).",
+  "categories": "Arcanum has one Craft, one Perform and one Profession skill without categories. A listed category (for example Craft (alchemy)) makes the whole skill a class skill; each such case is noted on the record.",
+  "unrepresented": "Speak Language is not a skill in Arcanum. Skills that do not exist in 3.5 (for example 3.0 Alchemy or Read/Write Language) are listed as unrepresented and not converted."
+ },
+ "errata": "No errata for this book were checked.",
+ "limitations": [
+  "Geomancer lists Scry (Int), a D&D 3.0 skill that 3.5 removed. It is recorded as unrepresented and not converted to any 3.5 skill; DM review.",
+  "Seeker of the Misty Isle: the Class Skills paragraph starts on PDF page 61 and continues on page 62 after Table 2-19; the record quotes both parts (continuation)."
+ ],
+ "records": [
+  {
+   "classId": "black-flame-zealot",
+   "referenceId": "complete-divine-class-black-flame-zealot",
+   "pdfPage": 22,
+   "printedPage": 22,
+   "extractedPageSha256": "17eba0739f9d913014b4c66a013596a04671b626c44ec0016812f1a3ba5bad95",
+   "quote": "The black fl ame zealot’s class skills (and the key ability for each skill) are Balance (Dex), Climb (Str), Concentra- tion (Con), Craft (Int), Escape Artist (Dex), Hide (Dex), Jump (Str), Knowledge (religion) (Int), Listen (Wis), Move Silently (Dex), Open Lock (Dex), Profession (Wis), Search (Int), Sleight of Hand (Dex), Spellcraft (Int), Spot (Wis), Swim (Str), Tumble (Dex), and Use Rope (Dex).",
+   "skills": [
+    "balance",
+    "climb",
+    "concentration",
+    "craft",
+    "escape-artist",
+    "hide",
+    "jump",
+    "knowledge-religion",
+    "listen",
+    "move-silently",
+    "open-lock",
+    "profession",
+    "search",
+    "sleight-of-hand",
+    "spellcraft",
+    "spot",
+    "swim",
+    "tumble",
+    "use-rope"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "blighter",
+   "referenceId": "complete-divine-class-blighter",
+   "pdfPage": 23,
+   "printedPage": 23,
+   "extractedPageSha256": "a4d84a221945ed3379bd81716760aa03db23fdd8cbe9b7fa02e4c3e9ad8cd8c0",
+   "quote": "The blighter’s class skills (and the key ability for each skill) are Concentration (Con), Craft (any) (Int), Diplomacy (Cha), Handle Animal (Cha), Heal (Wis), Knowledge (nature) (Int), Listen (Wis), Profession (herbalist) (Wis), Spellcraft (Int), Spot (Wis), Survival (Wis), and Swim (Str).",
+   "skills": [
+    "concentration",
+    "craft",
+    "diplomacy",
+    "handle-animal",
+    "heal",
+    "knowledge-nature",
+    "listen",
+    "profession",
+    "spellcraft",
+    "spot",
+    "survival",
+    "swim"
+   ],
+   "notes": [
+    "“Craft (any) (Int)”: Arcanum has a single Craft skill without categories; the whole skill counts as a class skill.",
+    "“Profession (herbalist) (Wis)”: Arcanum has a single Profession skill without categories; the whole skill counts as a class skill."
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "consecrated-harrier",
+   "referenceId": "complete-divine-class-consecrated-harrier",
+   "pdfPage": 28,
+   "printedPage": 28,
+   "extractedPageSha256": "1933b24ba0b14df1b6c549d52d8c287445a9903410cb4961604b30ed86450f30",
+   "quote": "The consecrated harrier’s class skills (and the key ability for each skill) are Bluff (Cha), Climb (Str), Diplomacy (Cha), Disguise (Cha), Gather Information (Cha), Intimidate (Cha), Knowledge (local) (Int), Profession (Wis), Ride (Dex), Search (Int), and Use Rope (Dex).",
+   "skills": [
+    "bluff",
+    "climb",
+    "diplomacy",
+    "disguise",
+    "gather-information",
+    "intimidate",
+    "knowledge-local",
+    "profession",
+    "ride",
+    "search",
+    "use-rope"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "divine-crusader",
+   "referenceId": "complete-divine-class-divine-crusader",
+   "pdfPage": 33,
+   "printedPage": 33,
+   "extractedPageSha256": "8893cafa714314749420f5e4dc58226e5590511ad2266a1f3ffe2f319a66ade1",
+   "quote": "The divine crusader’s class skills (and the key ability for each skill) are Climb (Str), Concentration (Con), Craft (Int), Diplomacy (Cha), Intimidate (Cha), Jump (Str), Knowledge (religion) (Int), Ride (Dex), and Swim (Str).",
+   "skills": [
+    "climb",
+    "concentration",
+    "craft",
+    "diplomacy",
+    "intimidate",
+    "jump",
+    "knowledge-religion",
+    "ride",
+    "swim"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "divine-oracle",
+   "referenceId": "complete-divine-class-divine-oracle",
+   "pdfPage": 35,
+   "printedPage": 35,
+   "extractedPageSha256": "a504866eb831f9d824f6cd3ff8ea92f6420b7ccaf95c83fe3967eac0ebc8638f",
+   "quote": "The divine oracle’s class skills (and the key ability for each skill) are Concentration (Con), Craft (Int), Heal (Wis), Intimidate (Cha), Knowledge (arcana) (Int), Knowledge (religion) (Int), Profession (Wis), and Spellcraft (Int).",
+   "skills": [
+    "concentration",
+    "craft",
+    "heal",
+    "intimidate",
+    "knowledge-arcana",
+    "knowledge-religion",
+    "profession",
+    "spellcraft"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "entropomancer",
+   "referenceId": "complete-divine-class-entropomancer",
+   "pdfPage": 37,
+   "printedPage": 37,
+   "extractedPageSha256": "172a1ad2bc0ae77748e81fe6f602fcc455552060206117ba6b77ad9def100947",
+   "quote": "The entropomancer’s class skills (and the key ability for each skill) are Concentration (Con), Craft (Int), Heal (Wis), Intimidate (Cha), Knowledge (arcana) (Int), Knowledge (local) (Int), Knowledge (religion) (Int), Profession (Wis), and Spellcraft (Int).",
+   "skills": [
+    "concentration",
+    "craft",
+    "heal",
+    "intimidate",
+    "knowledge-arcana",
+    "knowledge-local",
+    "knowledge-religion",
+    "profession",
+    "spellcraft"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "evangelist",
+   "referenceId": "complete-divine-class-evangelist",
+   "pdfPage": 39,
+   "printedPage": 39,
+   "extractedPageSha256": "57ced68e1a20d16ed450e3ad180d4daad32c56846de105718a18f1498c320353",
+   "quote": "The evangelist’s class skills (and the key ability for each skill) are Bluff (Cha), Craft (Int), Diplomacy (Cha), Disguise (Cha), Escape Artist (Dex), Intimidate (Cha), Knowledge (all skills, taken individually) (Int), Listen (Wis), Perform (Cha), Profession (Wis), Sense Motive (Wis), and Speak Language (n/a).",
+   "skills": [
+    "bluff",
+    "craft",
+    "diplomacy",
+    "disguise",
+    "escape-artist",
+    "intimidate",
+    "knowledge-arcana",
+    "knowledge-architecture-and-engineering",
+    "knowledge-dungeoneering",
+    "knowledge-geography",
+    "knowledge-history",
+    "knowledge-local",
+    "knowledge-nature",
+    "knowledge-nobility-and-royalty",
+    "knowledge-religion",
+    "knowledge-the-planes",
+    "listen",
+    "perform",
+    "profession",
+    "sense-motive"
+   ],
+   "unrepresented": [
+    "Speak Language"
+   ],
+   "notes": [
+    "“Knowledge (all skills, taken individually) (Int)”: the ten PHB Knowledge skills; Knowledge (psionics) is not credited because psionics is out of scope (owner decision, DOM-001).",
+    "Speak Language is not a skill in Arcanum (languages are tracked separately)."
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "geomancer",
+   "referenceId": "complete-divine-class-geomancer",
+   "pdfPage": 42,
+   "printedPage": 42,
+   "extractedPageSha256": "171ad31f17e5992c609098aeae6488c2b669cb7258058542c7e92160ac4c3c7b",
+   "quote": "The geomancer’s class skills (and the key ability for each skill) are Climb (Str), Concentration (Con), Craft (any) (Int), Diplomacy (Cha), Handle Animal (Cha), Heal (Wis), Knowl- edge (arcana) (Int), Knowledge (geography) (Int), Knowledge (nature) (Int), Scry (Int), Spellcraft (Int), Survival (Wis), and Swim (Str).",
+   "skills": [
+    "climb",
+    "concentration",
+    "craft",
+    "diplomacy",
+    "handle-animal",
+    "heal",
+    "knowledge-arcana",
+    "knowledge-geography",
+    "knowledge-nature",
+    "spellcraft",
+    "survival",
+    "swim"
+   ],
+   "unrepresented": [
+    "Scry (Int)"
+   ],
+   "notes": [
+    "“Craft (any) (Int)”: Arcanum has a single Craft skill without categories; the whole skill counts as a class skill.",
+    "“Scry (Int)” has no matching 3.5 skill in Arcanum; not credited, DM review."
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "holy-liberator",
+   "referenceId": "complete-divine-class-holy-liberator",
+   "pdfPage": 45,
+   "printedPage": 45,
+   "extractedPageSha256": "20edb750a56a7f94046d5f8fbdcce104ce0927992670fa374b0d7f94be664f05",
+   "quote": "The holy liberator’s class skills (and the key ability for each skill) are Concentration (Con), Craft (Int), Diplomacy (Cha), Handle Animal (Cha), Heal (Wis), Intimidate (Cha), Knowl- edge (religion) (Int), Profession (Wis), Ride (Dex), and Sense Motive (Wis).",
+   "skills": [
+    "concentration",
+    "craft",
+    "diplomacy",
+    "handle-animal",
+    "heal",
+    "intimidate",
+    "knowledge-religion",
+    "profession",
+    "ride",
+    "sense-motive"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "hospitaler",
+   "referenceId": "complete-divine-class-hospitaler",
+   "pdfPage": 48,
+   "printedPage": 48,
+   "extractedPageSha256": "a000c5b03947eadbeabec37479d5153235a9875fe491af66f21c3081033b4c4b",
+   "quote": "The hospitaler’s class skills (and the key ability for each skill) are Concentration (Con), Craft (Int), Diplomacy (Cha), Handle Animal (Cha), Heal (Wis), Knowledge (religion) (Int), Profession (Wis), and Ride (Dex).",
+   "skills": [
+    "concentration",
+    "craft",
+    "diplomacy",
+    "handle-animal",
+    "heal",
+    "knowledge-religion",
+    "profession",
+    "ride"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "radiant-servant-of-pelor",
+   "referenceId": "complete-divine-class-radiant-servant-of-pelor",
+   "pdfPage": 52,
+   "printedPage": 52,
+   "extractedPageSha256": "c1c2c6d61cc3d13fe38ab91ac737aa8c4c90c8c7ea3a27e1d15e0af9e048b0ec",
+   "quote": "The radiant servant of Pelor’s class skills (and the key ability for each skill) are Concentration (Con), Craft (Int), Diplo- macy (Cha), Heal (Wis), Knowledge (arcana) (Int), Knowl- edge (religion) (Int), Profession (Wis), Sense Motive (Wis), and Spellcraft (Int).",
+   "skills": [
+    "concentration",
+    "craft",
+    "diplomacy",
+    "heal",
+    "knowledge-arcana",
+    "knowledge-religion",
+    "profession",
+    "sense-motive",
+    "spellcraft"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "rainbow-servant",
+   "referenceId": "complete-divine-class-rainbow-servant",
+   "pdfPage": 55,
+   "printedPage": 55,
+   "extractedPageSha256": "9fcd6f4fb617174e45f46d0350728886528c58ba1493a141ca18812a168eaa14",
+   "quote": "The rainbow servant’s class skills (and the key ability for each skill) are Concentration (Con), Craft (Int), Diplomacy (Cha), Knowledge (arcana) (Int), Knowledge (the planes) (Int), Profession (Wis), Sense Motive (Wis), and Spellcraft (Int).",
+   "skills": [
+    "concentration",
+    "craft",
+    "diplomacy",
+    "knowledge-arcana",
+    "knowledge-the-planes",
+    "profession",
+    "sense-motive",
+    "spellcraft"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "sacred-fist",
+   "referenceId": "complete-divine-class-sacred-fist",
+   "pdfPage": 60,
+   "printedPage": 60,
+   "extractedPageSha256": "3ca0fb4a1efca90fdb1348011bf04127e3463ef1f12a543ffcd9586d10446920",
+   "quote": "The sacred fi st’s class skills (and the key ability for each skill) are Balance (Dex), Concentration (Con), Escape Artist (Dex), Heal (Wis), Jump (Str), Profession (Wis), Spellcraft (Int), and Tumble (Dex).",
+   "skills": [
+    "balance",
+    "concentration",
+    "escape-artist",
+    "heal",
+    "jump",
+    "profession",
+    "spellcraft",
+    "tumble"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "seeker-of-the-misty-isle",
+   "referenceId": "complete-divine-class-seeker-of-the-misty-isle",
+   "pdfPage": 61,
+   "printedPage": 61,
+   "extractedPageSha256": "dfd6c2b31f18c4e46f90fbe3d44bc0a1142f5e5691ffcc7472375485fc99298f",
+   "quote": "The seeker of the Misty Isle’s class skills (and the key ability for each skill) are Balance (Dex), Climb (Str), Concentration (Con), Craft (Int), Diplomacy (Cha), Hide (Dex), Jump (Str),",
+   "continuation": {
+    "pdfPage": 62,
+    "printedPage": 62,
+    "extractedPageSha256": "41968c63fc0587bc2fe33a7a9471201e6b1eda75b360a751a0d371a5d37bd727",
+    "quote": "Knowledge (geography) (Int), Knowledge (religion) (Int), Listen (Wis), Move Silently (Dex), Ride (Dex), Speak Lan- guage (n/a), Spellcraft (Int), Spot (Wis), and Survival (Wis)."
+   },
+   "skills": [
+    "balance",
+    "climb",
+    "concentration",
+    "craft",
+    "diplomacy",
+    "hide",
+    "jump",
+    "knowledge-geography",
+    "knowledge-religion",
+    "listen",
+    "move-silently",
+    "ride",
+    "spellcraft",
+    "spot",
+    "survival"
+   ],
+   "unrepresented": [
+    "Speak Language"
+   ],
+   "notes": [
+    "Speak Language is not a skill in Arcanum (languages are tracked separately)."
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "shining-blade-of-heironeous",
+   "referenceId": "complete-divine-class-shining-blade-of-heironeous",
+   "pdfPage": 64,
+   "printedPage": 64,
+   "extractedPageSha256": "a1b87684488d1359c8370853c41728da7529d466acf228d238d5cf31e88ac60b",
+   "quote": "The shining blade of Heironeous’s class skills (and the key ability for each skill) are Concentration (Con), Craft (Int), Diplomacy (Cha), Heal (Wis), Knowledge (religion) (Int), Profession (Wis), and Spellcraft (Int).",
+   "skills": [
+    "concentration",
+    "craft",
+    "diplomacy",
+    "heal",
+    "knowledge-religion",
+    "profession",
+    "spellcraft"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "stormlord",
+   "referenceId": "complete-divine-class-stormlord",
+   "pdfPage": 65,
+   "printedPage": 65,
+   "extractedPageSha256": "f76f420c48a3fb9e55c537333a262a5f4fc0729ee25bdfca1dc1d468664cc8f8",
+   "quote": "The class skills of a storm- lord (and the key ability for each skill) are Concentration (Con), Disguise (Cha), Gather Information (Cha), Intimidate (Cha), Knowledge (nature) (Int), Knowledge (religion) (Int), Survival (Wis), and Swim (Str).",
+   "skills": [
+    "concentration",
+    "disguise",
+    "gather-information",
+    "intimidate",
+    "knowledge-nature",
+    "knowledge-religion",
+    "survival",
+    "swim"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "temple-raider-of-olidammara",
+   "referenceId": "complete-divine-class-temple-raider-of-olidammara",
+   "pdfPage": 68,
+   "printedPage": 68,
+   "extractedPageSha256": "e8663d3c25eceba8bae9c2918e764e55671a2aed4f1ca7fe5fa9fcfb7568219f",
+   "quote": "The temple raider’s class skills (and the key ability for each skill) are Appraise (Int), Climb (Str), Craft (Int), Decipher Script (Int), Disable Device (Int), Hide (Dex), Jump (Str), Knowledge (religion) (Int), Listen (Wis), Move Silently (Dex), Open Lock (Dex), Search (Int), Spot (Wis), Tumble (Dex), Use Magic Device (Cha), and Use Rope (Dex).",
+   "skills": [
+    "appraise",
+    "climb",
+    "craft",
+    "decipher-script",
+    "disable-device",
+    "hide",
+    "jump",
+    "knowledge-religion",
+    "listen",
+    "move-silently",
+    "open-lock",
+    "search",
+    "spot",
+    "tumble",
+    "use-magic-device",
+    "use-rope"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "ur-priest",
+   "referenceId": "complete-divine-class-ur-priest",
+   "pdfPage": 70,
+   "printedPage": 70,
+   "extractedPageSha256": "ae4a907fe1eb6dc5bb8af6e2bbaafb27c448a46b8d8bbd14fe18ac5ace16deb8",
+   "quote": "The ur-priest’s class skills (and the key ability for each skill) are Bluff (Cha), Concentration (Con), Craft (Int), Knowledge (arcana) (Int), Knowledge (the planes) (Int), Knowledge (religion) (Int), Profession (Wis), and Spellcraft (Int).",
+   "skills": [
+    "bluff",
+    "concentration",
+    "craft",
+    "knowledge-arcana",
+    "knowledge-the-planes",
+    "knowledge-religion",
+    "profession",
+    "spellcraft"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "void-disciple",
+   "referenceId": "complete-divine-class-void-disciple",
+   "pdfPage": 72,
+   "printedPage": 72,
+   "extractedPageSha256": "217b76cbdc224ea75cf6ef12dbbb5170b14b178c11a05fad42b2f933627377fc",
+   "quote": "The void disciple’s class skills (and the key ability for each skill) are Concentration (Con), Craft (Int), Diplomacy (Cha), Heal (Wis), Knowledge (all skills, taken individually) (Int), Profession (Wis), and Spellcraft (Int).",
+   "skills": [
+    "concentration",
+    "craft",
+    "diplomacy",
+    "heal",
+    "knowledge-arcana",
+    "knowledge-architecture-and-engineering",
+    "knowledge-dungeoneering",
+    "knowledge-geography",
+    "knowledge-history",
+    "knowledge-local",
+    "knowledge-nature",
+    "knowledge-nobility-and-royalty",
+    "knowledge-religion",
+    "knowledge-the-planes",
+    "profession",
+    "spellcraft"
+   ],
+   "notes": [
+    "“Knowledge (all skills, taken individually) (Int)”: the ten PHB Knowledge skills; Knowledge (psionics) is not credited because psionics is out of scope (owner decision, DOM-001)."
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "warpriest",
+   "referenceId": "complete-divine-class-warpriest",
+   "pdfPage": 75,
+   "printedPage": 75,
+   "extractedPageSha256": "635bd4d8d52cecb6505301f41871342e9a5964ec7ad625c5a4adbff23c10ef92",
+   "quote": "The warpriest class skills (and the key ability for each skill) are Concentration (Con), Craft (Int), Diplomacy (Cha), Handle Animal (Cha), Knowl- edge (history) (Int), Ride (Dex), Sense Motive (Wis), Spellcraft (Int), and Swim (Str).",
+   "skills": [
+    "concentration",
+    "craft",
+    "diplomacy",
+    "handle-animal",
+    "knowledge-history",
+    "ride",
+    "sense-motive",
+    "spellcraft",
+    "swim"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  }
+ ]
+}

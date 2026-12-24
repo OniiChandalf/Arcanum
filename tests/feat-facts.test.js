@@ -23,7 +23,7 @@ function hero(classes,abilities={},feats=[]){
 test('grant data is valid and every grant cites a quoted PHB passage',()=>{
  assert.deepEqual(validateClassFeatGrants(classFeatGrants),[]);
  assert.equal(classFeatGrants.grants.length,28);
- for(const g of classFeatGrants.grants){assert.ok(g.sources.length>=1);assert.equal(g.verification.errata,'PENDING_OWNER_CHECK');assert.ok(srd(g.feat.name)||g.feat.id.startsWith('feat-'),g.id);}
+ for(const g of classFeatGrants.grants){assert.ok(g.sources.length>=1);assert.equal(g.verification.errata,'CHECKED');assert.equal(g.verification.status,'SOURCE_VERIFIED');assert.ok(srd(g.feat.name)||g.feat.id.startsWith('feat-'),g.id);}
  assert.equal(validateClassFeatGrants({...classFeatGrants,grants:[...classFeatGrants.grants,classFeatGrants.grants[0]]}).length>0,true);
 });
 
