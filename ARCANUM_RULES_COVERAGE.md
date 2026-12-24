@@ -549,3 +549,15 @@ Not automated (ENTRY-003 to ENTRY-007): archmage, loremaster; Perform category; 
 | Source verification | — | DMG pp. 178, 191 and PHB pp. 32, 172 against the stored page text (fingerprints); no fresh PDF extraction (owner's computer not connected); DMG errata result carried over from part 3 |
 
 Not automated (ENTRY-008, ENTRY-009, DATA-006): whether a cleric's or druid's class list counts as "knowledge" for the archmage; supplement spell schools; supplement spells on cleric and druid lists; Knowledge (psionics); wrong levels of four PHB spell entries.
+
+## PHB and DMG class tables against the stored book text · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Class tables checked by a test against the stored book page text | 0 (built from the SRD only) | 26: 11 PHB base classes (hit die, base attack, Fort/Ref/Will for all 20 levels, spells per day of the 7 casters) and 15 DMG prestige classes (hit die, base attack, saves, spells per day of assassin and blackguard, spellcasting advancement per level) |
+| PHB base class skill lists and skill points checked against the class descriptions | not by test | 11 of 11 (Speak Language is not an Arcanum skill) |
+| Errors found | — | 1: archmage 3rd level did not advance arcane spellcasting (DATA-007, fixed) |
+| Supplement prestige classes with "+1 level of existing class" rows not offered at level-up | not tracked | 27 (DATA-008, open, needs a book check per table) |
+| Source verification | — | stored page text of the PHB and DMG; no fresh PDF extraction (owner's computer not connected); errata not re-read for the class tables |
+
+Also re-read against the stored page text in this step, without finding errors: skills.json (synergies Table 4–5, feat and racial bonuses), the saving throw, save immunity, initiative, skill task, armor class and attack data, the bonus spell formula (Table 1–1), monk AC and speed, the encumbrance tables and the spellcasting traditions. The adept (DMG NPC class) table was not included.

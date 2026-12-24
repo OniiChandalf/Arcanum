@@ -1096,3 +1096,14 @@ Effect on saved characters: none; no ID changed. The catalog now has aid, fly an
 Deployment note: `book-options.json` is a reference file served from R2; after merging, the reference upload step is needed (see `ARCANUM_DEPLOYMENT_CLOUDFLARE.md`).
 
 Open: the PDF pages themselves were not opened (owner's computer not connected). The full entry text in `public/books/player-s-handbook.json` was not changed (see DATA-006).
+
+## PHB and DMG class tables against the book text · 24 December 2026 (version label assigned at merge)
+
+Changed:
+- `src/srd-classes.json`: archmage 3rd level now advances arcane spellcasting (DATA-007, DMG Table 6–3, p. 179).
+- `scripts/build-compendium.py`: the advancement regex accepts the SRD's "+1level" typo, so a rebuild keeps the fix.
+- `tests/core-class-tables-source.test.js` (new, 6 tests): hit die, base attack, saves and spells per day of the 11 PHB base and 15 DMG prestige classes against the stored page text; prestige spellcasting advancement per level; PHB class skill lists and skill points; caster level of a wizard 7 / archmage 3.
+- `ARCANUM_RULES_ISSUES.md`: DATA-007 (fixed), DATA-008 (open: 27 supplement prestige classes whose "+1 level of existing class" rows are not offered at level-up).
+
+Verified: the new test fails on the old catalog (archmage 3rd level) and passes now. Not verified: fresh PDF extraction and errata for the class tables; supplement class tables (DATA-008).
+
