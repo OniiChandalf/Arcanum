@@ -107,7 +107,19 @@ export function classListAdditions(ch,entries,classId,enabled,custom=[]){
  const existing=new Set(ch.spells.filter(s=>s.classId===classId).map(s=>slug(entries.find(e=>e.id===s.id)?.name||s.id)));
  return preferredOptions(entries,'spell',enabled).filter(e=>available.has(spellLevel(e,classId))&&!existing.has(slug(e.name))).map(e=>({id:e.id,classId,level:spellLevel(e,classId),prepared:0,spent:0}));
 }
-export function getClass(id,custom=[]){return allClasses(custom)[id] || srdClasses.fighter;}
+// DATA-001: a class ID that is not in the class catalog (a deleted custom
+// class, or an entry a catalog change removed) is never presented as a real
+// Fighter. Its levels keep the Fighter base attack, saves and hit die they
+// have always had (skill points were already 'review'), so no saved character
+// changes, but the class is named as unknown, opens no Fighter rules and
+// `validation` reports the affected levels.
+export function unknownClass(id){return {...srdClasses.fighter,id:String(id),name:`Unknown class (${id})`,referenceId:null,unknown:true,placeholderFor:'fighter'};}
+export function getClass(id,custom=[]){const classes=allClasses(custom);return Object.hasOwn(classes,id)?classes[id]:unknownClass(id);}
+export function unknownClassLevels(ch,custom=[]){
+ const classes=allClasses(custom),found=new Map();
+ (ch.levels||[]).forEach((l,i)=>{if(!Object.hasOwn(classes,l.classId)){if(!found.has(l.classId))found.set(l.classId,[]);found.get(l.classId).push(i+1);}});
+ return [...found].map(([classId,levels])=>({classId,levels}));
+}
 export function classRow(id,level,custom=[]){
   const c=getClass(id,custom);
   if(c.rows?.[level-1])return c.rows[level-1];
@@ -469,6 +481,7 @@ export function featProblems(ch,entry,custom=[]){
 }
 export function validation(ch,custom=[]){
  const warnings=[];
+ for(const u of unknownClassLevels(ch,custom))warnings.push(`Character level${u.levels.length===1?'':'s'} ${u.levels.join(', ')}: class "${u.classId}" is not in the class catalog (a deleted custom class or a changed sourcebook catalog). ${u.levels.length===1?'It uses':'They use'} the Fighter base attack, saves and hit die as a placeholder; restore the class or have the DM correct the class history.`);
  const exceeded=new Set();
  for(let i=0;i<ch.levels.length;i++){const free=skillBudget(ch,i,custom)-skillSpent(ch,i,custom);if(free>0)warnings.push(`Level ${i+1}: ${free} unspent skill points.`);if(free<0)warnings.push(`Level ${i+1}: ${-free} skill points over budget.`);for(const [s,n] of Object.entries(ranksOf({...ch,levels:ch.levels.slice(0,i+1)})))if(n>maxRankAtLevel(ch,s,i,custom)&&!exceeded.has(s)){warnings.push(`Level ${i+1}: ${SKILLS.find(x=>x.id===s)?.name||s} ranks exceed maximum.`);exceeded.add(s);}}
  for(const i of skillAdvancementReport(ch,custom).issues)if(!warnings.includes(i.message))warnings.push(i.message+(i.detail?' '+i.detail:''));
