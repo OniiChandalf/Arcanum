@@ -53,10 +53,14 @@
         "checkedOn": "2026-12-06"
       },
       "verification": {
-        "status": "SRD_VERIFIED_PENDING_SOURCEBOOK_ERRATA_CHECK",
+        "status": "VERIFIED",
         "srd": "Requirements agree with the Revised 3.5 SRD (bundled compendium entry class-duelist and d20srd.org).",
-        "sourcebook": "DMG extracted page text and fingerprint; not a fresh reading of the printed book.",
-        "errata": "PENDING_OWNER_CHECK"
+        "sourcebook": "Owner's DMG PDF (same SHA-256 as pdfSha256): requirements and timing quotes match a fresh text extraction of that PDF (2026-12-24); p. 185 was also read as a page image.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Dungeon Master's Guide v.3.5 Errata 3/10/04, Version 032004 (Wizards of the Coast)"
+        ],
+        "errataResult": "No entry for the duelist or for prestige class requirements. The DMG Arrow Deflection entry (p. 218) concerns a shield property, not the duelist."
       },
       "limitations": [
         "Perform has no stored category in Arcanum; ranks in the single Perform skill are counted. A DM may require the 3 ranks to be in one Perform category.",

@@ -1,6 +1,6 @@
 # Rules coverage
 
-Latest status is the Version 22J sections at the end (prestige class entry checks: part 1 spellcasting requirements, part 2 alignment and special requirements; 22E cleric domain class skills, 22D prestige class skill points, 22C prestige class entry checks, 22B feat facts and 22A feat runtime adapter just before it); the latest import-integrity status remains the Version 21G section. Historical counts below are retained; approved data is still separate from executable gameplay support.
+Latest status is the Version 22J sections at the end (prestige class entry checks: part 1 spellcasting requirements, part 2 alignment and special requirements; 22F sourcebook and errata check of 22A-22E, supplement class hit dice and skill points; 22E cleric domain class skills, 22D prestige class skill points, 22C prestige class entry checks, 22B feat facts and 22A feat runtime adapter just before it); the latest import-integrity status remains the Version 21G section. Historical counts below are retained; approved data is still separate from executable gameplay support.
 
 ## Baseline, 2026-10-30
 
@@ -416,6 +416,19 @@ Supplement classes in `src/book-classes.json` (275 entries) were not reviewed in
 | Source verification | — | PHB extracted text and bundled SRD cleric entry agree; printed book and errata not re-read |
 
 Supplement domains, the deity domain table, other granted powers, domain spells and domain spell slots remain unsupported or manual. Conditional class-skill grants from other sources (not domains) remain outside the represented base lists.
+
+## Version 22F — sourcebook and errata check · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| 22A-22E rule records checked against the owner's PDFs (byte-identical to the cited files) | 0 | all: 3 feat benefits, 28 class feat grants, 17 prerequisite records, Duelist entry and timing, 15 DMG prestige skill point values, 22 domains and the class-skill rule |
+| 22A-22E rules checked against the official PHB 02/17/2006 and DMG 3/10/04 errata | 0 | all of the above; no errata entry applies |
+| Records marked errata `CHECKED` | 0 | class feat grants (28), Duelist entry, cleric domains; the nine 22B prerequisite records lost their pending-errata limitation |
+| Open rule conflicts | PRO-001 | PRO-001 (rechecked, unchanged) |
+| Supplement classes (`src/book-classes.json`, 275) whose hit die and skill points were compared with book text | 0 | scan of all 275; 10 wrong classes plus the loremaster duplicate confirmed on page images and corrected (DATA-004) |
+| Supplement classes without any class skill list | not tracked | 86 (DATA-005, open) |
+
+Passing the scan is not a page-by-page review of the other supplement classes. Supplement errata (Complete Divine, Book of Exalted Deeds, Eberron Campaign Setting and others) were not reviewed.
 
 ## Version 22J part 1 — prestige class spellcasting requirements · 24 December 2026
 

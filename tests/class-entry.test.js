@@ -19,11 +19,12 @@ function rogue({levels=8,tumble=5,perform=3,feats=[DODGE,MOBILITY,FINESSE],dex=1
 }
 const labels=report=>unmetRequirements(report.trace);
 
-test('entry data is valid, quoted and marked pending the owner errata check',()=>{
+test('entry data is valid, quoted and marked as sourcebook- and errata-checked',()=>{
  assert.deepEqual(validateClassEntryRequirements(classEntryRequirements),[]);
  const duelist=classEntryRequirements.records.find(r=>r.classId==='duelist');
- assert.equal(duelist.verification.status,'SRD_VERIFIED_PENDING_SOURCEBOOK_ERRATA_CHECK');
- assert.equal(duelist.verification.errata,'PENDING_OWNER_CHECK');
+ assert.equal(duelist.verification.status,'VERIFIED');
+ assert.equal(duelist.verification.errata,'CHECKED');
+ assert.deepEqual(duelist.verification.errataSources,["Dungeon Master's Guide v.3.5 Errata 3/10/04, Version 032004 (Wizards of the Coast)"]);
  assert.deepEqual(duelist.sources.map(s=>[s.bookId,s.pdfPage]),[['dungeon-master-s-guide',185]]);
  assert.match(classEntryRequirements.timing.sources[0].quote,/before that first step/);
  const bad=[

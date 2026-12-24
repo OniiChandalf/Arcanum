@@ -18,6 +18,7 @@ import {RACE_OPTIONS, WARLOCK_KNOWN, WARLOCK_BLAST, ADEPT_KNOWN, PP_TABLES, swas
 import {evaluateFeatRule,ruleForFeat} from './engine/feat-rules.js';
 import {featFacts,grantedFeats,hasGrantedFeat} from './engine/feat-facts.js';
 import {unmetRequirements} from './engine/prerequisites.js';
+import {bookClassSkillRecord} from './engine/book-class-skills.js';
 import {evaluateClassEntry,needsEntryCheck} from './engine/class-entry.js';
 import {spellcastingFact} from './engine/spellcasting.js';
 import {martialWeaponFact} from './engine/weapon-proficiency.js';
@@ -107,6 +108,9 @@ export function classSkill(classId,skillId,custom=[]){
   const cls=getClass(classId,custom),sk=SKILLS.find(s=>s.id===skillId);
   if(!sk)return false;
   if(cls.classSkills)return cls.classSkills.includes(skillId);
+  // Quoted list for a supplement class whose catalog entry has none (DATA-005).
+  const listed=bookClassSkillRecord(classId,cls);
+  if(listed)return listed.skills.includes(skillId);
   const t=(cls.classSkillsText||'').toLowerCase();
   if(sk.name.startsWith('Knowledge') && /knowledge \(all/.test(t))return true;
   return t.includes(sk.name.toLowerCase()) || (['Craft','Perform','Profession'].includes(sk.name) && t.includes(sk.name.toLowerCase()+' ('));
