@@ -1,6 +1,6 @@
 # Rules coverage
 
-Latest status is the Version 22G section at the end (DMG prestige classes with alignment and special requirements; 22F prestige class spellcasting requirements, 22E cleric domain class skills, 22D prestige class skill points, 22C prestige class entry checks, 22B feat facts and 22A feat runtime adapter just before it); the latest import-integrity status remains the Version 21G section. Historical counts below are retained; approved data is still separate from executable gameplay support.
+Latest status is the Version 22J sections at the end (prestige class entry checks: part 1 spellcasting requirements, part 2 alignment and special requirements; 22E cleric domain class skills, 22D prestige class skill points, 22C prestige class entry checks, 22B feat facts and 22A feat runtime adapter just before it); the latest import-integrity status remains the Version 21G section. Historical counts below are retained; approved data is still separate from executable gameplay support.
 
 ## Baseline, 2026-10-30
 
@@ -417,7 +417,7 @@ Supplement classes in `src/book-classes.json` (275 entries) were not reviewed in
 
 Supplement domains, the deity domain table, other granted powers, domain spells and domain spell slots remain unsupported or manual. Conditional class-skill grants from other sources (not domains) remain outside the represented base lists.
 
-## Version 22F — prestige class spellcasting requirements · 24 December 2026
+## Version 22J part 1 — prestige class spellcasting requirements · 24 December 2026
 
 | Measure | Before | After |
 | --- | --- | --- |
@@ -431,7 +431,7 @@ Supplement domains, the deity domain table, other granted powers, domain spells 
 
 Supplement spellcasting classes have no reviewed tradition yet and lead to review. The remaining DMG prestige classes with spellcasting requirements (archmage, loremaster, hierophant, arcane trickster, thaumaturgist, dragon disciple, Red Wizard) need further operations (ENTRY-003).
 
-## Version 22G — DMG prestige classes with alignment and special requirements · 24 December 2026
+## Version 22J part 2 — DMG prestige classes with alignment and special requirements · 24 December 2026
 
 | Measure | Before | After |
 | --- | --- | --- |
