@@ -1,0 +1,575 @@
+{
+ "schemaVersion": 1,
+ "kind": "conditions",
+ "ruleSet": "dnd-3.5",
+ "scope": "Additional effects of conditions on the character sheet: attack, AC, initiative and skill modifiers, speed and which attacks the character can make. Entries marked legacy keep their existing numeric effects in the ability, AC, save, skill and initiative engines; only the effects listed here are added. Conditions that need a DM or other creatures (confused, turned, energy drained, ability damage) are not listed.",
+ "conditions": [
+  {
+   "id": "blinded",
+   "name": "Blinded",
+   "description": null,
+   "effects": {
+    "skills": {
+     "search": -4
+    },
+    "notes": [
+     "Also −4 on most Strength- and Dexterity-based skill checks (DM decides which); checks that rely on vision fail; opponents have total concealment."
+    ]
+   },
+   "sources": [
+    {
+     "bookId": "dungeon-master-s-guide",
+     "pdfPage": 300,
+     "printedPage": 300,
+     "section": "Condition Summary · Blinded",
+     "extractedPageSha256": "8b89b553a711ef6f7141e00ba5ac4e01e89bc35dc3ea691a2abcaf8f0a91ffc1",
+     "quote": "takes a –4 penalty on Search checks and on most Strength- and Dexterity-based skill checks"
+    }
+   ],
+   "legacy": true
+  },
+  {
+   "id": "dazed",
+   "name": "Dazed",
+   "description": null,
+   "effects": {
+    "actions": "none"
+   },
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 307,
+     "printedPage": 307,
+     "section": "Glossary · dazed",
+     "extractedPageSha256": "201eb9b689f6510dddfdace9849b216079386738a7f316527a8507de75b81f41",
+     "quote": "A dazed character can take no actions, but has no penalty to AC."
+    }
+   ],
+   "legacy": true
+  },
+  {
+   "id": "stunned",
+   "name": "Stunned",
+   "description": null,
+   "effects": {
+    "actions": "none"
+   },
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 313,
+     "printedPage": 313,
+     "section": "Glossary · stunned",
+     "extractedPageSha256": "2899fb7eb803e9cf799bebe3910fcdf68da9054b8e6ec9d4ec5f14478f403b62",
+     "quote": "A stunned creature drops everything held, can’t take actions, takes a –2 penalty to AC, and loses his Dexterity bonus to AC (if any)."
+    }
+   ],
+   "legacy": true
+  },
+  {
+   "id": "nauseated",
+   "name": "Nauseated",
+   "description": null,
+   "effects": {
+    "actions": "no-attacks"
+   },
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 310,
+     "printedPage": 310,
+     "section": "Glossary · nauseated",
+     "extractedPageSha256": "1daa42aa781a280f448af6c9aaa2bbe3b63f5ca7e64d2c5afdfec5600ec71870",
+     "quote": "Nauseated creatures are unable to attack, cast spells, concentrate on spells, or do anything else requiring attention. The only action such a character can take is a single move action per turn"
+    }
+   ],
+   "legacy": true
+  },
+  {
+   "id": "panicked",
+   "name": "Panicked",
+   "description": null,
+   "effects": {
+    "actions": "none",
+    "noAttackPenalty": true
+   },
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 311,
+     "printedPage": 311,
+     "section": "Glossary · panicked",
+     "extractedPageSha256": "5c3cb4276a02c34a2fdeb39b5ff55c7a38393cd788f0f1035d1299ddc07b2c7c",
+     "quote": "A panicked creature must drop anything it holds and flee at top speed from the source of its fear, as well as any other dangers it encounters, along a random path. It can’t take any other actions. In addition, the creature takes a –2 morale penalty on saving throws, skill checks, and ability checks."
+    }
+   ],
+   "legacy": true
+  },
+  {
+   "id": "prone",
+   "name": "Prone",
+   "description": null,
+   "effects": {
+    "rangedOnly": [
+     "crossbow",
+     "shuriken"
+    ]
+   },
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 151,
+     "printedPage": 151,
+     "section": "Table 8–5: Attack Roll Modifiers, note 3",
+     "extractedPageSha256": "24ba132a669c97251fe3b3f900cbfe73afc37fce9644cadd92fd5f6acf55b718",
+     "quote": "Most ranged weapons can’t be used while the attacker is prone, but you can use a crossbow or shuriken while prone at no penalty."
+    }
+   ],
+   "legacy": true
+  },
+  {
+   "id": "fatigued",
+   "name": "Fatigued",
+   "description": null,
+   "effects": {
+    "noCharge": true
+   },
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 308,
+     "printedPage": 308,
+     "section": "Glossary · fatigued",
+     "extractedPageSha256": "8551b475472c8ab20c4e4b2741d2cdae8df5e1d7fa9aa7636b89b0f111acf3c0",
+     "quote": "A fatigued character can neither run nor charge"
+    }
+   ],
+   "legacy": true
+  },
+  {
+   "id": "exhausted",
+   "name": "Exhausted",
+   "description": null,
+   "effects": {
+    "noCharge": true
+   },
+   "sources": [
+    {
+     "bookId": "rules-compendium",
+     "pdfPage": 36,
+     "printedPage": 35,
+     "section": "Conditions · Exhausted",
+     "extractedPageSha256": "98f4dc5d4acd8ea213ea3422d75fd06f0300d15655712dc7b53650f067974bc1",
+     "quote": "An exhausted creature can neither run nor charge"
+    }
+   ],
+   "legacy": true
+  },
+  {
+   "id": "entangled",
+   "name": "Entangled",
+   "description": null,
+   "effects": {
+    "noCharge": true
+   },
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 308,
+     "printedPage": 308,
+     "section": "Glossary · entangled",
+     "extractedPageSha256": "8551b475472c8ab20c4e4b2741d2cdae8df5e1d7fa9aa7636b89b0f111acf3c0",
+     "quote": "An entangled creature moves at half speed, cannot run or charge"
+    }
+   ],
+   "legacy": true
+  },
+  {
+   "id": "cowering",
+   "name": "Cowering",
+   "description": "No actions; −2 AC and no Dexterity bonus to AC.",
+   "effects": {
+    "ac": -2,
+    "loseDex": true,
+    "actions": "none"
+   },
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 306,
+     "printedPage": 306,
+     "section": "Glossary · cowering",
+     "extractedPageSha256": "7b4cff2085cbf3e38b23c5ed2798ad9aaac40a996a1fd9f79eed68cd773b4bbd",
+     "quote": "Frozen in fear and unable to take actions. A cowering character takes a –2 penalty to Armor Class and loses her Dexterity bonus (if any)."
+    }
+   ]
+  },
+  {
+   "id": "dazzled",
+   "name": "Dazzled",
+   "description": "−1 on attack rolls, Search and Spot checks.",
+   "effects": {
+    "attacks": -1,
+    "skills": {
+     "search": -1,
+     "spot": -1
+    }
+   },
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 307,
+     "printedPage": 307,
+     "section": "Glossary · dazzled",
+     "extractedPageSha256": "201eb9b689f6510dddfdace9849b216079386738a7f316527a8507de75b81f41",
+     "quote": "A dazzled creature takes a –1 penalty on attack rolls Spot checks, and Search checks."
+    }
+   ]
+  },
+  {
+   "id": "deafened",
+   "name": "Deafened",
+   "description": "−4 initiative; automatically fails Listen checks; 20% spell failure for verbal components.",
+   "effects": {
+    "initiative": -4,
+    "notes": [
+     "Listen checks fail automatically.",
+     "20% chance of spell failure when casting spells with verbal components."
+    ]
+   },
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 307,
+     "printedPage": 307,
+     "section": "Glossary · deafened",
+     "extractedPageSha256": "201eb9b689f6510dddfdace9849b216079386738a7f316527a8507de75b81f41",
+     "quote": "A deafened character takes a –4 pen- alty on initiative checks, automatically fails Listen checks, and has a 20% chance of spell failure when casting spells with verbal com- ponents."
+    }
+   ]
+  },
+  {
+   "id": "disabled",
+   "name": "Disabled",
+   "description": "A single move or standard action each round; half speed; a standard action deals 1 damage.",
+   "effects": {
+    "actions": "single",
+    "speedHalf": true,
+    "notes": [
+     "Performing a standard action (or other strenuous action) deals 1 point of damage afterward."
+    ]
+   },
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 307,
+     "printedPage": 307,
+     "section": "Glossary · disabled",
+     "extractedPageSha256": "201eb9b689f6510dddfdace9849b216079386738a7f316527a8507de75b81f41",
+     "quote": "A disabled character may take a single move action or standard action each round (but not both, nor can she take full-round actions). She moves at half speed."
+    }
+   ]
+  },
+  {
+   "id": "dying",
+   "name": "Dying",
+   "description": "Unconscious and near death; no actions; 10% each round to become stable, otherwise lose 1 hp.",
+   "effects": {
+    "actions": "none",
+    "notes": [
+     "Each round: 10% chance to become stable; otherwise lose 1 hit point. At −10 hit points the character dies."
+    ]
+   },
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 308,
+     "printedPage": 308,
+     "section": "Glossary · dying",
+     "extractedPageSha256": "8551b475472c8ab20c4e4b2741d2cdae8df5e1d7fa9aa7636b89b0f111acf3c0",
+     "quote": "A dying character has –1 to – 9 current hit points, can take no actions, and is unconscious."
+    }
+   ],
+   "implies": [
+    "unconscious"
+   ]
+  },
+  {
+   "id": "fascinated",
+   "name": "Fascinated",
+   "description": "No actions other than paying attention; −4 on reaction skill checks such as Listen and Spot.",
+   "effects": {
+    "actions": "none",
+    "skills": {
+     "listen": -4,
+     "spot": -4
+    },
+    "notes": [
+     "The −4 applies to skill checks made as reactions; Listen and Spot are the listed examples, other reaction checks need a DM ruling."
+    ]
+   },
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 308,
+     "printedPage": 308,
+     "section": "Glossary · fascinated",
+     "extractedPageSha256": "8551b475472c8ab20c4e4b2741d2cdae8df5e1d7fa9aa7636b89b0f111acf3c0",
+     "quote": "A fasci- nated creature stands or sits quietly, taking no actions other than to pay attention to the fascinating effects, for as long as the effect lasts. It takes a–4 penalty on skill checks made as reactions, such as Listen and Spot checks."
+    }
+   ]
+  },
+  {
+   "id": "flat-footed",
+   "name": "Flat-footed",
+   "description": "No Dexterity bonus to AC (uncanny dodge keeps it); no attacks of opportunity.",
+   "effects": {
+    "loseDex": "unless-uncanny-dodge",
+    "notes": [
+     "Cannot make attacks of opportunity."
+    ]
+   },
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 308,
+     "printedPage": 308,
+     "section": "Glossary · flat-footed",
+     "extractedPageSha256": "8551b475472c8ab20c4e4b2741d2cdae8df5e1d7fa9aa7636b89b0f111acf3c0",
+     "quote": "A flat-footed creature loses its Dexterity bonus to Armor Class (if any) and cannot make attacks of opportunity."
+    }
+   ]
+  },
+  {
+   "id": "grappling",
+   "name": "Grappling",
+   "description": "Attacks only with unarmed strikes, natural or light weapons at −4; no two-weapon fighting; no Dexterity bonus to AC against others.",
+   "effects": {
+    "grapple": {
+     "attack": -4
+    },
+    "notes": [
+     "No Dexterity bonus to AC against opponents you are not grappling.",
+     "You threaten no squares and cannot move normally."
+    ]
+   },
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 156,
+     "printedPage": 156,
+     "section": "Grapple · If You’re Grappling · Attack Your Opponent",
+     "extractedPageSha256": "a898c03ce3d7868f25f128794b5a9804ee13811a7e163c4de7559ac734665da2",
+     "quote": "You can make an attack with an unarmed strike, natural weapon, or light weapon against another character you are grappling. You take a –4 penalty on such attacks. You can’t attack with two weapons while grappling, even if both are light weapons."
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 156,
+     "printedPage": 156,
+     "section": "Grapple · Grappling Consequences",
+     "extractedPageSha256": "a898c03ce3d7868f25f128794b5a9804ee13811a7e163c4de7559ac734665da2",
+     "quote": "No Dexterity Bonus: You lose your Dexterity bonus to AC (if you have one) against opponents you aren’t grappling."
+    }
+   ]
+  },
+  {
+   "id": "helpless",
+   "name": "Helpless",
+   "description": "Dexterity counts as 0 (−5) for AC; −4 AC against melee attacks; no actions.",
+   "effects": {
+    "dexForAc": -5,
+    "acVsMelee": -4,
+    "actions": "none",
+    "notes": [
+     "Attackers can deliver a coup de grace; rogues can sneak attack."
+    ]
+   },
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 153,
+     "printedPage": 153,
+     "section": "Helpless Defenders · Regular Attack",
+     "extractedPageSha256": "9c3298faaf19946966f375dfce227a6d7a3894d97f635f9af30f4bcbf890df84",
+     "quote": "A helpless character takes a –4 penalty to AC against melee attacks, but no penalty to AC against ranged attacks. A helpless defender can’t use any Dexterity bonus to AC. In fact, his Dexterity score is treated as if it were 0 and his Dexterity modifier to AC as if it were –5"
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 309,
+     "printedPage": 309,
+     "section": "Glossary · helpless",
+     "extractedPageSha256": "8e59b3abb6148ab34f4be85908693ef7bfcf88951327d563ccac512585ed0e42",
+     "quote": "Paralyzed, held, bound, sleeping, unconscious, or oth- erwise completely at an opponent’s mercy."
+    }
+   ]
+  },
+  {
+   "id": "invisible",
+   "name": "Invisible",
+   "description": "+2 on attack rolls against sighted opponents, who lose their Dexterity bonus to AC.",
+   "effects": {
+    "attacks": 2,
+    "attackNote": "against sighted opponents",
+    "notes": [
+     "The +2 and the denied Dexterity bonus do not apply against blinded or otherwise nonsighted creatures.",
+     "Hide +40 when immobile, +20 when moving."
+    ]
+   },
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 309,
+     "printedPage": 309,
+     "section": "Glossary · invisible",
+     "extractedPageSha256": "8e59b3abb6148ab34f4be85908693ef7bfcf88951327d563ccac512585ed0e42",
+     "quote": "An invisible creature gains a +2 bonus on attack rolls against sighted opponents, and ignores its opponents’ Dexterity bonus to AC (if any). (Invisibility has no effect against blinded or otherwise nonsighted creatures.)"
+    }
+   ]
+  },
+  {
+   "id": "paralyzed",
+   "name": "Paralyzed",
+   "description": "Helpless; effective Strength and Dexterity 0; only purely mental actions.",
+   "effects": {
+    "actions": "none",
+    "notes": [
+     "Effective Strength and Dexterity are 0; the sheet applies the helpless AC rules but does not rewrite the ability scores."
+    ]
+   },
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 311,
+     "printedPage": 311,
+     "section": "Glossary · paralyzed",
+     "extractedPageSha256": "5c3cb4276a02c34a2fdeb39b5ff55c7a38393cd788f0f1035d1299ddc07b2c7c",
+     "quote": "A paralyzed character has effective Dexterity and Strength scores of 0 and is helpless, but can take purely mental actions."
+    }
+   ],
+   "implies": [
+    "helpless"
+   ]
+  },
+  {
+   "id": "pinned",
+   "name": "Pinned",
+   "description": "Held stationary in a grapple (not helpless); Dexterity counts as 0 (−5) for AC; −4 AC against others; only actions the pinning creature allows.",
+   "effects": {
+    "dexForAc": -5,
+    "actions": "none",
+    "notes": [
+     "−4 to AC against opponents other than the one pinning you.",
+     "You can try to escape the pin in place of an attack."
+    ]
+   },
+   "sources": [
+    {
+     "bookId": "rules-compendium",
+     "pdfPage": 36,
+     "printedPage": 35,
+     "section": "Conditions · Pinned",
+     "extractedPageSha256": "98f4dc5d4acd8ea213ea3422d75fd06f0300d15655712dc7b53650f067974bc1",
+     "quote": "A pinned creature is held stationary (but not helpless) for 1 round. It can’t take any actions the pinning creature doesn’t allow, even speaking. A pinned creature takes a –4 penalty to AC against opponents other than the pinning creature."
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 157,
+     "printedPage": 157,
+     "section": "Grapple · If You’re Pinned by an Opponent",
+     "extractedPageSha256": "c92e679970fcf873bbd9b192c620a16705765fefadfc23b48652a21782eec4be",
+     "quote": "When an opponent has pinned you, you are held immobile (but not helpless) for 1 round. While you’re pinned, you take a –4 penalty to your AC against opponents other than the one pinning you."
+    }
+   ],
+   "implies": [
+    "grappling"
+   ]
+  },
+  {
+   "id": "stable",
+   "name": "Stable",
+   "description": "Unconscious at −1 to −9 hit points but no longer losing hit points each round.",
+   "effects": {
+    "actions": "none"
+   },
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 313,
+     "printedPage": 313,
+     "section": "Glossary · stable",
+     "extractedPageSha256": "2899fb7eb803e9cf799bebe3910fcdf68da9054b8e6ec9d4ec5f14478f403b62",
+     "quote": "Unconscious and having a current hit point total between –1 and –9, but not dying."
+    }
+   ],
+   "implies": [
+    "unconscious"
+   ]
+  },
+  {
+   "id": "staggered",
+   "name": "Staggered",
+   "description": "A single move or standard action each round, no full-round actions.",
+   "effects": {
+    "actions": "single"
+   },
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 313,
+     "printedPage": 313,
+     "section": "Glossary · staggered",
+     "extractedPageSha256": "2899fb7eb803e9cf799bebe3910fcdf68da9054b8e6ec9d4ec5f14478f403b62",
+     "quote": "A staggered character may take a single move action or standard action each round (but not both, nor can she take full- round actions)."
+    }
+   ]
+  },
+  {
+   "id": "unconscious",
+   "name": "Unconscious",
+   "description": "Knocked out and helpless.",
+   "effects": {
+    "actions": "none"
+   },
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 314,
+     "printedPage": 314,
+     "section": "Glossary · unconscious",
+     "extractedPageSha256": "2b9862763ac9e8aac6c1a3c7b6d98de870a60afbbee8fda6096cb4aa466c0a7c",
+     "quote": "Knocked out and helpless."
+    }
+   ],
+   "implies": [
+    "helpless"
+   ]
+  }
+ ],
+ "interpretations": [
+  {
+   "id": "CND-001",
+   "rule": "Pinned follows the Rules Compendium (p. 35) and PHB Table 8–6 for Dexterity 0 (−5) to AC. PHB p. 157 mentions only the −4 against other opponents, and Table 8–6 lists −4 against melee. The −4 against others is shown as a note because it depends on the attacker.",
+   "status": "open · DM review"
+  },
+  {
+   "id": "CND-002",
+   "rule": "Helpless, paralyzed, unconscious, dying, stable and pinned use Dexterity −5 for AC only. Paralyzed Strength and Dexterity 0 are not written into ability scores, saves or skills.",
+   "status": "limitation"
+  },
+  {
+   "id": "CND-003",
+   "rule": "Panicked no longer applies the −2 fear penalty to attack rolls: the panicked entry lists saving throws, skill checks and ability checks only, and a panicked creature cannot attack.",
+   "status": "correction"
+  },
+  {
+   "id": "CND-004",
+   "rule": "Invisible applies +2 on all attack rolls, labelled 'against sighted opponents'. Against blinded or nonsighted opponents the player removes it.",
+   "status": "interpretation"
+  },
+  {
+   "id": "CND-005",
+   "rule": "Blinded applies −4 to Search only. 'Most Strength- and Dexterity-based skill checks' needs a DM ruling per check; deafened Listen failure and spell failure are shown as notes.",
+   "status": "limitation"
+  }
+ ]
+}

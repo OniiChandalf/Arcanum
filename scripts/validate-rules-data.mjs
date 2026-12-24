@@ -147,3 +147,14 @@ for(const [id,s] of combatSources){
  else if(!squash(text).includes(squash(s.quote)))combatErrors.push('Quoted rule text not found on cited page: '+id);
 }
 if(combatErrors.length){console.error(combatErrors.join('\n'));process.exitCode=1;}else console.log('Validated '+Object.keys(combatOptionRules.options).length+' combat options and '+combatSources.length+' quoted source passages.');
+
+// Conditions: schema and every quoted passage on its fingerprinted page.
+import {conditionRules,validateConditionRules,conditionQuotes} from '../src/engine/conditions.js';
+const conditionErrors=[...validateConditionRules(conditionRules)];
+const conditionSources=conditionQuotes(conditionRules);
+for(const [id,s] of conditionSources){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)conditionErrors.push('Source page changed; review required: '+id);
+ else if(!squash(text).includes(squash(s.quote)))conditionErrors.push('Quoted rule text not found on cited page: '+id);
+}
+if(conditionErrors.length){console.error(conditionErrors.join('\n'));process.exitCode=1;}else console.log('Validated '+conditionRules.conditions.length+' condition entries and '+conditionSources.length+' quoted source passages.');
