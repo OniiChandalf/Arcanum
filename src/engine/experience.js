@@ -47,6 +47,8 @@ export function validateExperienceRules(value){
  if(value.thresholds.beyondTable?.fromLevel!==table.length+1||value.thresholds.beyondTable?.perCurrentLevel!==1000)errors.push('Thresholds beyond the table must continue from the last row at 1,000 XP times the current level.');
  for(const key of ['thresholds','effectiveLevel','advancement','spending','multiclassPenalty'])if(!sourced(value[key]))errors.push('Rule '+key+' needs a quoted source.');
  if(value.multiclassPenalty?.percentPerClass!==20)errors.push('Multiclass penalty must be 20% per class.');
+ const prestige=value.multiclassPenalty?.prestigeClasses;
+ if(prestige!==undefined&&(typeof prestige?.count!=='boolean'||prestige.basis!=='campaign-ruling'||typeof prestige.decided!=='string'||typeof prestige.rule!=='string'))errors.push('Prestige class treatment must be a dated campaign ruling with a boolean count.');
  const races=new Set();
  for(const f of value.favoredClasses||[]){
   if(typeof f?.raceId!=='string'||races.has(f.raceId))errors.push('Favored class: missing or duplicate race '+f?.raceId);races.add(f?.raceId);
@@ -97,8 +99,9 @@ export function experienceStatus(experience,ecl){
 }
 
 // Class kind for the multiclass penalty. Base classes (PHB, supplement base
-// classes and DMG NPC classes) count; whether prestige and custom classes
-// count is not stated in the available books (issue XP-001).
+// classes and DMG NPC classes) count. Whether prestige and custom classes
+// count is not stated in the available books (issue XP-001); prestige
+// classes follow the recorded campaign ruling, custom classes stay uncertain.
 export function penaltyClassKind(classData){
  if(!classData)return 'unknown';
  if(classData.custom)return 'custom';
@@ -119,8 +122,10 @@ function penaltyFor(levels,excluded){
 // now. `classLevels` maps class ID to class level, `kinds` maps class ID to
 // penaltyClassKind, `raceId` selects the recorded favored class.
 //
-// Each uncertain input (unknown favored class, prestige or custom class) is
-// tried both ways. If every reading gives the same percentage it is
+// Prestige classes follow the campaign ruling in the rule data (XP-001:
+// the owner ruled that they do not count). Without a ruling they are
+// uncertain. Each uncertain input (unknown favored class, custom class,
+// prestige class without a ruling) is tried both ways. If every reading gives the same percentage it is
 // certain; otherwise the result lists the possible percentages and needs a
 // DM ruling.
 export function multiclassXpPenalty(classLevels,kinds,raceId){
@@ -137,10 +142,13 @@ export function multiclassXpPenalty(classLevels,kinds,raceId){
   if(favored)return [counted.includes(favored.favored.classId)?favored.favored.classId:null];
   return [null,...counted];
  };
- const uncertain=ids.filter(id=>kinds?.[id]!=='base');
+ const prestigeRuling=data.multiclassPenalty.prestigeClasses?.count;
+ const kindOf=id=>kinds?.[id]==='prestige'&&typeof prestigeRuling==='boolean'?(prestigeRuling?'base':'excluded'):kinds?.[id];
+ const excludedPrestige=ids.filter(id=>kindOf(id)==='excluded');
+ const uncertain=ids.filter(id=>!['base','excluded'].includes(kindOf(id)));
  const readings=new Map();
  for(let mask=0;mask<1<<uncertain.length;mask++){
-  const dropped=uncertain.filter((_,i)=>mask&(1<<i)),counted=ids.filter(id=>!dropped.includes(id));
+  const dropped=[...excludedPrestige,...uncertain.filter((_,i)=>mask&(1<<i))],counted=ids.filter(id=>!dropped.includes(id));
   for(const fav of favoredOptions(counted)){
    const r=penaltyFor(levels,new Set([...(fav?[fav]:[]),...dropped]));
    if(!readings.has(r.percent))readings.set(r.percent,{...r,favored:fav,uncounted:dropped});
@@ -158,6 +166,7 @@ export function multiclassXpPenalty(classLevels,kinds,raceId){
   favoredClass:favored?(favored.favored==='any'?'any':favored.favored.classId):null,
   excludedFavored:certain?base.favored:null,
   lagging:certain?base.lagging:[],
+  excludedPrestige,
   source:{bookId:data.multiclassPenalty.sources[0].bookId,pdfPage:data.multiclassPenalty.sources[0].pdfPage},
  };
 }

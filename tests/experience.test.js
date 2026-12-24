@@ -112,12 +112,20 @@ test('unverified inputs need a DM ruling only when they change the result',()=>{
  const unknown=multiclassXpPenalty({wizard:5,rogue:3},BASE,'goliath');
  assert.deepEqual([unknown.percent,unknown.review,unknown.options,unknown.reasons],[null,true,[0,20],['favored-class-unknown']]);
  assert.deepEqual(multiclassXpPenalty({wizard:4,rogue:3},BASE,'goliath'),{...multiclassXpPenalty({wizard:4,rogue:3},BASE,'goliath'),percent:0,review:false});
- // Prestige class (XP-001): halfling rogue 6/assassin 1 is certain, fighter
- // 6/assassin 1 is not.
- const kinds={...BASE,assassin:'prestige',homebrew:'custom'};
+ // Prestige classes (XP-001): the owner's campaign ruling says they do not
+ // count, so fighter 6/assassin 1 has no penalty and needs no DM ruling.
+ const kinds={...BASE,assassin:'prestige',duelist:'prestige',homebrew:'custom'};
+ assert.deepEqual(experienceRules.multiclassPenalty.prestigeClasses,{...experienceRules.multiclassPenalty.prestigeClasses,count:false,basis:'campaign-ruling',decidedBy:'owner',issue:'XP-001'});
  assert.equal(multiclassXpPenalty({rogue:6,assassin:1},kinds,'halfling').percent,0);
  const prestige=multiclassXpPenalty({fighter:6,assassin:1},kinds,'halfling');
- assert.deepEqual([prestige.review,prestige.options,prestige.reasons],[true,[0,20],['prestige-class-treatment']]);
+ assert.deepEqual([prestige.percent,prestige.review,prestige.excludedPrestige],[0,false,['assassin']]);
+ // Leaving the prestige class out can change the highest class: human
+ // rogue 8/fighter 3/duelist 9 -> duelist ignored, rogue favored, fighter
+ // alone: no penalty. Dwarf rogue 8/wizard 3/duelist 9: wizard lags, -20%.
+ assert.equal(multiclassXpPenalty({rogue:8,fighter:3,duelist:9},kinds,'human').percent,0);
+ assert.deepEqual(multiclassXpPenalty({rogue:8,wizard:3,duelist:9},kinds,'dwarf').lagging,['wizard']);
+ // The ruling is data: invalid shapes are rejected.
+ assert.notDeepEqual(validateExperienceRules({...experienceRules,multiclassPenalty:{...experienceRules.multiclassPenalty,prestigeClasses:{count:'no'}}}),[]);
  assert.deepEqual(multiclassXpPenalty({fighter:6,homebrew:1},kinds,'dwarf').options,[0],'favored fighter leaves one class');
  assert.deepEqual(multiclassXpPenalty({rogue:6,homebrew:1},kinds,'dwarf').reasons,['custom-class-treatment']);
  // Class kinds from class data.
@@ -172,7 +180,7 @@ test('characters: ECL includes level adjustment; existing characters stay untrac
  const human=R.experienceReport(character(['wizard','wizard','wizard','wizard','wizard','rogue','rogue','rogue','fighter'],{experience:ledger(36000)}));
  assert.deepEqual([human.penalty.percent,human.penalty.lagging,human.ready],[20,['fighter'],false]);
  const prestige=R.experienceReport(character(['fighter','fighter','fighter','fighter','fighter','fighter','duelist'],{raceId:'halfling',experience:ledger(21000)}));
- assert.deepEqual([prestige.classKinds.duelist,prestige.penalty.review],['prestige',true]);
+ assert.deepEqual([prestige.classKinds.duelist,prestige.penalty.review,prestige.penalty.percent,prestige.penalty.excludedPrestige],['prestige',false,0,['duelist']]);
  const custom=[{id:'custom-class-hb',kind:'class',name:'Homebrew',classData:{id:'custom-class-hb',name:'Homebrew',hitDie:8,skillPoints:2,goodSaves:['fort'],classSkills:[],babRate:1}}];
  assert.equal(R.experienceReport(character(['fighter','custom-class-hb'],{experience:ledger(1000)}),custom).classKinds['custom-class-hb'],'custom');
 });

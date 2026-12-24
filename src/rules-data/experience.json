@@ -309,7 +309,15 @@
     "extractedPageSha256": "22c272cf230aab8cd78bee855592f17552532cb2ea26bf70a25ecc19910d54e3",
     "quote": "In general, if you wind up with a fraction, round down, even if the fraction is one-half or larger."
    }
-  ]
+  ],
+  "prestigeClasses": {
+   "count": false,
+   "basis": "campaign-ruling",
+   "decidedBy": "owner",
+   "decided": "2026-12-24",
+   "issue": "XP-001",
+   "rule": "House ruling for this campaign: prestige classes do not count for the multiclass XP penalty. No available sourcebook or errata states a rule either way."
+  }
  },
  "favoredClasses": [
   {
@@ -428,7 +436,7 @@
   "notes": "All quotes and table rows checked against the extracted PHB and DMG pages cited and against a fresh text extraction of the owner's PDFs. Official errata checked: PHB v.3.5 errata 02/17/2006 (SHA-256 ec2e9cd6…1c82) and DMG v.3.5 errata 3/2004 (76debbfd…d33c) touch no cited page and do not mention XP, multiclass penalties, favored classes, ECL, level adjustment or prestige classes."
  },
  "limitations": [
-  "Prestige classes and custom classes: none of the available sourcebooks states whether they count for the multiclass XP penalty (issue XP-001). When counting them changes the result, the penalty requires a DM ruling.",
+  "Prestige classes: no available sourcebook or errata states whether they count for the multiclass XP penalty (issue XP-001). The owner ruled on 24 Dec 2026 that they do not count in this campaign; this is recorded as a campaign ruling, not as a book rule. Custom classes remain uncertain: when counting one changes the result, the penalty requires a DM ruling.",
   "Favored classes are recorded only for the seven PHB races. For other races the favored class is not yet recorded; when it could change the result, the penalty requires a DM ruling.",
   "The PHB Bergwin example names his second class as bard and, one sentence later, as illusionist (issue XP-002). The tests follow the bard reading, which is the only one that gives the stated -20%.",
   "Racial Hit Dice are not modeled. ECL is class levels plus level adjustment, as in the rest of the sheet.",

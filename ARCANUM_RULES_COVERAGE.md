@@ -426,7 +426,7 @@ Supplement domains, the deity domain table, other granted powers, domain spells 
 | ECL used for thresholds (level adjustment, DMG p. 172) | — | yes; racial Hit Dice not modeled |
 | One level per award (PHB p. 58) | — | applied, with the excess shown as not kept |
 | XP spending limit (PHB pp. 88, 140) | — | applied |
-| Multiclass XP penalty (PHB p. 60) | — | applied for base classes and the 7 PHB races; DM ruling when a prestige or custom class or an unrecorded favored class changes the result (XP-001) |
+| Multiclass XP penalty (PHB p. 60) | — | applied for base classes and the 7 PHB races; prestige classes do not count (owner's campaign ruling, XP-001); DM ruling per award when a custom class or an unrecorded favored class changes the result |
 | Level-up check against XP | — | warning plus DM override when the XP is short |
 | Source verification | — | PHB and DMG extracted text and owner's PDFs; PHB 02/17/2006 and DMG 3/2004 errata checked (no entry applies) |
 

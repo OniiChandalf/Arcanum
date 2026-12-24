@@ -11,7 +11,7 @@ const signedXp=n=>(n>0?'+':n<0?'−':'')+xp(Math.abs(n));
 const KIND_LABEL={start:'Tracking started',award:'Award',spend:'XP spent',adjust:'DM correction'};
 const REASON={
  'favored-class-unknown':'The favored class of this race is not recorded yet.',
- 'prestige-class-treatment':'The books available to Arcanum do not say whether a prestige class counts for this penalty.',
+ 'prestige-class-treatment':'No ruling is recorded on whether a prestige class counts for this penalty.',
  'custom-class-treatment':'Whether a custom class counts for this penalty is up to the DM.',
  'unknown-class-treatment':'A class of this character could not be identified.',
 };
@@ -29,9 +29,10 @@ export function ExperienceStrip({report,onManage}){
 
 function PenaltyExplanation({penalty,custom}){
  const name=id=>R.getClass(id,custom).name;
- if(penalty.review)return <div className="notice warning" role="note"><AlertCircle size={15}/><span>The multiclass XP penalty needs a DM ruling (PHB p. 60): {penalty.reasons.map(r=>REASON[r]||r).join(' ')} Possible penalties: {penalty.options.map(p=>p+'%').join(' or ')}.</span></div>;
- if(!penalty.percent)return <p className="muted small-text">No multiclass XP penalty (PHB p. 60){penalty.excludedFavored?`; favored class ${name(penalty.excludedFavored)} does not count`:''}.</p>;
- return <p className="small-text">Multiclass XP penalty −{penalty.percent}% (PHB p. 60): {penalty.lagging.map(name).join(', ')} {penalty.lagging.length===1?'is':'are'} more than one level below the highest counted class{penalty.excludedFavored?`; favored class ${name(penalty.excludedFavored)} does not count`:''}.</p>;
+ const prestige=penalty.excludedPrestige?.length?` Prestige classes do not count at this table (${penalty.excludedPrestige.map(name).join(', ')}; DM ruling, XP-001).`:'';
+ if(penalty.review)return <div className="notice warning" role="note"><AlertCircle size={15}/><span>The multiclass XP penalty needs a DM ruling (PHB p. 60): {penalty.reasons.map(r=>REASON[r]||r).join(' ')} Possible penalties: {penalty.options.map(p=>p+'%').join(' or ')}.{prestige}</span></div>;
+ if(!penalty.percent)return <p className="muted small-text">No multiclass XP penalty (PHB p. 60){penalty.excludedFavored?`; favored class ${name(penalty.excludedFavored)} does not count`:''}.{prestige}</p>;
+ return <p className="small-text">Multiclass XP penalty −{penalty.percent}% (PHB p. 60): {penalty.lagging.map(name).join(', ')} {penalty.lagging.length===1?'is':'are'} more than one level below the highest counted class{penalty.excludedFavored?`; favored class ${name(penalty.excludedFavored)} does not count`:''}.{prestige}</p>;
 }
 
 function entryDetail(e){
