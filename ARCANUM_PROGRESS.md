@@ -1158,3 +1158,11 @@ The independent source review (`/mnt/project-files/reviews/PR23_RULES_SOURCE_REV
 
 Tests: `tests/metamagic.test.js`, `tests/spell-touch-attacks.test.js`, `tests/class-resources.test.js` updated; metamagic and class resource UI tests pass.
 
+## Prohibited schools · 24 December 2026 (same commit group as the specialist slots)
+
+What changed: `src/rules-data/prohibited-schools.json` (5 quotes: PHB p. 57; Rules Compendium p. 123; PRH-001 to PRH-003), `src/engine/prohibited-schools.js` (count and choices per specialty, problems with a recorded choice, the prohibited schools of a spell including dual-school spells, import validation), `src/rules.js` (`spellProhibited`, optional `prohibitedSchools` validated on import), `src/main.jsx` (prohibited school checkboxes on Edit character; the spell library refuses prohibited spells; known prohibited spells are marked and cannot be prepared, cast or used with metamagic; notice while the choice is missing), `src/specialist-slots-panel.jsx` (the specialist slot skips prohibited spells), build preflight block. Tests: `tests/prohibited-schools.test.js` (3 cases), `tests/prohibited-schools-ui.test.js` (2 bundled-app cases).
+
+Effect on saved characters: none until prohibited schools are recorded in the optional `prohibitedSchools` field; existing specialists see a notice asking for them.
+
+Limitations: PRH-002 (scrolls and wands), PRH-003 (changes stay possible).
+

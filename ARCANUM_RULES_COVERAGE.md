@@ -621,3 +621,14 @@ Unsupported (SPC-002): prohibited schools; metamagic in the specialist slot.
 
 Unsupported (SPN-002, SPN-003): conversion of domain, specialist or metamagic preparations; metamagic on a converted spell; the turn or rebuke name.
 
+## Prohibited schools · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Prohibited schools of a specialist wizard | not recorded (SPC-002) | chosen on Edit character: two schools, one for a diviner, never divination or the specialty (PHB p. 57) |
+| Spells of a prohibited school | could be learned, prepared and cast | cannot be learned; known ones are marked and cannot be prepared, cast, used with metamagic or put in the specialist slot |
+| Dual-school spells | — | ruled out if either school is prohibited (Rules Compendium p. 123) |
+| Quoted, fingerprinted passages | — | 5 (PHB p. 57 four times; Rules Compendium p. 123) |
+
+Unsupported (PRH-002): scrolls and wands of prohibited spells.
+
