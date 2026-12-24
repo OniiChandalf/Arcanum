@@ -422,7 +422,7 @@ Supplement domains, the deity domain table, other granted powers, domain spells 
 | Measure | Before | After |
 | --- | --- | --- |
 | Carrying capacity and load | weight sum only | Table 9–1, Tremendous Strength, size/quadruped multipliers, Table 9–2, overload |
-| Load effects applied | none | max Dex, check penalty (worse of armor and load), speed, run, armor-restricted features (barbarian, monk, scout, swashbuckler, Tumble) |
+| Load effects applied (opt-in per character; default: shown only, owner decision) | none | max Dex, check penalty (worse of armor and load), speed, run, armor-restricted features (barbarian, monk, scout, swashbuckler, Tumble) |
 | Reduced speed values matching the sources | 20, 30, 60, 90 ft. | all nine listed base speeds (20–100 ft.); others flagged |
 | Quoted, fingerprinted passages | 0 | 25 (PHB, Rules Compendium, Races of Stone, Complete Adventurer, Complete Warrior) |
 | Table rows cross-checked between two books | 0 | 29 of 29 |

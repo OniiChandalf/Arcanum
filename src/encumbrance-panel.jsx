@@ -26,7 +26,7 @@ export function EncumbrancePanel({ch,d,update}){
     <div><span>Heavy (max. load)</span><strong>up to {lb(cap.heavy)}</strong></div>
    </div>
    <p className="muted small-text">Strength {cap.strength}{cap.factor>1?' (as '+cap.baseStrength+' ×'+cap.factor+', Tremendous Strength)':''}{cap.multiplier!==1?' · '+d.race.size+' '+(SIZE_FACTOR[cap.multiplier]||'×'+cap.multiplier):''} · Lift overhead {lb(cap.heavy)}, off the ground {lb(cap.heavy*2)}, push or drag {lb(cap.heavy*5)} · PHB pp. 161–162</p>
-   {e.mode==='track'&&e.load!=='light'&&<div className="notice warning slim"><Info size={15}/><span>Track only: this {LOAD_LABEL[e.load].toLowerCase()} is shown but does not change speed, AC or skills.</span></div>}
+   {e.mode==='track'&&e.load!=='light'&&<div className="notice warning slim"><Info size={15}/><span>Track only: this {LOAD_LABEL[e.load].toLowerCase()} is shown but does not change speed, AC or skills. Choose Apply to use the PHB rule for this character.</span></div>}
    <ul className="encumbrance-effects">
     <li><span>Maximum Dex bonus to AC</span><strong>{e.deniedDex?'Dexterity bonus lost':dexText}</strong></li>
     <li><span>Check penalty</span><strong>{e.applied==='light'?String(armorAcp):Math.min(armorAcp,loadAcp)+' (worse of armor '+armorAcp+' and load '+loadAcp+')'}</strong></li>
@@ -35,7 +35,7 @@ export function EncumbrancePanel({ch,d,update}){
    </ul>
    {[...e.reviews,...(e.speedReview?[e.speedReview]:[])].map(r=><div className="notice warning slim" key={r}><AlertCircle size={15}/><span>{r}</span></div>)}
    <div className="encumbrance-settings">
-    <label><span>Encumbrance by weight</span><select aria-label="Encumbrance by weight" value={e.mode} onChange={ev=>set({mode:ev.target.value==='apply'?undefined:ev.target.value})}><option value="apply">Apply (PHB p. 161)</option><option value="track">Track only (house rule)</option></select></label>
+    <label><span>Encumbrance by weight</span><select aria-label="Encumbrance by weight" value={e.mode} onChange={ev=>set({mode:ev.target.value==='track'?undefined:ev.target.value})}><option value="track">Track only (table default)</option><option value="apply">Apply (PHB p. 161)</option></select></label>
     <label className="checkbox-label"><input type="checkbox" checked={e.countCoins} onChange={ev=>set({countCoins:ev.target.checked||undefined})}/> Coins are carried (50 coins = 1 lb.)</label>
    </div>
   </div>

@@ -15,7 +15,7 @@ const normalize=s=>s.replace(/\s+/g,' ').trim();
 const button=(document,label)=>[...document.querySelectorAll('button')].find(b=>normalize(b.textContent)===label||b.getAttribute('aria-label')===label);
 function wizard(){
  const ch=R.defaultCharacter();
- return {...ch,id:'encumbrance-fixture',name:'Load test',raceId:'human',levels:[{classId:'wizard',hpRoll:4,intAtLevel:10,skills:{}}],baseAbilities:{str:10,dex:16,con:10,int:10,wis:10,cha:10},hp:4,gold:500,notes:'Preserve this character.',
+ return {...ch,id:'encumbrance-fixture',name:'Load test',raceId:'human',levels:[{classId:'wizard',hpRoll:4,intAtLevel:10,skills:{}}],baseAbilities:{str:10,dex:16,con:10,int:10,wis:10,cha:10},hp:4,gold:500,encumbrance:{mode:'apply'},notes:'Preserve this character.',
   inventory:[{instanceId:'pack',id:'custom-pack',name:'Field pack',kind:'gear',quantity:1,weight:28,equipped:false},{instanceId:'chest',id:'custom-chest',name:'Iron chest',kind:'gear',quantity:1,weight:30,equipped:false}]};
 }
 async function app(t,ch){
@@ -51,13 +51,13 @@ test('inventory shows load, applies it to speed, and persists stored items and t
  // Counting 500 gp adds 10 lb.: medium again.
  const coins=[...panel(document).querySelectorAll('input[type=checkbox]')][0];coins.click();
  await until(()=>normalize(panel(document).textContent).includes('Medium load'),'medium with coins');
- assert.deepEqual(ctx.stored().encumbrance,{countCoins:true});
+ assert.deepEqual(ctx.stored().encumbrance,{mode:'apply',countCoins:true});
  assert.match(normalize(panel(document).textContent),/Items 28 lb\. \+ coins 10 lb\./);
  // Track only: the load is shown but statistics are unchanged.
  const select=panel(document).querySelector('select');
  Object.getOwnPropertyDescriptor(w.HTMLSelectElement.prototype,'value').set.call(select,'track');select.dispatchEvent(new w.Event('change',{bubbles:true}));
  await until(()=>normalize(panel(document).textContent).includes('Track only:'),'track notice');
- assert.deepEqual(ctx.stored().encumbrance,{countCoins:true,mode:'track'});
+ assert.deepEqual(ctx.stored().encumbrance,{countCoins:true});
  assert.match(speed(document),/30 ft\./);
  assert.doesNotMatch(speed(document),/load/);
  assert.equal(ctx.stored().notes,'Preserve this character.');

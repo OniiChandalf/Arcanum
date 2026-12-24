@@ -4,7 +4,10 @@ import rules from '../rules-data/encumbrance.json' with {type:'json'};
 // functions: callers supply the effective Strength score, size, carried items
 // and the character's table settings; nothing here reads or writes saves.
 export const encumbranceRules=rules;
+// Default is 'track' (owner decision, 24 Dec 2026: the group plays without
+// encumbrance); 'apply' turns the PHB load effects on per character.
 export const ENCUMBRANCE_MODES=['apply','track'];
+export const DEFAULT_ENCUMBRANCE_MODE='track';
 const RANK={none:0,light:1,medium:2,heavy:3};
 const LOAD_RANK={light:0,medium:2,heavy:3,overloaded:3,'beyond-lift':3};
 const ref=s=>({bookId:s.bookId,pdfPage:s.pdfPage});
@@ -61,7 +64,7 @@ export function runMultiplier(category,{runFeat=false}={}){
 }
 
 export function evaluateEncumbrance({strength,size='Medium',quadruped=false,items=[],gold=0,settings={}}={}){
- const mode=ENCUMBRANCE_MODES.includes(settings?.mode)?settings.mode:'apply',countCoins=settings?.countCoins===true;
+ const mode=ENCUMBRANCE_MODES.includes(settings?.mode)?settings.mode:DEFAULT_ENCUMBRANCE_MODE,countCoins=settings?.countCoins===true;
  const carried=[],stored=[];
  for(const i of Array.isArray(items)?items:[]){if(!i)continue;(itemCounts(i)?carried:stored).push(i);}
  const itemWeight=carried.reduce((n,i)=>n+lineWeight(i),0),storedWeight=stored.reduce((n,i)=>n+lineWeight(i),0);

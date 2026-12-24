@@ -5,8 +5,9 @@ import {createHash} from 'node:crypto';
 import * as R from '../src/rules.js';
 import {carryingCapacity,loadCategory,reducedSpeed,evaluateEncumbrance,effectiveArmorCategory,runMultiplier,validateEncumbranceRules,encumbranceQuotes,encumbranceRules} from '../src/engine/encumbrance.js';
 
+// Load effects are opt-in per character; most cases below test the PHB rule.
 function character(classes=['fighter'],changes={}){
- return {...R.defaultCharacter(),name:'Test',levels:classes.map((classId,i)=>({classId,hpRoll:i?4:R.getClass(classId).hitDie,intAtLevel:10,skills:{}})),...changes};
+ return {...R.defaultCharacter(),name:'Test',levels:classes.map((classId,i)=>({classId,hpRoll:i?4:R.getClass(classId).hitDie,intAtLevel:10,skills:{}})),encumbrance:{mode:'apply'},...changes};
 }
 const abilities=(o={})=>({str:10,dex:10,con:10,int:10,wis:10,cha:10,...o});
 const equipped=id=>({...R.equipCatalog.find(i=>i.id===id),instanceId:R.uid(),quantity:1,equipped:true});
@@ -76,13 +77,13 @@ test('Mialee: 500 counted gold pieces turn a light load into a medium load',()=>
  const base={raceId:'elf',baseAbilities:abilities({str:10,dex:16}),levels:[{classId:'wizard',hpRoll:4,intAtLevel:10,skills:{}}],inventory:[gear(28)],gold:500};
  let d=R.derive(character(['wizard'],base));
  assert.equal(d.encumbrance.load,'light');assert.equal(d.weight,28);assert.equal(d.speed,30);
- d=R.derive(character(['wizard'],{...base,encumbrance:{countCoins:true}}));
+ d=R.derive(character(['wizard'],{...base,encumbrance:{mode:'apply',countCoins:true}}));
  assert.equal(d.weight,38);assert.equal(d.encumbrance.coinWeight,10);
  assert.equal(d.encumbrance.load,'medium');assert.equal(d.speed,20);
  assert.equal(skill(d,'climb').armor,-3);assert.equal(skill(d,'swim').armor,-6);
  assert.equal(skill(d,'spot').armor,0,'skills without armor check penalty are unaffected');
  // Elf Dex 18 (+4) is capped at +3 by the medium load.
- d=R.derive(character(['wizard'],{...base,baseAbilities:abilities({str:10,dex:16}),encumbrance:{countCoins:true},effects:[{id:'cat',name:"Cat's grace",active:true,bonuses:[{stat:'dex',value:4,type:'enhancement'}]}]}));
+ d=R.derive(character(['wizard'],{...base,baseAbilities:abilities({str:10,dex:16}),encumbrance:{mode:'apply',countCoins:true},effects:[{id:'cat',name:"Cat's grace",active:true,bonuses:[{stat:'dex',value:4,type:'enhancement'}]}]}));
  assert.equal(d.acTrace.normal.modifiers.find(m=>m.source==='Dexterity').value,3);
 });
 test('barbarian fast movement: 40 ft. drops to 30 ft. with medium armor or medium load; lost with a heavy load',()=>{
@@ -106,6 +107,15 @@ test('Tumble is unavailable when load reduces speed, but not for dwarves',()=>{
  assert.equal(tumble({inventory:[gear(40)]}).canRoll,false);
  assert.match(tumble({inventory:[gear(40)]}).restriction,/load reduces speed/);
  assert.equal(tumble({raceId:'dwarf',inventory:[gear(40)]}).canRoll,true);
+});
+test('by default the load is shown but not applied; old saves without settings keep their statistics',()=>{
+ const c=character(['fighter'],{baseAbilities:abilities({str:10,dex:16}),inventory:[gear(80)]});delete c.encumbrance;
+ const d=R.derive(c);
+ assert.equal(d.encumbrance.mode,'track');assert.equal(d.encumbrance.load,'heavy');assert.equal(d.encumbrance.applied,'light');
+ assert.equal(d.speed,30);assert.equal(d.ac,13);assert.equal(d.skills.climb.armor,0);assert.equal(d.encumbrance.run,4);
+ // Armor still slows and penalizes as before, and the 40 ft. speed correction is independent of the setting.
+ const b=character(['barbarian'],{baseAbilities:abilities({str:10}),inventory:[equipped('gear-hide')]});delete b.encumbrance;
+ assert.equal(R.derive(b).speed,30);
 });
 test('stored items are not carried, equipped items always are, and track mode keeps statistics unchanged',()=>{
  const base={baseAbilities:abilities({str:10,dex:16}),inventory:[gear(60,{carried:false}),gear(20)]};
