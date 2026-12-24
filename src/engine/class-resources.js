@@ -8,9 +8,9 @@ const cite=s=>(s.bookId==='player-s-handbook'?'PHB ':s.bookId==='rules-compendiu
 
 function stepValue(steps,level){let value=0;for(const [from,v] of steps)if(level>=from)value=v;return value;}
 
-// facts: {classLevels:{classId:level}, level, mods, abilities, featCount(name)}
+// facts: {classLevels:{classId:level}, level, mods, abilities, featCount(name), domains:[domainId]}
 export function evaluateClassResources(facts){
- const cls=facts.classLevels||{},mods=facts.mods||{},abilities=facts.abilities||{},featCount=facts.featCount||(()=>0),level=Number(facts.level)||0;
+ const cls=facts.classLevels||{},mods=facts.mods||{},abilities=facts.abilities||{},featCount=facts.featCount||(()=>0),level=Number(facts.level)||0,domains=Array.isArray(facts.domains)?facts.domains:[];
  const out=[];
  for(const r of rules.resources){
   const f=r.formula;let max=0,detail='';
@@ -24,7 +24,16 @@ export function evaluateClassResources(facts){
   else if(f.kind==='stunningFist'){
    if(featCount(f.feat)){const monk=cls[f.classId]||0;max=monk?monk+Math.floor((level-monk)/f.levelsPerUse):Math.floor(level/f.levelsPerUse);detail=monk?'monk level '+monk+' + 1 per '+f.levelsPerUse+' other levels':'1 per '+f.levelsPerUse+' character levels';}
   }
-  if(max>0||(f.kind==='turning'&&detail))out.push({id:r.id,name:r.name,unit:r.unit,period:r.period,max,detail,summary:r.summary,source:r.sources.map(cite).filter((v,i,a)=>a.indexOf(v)===i).join(', '),sourceRef:{bookId:r.sources[0].bookId,pdfPage:r.sources[0].pdfPage}});
+  else if(f.kind==='domain'){
+   // Cleric domain granted powers (PHB pp. 185-189) for the recorded domains.
+   const lv=cls.cleric||0;
+   if(lv>=1&&domains.includes(f.domainId)){
+    if(f.perClassLevel){max=lv;detail='1 round per cleric level ('+lv+')';}
+    else if(f.ability){const feats=featCount(f.feat),mod=mods[f.ability]||0;max=Math.max(0,f.base+mod+feats*f.perFeat);detail=f.base+' + '+f.ability.toUpperCase()+' modifier '+(mod>=0?'+':'')+mod+(feats?' + '+feats+' × '+f.perFeat+' ('+f.feat+')':'');}
+    else{max=f.base;detail='once per day';}
+   }
+  }
+  if(max>0||((f.kind==='turning'||f.kind==='domain'&&f.ability)&&detail))out.push({id:r.id,name:r.name,unit:r.unit,period:r.period,max,detail,summary:r.summary,source:r.sources.map(cite).filter((v,i,a)=>a.indexOf(v)===i).join(', '),sourceRef:{bookId:r.sources[0].bookId,pdfPage:r.sources[0].pdfPage}});
  }
  return out;
 }
@@ -56,7 +65,7 @@ export function validateClassResourceRules(r=rules){
   if(!x.id||ids.has(x.id))errors.push('Duplicate or missing resource id: '+x.id);ids.add(x.id);
   if(!['uses','points','rounds'].includes(x.unit))errors.push('Unknown unit: '+x.id);
   if(!['day','week'].includes(x.period))errors.push('Unknown period: '+x.id);
-  if(!['steps','classLevel','classLevelTimesAbility','turning','stunningFist'].includes(x.formula?.kind))errors.push('Unknown formula: '+x.id);
+  if(!['steps','classLevel','classLevelTimesAbility','turning','stunningFist','domain'].includes(x.formula?.kind))errors.push('Unknown formula: '+x.id);
   if(!Array.isArray(x.sources)||!x.sources.length)errors.push('Missing sources: '+x.id);
  }
  return errors;

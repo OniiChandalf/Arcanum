@@ -73,3 +73,28 @@ test('class resource data is schema-valid and every quote is on its fingerprinte
   assert.ok(squash(text).includes(squash(s.quote)),id);
  }
 });
+
+test('cleric domain granted powers with daily uses follow the recorded domains (PHB pp. 94, 185-189; RES-005)',()=>{
+ const cleric=(domains,extra={})=>character([['cleric',5]],{cha:14},{clericDomains:domains,...extra});
+ const fire=cleric(['fire','sun']);
+ assert.equal(uses(fire,'domain-fire').max,5,'3 + Cha modifier 2');
+ assert.match(uses(fire,'domain-fire').name,/Turn water or rebuke fire creatures/);
+ assert.equal(uses(fire,'domain-sun').max,1);
+ assert.equal(uses(fire,'domain-travel'),undefined,'only recorded domains');
+ // Extra Turning adds four uses to every turning or rebuking ability (PHB p. 94).
+ const extra=cleric(['fire','plant'],{feats:feats('Extra Turning')});
+ assert.equal(uses(extra,'turn-undead').max,9);
+ assert.equal(uses(extra,'domain-fire').max,9);
+ assert.equal(uses(extra,'domain-plant').max,9);
+ const travel=cleric(['travel','strength']);
+ assert.equal(uses(travel,'domain-travel').max,5);
+ assert.equal(uses(travel,'domain-travel').unit,'rounds');
+ assert.equal(uses(travel,'domain-strength').max,1);
+ for(const d of ['animal','death','destruction','luck','protection'])assert.equal(uses(cleric([d]),'domain-'+d).max,1,d);
+ // Domains without daily uses add nothing here.
+ assert.equal(R.derive(cleric(['good','war'])).resources.filter(r=>r.id.startsWith('domain-')).length,0);
+ // A low Charisma can leave an elemental pool at 0; it still shows.
+ const low=character([['cleric',1]],{cha:4},{clericDomains:['air','luck']});
+ assert.equal(uses(low,'domain-air').max,0);
+ assert.equal(uses(character([['fighter',5]],{cha:14},{clericDomains:['fire']}),'domain-fire'),undefined,'only clerics');
+});

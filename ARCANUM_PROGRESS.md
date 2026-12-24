@@ -1166,3 +1166,11 @@ Effect on saved characters: none until prohibited schools are recorded in the op
 
 Limitations: PRH-002 (scrolls and wands), PRH-003 (changes stay possible).
 
+## Cleric domain powers with daily uses · 24 December 2026 (same commit group as the specialist slots)
+
+What changed: `src/rules-data/class-resources.json` (13 domain resources with the PHB pp. 185-189 granted power quotes and PHB p. 94 for Extra Turning; RES-005), `src/engine/class-resources.js` (formula kind `domain`: own turning pool, once per day, or rounds per cleric level), `src/rules.js` (passes the recorded domains). The class feature uses list on the sheet shows them and a full rest restores them, as for the other daily uses. Tests: `tests/class-resources.test.js` (1 new case).
+
+Effect on saved characters: clerics with recorded domains see the new rows; stored uses keep working.
+
+Limitations: RES-004 (domain powers that are not daily uses).
+

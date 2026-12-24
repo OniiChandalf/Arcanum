@@ -537,6 +537,360 @@
      "quote": "At 6th level, a paladin can produce a remove disease effect, as the spell, once per week. She can use this ability one additional time per week for every three levels after 6th (twice per week at 9th, three times at 12th, and so forth)."
     }
    ]
+  },
+  {
+   "id": "domain-air",
+   "name": "Turn earth or rebuke air creatures (Air domain)",
+   "classId": "cleric",
+   "unit": "uses",
+   "period": "day",
+   "formula": {
+    "kind": "domain",
+    "domainId": "air",
+    "base": 3,
+    "ability": "cha",
+    "feat": "Extra Turning",
+    "perFeat": 4
+   },
+   "summary": "Turn or destroy earth creatures as a good cleric turns undead; rebuke, command or bolster air creatures as an evil cleric rebukes undead. Own pool of uses. Supernatural.",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 185,
+     "printedPage": 185,
+     "section": "Air Domain · Granted Power",
+     "extractedPageSha256": "6bf1558ff057015b7c77f0370ca928aefde981705f04c661e9610c4c611a0c63",
+     "quote": "AIR DOMAIN Deity: Obad-Hai. Granted Powers: Turn or destroy earth creatures as a good cleric turns undead. Rebuke, command, or bolster air creatures as an evil cleric rebukes undead. Use these abilities a total number of times per day equal to 3 + your Charisma modifier. This granted power is a supernatural ability."
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 94,
+     "printedPage": 94,
+     "section": "Extra Turning · Benefit",
+     "extractedPageSha256": "12c8a8034ee7e36499576a0f1b5375f75b30ef493674054a800de3cfd916f63c",
+     "quote": "If you have the ability to turn or rebuke more than one kind of creature (such as a good-aligned cleric with access to the Fire domain, who can turn undead and water creatures and can also rebuke fire creatures), each of your turning or rebuking abilities gains four additional uses per day."
+    }
+   ]
+  },
+  {
+   "id": "domain-earth",
+   "name": "Turn air or rebuke earth creatures (Earth domain)",
+   "classId": "cleric",
+   "unit": "uses",
+   "period": "day",
+   "formula": {
+    "kind": "domain",
+    "domainId": "earth",
+    "base": 3,
+    "ability": "cha",
+    "feat": "Extra Turning",
+    "perFeat": 4
+   },
+   "summary": "Turn or destroy air creatures as a good cleric turns undead; rebuke, command or bolster earth creatures as an evil cleric rebukes undead. Own pool of uses. Supernatural.",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 186,
+     "printedPage": 186,
+     "section": "Earth Domain · Granted Power",
+     "extractedPageSha256": "36375628cd49d8a15650751abe15f890da8b26fad6167784e75d0bb505888a27",
+     "quote": "EARTH DOMAIN Deities: Moradin, Obad-Hai. Granted Power: Turn or destroy air creatures as a good cleric turns undead. Rebuke, command, or bolster earth creatures as an evil cleric rebukes undead. Use these abilities a total number of times per day equal to 3 + your Charisma modifier. This granted power is a supernatural ability."
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 94,
+     "printedPage": 94,
+     "section": "Extra Turning · Benefit",
+     "extractedPageSha256": "12c8a8034ee7e36499576a0f1b5375f75b30ef493674054a800de3cfd916f63c",
+     "quote": "If you have the ability to turn or rebuke more than one kind of creature (such as a good-aligned cleric with access to the Fire domain, who can turn undead and water creatures and can also rebuke fire creatures), each of your turning or rebuking abilities gains four additional uses per day."
+    }
+   ]
+  },
+  {
+   "id": "domain-fire",
+   "name": "Turn water or rebuke fire creatures (Fire domain)",
+   "classId": "cleric",
+   "unit": "uses",
+   "period": "day",
+   "formula": {
+    "kind": "domain",
+    "domainId": "fire",
+    "base": 3,
+    "ability": "cha",
+    "feat": "Extra Turning",
+    "perFeat": 4
+   },
+   "summary": "Turn or destroy water creatures as a good cleric turns undead; rebuke, command or bolster fire creatures as an evil cleric rebukes undead. Own pool of uses. Supernatural.",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 187,
+     "printedPage": 187,
+     "section": "Fire Domain · Granted Power",
+     "extractedPageSha256": "c79be278e25c9d5e14a7b7e5ff5ae99f7a395c20673c8c3b6f69f366332984cd",
+     "quote": "FIRE DOMAIN Deity: Obad-Hai. Granted Power: Turn or destroy water creatures as a good cleric turns undead. Rebuke, command, or bolster fire creatures as an evil cleric rebukes undead. Use these abilities a total number of times per day equal to 3 + your Charisma modifier. This granted power is a supernatural ability."
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 94,
+     "printedPage": 94,
+     "section": "Extra Turning · Benefit",
+     "extractedPageSha256": "12c8a8034ee7e36499576a0f1b5375f75b30ef493674054a800de3cfd916f63c",
+     "quote": "If you have the ability to turn or rebuke more than one kind of creature (such as a good-aligned cleric with access to the Fire domain, who can turn undead and water creatures and can also rebuke fire creatures), each of your turning or rebuking abilities gains four additional uses per day."
+    }
+   ]
+  },
+  {
+   "id": "domain-water",
+   "name": "Turn fire or rebuke water creatures (Water domain)",
+   "classId": "cleric",
+   "unit": "uses",
+   "period": "day",
+   "formula": {
+    "kind": "domain",
+    "domainId": "water",
+    "base": 3,
+    "ability": "cha",
+    "feat": "Extra Turning",
+    "perFeat": 4
+   },
+   "summary": "Turn or destroy fire creatures as a good cleric turns undead; rebuke, command or bolster water creatures as an evil cleric rebukes undead. Own pool of uses. Supernatural.",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 189,
+     "printedPage": 189,
+     "section": "Water Domain · Granted Power",
+     "extractedPageSha256": "a7ef60a964bd9d50599a9da0b4753619e62aa7c0818135db346fe3223ec785f2",
+     "quote": "WATER DOMAIN Deity: Obad-Hai. Granted Power: Turn or destroy fire creatures as a good cleric turns undead. Rebuke, command, or bolster water creatures as an evil cleric rebukes undead. Use these abilities a total number of times per day equal to 3 + your Charisma modifier. This granted power is a supernatural ability."
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 94,
+     "printedPage": 94,
+     "section": "Extra Turning · Benefit",
+     "extractedPageSha256": "12c8a8034ee7e36499576a0f1b5375f75b30ef493674054a800de3cfd916f63c",
+     "quote": "If you have the ability to turn or rebuke more than one kind of creature (such as a good-aligned cleric with access to the Fire domain, who can turn undead and water creatures and can also rebuke fire creatures), each of your turning or rebuking abilities gains four additional uses per day."
+    }
+   ]
+  },
+  {
+   "id": "domain-plant",
+   "name": "Rebuke plant creatures (Plant domain)",
+   "classId": "cleric",
+   "unit": "uses",
+   "period": "day",
+   "formula": {
+    "kind": "domain",
+    "domainId": "plant",
+    "base": 3,
+    "ability": "cha",
+    "feat": "Extra Turning",
+    "perFeat": 4
+   },
+   "summary": "Rebuke or command plant creatures as an evil cleric rebukes or commands undead. Own pool of uses. Supernatural.",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 188,
+     "printedPage": 188,
+     "section": "Plant Domain · Granted Power",
+     "extractedPageSha256": "7e8f213fa832a291a5b9aa114bd7c3868f06025f0d011b1d744d6ccd2cb7b5a1",
+     "quote": "PLANT DOMAIN Deities: Ehlonna, Obad-Hai. Granted Powers: Rebuke or command plant creatures as an evil cleric rebukes or commands undead. Use this ability a total number of times per day equal to 3 + your Charisma modifier. This granted power is a supernatural ability. Add Knowledge (nature) to your list of cleric class skills."
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 94,
+     "printedPage": 94,
+     "section": "Extra Turning · Benefit",
+     "extractedPageSha256": "12c8a8034ee7e36499576a0f1b5375f75b30ef493674054a800de3cfd916f63c",
+     "quote": "If you have the ability to turn or rebuke more than one kind of creature (such as a good-aligned cleric with access to the Fire domain, who can turn undead and water creatures and can also rebuke fire creatures), each of your turning or rebuking abilities gains four additional uses per day."
+    }
+   ]
+  },
+  {
+   "id": "domain-animal",
+   "name": "Speak with animals (Animal domain)",
+   "classId": "cleric",
+   "unit": "uses",
+   "period": "day",
+   "formula": {
+    "kind": "domain",
+    "domainId": "animal",
+    "base": 1
+   },
+   "summary": "Speak with animals as a spell-like ability.",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 186,
+     "printedPage": 186,
+     "section": "Animal Domain · Granted Power",
+     "extractedPageSha256": "36375628cd49d8a15650751abe15f890da8b26fad6167784e75d0bb505888a27",
+     "quote": "ANIMAL DOMAIN Deities: Ehlonna, Obad-Hai. Granted Powers: You can use speak with animals once per day as a spell-like ability. Add Knowledge (nature) to your list of cleric class skills."
+    }
+   ]
+  },
+  {
+   "id": "domain-death",
+   "name": "Death touch (Death domain)",
+   "classId": "cleric",
+   "unit": "uses",
+   "period": "day",
+   "formula": {
+    "kind": "domain",
+    "domainId": "death",
+    "base": 1
+   },
+   "summary": "Melee touch attack against a living creature; roll 1d6 per cleric level, and if the total at least equals its current hit points, it dies (no save). Supernatural death effect.",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 186,
+     "printedPage": 186,
+     "section": "Death Domain · Granted Power",
+     "extractedPageSha256": "36375628cd49d8a15650751abe15f890da8b26fad6167784e75d0bb505888a27",
+     "quote": "DEATH DOMAIN Deities: Nerull, Wee Jas. Granted Power: You may use a death touch once per day. Your death touch is a supernatural ability that produces a death effect. You must succeed on a melee touch attack against a living creature (using the rules for touch spells). When you touch, roll 1d6 per cleric level you possess. If the total at least equals the creature’s current hit points, it dies (no save)."
+    }
+   ]
+  },
+  {
+   "id": "domain-destruction",
+   "name": "Smite (Destruction domain)",
+   "classId": "cleric",
+   "unit": "uses",
+   "period": "day",
+   "formula": {
+    "kind": "domain",
+    "domainId": "destruction",
+    "base": 1
+   },
+   "summary": "One melee attack with +4 on the attack roll and a bonus on damage equal to cleric level if it hits; declare it before attacking. Supernatural.",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 186,
+     "printedPage": 186,
+     "section": "Destruction Domain · Granted Power",
+     "extractedPageSha256": "36375628cd49d8a15650751abe15f890da8b26fad6167784e75d0bb505888a27",
+     "quote": "DESTRUCTION DOMAIN Deities: St. Cuthbert, Hextor. Granted Power: You gain the smite power, the supernatural ability to make a single melee attack with a +4 bonus on attack rolls and a bonus on damage rolls equal to your cleric level (if you hit). You must declare the smite before making the attack. This ability is usable once per day."
+    }
+   ]
+  },
+  {
+   "id": "domain-luck",
+   "name": "Good fortune (Luck domain)",
+   "classId": "cleric",
+   "unit": "uses",
+   "period": "day",
+   "formula": {
+    "kind": "domain",
+    "domainId": "luck",
+    "base": 1
+   },
+   "summary": "Reroll one roll you have just made, before the DM declares the result; the reroll stands even if worse. Extraordinary.",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 187,
+     "printedPage": 187,
+     "section": "Luck Domain · Granted Power",
+     "extractedPageSha256": "c79be278e25c9d5e14a7b7e5ff5ae99f7a395c20673c8c3b6f69f366332984cd",
+     "quote": "LUCK DOMAIN Deities: Fharlanghn, Kord, Olidammara. Granted Power: You gain the power of good fortune, which is usable once per day. This extraordinary ability allows you to reroll one roll that you have just made before the DM declares whether the roll results in success or failure. You must take the result of the reroll, even if it’s worse than the original roll."
+    }
+   ]
+  },
+  {
+   "id": "domain-protection",
+   "name": "Protective ward (Protection domain)",
+   "classId": "cleric",
+   "unit": "uses",
+   "period": "day",
+   "formula": {
+    "kind": "domain",
+    "domainId": "protection",
+    "base": 1
+   },
+   "summary": "A touched creature gains a resistance bonus equal to your cleric level on its next saving throw; standard action, lasts 1 hour. Supernatural abjuration.",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 188,
+     "printedPage": 188,
+     "section": "Protection Domain · Granted Power",
+     "extractedPageSha256": "7e8f213fa832a291a5b9aa114bd7c3868f06025f0d011b1d744d6ccd2cb7b5a1",
+     "quote": "PROTECTION DOMAIN Deities: Corellon Larethian, St. Cuthbert, Fharlanghn, Garl Glittergold, Moradin, Yondalla. Granted Power: You can generate a protective ward as a super- natural ability. Grant someone you touch a resistance bonus equal to your cleric level on his or her next saving throw. Activating this power is a standard action. The protective ward is an abjuration effect with a duration of 1 hour that is usable once per day."
+    }
+   ]
+  },
+  {
+   "id": "domain-strength",
+   "name": "Feat of strength (Strength domain)",
+   "classId": "cleric",
+   "unit": "uses",
+   "period": "day",
+   "formula": {
+    "kind": "domain",
+    "domainId": "strength",
+    "base": 1
+   },
+   "summary": "Enhancement bonus to Strength equal to your cleric level for 1 round; free action. Supernatural.",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 188,
+     "printedPage": 188,
+     "section": "Strength Domain · Granted Power",
+     "extractedPageSha256": "7e8f213fa832a291a5b9aa114bd7c3868f06025f0d011b1d744d6ccd2cb7b5a1",
+     "quote": "STRENGTH DOMAIN Deities: St. Cuthbert, Gruumsh, Kord, Pelor. Granted Power: You can perform a feat of strength as a super- natural ability. You gain an enhancement bonus to Strength equal to your cleric level. Activating the power is a free action, the power lasts 1 round, and it is usable once per day."
+    }
+   ]
+  },
+  {
+   "id": "domain-sun",
+   "name": "Greater turning (Sun domain)",
+   "classId": "cleric",
+   "unit": "uses",
+   "period": "day",
+   "formula": {
+    "kind": "domain",
+    "domainId": "sun",
+    "base": 1
+   },
+   "summary": "In place of a regular turning, undead that would be turned are destroyed instead. It takes one of your turn undead attempts.",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 188,
+     "printedPage": 188,
+     "section": "Sun Domain · Granted Power",
+     "extractedPageSha256": "7e8f213fa832a291a5b9aa114bd7c3868f06025f0d011b1d744d6ccd2cb7b5a1",
+     "quote": "SUN DOMAIN Deities: Ehlonna, Pelor. Granted Power: Once per day, you can perform a greater turning against undead in place of a regular turning. The greater turning is like a normal turning except that the undead creatures that would be turned are destroyed instead."
+    }
+   ]
+  },
+  {
+   "id": "domain-travel",
+   "name": "Freedom of movement (Travel domain)",
+   "classId": "cleric",
+   "unit": "rounds",
+   "period": "day",
+   "formula": {
+    "kind": "domain",
+    "domainId": "travel",
+    "perClassLevel": "cleric"
+   },
+   "summary": "Act normally regardless of magical effects that impede movement, as if under freedom of movement. Starts automatically when needed and can run several times a day up to the total.",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 188,
+     "printedPage": 188,
+     "section": "Travel Domain · Granted Power",
+     "extractedPageSha256": "7e8f213fa832a291a5b9aa114bd7c3868f06025f0d011b1d744d6ccd2cb7b5a1",
+     "quote": "TRAVEL DOMAIN Deity: Fharlanghn. Granted Powers: For a total time per day of 1 round per cleric level you possess, you can act normally regardless of magical effects that impede movement as if you were affected by the spell freedom of movement. This effect occurs automatically as soon as it applies, lasts until it runs out or is no longer needed, and can operate multiple times per day (up to the total daily limit of rounds). This granted power is a supernatural ability. Add Survival to your list of cleric class skills."
+    }
+   ]
   }
  ],
  "interpretations": [
@@ -559,6 +913,11 @@
    "id": "RES-004",
    "rule": "Ex-paladins and ex-barbarians (PHB pp. 26, 45) lose these abilities; alignment-based loss is not checked automatically.",
    "status": "limitation"
+  },
+  {
+   "id": "RES-005",
+   "rule": "Domain granted powers with daily uses are derived for the recorded cleric domains (PHB pp. 185-189). The elemental and plant turning powers each have their own pool of 3 + Charisma modifier, and each Extra Turning adds 4 to every pool (PHB p. 94). Whether a cleric turns or rebukes follows the domain text, not the cleric's choice for undead. The Sun domain's greater turning replaces one turn undead attempt; the player also marks that turning attempt as used.",
+   "status": "interpretation"
   }
  ]
 }

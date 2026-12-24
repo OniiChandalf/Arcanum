@@ -632,3 +632,12 @@ Unsupported (SPN-002, SPN-003): conversion of domain, specialist or metamagic pr
 
 Unsupported (PRH-002): scrolls and wands of prohibited spells.
 
+## Cleric domain powers with daily uses · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Domain granted powers with uses per day | manual trackers (RES-004) | 13 powers derived from the recorded domains: Air, Earth, Fire, Water and Plant turning (3 + Cha, +4 per Extra Turning each), Animal, Death, Destruction, Luck, Protection, Strength and Sun once per day, Travel 1 round per cleric level |
+| Quoted, fingerprinted passages | — | the 13 domain passages from `cleric-domains.json` (PHB pp. 185-189) and Extra Turning for several kinds of creatures (PHB p. 94) |
+
+Unsupported (RES-004): domain powers that are not daily uses (+1 caster level, Magic domain wand use, War domain Weapon Focus).
+
