@@ -954,3 +954,23 @@ Rules status: **verified** (`VERIFIED`, errata `CHECKED`). All 21 quotes, the th
 Limitations: encounter awards (DMG Table 2-6), story awards and level loss (death, energy drain) are not automated; a DM correction records them. Racial Hit Dice are not modeled. Favored classes of supplement races are not recorded yet. Prestige classes are left out of the multiclass penalty by the owner's ruling (XP-001), not by a book rule. PHB Bergwin example inconsistency: XP-002.
 
 Verification (24 Dec 2026, cloud container): new test file 14/14. Full regression `npm test`: 512 passed / 0 failed; the two slow import files (import-lifecycle, import-transactions) hit the 300 s per-file limit under the full run and were re-run in isolation with `--test-timeout=1200000`: 41/41 passed. Together 553 tests (539 from 22E + 14 new), 0 failures. Production build (`npm run build`, including the rules-data preflight) passed. Browser check with Chromium via Vite (desktop 1440×950 and iPhone 13 emulation): character cards with "Level up ready", XP strip, XP dialog with multiclass penalty preview, level-up XP warning with DM override, untracked character; no page errors.
+
+## Combat options and full-attack sequences · 24 December 2026 (version label assigned at merge)
+
+Requested by the coordinator after PR 14 (encumbrance) merged: reorder the D&D Beyond gap list by what the character sheet still lacks for play at the table, and build the next block, full attacks and combat options. Built on `main` at `d72e3f4` (22H). The revised gap list, D&D Beyond research with sources and the owner's target picture are in `ARCANUM_DDB_GAP_ANALYSIS.md`.
+
+Starting state: attacks had only BAB-derived iterative attacks. Two-weapon fighting, flurry of blows, Rapid Shot, Power Attack, Combat Expertise, fighting defensively, total defense and charge had to be entered as manual effects, without their caps, exclusions or the off-hand Strength rule.
+
+What changed:
+
+- `src/rules-data/combat-options.json`: values and 21 quoted PHB passages, each pinned to its extracted page fingerprint: fighting defensively (p. 140, Tumble synergy p. 85), total defense (p. 142), Combat Expertise (p. 92), Power Attack (p. 98), charge (p. 155), Table 8–10 two-weapon penalties (p. 160), off-hand Strength (p. 134), Two-Weapon Fighting and its improved and greater forms (pp. 95–96), flurry of blows and the monk weapons (pp. 40–41), Rapid Shot (p. 99). Interpretations CBT-001 to CBT-004.
+- `src/engine/combat-options.js`: `normalizeCombatOptions`, `combatOptionImportErrors`, `evaluateCombatOptions` (AC rows, problems, and per weapon: attack rows, damage bonus, attack sequence, availability, Strength multiplier), schema validation and quote listing.
+- `src/engine/attacks.js`: `evaluateAttack` and `attackRoll` accept an explicit attack sequence (flurry and Rapid Shot attacks at the highest bonus, off-hand attacks, a single charge attack); without one the BAB iteratives apply as before.
+- `src/rules.js`: `derive` adds the dodge/untyped AC rows and exposes `d.combat`; `weaponStats` applies attack rows, Power Attack damage, off-hand ½ Strength and the sequence, and reports `offHand` and `unavailable`. Import validation accepts the optional `combatOptions` field and rejects malformed values.
+- UI: "Combat options" panel at the top of the Combat tab (toggles, Power Attack and Combat Expertise amounts capped by BAB, off-hand weapon choice, summary with sources, problems, "Clear all"). Attack rows show "Off hand" and why a weapon is unavailable; roll buttons follow the sequence and are disabled when the weapon cannot attack. The roll inspector shows the sequence.
+- Build preflight: schema and all 21 quotes on their fingerprinted pages.
+- Tests: `tests/combat-options.test.js` (10 cases: fighting defensively with and without 5 Tumble ranks, flat-footed loss; total defense exclusions; Combat Expertise feat, caps, melee only, stacking with fighting defensively; Power Attack one-handed, two-handed, light, unarmed strike, ranged; charge; all four Table 8–10 rows, ITWF/GTWF off-hand sequence, ½ Strength, invalid off-hands, rolling by index; flurry at 1st, 5th, 9th and 11th level, quarterstaff, non-monk weapon, armor; Rapid Shot; unchanged characters and import validation; quotes) and `tests/combat-options-ui.test.js` (bundled app: fighting defensively changes AC and attack buttons, off-hand weapon, Power Attack damage, persistence, Clear all).
+
+Effect on saved characters: none. Characters without `combatOptions` keep every statistic and attack bonus.
+
+Limitations: CBT-001 to CBT-005 in `ARCANUM_RULES_ISSUES.md` (grip not recorded, Strength penalty on the off hand, options do not expire by round, natural attacks and further feats not modelled).

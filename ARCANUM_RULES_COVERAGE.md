@@ -480,3 +480,19 @@ Unsupported: weights of armor and weapons sized for non-Medium wearers, carrying
 | Source verification | — | PHB and DMG extracted text and owner's PDFs; PHB 02/17/2006 and DMG 3/2004 errata checked (no entry applies) |
 
 Encounter awards (DMG Table 2-6), story awards, level loss (death, energy drain), racial Hit Dice and favored classes of supplement races remain manual or unsupported.
+
+## Combat options and full-attack sequences · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Fighting defensively, total defense (incl. 5 Tumble ranks synergy) | manual effect | applied to attacks and dodge AC (PHB pp. 140, 142–143, 85) |
+| Combat Expertise, Power Attack | manual effect | applied with the BAB cap, the 5-point Combat Expertise cap, melee only, Power Attack ×2 two-handed and no damage with light weapons except unarmed strikes (PHB pp. 92, 98) |
+| Charge | manual | +2 on one melee attack, −2 AC, ranged attacks and extra attacks unavailable (PHB pp. 154–155) |
+| Two-weapon fighting | not modelled | Table 8–10 penalties, Two-Weapon Fighting, Improved and Greater Two-Weapon Fighting extra off-hand attacks, ½ Strength bonus on off-hand damage (PHB pp. 160, 134, 95–96) |
+| Flurry of blows, Greater Flurry | not modelled | −2/−1/0 by monk level, second extra attack at 11th, monk weapons only, lost in armor or with a medium/heavy load (PHB pp. 40–41) |
+| Rapid Shot | not modelled | extra ranged attack, −2 on each (PHB p. 99) |
+| Attack sequence per weapon | BAB iteratives only | explicit sequence per weapon, used by roll buttons, roll inspector and saved rolls |
+| Quoted, fingerprinted passages | 0 | 21 (PHB) |
+| Source verification | — | extracted PHB page text; printed book and PHB errata not re-read for these pages |
+
+Unsupported (CBT-005): natural attacks, double weapons, Manyshot and Improved Rapid Shot, Spring Attack, Whirlwind Attack, Cleave, Two-Weapon Defense, grip detection for one-handed weapons used two-handed (CBT-001), round tracking (CBT-004).
