@@ -1080,3 +1080,19 @@ Found and not fixed (DATA-006): the PHB spell extraction in `public/book-options
 Effect on saved characters: none. Level-up now blocks archmage and loremaster until the requirements are met or the DM checkbox is ticked; before, they showed a non-blocking review notice.
 
 Limitations: ENTRY-001, ENTRY-006, ENTRY-008, ENTRY-009 in `ARCANUM_RULES_ISSUES.md`.
+
+## DATA-006 repair: missing Player's Handbook spells · 24 December 2026 (version label assigned at merge)
+
+Requested by the coordinator while the owner is away. The PHB spell catalog had no entries for aid, fly and web; their statistics had been merged into acid splash, flesh to stone and waves of fatigue (wrong level, components, range, duration, save and spell resistance), and cure minor wounds carried an extra level key.
+
+What changed:
+
+- New `scripts/repair-phb-spells.py`: cuts the six spells from the stored PHB page text and runs them through the `tidy`, `metadata` and `record` functions of `scripts/build-books.py`, so the entries have the same shape as the rest of the catalog. It inserts the three missing entries after their predecessors, rewrites only `meta` and `text` of the three merged entries, sets the printed Level line of cure minor wounds, and leaves every other entry byte-identical (the JSON round trip of the file is exact). Running it again changes nothing.
+- `public/book-options.json`: 15,017 → 15,020 entries; PHB spells 602 → 605. `scripts/build/reference-inputs.json`: size and SHA-256 updated (reviewed reference change). `src/book-manifest.json`: PHB spell count 605.
+- Tests: new `tests/phb-spell-catalog.test.js` (4 cases: IDs unique and the new entries present; every SRD spell has a PHB entry except phantom trap/Leomund's trap; all PHB/SRD pairs agree on school and every class and domain level; the repaired entries match the statistics printed after their heading). All four fail on the previous catalog.
+
+Effect on saved characters: none; no ID changed. With the PHB enabled the spell picker now offers aid, fly and web from the PHB, and acid splash, flesh to stone and waves of fatigue at their printed level.
+
+Deployment note: `book-options.json` is a reference file served from R2; after merging, the reference upload step is needed (see `ARCANUM_DEPLOYMENT_CLOUDFLARE.md`).
+
+Open: the PDF pages themselves were not opened (owner's computer not connected). The full entry text in `public/books/player-s-handbook.json` was not changed (see DATA-006).
