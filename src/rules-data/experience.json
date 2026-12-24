@@ -1,0 +1,445 @@
+{
+ "schemaVersion": 1,
+ "kind": "experience",
+ "ruleSet": "dnd-3.5",
+ "scope": "Experience point thresholds by character level (ECL for races with a level adjustment), the one-level-at-a-time limit on a single award, the limit on spending XP, and the multiclass XP penalty with PHB favored classes. Encounter XP awards (DMG Table 2-6), level loss and story awards are not automated by this file.",
+ "thresholds": {
+  "rule": "XP determines overall character level. Levels 1-20 use PHB Table 3-2, levels 21-30 DMG Table 6-19; beyond 30th level the XP for the next level is the XP of the current level plus the current level times 1,000.",
+  "table": [
+   {
+    "level": 1,
+    "xp": 0,
+    "source": "phb-table-3-2"
+   },
+   {
+    "level": 2,
+    "xp": 1000,
+    "source": "phb-table-3-2"
+   },
+   {
+    "level": 3,
+    "xp": 3000,
+    "source": "phb-table-3-2"
+   },
+   {
+    "level": 4,
+    "xp": 6000,
+    "source": "phb-table-3-2"
+   },
+   {
+    "level": 5,
+    "xp": 10000,
+    "source": "phb-table-3-2"
+   },
+   {
+    "level": 6,
+    "xp": 15000,
+    "source": "phb-table-3-2"
+   },
+   {
+    "level": 7,
+    "xp": 21000,
+    "source": "phb-table-3-2"
+   },
+   {
+    "level": 8,
+    "xp": 28000,
+    "source": "phb-table-3-2"
+   },
+   {
+    "level": 9,
+    "xp": 36000,
+    "source": "phb-table-3-2"
+   },
+   {
+    "level": 10,
+    "xp": 45000,
+    "source": "phb-table-3-2"
+   },
+   {
+    "level": 11,
+    "xp": 55000,
+    "source": "phb-table-3-2"
+   },
+   {
+    "level": 12,
+    "xp": 66000,
+    "source": "phb-table-3-2"
+   },
+   {
+    "level": 13,
+    "xp": 78000,
+    "source": "phb-table-3-2"
+   },
+   {
+    "level": 14,
+    "xp": 91000,
+    "source": "phb-table-3-2"
+   },
+   {
+    "level": 15,
+    "xp": 105000,
+    "source": "phb-table-3-2"
+   },
+   {
+    "level": 16,
+    "xp": 120000,
+    "source": "phb-table-3-2"
+   },
+   {
+    "level": 17,
+    "xp": 136000,
+    "source": "phb-table-3-2"
+   },
+   {
+    "level": 18,
+    "xp": 153000,
+    "source": "phb-table-3-2"
+   },
+   {
+    "level": 19,
+    "xp": 171000,
+    "source": "phb-table-3-2"
+   },
+   {
+    "level": 20,
+    "xp": 190000,
+    "source": "phb-table-3-2"
+   },
+   {
+    "level": 21,
+    "xp": 210000,
+    "source": "dmg-table-6-19"
+   },
+   {
+    "level": 22,
+    "xp": 231000,
+    "source": "dmg-table-6-19"
+   },
+   {
+    "level": 23,
+    "xp": 253000,
+    "source": "dmg-table-6-19"
+   },
+   {
+    "level": 24,
+    "xp": 276000,
+    "source": "dmg-table-6-19"
+   },
+   {
+    "level": 25,
+    "xp": 300000,
+    "source": "dmg-table-6-19"
+   },
+   {
+    "level": 26,
+    "xp": 325000,
+    "source": "dmg-table-6-19"
+   },
+   {
+    "level": 27,
+    "xp": 351000,
+    "source": "dmg-table-6-19"
+   },
+   {
+    "level": 28,
+    "xp": 378000,
+    "source": "dmg-table-6-19"
+   },
+   {
+    "level": 29,
+    "xp": 406000,
+    "source": "dmg-table-6-19"
+   },
+   {
+    "level": 30,
+    "xp": 435000,
+    "source": "dmg-table-6-19"
+   }
+  ],
+  "beyondTable": {
+   "fromLevel": 31,
+   "perCurrentLevel": 1000
+  },
+  "sources": [
+   {
+    "bookId": "player-s-handbook",
+    "pdfPage": 22,
+    "printedPage": 22,
+    "section": "Level-Dependent Benefits · XP",
+    "extractedPageSha256": "d524695ed950ee3d45e6df8a28dca4093659bce52302304831faa96baba3289f",
+    "quote": "XP: This column on Table 3–2 shows the experience point total needed to attain a given character level—that is, the total of all the character's level in classes."
+   },
+   {
+    "bookId": "player-s-handbook",
+    "pdfPage": 22,
+    "printedPage": 22,
+    "section": "Level-Dependent Benefits · XP",
+    "extractedPageSha256": "d524695ed950ee3d45e6df8a28dca4093659bce52302304831faa96baba3289f",
+    "quote": "For any character (including a multiclass one), XP determines overall character level, not individual class levels."
+   },
+   {
+    "bookId": "dungeon-master-s-guide",
+    "pdfPage": 206,
+    "printedPage": 206,
+    "section": "Epic Characters · Experience Points",
+    "extractedPageSha256": "0ad8471cdc57a42f6e28106694b7c35e2b97002d619aaf2cf008b3512c2ecdf2",
+    "quote": "Though Table 6–19 only shows experience point totals through 30th level, you can calculate the experience points needed to reach 31st level and higher. Simply add a character's current level times 1,000 XP to the experience points required to attain the character's current level."
+   }
+  ],
+  "tableSources": {
+   "phb-table-3-2": {
+    "bookId": "player-s-handbook",
+    "pdfPage": 22,
+    "extractedPageSha256": "d524695ed950ee3d45e6df8a28dca4093659bce52302304831faa96baba3289f",
+    "table": "Table 3–2: Experience and Level-Dependent Benefits"
+   },
+   "dmg-table-6-19": {
+    "bookId": "dungeon-master-s-guide",
+    "pdfPage": 206,
+    "extractedPageSha256": "0ad8471cdc57a42f6e28106694b7c35e2b97002d619aaf2cf008b3512c2ecdf2",
+    "table": "Table 6–19: Epic Experience and Level-Dependent Benefits"
+   }
+  }
+ },
+ "effectiveLevel": {
+  "rule": "A character with a level adjustment uses ECL (class levels plus level adjustment) in place of character level to find the XP needed for the next level. Racial Hit Dice also count toward ECL; Arcanum does not model racial Hit Dice yet, so no race with racial Hit Dice is supported by this calculation.",
+  "sources": [
+   {
+    "bookId": "dungeon-master-s-guide",
+    "pdfPage": 172,
+    "printedPage": 172,
+    "section": "Monsters as Races · Level Adjustment and Effective Character Level",
+    "extractedPageSha256": "36ff80cd94b820afa7a5d6219653244c956175a0990ec2124e5c604b5030c768",
+    "quote": "Use ECL instead of character level when referring to Table 3–2: Experience and Level-Dependent Benefits in the Player's Handbook to determine how many experience points a monster character needs to reach its next level."
+   }
+  ]
+ },
+ "advancement": {
+  "rule": "A character goes up a level when the XP total reaches the minimum for the next level. A single award can raise a character only one level; the total then stops 1 XP short of the following level and the excess is lost.",
+  "sources": [
+   {
+    "bookId": "player-s-handbook",
+    "pdfPage": 58,
+    "printedPage": 58,
+    "section": "Experience and Levels · Advancing a Level",
+    "extractedPageSha256": "806011cbeb3e4d367faa297d13ed9031e286356c72c2eac743311a9fac5d5445",
+    "quote": "When your character's XP total reaches at least the minimum XP needed for a new character level (see Table 3–2), he or she “goes up a level.”"
+   },
+   {
+    "bookId": "player-s-handbook",
+    "pdfPage": 58,
+    "printedPage": 58,
+    "section": "Experience and Levels · Advancing a Level",
+    "extractedPageSha256": "806011cbeb3e4d367faa297d13ed9031e286356c72c2eac743311a9fac5d5445",
+    "quote": "A character can advance only one level at a time. If, for some extraordinary reason, a character's XP reward from a single adventure would be enough to advance two or more levels at once, he or she instead advances one level and gains just enough XP to be 1 XP short of the next level. Any excess experience points are not retained."
+   },
+   {
+    "bookId": "player-s-handbook",
+    "pdfPage": 58,
+    "printedPage": 58,
+    "section": "Experience and Levels · Advancing a Level",
+    "extractedPageSha256": "806011cbeb3e4d367faa297d13ed9031e286356c72c2eac743311a9fac5d5445",
+    "quote": "For example, if Tordek has 5,000 XP (1,000 points short of 4th level) and gains 6,000 more, he would normally be at 11,000 XP—enough for 5th level. Instead he attains 4th level, and his XP total stands at 9,999."
+   }
+  ]
+ },
+ "spending": {
+  "rule": "XP spent on a spell's XP component or on creating a magic item cannot reduce the total below the minimum for the character's current level. XP above that minimum, including XP that would pay for the next level, may be spent.",
+  "sources": [
+   {
+    "bookId": "player-s-handbook",
+    "pdfPage": 140,
+    "printedPage": 140,
+    "section": "Casting Spells · Components · XP Cost",
+    "extractedPageSha256": "6a15361cc030affa06f2ae0eaed1e6c484f05ebc2f868b093d3e073104bafd57",
+    "quote": "You cannot spend so much XP that you lose a level, so you cannot cast the spell unless you have enough XP to spare. However, you may, on gaining enough XP to achieve a new level, immediately spend the XP on casting the spell rather than keeping it to advance a level."
+   },
+   {
+    "bookId": "player-s-handbook",
+    "pdfPage": 88,
+    "printedPage": 88,
+    "section": "Item Creation Feats · XP Cost",
+    "extractedPageSha256": "37e5a5734eb611df7e770be632f0d80f6ec40c0d0cdbb876c22f28c33c367df8",
+    "quote": "A character cannot spend so much XP on an item that he or she loses a level. However, upon gaining enough XP to attain a new level, he or she can immediately expend XP on creating an item rather than keeping the XP to advance a level."
+   }
+  ]
+ },
+ "multiclassPenalty": {
+  "rule": "A multiclass character takes a 20% penalty to XP for each class that is not within one level of the highest-level class. A favored class does not count; for humans and half-elves the highest-level class is the favored class. The penalty uses the class levels the character has when the XP is earned. Fractions round down.",
+  "percentPerClass": 20,
+  "sources": [
+   {
+    "bookId": "player-s-handbook",
+    "pdfPage": 60,
+    "printedPage": 60,
+    "section": "XP for Multiclass Characters · Uneven Levels",
+    "extractedPageSha256": "ed4ac766503015792c9789fcdee8585e71feaa1d9c4919d97ff3bb9eb5078ec7",
+    "quote": "Your multiclass character suffers a –20% penalty to XP for each class that is not within one level of his or her highest-level class. These penalties apply from the moment the character adds a class or raises a class's level too high."
+   },
+   {
+    "bookId": "player-s-handbook",
+    "pdfPage": 60,
+    "printedPage": 60,
+    "section": "XP for Multiclass Characters · Races and Multiclass XP",
+    "extractedPageSha256": "ed4ac766503015792c9789fcdee8585e71feaa1d9c4919d97ff3bb9eb5078ec7",
+    "quote": "A favored class (see the individual race entries in Chapter 2: Races) does not count against the char- acter for purposes of the –20% penalty to XP. In such cases, calculate the XP penalty as if the character did not have that class."
+   },
+   {
+    "bookId": "player-s-handbook",
+    "pdfPage": 60,
+    "printedPage": 60,
+    "section": "XP for Multiclass Characters · Races and Multiclass XP",
+    "extractedPageSha256": "ed4ac766503015792c9789fcdee8585e71feaa1d9c4919d97ff3bb9eb5078ec7",
+    "quote": "Were he awarded 1,200 XP for an adventure, he would receive only 80% of that amount, or 960 XP."
+   },
+   {
+    "bookId": "player-s-handbook",
+    "pdfPage": 60,
+    "printedPage": 60,
+    "section": "XP for Multiclass Characters · Races and Multiclass XP",
+    "extractedPageSha256": "ed4ac766503015792c9789fcdee8585e71feaa1d9c4919d97ff3bb9eb5078ec7",
+    "quote": "A human's or half-elf's highest-level class is always considered his or her favored class."
+   },
+   {
+    "bookId": "player-s-handbook",
+    "pdfPage": 304,
+    "printedPage": 304,
+    "section": "Rounding Fractions",
+    "extractedPageSha256": "22c272cf230aab8cd78bee855592f17552532cb2ea26bf70a25ecc19910d54e3",
+    "quote": "In general, if you wind up with a fraction, round down, even if the fraction is one-half or larger."
+   }
+  ],
+  "prestigeClasses": {
+   "count": false,
+   "basis": "campaign-ruling",
+   "decidedBy": "owner",
+   "decided": "2026-12-24",
+   "issue": "XP-001",
+   "rule": "House ruling for this campaign: prestige classes do not count for the multiclass XP penalty. No available sourcebook or errata states a rule either way."
+  }
+ },
+ "favoredClasses": [
+  {
+   "raceId": "human",
+   "favored": "any",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 14,
+     "printedPage": 14,
+     "section": "Humans · Favored Class",
+     "extractedPageSha256": "80941095aca8e16cce9cd09fae8242c55caa4bed28784cf7f078976f19ab3cad",
+     "quote": "Favored Class: Any. When determining whether a multiclass hu- man takes an experience point penalty, her highest-level class does not count."
+    }
+   ]
+  },
+  {
+   "raceId": "dwarf",
+   "favored": {
+    "classId": "fighter"
+   },
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 15,
+     "printedPage": 15,
+     "section": "Dwarves · Favored Class",
+     "extractedPageSha256": "8441724cfb704c532b1edd19982a7b6d501873df3ae99d78f909ae8444129237",
+     "quote": "Favored Class: Fighter. A multiclass dwarf's fighter class does not count when determining whether he takes an experience point penalty for multiclassing."
+    }
+   ]
+  },
+  {
+   "raceId": "elf",
+   "favored": {
+    "classId": "wizard"
+   },
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 16,
+     "printedPage": 16,
+     "section": "Elves · Favored Class",
+     "extractedPageSha256": "7cca5087a7202cac65832b7535293fd4a35bc9fcaf35d74203c6b43cfda63d6b",
+     "quote": "Favored Class: Wizard. A multiclass elf's wizard class does not count when determining whether she takes an experience point penalty for multiclassing"
+    }
+   ]
+  },
+  {
+   "raceId": "gnome",
+   "favored": {
+    "classId": "bard"
+   },
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 17,
+     "printedPage": 17,
+     "section": "Gnomes · Favored Class",
+     "extractedPageSha256": "99d875df740b8fb839f89678bdddf7c6e1d8c31c4858f04ab2ba14390015ad00",
+     "quote": "Favored Class: Bard. A multiclass gnome's bard class does not count when determining whether he takes an experience point penalty"
+    }
+   ]
+  },
+  {
+   "raceId": "half-elf",
+   "favored": "any",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 18,
+     "printedPage": 18,
+     "section": "Half-Elves · Favored Class",
+     "extractedPageSha256": "e1ea394417f12fe85033f6e37576c82b33fda17fcb997213e1e88a53a8800ab6",
+     "quote": "Favored Class: Any. When determining whether a multiclass half- elf takes an experience point penalty, her highest-level class does not count"
+    }
+   ]
+  },
+  {
+   "raceId": "half-orc",
+   "favored": {
+    "classId": "barbarian"
+   },
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 19,
+     "printedPage": 19,
+     "section": "Half-Orcs · Favored Class",
+     "extractedPageSha256": "8160cf919a6ad6650beec1556bec888a5197f9a48cbcf4f345a051d60bdbf045",
+     "quote": "Favored Class: Barbarian. A multiclass half-orc's barbarian class does not count when determining whether he takes an expe- rience point penalty"
+    }
+   ]
+  },
+  {
+   "raceId": "halfling",
+   "favored": {
+    "classId": "rogue"
+   },
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 20,
+     "printedPage": 20,
+     "section": "Halflings · Favored Class",
+     "extractedPageSha256": "fde03f96819ffeaa0c4fc0576daecd80e5edf45f73336f8a9ff5850899199e34",
+     "quote": "Favored Class: Rogue. A multiclass halfling's rogue class does not count when determining whether she take an experience point penalty for multiclassing"
+    }
+   ]
+  }
+ ],
+ "verification": {
+  "status": "VERIFIED",
+  "errata": "CHECKED",
+  "checked": "2026-12-24",
+  "notes": "All quotes and table rows checked against the extracted PHB and DMG pages cited and against a fresh text extraction of the owner's PDFs. Official errata checked: PHB v.3.5 errata 02/17/2006 (SHA-256 ec2e9cd6…1c82) and DMG v.3.5 errata 3/2004 (76debbfd…d33c) touch no cited page and do not mention XP, multiclass penalties, favored classes, ECL, level adjustment or prestige classes."
+ },
+ "limitations": [
+  "Prestige classes: no available sourcebook or errata states whether they count for the multiclass XP penalty (issue XP-001). The owner ruled on 24 Dec 2026 that they do not count in this campaign; this is recorded as a campaign ruling, not as a book rule. Custom classes remain uncertain: when counting one changes the result, the penalty requires a DM ruling.",
+  "Favored classes are recorded only for the seven PHB races. For other races the favored class is not yet recorded; when it could change the result, the penalty requires a DM ruling.",
+  "The PHB Bergwin example names his second class as bard and, one sentence later, as illusionist (issue XP-002). The tests follow the bard reading, which is the only one that gives the stated -20%.",
+  "Racial Hit Dice are not modeled. ECL is class levels plus level adjustment, as in the rest of the sheet.",
+  "Encounter awards (DMG Table 2-6), story awards, level loss from death or energy drain (PHB p. 171, DMG p. 296) are not automated. A DM correction entry records them."
+ ]
+}

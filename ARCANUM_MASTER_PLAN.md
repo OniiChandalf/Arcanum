@@ -529,6 +529,10 @@ The guiding principles are:
 
 **Explainability before opaque calculations.**
 
+## Final project phases (owner, 24 December 2026)
+
+- **Optional German translation of the user interface.** Everything is built in English now, including rules terms; the owner learned the rules in English and finds the German translations poor and inconsistent. A German interface option may be added in the final project steps. It must keep the original English rules terms available and must not change stored data or calculations. Nothing is built for it before then.
+
 ---
 
 # PART 10 — YOUR IMMEDIATE ASSIGNMENT

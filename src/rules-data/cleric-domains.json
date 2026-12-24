@@ -1,0 +1,547 @@
+{
+ "schemaVersion": 1,
+ "kind": "cleric-domains",
+ "ruleSet": "dnd-3.5",
+ "scope": "Cleric domains as a recorded character choice and the class skills they add to the cleric class skill list. Domain spells, domain spell slots and other granted powers are not automated by this file.",
+ "classId": "cleric",
+ "classReferenceId": "class-cleric",
+ "selection": {
+  "count": 2,
+  "rule": "A cleric chooses two domains together with alignment and deity when taking the first cleric level. An alignment domain requires the matching alignment component.",
+  "sources": [
+   {
+    "bookId": "player-s-handbook",
+    "pdfPage": 32,
+    "printedPage": 32,
+    "section": "Cleric · Deity, Domains, and Domain Spells",
+    "extractedPageSha256": "f4d70e34dfc68c81fe5cf6308b5c65cafd95556edd093b08b1867a08d7251760",
+    "quote": "When you have chosen an alignment and a deity for your cleric, choose two domains from among those given on Table 3–7 for the deity."
+   },
+   {
+    "bookId": "player-s-handbook",
+    "pdfPage": 32,
+    "printedPage": 32,
+    "section": "Cleric · Deity, Domains, and Domain Spells",
+    "extractedPageSha256": "f4d70e34dfc68c81fe5cf6308b5c65cafd95556edd093b08b1867a08d7251760",
+    "quote": "You can select an alignment domain (Chaos, Evil, Good, or Law) for your cleric only if his alignment matches that domain."
+   },
+   {
+    "bookId": "player-s-handbook",
+    "pdfPage": 32,
+    "printedPage": 32,
+    "section": "Cleric · Deity, Domains, and Domain Spells",
+    "extractedPageSha256": "f4d70e34dfc68c81fe5cf6308b5c65cafd95556edd093b08b1867a08d7251760",
+    "quote": "If your cleric is not devoted to a particular deity, you still select two domains to represent his spiritual inclinations and abilities. The restriction on alignment domains still applies."
+   }
+  ]
+ },
+ "classSkillRule": {
+  "rule": "A chosen domain's class skills are added to the cleric class skill list. They change the purchase cost only for skill points spent at cleric levels; the multiclass maximum follows from the skill being a class skill of a class the character has at that level.",
+  "sources": [
+   {
+    "bookId": "player-s-handbook",
+    "pdfPage": 31,
+    "printedPage": 31,
+    "section": "Cleric · Domains and Class Skills",
+    "extractedPageSha256": "6a1f87206ddc5ec46056135c022ad8a2643b40c4f6fe064c9a044ab5d9fb80fb",
+    "quote": "Domains and Class Skills: A cleric who chooses the Animal or Plant domain adds Knowledge (nature) (Int) to the cleric class skills listed above. A cleric who chooses the Knowledge domain adds all Knowledge (Int) skills to the list. A cleric who chooses the Travel domain adds Survival (Wis) to the list. A cleric who chooses the Trickery domain adds Bluff (Cha), Disguise (Cha), and Hide (Dex) to the list."
+   }
+  ]
+ },
+ "skillGroups": {
+  "knowledge": {
+   "label": "all Knowledge skills (the ten PHB Knowledge skills)",
+   "skills": [
+    "knowledge-arcana",
+    "knowledge-architecture-and-engineering",
+    "knowledge-dungeoneering",
+    "knowledge-geography",
+    "knowledge-history",
+    "knowledge-local",
+    "knowledge-nature",
+    "knowledge-nobility-and-royalty",
+    "knowledge-religion",
+    "knowledge-the-planes"
+   ],
+   "excluded": {
+    "knowledge-psionics": "Knowledge (psionics) is not a PHB skill and is not credited by the Knowledge domain. Owner decision 23 Dec 2026: psionics is not used in this campaign (issue DOM-001)."
+   }
+  }
+ },
+ "pdf": {
+  "bookId": "player-s-handbook"
+ },
+ "srd": {
+  "referenceId": "class-cleric",
+  "agrees": true,
+  "checkedOn": "2026-12-23",
+  "note": "The bundled Revised 3.5 SRD cleric entry ('Domains and Class Skills') names the same five domains and the same skills."
+ },
+ "verification": {
+  "status": "VERIFIED",
+  "sourcebook": "Owner's PHB PDF (same SHA-256 as pdfSha256): all 26 quotes match a fresh text extraction of that PDF (2026-12-24); pp. 31 and 187 were also read as page images. Earlier check: PHB extracted page text and fingerprints.",
+  "errata": "CHECKED",
+  "errataSources": [
+   "Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast)"
+  ],
+  "errataResult": "No entry for cleric domains, granted powers or cleric class skills."
+ },
+ "domains": [
+  {
+   "id": "phb.domain.air",
+   "domainId": "air",
+   "name": "Air",
+   "referenceIds": [
+    "player-s-handbook-rules-air-domain",
+    "player-s-handbook-rules-air-domain-spells"
+   ],
+   "classSkills": [],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 185,
+     "printedPage": 185,
+     "section": "Air Domain · Granted Power",
+     "extractedPageSha256": "6bf1558ff057015b7c77f0370ca928aefde981705f04c661e9610c4c611a0c63",
+     "quote": "AIR DOMAIN Deity: Obad-Hai. Granted Powers: Turn or destroy earth creatures as a good cleric turns undead. Rebuke, command, or bolster air creatures as an evil cleric rebukes undead. Use these abilities a total number of times per day equal to 3 + your Charisma modifier. This granted power is a supernatural ability."
+    }
+   ]
+  },
+  {
+   "id": "phb.domain.animal",
+   "domainId": "animal",
+   "name": "Animal",
+   "referenceIds": [
+    "player-s-handbook-rules-animal-domain",
+    "player-s-handbook-rules-animal-domain-spells"
+   ],
+   "classSkills": [
+    "knowledge-nature"
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 186,
+     "printedPage": 186,
+     "section": "Animal Domain · Granted Power",
+     "extractedPageSha256": "36375628cd49d8a15650751abe15f890da8b26fad6167784e75d0bb505888a27",
+     "quote": "ANIMAL DOMAIN Deities: Ehlonna, Obad-Hai. Granted Powers: You can use speak with animals once per day as a spell-like ability. Add Knowledge (nature) to your list of cleric class skills."
+    }
+   ]
+  },
+  {
+   "id": "phb.domain.chaos",
+   "domainId": "chaos",
+   "name": "Chaos",
+   "referenceIds": [
+    "player-s-handbook-rules-chaos-domain-spells"
+   ],
+   "classSkills": [],
+   "alignment": "chaotic",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 186,
+     "printedPage": 186,
+     "section": "Chaos Domain · Granted Power",
+     "extractedPageSha256": "36375628cd49d8a15650751abe15f890da8b26fad6167784e75d0bb505888a27",
+     "quote": "CHAOS DOMAIN Deities: Corellon Larethian, Erythnul, Gruumsh, Kord, Olidam- mara. Granted Power: You cast chaos spells at +1 caster level."
+    }
+   ]
+  },
+  {
+   "id": "phb.domain.death",
+   "domainId": "death",
+   "name": "Death",
+   "referenceIds": [
+    "player-s-handbook-rules-death-domain",
+    "player-s-handbook-rules-death-domain-spells"
+   ],
+   "classSkills": [],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 186,
+     "printedPage": 186,
+     "section": "Death Domain · Granted Power",
+     "extractedPageSha256": "36375628cd49d8a15650751abe15f890da8b26fad6167784e75d0bb505888a27",
+     "quote": "DEATH DOMAIN Deities: Nerull, Wee Jas. Granted Power: You may use a death touch once per day. Your death touch is a supernatural ability that produces a death effect. You must succeed on a melee touch attack against a living creature (using the rules for touch spells). When you touch, roll 1d6 per cleric level you possess. If the total at least equals the creature’s current hit points, it dies (no save)."
+    }
+   ]
+  },
+  {
+   "id": "phb.domain.destruction",
+   "domainId": "destruction",
+   "name": "Destruction",
+   "referenceIds": [
+    "player-s-handbook-rules-destruction-domain",
+    "player-s-handbook-rules-destruction-domain-spells"
+   ],
+   "classSkills": [],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 186,
+     "printedPage": 186,
+     "section": "Destruction Domain · Granted Power",
+     "extractedPageSha256": "36375628cd49d8a15650751abe15f890da8b26fad6167784e75d0bb505888a27",
+     "quote": "DESTRUCTION DOMAIN Deities: St. Cuthbert, Hextor. Granted Power: You gain the smite power, the supernatural ability to make a single melee attack with a +4 bonus on attack rolls and a bonus on damage rolls equal to your cleric level (if you hit). You must declare the smite before making the attack. This ability is usable once per day."
+    }
+   ]
+  },
+  {
+   "id": "phb.domain.earth",
+   "domainId": "earth",
+   "name": "Earth",
+   "referenceIds": [
+    "player-s-handbook-rules-earth-domain",
+    "player-s-handbook-rules-earth-domain-spells"
+   ],
+   "classSkills": [],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 186,
+     "printedPage": 186,
+     "section": "Earth Domain · Granted Power",
+     "extractedPageSha256": "36375628cd49d8a15650751abe15f890da8b26fad6167784e75d0bb505888a27",
+     "quote": "EARTH DOMAIN Deities: Moradin, Obad-Hai. Granted Power: Turn or destroy air creatures as a good cleric turns undead. Rebuke, command, or bolster earth creatures as an evil cleric rebukes undead. Use these abilities a total number of times per day equal to 3 + your Charisma modifier. This granted power is a supernatural ability."
+    }
+   ]
+  },
+  {
+   "id": "phb.domain.evil",
+   "domainId": "evil",
+   "name": "Evil",
+   "referenceIds": [
+    "player-s-handbook-rules-evil-domain-spells"
+   ],
+   "classSkills": [],
+   "alignment": "evil",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 186,
+     "printedPage": 186,
+     "section": "Evil Domain · Granted Power",
+     "extractedPageSha256": "36375628cd49d8a15650751abe15f890da8b26fad6167784e75d0bb505888a27",
+     "quote": "EVIL DOMAIN Deities: Erythnul, Gruumsh, Hextor, Nerull, Vecna. Granted Power: You cast evil spells at +1 caster level."
+    }
+   ]
+  },
+  {
+   "id": "phb.domain.fire",
+   "domainId": "fire",
+   "name": "Fire",
+   "referenceIds": [
+    "player-s-handbook-rules-fire-domain",
+    "player-s-handbook-rules-fire-domain-spells"
+   ],
+   "classSkills": [],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 187,
+     "printedPage": 187,
+     "section": "Fire Domain · Granted Power",
+     "extractedPageSha256": "c79be278e25c9d5e14a7b7e5ff5ae99f7a395c20673c8c3b6f69f366332984cd",
+     "quote": "FIRE DOMAIN Deity: Obad-Hai. Granted Power: Turn or destroy water creatures as a good cleric turns undead. Rebuke, command, or bolster fire creatures as an evil cleric rebukes undead. Use these abilities a total number of times per day equal to 3 + your Charisma modifier. This granted power is a supernatural ability."
+    }
+   ]
+  },
+  {
+   "id": "phb.domain.good",
+   "domainId": "good",
+   "name": "Good",
+   "referenceIds": [
+    "player-s-handbook-rules-good-domain-spells"
+   ],
+   "classSkills": [],
+   "alignment": "good",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 187,
+     "printedPage": 187,
+     "section": "Good Domain · Granted Power",
+     "extractedPageSha256": "c79be278e25c9d5e14a7b7e5ff5ae99f7a395c20673c8c3b6f69f366332984cd",
+     "quote": "GOOD DOMAIN Deities: Corellon Larethian, Ehlonna, Garl Glittergold, Heiro- neous, Kord, Moradin, Pelor, Yondalla. Granted Power: You cast good spells at +1 caster level."
+    }
+   ]
+  },
+  {
+   "id": "phb.domain.healing",
+   "domainId": "healing",
+   "name": "Healing",
+   "referenceIds": [
+    "player-s-handbook-rules-healing-domain-spells"
+   ],
+   "classSkills": [],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 187,
+     "printedPage": 187,
+     "section": "Healing Domain · Granted Power",
+     "extractedPageSha256": "c79be278e25c9d5e14a7b7e5ff5ae99f7a395c20673c8c3b6f69f366332984cd",
+     "quote": "HEALING DOMAIN Deity: Pelor. Granted Power: You cast healing spells at +1 caster level."
+    }
+   ]
+  },
+  {
+   "id": "phb.domain.knowledge",
+   "domainId": "knowledge",
+   "name": "Knowledge",
+   "referenceIds": [
+    "player-s-handbook-rules-knowledge-domain-spells"
+   ],
+   "classSkills": {
+    "group": "knowledge"
+   },
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 187,
+     "printedPage": 187,
+     "section": "Knowledge Domain · Granted Power",
+     "extractedPageSha256": "c79be278e25c9d5e14a7b7e5ff5ae99f7a395c20673c8c3b6f69f366332984cd",
+     "quote": "KNOWLEDGE DOMAIN Deities: Boccob, Vecna. Granted Power: Add all Knowledge skills to your list of cleric class skills. You cast divination spells at +1 caster level."
+    }
+   ]
+  },
+  {
+   "id": "phb.domain.law",
+   "domainId": "law",
+   "name": "Law",
+   "referenceIds": [
+    "player-s-handbook-rules-law-domain-spells"
+   ],
+   "classSkills": [],
+   "alignment": "lawful",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 187,
+     "printedPage": 187,
+     "section": "Law Domain · Granted Power",
+     "extractedPageSha256": "c79be278e25c9d5e14a7b7e5ff5ae99f7a395c20673c8c3b6f69f366332984cd",
+     "quote": "LAW DOMAIN Deities: St. Cuthbert, Heironeous, Hextor, Moradin, Wee Jas, Yondalla. Granted Power: You cast law spells at +1 caster level."
+    }
+   ]
+  },
+  {
+   "id": "phb.domain.luck",
+   "domainId": "luck",
+   "name": "Luck",
+   "referenceIds": [
+    "player-s-handbook-rules-luck-domain",
+    "player-s-handbook-rules-luck-domain-spells"
+   ],
+   "classSkills": [],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 187,
+     "printedPage": 187,
+     "section": "Luck Domain · Granted Power",
+     "extractedPageSha256": "c79be278e25c9d5e14a7b7e5ff5ae99f7a395c20673c8c3b6f69f366332984cd",
+     "quote": "LUCK DOMAIN Deities: Fharlanghn, Kord, Olidammara. Granted Power: You gain the power of good fortune, which is usable once per day. This extraordinary ability allows you to reroll one roll that you have just made before the DM declares whether the roll results in success or failure. You must take the result of the reroll, even if it’s worse than the original roll."
+    }
+   ]
+  },
+  {
+   "id": "phb.domain.magic",
+   "domainId": "magic",
+   "name": "Magic",
+   "referenceIds": [
+    "player-s-handbook-rules-magic-domain",
+    "player-s-handbook-rules-magic-domain-spells"
+   ],
+   "classSkills": [],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 188,
+     "printedPage": 188,
+     "section": "Magic Domain · Granted Power",
+     "extractedPageSha256": "7e8f213fa832a291a5b9aa114bd7c3868f06025f0d011b1d744d6ccd2cb7b5a1",
+     "quote": "MAGIC DOMAIN Deities: Boccob, Vecna, Wee Jas. Granted Power: Use scrolls, wands, and other devices with spell completion or spell trigger activation as a wizard of one-half your cleric level (at least 1st level). For the purpose of using a scroll or other magic device, if you are also a wizard, actual wizard levels and these effective wizard levels stack."
+    }
+   ]
+  },
+  {
+   "id": "phb.domain.plant",
+   "domainId": "plant",
+   "name": "Plant",
+   "referenceIds": [
+    "player-s-handbook-rules-plant-domain",
+    "player-s-handbook-rules-plant-domain-spells"
+   ],
+   "classSkills": [
+    "knowledge-nature"
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 188,
+     "printedPage": 188,
+     "section": "Plant Domain · Granted Power",
+     "extractedPageSha256": "7e8f213fa832a291a5b9aa114bd7c3868f06025f0d011b1d744d6ccd2cb7b5a1",
+     "quote": "PLANT DOMAIN Deities: Ehlonna, Obad-Hai. Granted Powers: Rebuke or command plant creatures as an evil cleric rebukes or commands undead. Use this ability a total number of times per day equal to 3 + your Charisma modifier. This granted power is a supernatural ability. Add Knowledge (nature) to your list of cleric class skills."
+    }
+   ]
+  },
+  {
+   "id": "phb.domain.protection",
+   "domainId": "protection",
+   "name": "Protection",
+   "referenceIds": [
+    "player-s-handbook-rules-protection-domain",
+    "player-s-handbook-rules-protection-domain-spells"
+   ],
+   "classSkills": [],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 188,
+     "printedPage": 188,
+     "section": "Protection Domain · Granted Power",
+     "extractedPageSha256": "7e8f213fa832a291a5b9aa114bd7c3868f06025f0d011b1d744d6ccd2cb7b5a1",
+     "quote": "PROTECTION DOMAIN Deities: Corellon Larethian, St. Cuthbert, Fharlanghn, Garl Glittergold, Moradin, Yondalla. Granted Power: You can generate a protective ward as a super- natural ability. Grant someone you touch a resistance bonus equal to your cleric level on his or her next saving throw. Activating this power is a standard action. The protective ward is an abjuration effect with a duration of 1 hour that is usable once per day."
+    }
+   ]
+  },
+  {
+   "id": "phb.domain.strength",
+   "domainId": "strength",
+   "name": "Strength",
+   "referenceIds": [
+    "player-s-handbook-rules-strength-domain",
+    "player-s-handbook-rules-strength-domain-spells"
+   ],
+   "classSkills": [],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 188,
+     "printedPage": 188,
+     "section": "Strength Domain · Granted Power",
+     "extractedPageSha256": "7e8f213fa832a291a5b9aa114bd7c3868f06025f0d011b1d744d6ccd2cb7b5a1",
+     "quote": "STRENGTH DOMAIN Deities: St. Cuthbert, Gruumsh, Kord, Pelor. Granted Power: You can perform a feat of strength as a super- natural ability. You gain an enhancement bonus to Strength equal to your cleric level. Activating the power is a free action, the power lasts 1 round, and it is usable once per day."
+    }
+   ]
+  },
+  {
+   "id": "phb.domain.sun",
+   "domainId": "sun",
+   "name": "Sun",
+   "referenceIds": [
+    "player-s-handbook-rules-sun-domain",
+    "player-s-handbook-rules-sun-domain-spells"
+   ],
+   "classSkills": [],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 188,
+     "printedPage": 188,
+     "section": "Sun Domain · Granted Power",
+     "extractedPageSha256": "7e8f213fa832a291a5b9aa114bd7c3868f06025f0d011b1d744d6ccd2cb7b5a1",
+     "quote": "SUN DOMAIN Deities: Ehlonna, Pelor. Granted Power: Once per day, you can perform a greater turning against undead in place of a regular turning. The greater turning is like a normal turning except that the undead creatures that would be turned are destroyed instead."
+    }
+   ]
+  },
+  {
+   "id": "phb.domain.travel",
+   "domainId": "travel",
+   "name": "Travel",
+   "referenceIds": [
+    "player-s-handbook-rules-travel-domain",
+    "player-s-handbook-rules-travel-domain-spells"
+   ],
+   "classSkills": [
+    "survival"
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 188,
+     "printedPage": 188,
+     "section": "Travel Domain · Granted Power",
+     "extractedPageSha256": "7e8f213fa832a291a5b9aa114bd7c3868f06025f0d011b1d744d6ccd2cb7b5a1",
+     "quote": "TRAVEL DOMAIN Deity: Fharlanghn. Granted Powers: For a total time per day of 1 round per cleric level you possess, you can act normally regardless of magical effects that impede movement as if you were affected by the spell freedom of movement. This effect occurs automatically as soon as it applies, lasts until it runs out or is no longer needed, and can operate multiple times per day (up to the total daily limit of rounds). This granted power is a supernatural ability. Add Survival to your list of cleric class skills."
+    }
+   ]
+  },
+  {
+   "id": "phb.domain.trickery",
+   "domainId": "trickery",
+   "name": "Trickery",
+   "referenceIds": [
+    "player-s-handbook-rules-trickery-domain-spells"
+   ],
+   "classSkills": [
+    "bluff",
+    "disguise",
+    "hide"
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 189,
+     "printedPage": 189,
+     "section": "Trickery Domain · Granted Power",
+     "extractedPageSha256": "a7ef60a964bd9d50599a9da0b4753619e62aa7c0818135db346fe3223ec785f2",
+     "quote": "TRICKERY DOMAIN Deities: Boccob, Erythnul, Garl Glittergold, Olidammara, Nerull. Granted Power: Add Bluff, Disguise, and Hide to your list of cleric class skills."
+    }
+   ]
+  },
+  {
+   "id": "phb.domain.war",
+   "domainId": "war",
+   "name": "War",
+   "referenceIds": [
+    "player-s-handbook-rules-war-domain",
+    "player-s-handbook-rules-war-domain-spells"
+   ],
+   "classSkills": [],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 189,
+     "printedPage": 189,
+     "section": "War Domain · Granted Power",
+     "extractedPageSha256": "a7ef60a964bd9d50599a9da0b4753619e62aa7c0818135db346fe3223ec785f2",
+     "quote": "WAR DOMAIN Deities: Corellon Larethian, Erythnul, Gruumsh, Heironeous, Hextor. Granted Power: Free Martial Weapon Proficiency with deity’s favored weapon (if necessary) and Weapon Focus with the deity’s favored weapon. The favored weapons of the war deities are as follows; Corellon, longsword; Erythnul, morningstar; Gruumsh, spear (or longspear); Heironeous, longsword; Hextor, flail (light or heavy)."
+    }
+   ]
+  },
+  {
+   "id": "phb.domain.water",
+   "domainId": "water",
+   "name": "Water",
+   "referenceIds": [
+    "player-s-handbook-rules-water-domain",
+    "player-s-handbook-rules-water-domain-spells"
+   ],
+   "classSkills": [],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 189,
+     "printedPage": 189,
+     "section": "Water Domain · Granted Power",
+     "extractedPageSha256": "a7ef60a964bd9d50599a9da0b4753619e62aa7c0818135db346fe3223ec785f2",
+     "quote": "WATER DOMAIN Deity: Obad-Hai. Granted Power: Turn or destroy fire creatures as a good cleric turns undead. Rebuke, command, or bolster water creatures as an evil cleric rebukes undead. Use these abilities a total number of times per day equal to 3 + your Charisma modifier. This granted power is a supernatural ability."
+    }
+   ]
+  }
+ ],
+ "limitations": [
+  "Only the 22 Player's Handbook domains are recorded. Supplement domains (for example Complete Divine, Spell Compendium) are not yet reviewed.",
+  "The deity's domain list (PHB Table 3-7) is not checked; Arcanum does not store a deity.",
+  "Domains granted by prestige classes or feats and domain changes after 1st cleric level are not modeled. Changing the recorded domains re-evaluates the whole skill history with the new domains.",
+  "Ex-cleric status (PHB p. 33) is not tracked; whether an ex-cleric keeps domain class skills needs a DM ruling.",
+  "Other granted powers, domain spells and domain spell slots remain manual."
+ ]
+}

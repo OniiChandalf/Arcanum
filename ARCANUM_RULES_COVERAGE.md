@@ -1,6 +1,6 @@
 # Rules coverage
 
-Latest status is the Version 22D section at the end (prestige class skill points; 22C prestige class entry checks, 22B feat facts and 22A feat runtime adapter just before it); the latest import-integrity status remains the Version 21G section. Historical counts below are retained; approved data is still separate from executable gameplay support.
+Latest status is the Version 22J sections at the end (prestige class entry checks: part 1 spellcasting requirements, part 2 alignment and special requirements; 22F sourcebook and errata check of 22A-22E, supplement class hit dice and skill points; 22E cleric domain class skills, 22D prestige class skill points, 22C prestige class entry checks, 22B feat facts and 22A feat runtime adapter just before it); the latest import-integrity status remains the Version 21G section. Historical counts below are retained; approved data is still separate from executable gameplay support.
 
 ## Baseline, 2026-10-30
 
@@ -404,3 +404,126 @@ Further prestige classes are added as data records in `src/rules-data/class-entr
 | Source verification | — | SRD text and extracted DMG text agree for all 15; printed book and errata not re-read |
 
 Supplement classes in `src/book-classes.json` (275 entries) were not reviewed in this step. A quick scan found the loremaster duplicate with 2 points (shadowed at runtime by the SRD entry); it was not a full review of the other entries.
+
+## Version 22E — cleric domain class skills · 23 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| PHB cleric domains recorded as structured, quoted data | 0 of 22 | 22 of 22 (pp. 185-189) |
+| Domains whose class-skill grant is applied | 0 | 5 of 5 (Animal, Knowledge, Plant, Travel, Trickery) |
+| Domain choice stored on the character | no (free-text book option only) | `clericDomains`, optional |
+| Choice checks | — | count, duplicates, unknown IDs, alignment domains, domains without cleric levels |
+| Source verification | — | PHB extracted text and bundled SRD cleric entry agree; printed book and errata not re-read |
+
+Supplement domains, the deity domain table, other granted powers, domain spells and domain spell slots remain unsupported or manual. Conditional class-skill grants from other sources (not domains) remain outside the represented base lists.
+
+## Version 22F — sourcebook and errata check · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| 22A-22E rule records checked against the owner's PDFs (byte-identical to the cited files) | 0 | all: 3 feat benefits, 28 class feat grants, 17 prerequisite records, Duelist entry and timing, 15 DMG prestige skill point values, 22 domains and the class-skill rule |
+| 22A-22E rules checked against the official PHB 02/17/2006 and DMG 3/10/04 errata | 0 | all of the above; no errata entry applies |
+| Records marked errata `CHECKED` | 0 | class feat grants (28), Duelist entry, cleric domains; the nine 22B prerequisite records lost their pending-errata limitation |
+| Open rule conflicts | PRO-001 | PRO-001 (rechecked, unchanged) |
+| Supplement classes (`src/book-classes.json`, 275) whose hit die and skill points were compared with book text | 0 | scan of all 275; 10 wrong classes plus the loremaster duplicate confirmed on page images and corrected (DATA-004) |
+| Supplement classes without any class skill list | not tracked | 86 (DATA-005, open) |
+
+Passing the scan is not a page-by-page review of the other supplement classes. Supplement errata (Complete Divine, Book of Exalted Deeds, Eberron Campaign Setting and others) were not reviewed.
+
+## Version 22J part 1 — prestige class spellcasting requirements · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Prestige classes with a structured, quoted entry check | 1 (Duelist) | 4 (+ Mystic Theurge p. 192, Eldritch Knight p. 188, Arcane Archer p. 176) |
+| DMG prestige classes in the SRD catalog still on the review notice | 14 of 15 | 11 of 15 |
+| Prerequisite operations | all, any, ability, bab, feat, skill | + spellcasting, martialWeapons, race; feat choiceLabel and reviewChoices |
+| Classes with a reviewed spellcasting tradition | 0 | 9 (PHB bard, sorcerer, wizard, cleric, druid, paladin, ranger; DMG assassin, blackguard) |
+| Classes reviewed for proficiency with all martial weapons | 0 | 15 (8 grant it, 7 do not) |
+| Source verification | — | Quotes checked against fresh extractions of the owner's PHB, DMG and Complete Arcane PDFs; PHB and DMG errata checked (no entries); Complete Arcane errata not available; bundled SRD agrees |
+| New executable stat effects | — | 0 (entry checks only gate the level-up dialog) |
+
+Supplement spellcasting classes have no reviewed tradition yet and lead to review. The remaining DMG prestige classes with spellcasting requirements (archmage, loremaster, hierophant, arcane trickster, thaumaturgist, dragon disciple, Red Wizard) need further operations (ENTRY-003).
+
+## Version 22J part 2 — DMG prestige classes with alignment and special requirements · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Prestige classes with a structured, quoted entry check | 4 | 8 (+ Horizon Walker p. 189, Dwarven Defender p. 186, Assassin p. 180, Blackguard p. 181) |
+| DMG prestige classes in the SRD catalog still on the review notice | 11 of 15 | 7 of 15 (arcane trickster, archmage, dragon disciple, hierophant, loremaster, shadowdancer, thaumaturgist) |
+| Prerequisite operations | + spellcasting, martialWeapons, race | + alignment, special |
+| Source verification | — | Quotes checked against a fresh extraction of the owner's DMG PDF; DMG errata checked (no entries); bundled SRD agrees |
+
+## Encumbrance by weight · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Carrying capacity and load | weight sum only | Table 9–1, Tremendous Strength, size/quadruped multipliers, Table 9–2, overload |
+| Load effects applied (opt-in per character; default: shown only, owner decision) | none | max Dex, check penalty (worse of armor and load), speed, run, armor-restricted features (barbarian, monk, scout, swashbuckler, Tumble) |
+| Reduced speed values matching the sources | 20, 30, 60, 90 ft. | all nine listed base speeds (20–100 ft.); others flagged |
+| Quoted, fingerprinted passages | 0 | 25 (PHB, Rules Compendium, Races of Stone, Complete Adventurer, Complete Warrior) |
+| Table rows cross-checked between two books | 0 | 29 of 29 |
+| Source verification | — | extracted page text; printed books and errata not re-read |
+
+Unsupported: weights of armor and weapons sized for non-Medium wearers, carrying capacity modifiers other than Strength, container weights, quadruped race data, lifting/dragging automation, fly speed under load.
+
+## Version 22H — experience points and level thresholds · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| XP thresholds as structured, quoted data | none | levels 1-30 (PHB Table 3-2 p. 22, DMG Table 6-19 p. 206); beyond 30 by the DMG p. 206 rule |
+| XP stored on the character | no | `experience` ledger, optional (start, award, spend, DM correction) |
+| ECL used for thresholds (level adjustment, DMG p. 172) | — | yes; racial Hit Dice not modeled |
+| One level per award (PHB p. 58) | — | applied, with the excess shown as not kept |
+| XP spending limit (PHB pp. 88, 140) | — | applied |
+| Multiclass XP penalty (PHB p. 60) | — | applied for base classes and the 7 PHB races; prestige classes do not count (owner's campaign ruling, XP-001); DM ruling per award when a custom class or an unrecorded favored class changes the result |
+| Level-up check against XP | — | warning plus DM override when the XP is short |
+| Source verification | — | PHB and DMG extracted text and owner's PDFs; PHB 02/17/2006 and DMG 3/2004 errata checked (no entry applies) |
+
+Encounter awards (DMG Table 2-6), story awards, level loss (death, energy drain), racial Hit Dice and favored classes of supplement races remain manual or unsupported.
+
+## Combat options and full-attack sequences · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Fighting defensively, total defense (incl. 5 Tumble ranks synergy) | manual effect | applied to attacks and dodge AC (PHB pp. 140, 142–143, 85) |
+| Combat Expertise, Power Attack | manual effect | applied with the BAB cap, the 5-point Combat Expertise cap, melee only, Power Attack ×2 two-handed and no damage with light weapons except unarmed strikes (PHB pp. 92, 98) |
+| Charge | manual | +2 on one melee attack, −2 AC, ranged attacks and extra attacks unavailable (PHB pp. 154–155) |
+| Two-weapon fighting | not modelled | Table 8–10 penalties, Two-Weapon Fighting, Improved and Greater Two-Weapon Fighting extra off-hand attacks, ½ Strength bonus on off-hand damage (PHB pp. 160, 134, 95–96) |
+| Flurry of blows, Greater Flurry | not modelled | −2/−1/0 by monk level, second extra attack at 11th, monk weapons only, lost in armor or with a medium/heavy load (PHB pp. 40–41) |
+| Rapid Shot | not modelled | extra ranged attack, −2 on each (PHB p. 99) |
+| Attack sequence per weapon | BAB iteratives only | explicit sequence per weapon, used by roll buttons, roll inspector and saved rolls |
+| One-handed weapon held in two hands | not modelled | 1-1/2 × Strength bonus and Power Attack ×2 for the chosen weapon; nothing for light weapons (PHB pp. 98, 113, 134) |
+| Quoted, fingerprinted passages | 0 | 26 (PHB, Rules Compendium) |
+| Source verification | — | all quotes re-checked against a fresh extraction of the owner's PHB PDF; PHB errata (02/17/2006) checked: the p. 99 entry (Run) and the p. 155 entry (overrun on a charge) change none of these rules |
+
+Unsupported (CBT-005): double weapons, Manyshot and Improved Rapid Shot, Spring Attack, Whirlwind Attack, Cleave, Two-Weapon Defense, shield-hand checks for two-handed grip, round tracking (CBT-004).
+
+## Conditions with automated effects · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Conditions on the sheet | 12 | 27 (adds cowering, dazzled, deafened, disabled, dying, fascinated, flat-footed, grappling, helpless, invisible, paralyzed, pinned, stable, staggered, unconscious) |
+| Implied conditions | none | unconscious and paralyzed → helpless; dying and stable → unconscious; pinned → grappling |
+| Attack modifiers | fear, sickened, entangled, prone | + dazzled −1, invisible +2 (vs. sighted), grappling −4 (light weapons and unarmed only); panicked keeps −2 per Rules Compendium p. 53 (CND-003) |
+| Attack availability | none | no actions / unable to attack disables attack buttons; staggered and disabled allow one attack; prone allows only crossbows and shuriken among ranged weapons; fatigued, exhausted, entangled cannot charge; grappling forbids two-weapon fighting |
+| AC | blinded, stunned | + cowering −2 and no Dex; flat-footed no Dex (uncanny dodge keeps it); helpless and pinned Dex −5, dodge lost; helpless −4 against melee in the AC context check |
+| Initiative, skills, speed | fear, sickened | + deafened −4 initiative; dazzled −1 Search/Spot; fascinated −4 Listen/Spot; blinded −4 Search; disabled half speed |
+| Quoted, fingerprinted passages | — | 29 (PHB glossary and combat chapter, DMG p. 300, Rules Compendium pp. 5, 35, 53) |
+| Source verification | — | fresh extraction of the owner's PHB, DMG and Rules Compendium PDFs; PHB 2006 and DMG 2004 errata checked (no condition entries) |
+
+Unsupported (CND-002, CND-005): paralyzed Strength/Dexterity 0 outside AC, blinded skill penalties other than Search, deafened Listen and spell failure, energy drain and negative levels, confusion behaviour, condition durations.
+
+## Natural attacks · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Natural weapons on the sheet | not modelled | listed per character (bite, claw, gore, slam, sting, tentacle, other; damage dice; count; primary flag), validated on import |
+| Attacks per natural weapon | — | one per weapon and per count, no iterative attacks from a high BAB (RC p. 100) |
+| Primary and secondary | — | primary at full bonus with full Strength, 1-1/2 × Strength bonus for a sole natural attack; secondary −5 and ½ Strength bonus; Strength penalty always in full (RC p. 100, MM p. 6) |
+| Multiattack, Improved Multiattack | — | secondary −2 (MM p. 304) or 0 with ½ Strength kept (Draconomicon p. 70); prerequisite reported |
+| Natural and manufactured weapons | — | weapon keeps its iteratives with no two-weapon penalty, all natural attacks secondary (RC p. 100, MM pp. 299, 311) |
+| Interaction | — | Power Attack adds damage (PHB p. 98), Weapon Finesse applies (PHB p. 102), grappling −4 and one natural weapon (PHB p. 156, RC p. 101), charge +2, total defense, two-weapon penalties not applied |
+| Quoted, fingerprinted passages | 0 | 16 (Rules Compendium, PHB, Monster Manual, Draconomicon) |
+| Source verification | — | RC, PHB and Draconomicon quotes re-checked against a fresh extraction of the owner's PDFs; Monster Manual quotes only against the stored book text (no MM PDF in the staged folder) |
+
+Unsupported (NAT-004 to NAT-006): limb/hand checks, special attacks (rake, pounce, rend, improved grab, constrict), Weapon Focus and Improved Natural Attack for natural weapons, size-scaled damage dice, monster entries as data.

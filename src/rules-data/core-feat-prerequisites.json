@@ -561,7 +561,7 @@
       "pdfSha256": "37babc167165ea776c720b0af651d0a5a1f84da9f7df810bd8b6eb669c473861",
       "extractedPageSha256": "ab8e62dd42215efc050bb4eb356e71f93785408fb275e85a17a6c7d01a607cab",
       "reviewedOn": "2026-12-06",
-      "reviewMethod": "PHB extracted page text read and quoted; page fingerprint matched; SRD feat text agrees; errata check pending (owner)"
+      "reviewMethod": "PHB extracted page text read and quoted; page fingerprint matched; SRD feat text agrees. Rechecked 2026-12-24 against a fresh text extraction of the owner's PDF; Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast) has no entry for this feat."
     },
     "requirements": {
       "op": "feat",
@@ -578,8 +578,7 @@
     "effects": [],
     "limitations": [
       "Feat benefit automation and continued-use rules are outside this record.",
-      "Selection snapshot only; legacy feat acquisition history is unavailable.",
-      "Errata check against the owner's sourcebooks is pending."
+      "Selection snapshot only; legacy feat acquisition history is unavailable."
     ],
     "verification": {
       "extracted": true,
@@ -620,7 +619,7 @@
       "pdfSha256": "37babc167165ea776c720b0af651d0a5a1f84da9f7df810bd8b6eb669c473861",
       "extractedPageSha256": "ab8e62dd42215efc050bb4eb356e71f93785408fb275e85a17a6c7d01a607cab",
       "reviewedOn": "2026-12-06",
-      "reviewMethod": "PHB extracted page text read and quoted; page fingerprint matched; SRD feat text agrees; errata check pending (owner)"
+      "reviewMethod": "PHB extracted page text read and quoted; page fingerprint matched; SRD feat text agrees. Rechecked 2026-12-24 against a fresh text extraction of the owner's PDF; Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast) has no entry for this feat."
     },
     "requirements": {
       "op": "all",
@@ -651,8 +650,7 @@
     "effects": [],
     "limitations": [
       "Feat benefit automation and continued-use rules are outside this record.",
-      "Selection snapshot only; legacy feat acquisition history is unavailable.",
-      "Errata check against the owner's sourcebooks is pending."
+      "Selection snapshot only; legacy feat acquisition history is unavailable."
     ],
     "verification": {
       "extracted": true,
@@ -693,7 +691,7 @@
       "pdfSha256": "37babc167165ea776c720b0af651d0a5a1f84da9f7df810bd8b6eb669c473861",
       "extractedPageSha256": "f11d6acc8ca68eae18f5b63c5c315a42acd135f7451e8d8669cf21f44d4021ef",
       "reviewedOn": "2026-12-06",
-      "reviewMethod": "PHB extracted page text read and quoted; page fingerprint matched; SRD feat text agrees; errata check pending (owner)"
+      "reviewMethod": "PHB extracted page text read and quoted; page fingerprint matched; SRD feat text agrees. Rechecked 2026-12-24 against a fresh text extraction of the owner's PDF; Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast) has no entry for this feat."
     },
     "requirements": {
       "op": "feat",
@@ -710,8 +708,7 @@
     "effects": [],
     "limitations": [
       "Feat benefit automation and continued-use rules are outside this record.",
-      "Selection snapshot only; legacy feat acquisition history is unavailable.",
-      "Errata check against the owner's sourcebooks is pending."
+      "Selection snapshot only; legacy feat acquisition history is unavailable."
     ],
     "verification": {
       "extracted": true,
@@ -752,7 +749,7 @@
       "pdfSha256": "37babc167165ea776c720b0af651d0a5a1f84da9f7df810bd8b6eb669c473861",
       "extractedPageSha256": "44aa003b92268d7a5e578d20ac603e76968a8a88ebb1e7f7605aa3a8a1f7d206",
       "reviewedOn": "2026-12-06",
-      "reviewMethod": "PHB extracted page text read and quoted; page fingerprint matched; SRD feat text agrees; errata check pending (owner)"
+      "reviewMethod": "PHB extracted page text read and quoted; page fingerprint matched; SRD feat text agrees. Rechecked 2026-12-24 against a fresh text extraction of the owner's PDF; Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast) has no entry for this feat."
     },
     "requirements": {
       "op": "feat",
@@ -769,8 +766,7 @@
     "effects": [],
     "limitations": [
       "Feat benefit automation and continued-use rules are outside this record.",
-      "Selection snapshot only; legacy feat acquisition history is unavailable.",
-      "Errata check against the owner's sourcebooks is pending."
+      "Selection snapshot only; legacy feat acquisition history is unavailable."
     ],
     "verification": {
       "extracted": true,
@@ -811,7 +807,7 @@
       "pdfSha256": "37babc167165ea776c720b0af651d0a5a1f84da9f7df810bd8b6eb669c473861",
       "extractedPageSha256": "8c4375e0667ab3888614bf832908daf0cbdd0fbbfba7d2e194d686a09822fc6a",
       "reviewedOn": "2026-12-06",
-      "reviewMethod": "PHB extracted page text read and quoted; page fingerprint matched; SRD feat text agrees; errata check pending (owner)"
+      "reviewMethod": "PHB extracted page text read and quoted; page fingerprint matched; SRD feat text agrees. Rechecked 2026-12-24 against a fresh text extraction of the owner's PDF; Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast) has no entry for this feat."
     },
     "requirements": {
       "op": "feat",
@@ -828,8 +824,7 @@
     "effects": [],
     "limitations": [
       "Feat benefit automation and continued-use rules are outside this record.",
-      "Selection snapshot only; legacy feat acquisition history is unavailable.",
-      "Errata check against the owner's sourcebooks is pending."
+      "Selection snapshot only; legacy feat acquisition history is unavailable."
     ],
     "verification": {
       "extracted": true,
@@ -870,7 +865,7 @@
       "pdfSha256": "37babc167165ea776c720b0af651d0a5a1f84da9f7df810bd8b6eb669c473861",
       "extractedPageSha256": "f11d6acc8ca68eae18f5b63c5c315a42acd135f7451e8d8669cf21f44d4021ef",
       "reviewedOn": "2026-12-06",
-      "reviewMethod": "PHB extracted page text read and quoted; page fingerprint matched; SRD feat text agrees; errata check pending (owner)"
+      "reviewMethod": "PHB extracted page text read and quoted; page fingerprint matched; SRD feat text agrees. Rechecked 2026-12-24 against a fresh text extraction of the owner's PDF; Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast) has no entry for this feat."
     },
     "requirements": {
       "op": "all",
@@ -906,8 +901,7 @@
     "effects": [],
     "limitations": [
       "Feat benefit automation and continued-use rules are outside this record.",
-      "Selection snapshot only; legacy feat acquisition history is unavailable.",
-      "Errata check against the owner's sourcebooks is pending."
+      "Selection snapshot only; legacy feat acquisition history is unavailable."
     ],
     "verification": {
       "extracted": true,
@@ -948,7 +942,7 @@
       "pdfSha256": "37babc167165ea776c720b0af651d0a5a1f84da9f7df810bd8b6eb669c473861",
       "extractedPageSha256": "8c4375e0667ab3888614bf832908daf0cbdd0fbbfba7d2e194d686a09822fc6a",
       "reviewedOn": "2026-12-06",
-      "reviewMethod": "PHB extracted page text read and quoted; page fingerprint matched; SRD feat text agrees; errata check pending (owner)"
+      "reviewMethod": "PHB extracted page text read and quoted; page fingerprint matched; SRD feat text agrees. Rechecked 2026-12-24 against a fresh text extraction of the owner's PDF; Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast) has no entry for this feat."
     },
     "requirements": {
       "op": "all",
@@ -975,8 +969,7 @@
     "effects": [],
     "limitations": [
       "Feat benefit automation and continued-use rules are outside this record.",
-      "Selection snapshot only; legacy feat acquisition history is unavailable.",
-      "Errata check against the owner's sourcebooks is pending."
+      "Selection snapshot only; legacy feat acquisition history is unavailable."
     ],
     "verification": {
       "extracted": true,
@@ -1017,7 +1010,7 @@
       "pdfSha256": "37babc167165ea776c720b0af651d0a5a1f84da9f7df810bd8b6eb669c473861",
       "extractedPageSha256": "a658659aaad70a843d8a2b0cca2f24f21ee78e587268c4487a1480c9ba5dca7b",
       "reviewedOn": "2026-12-06",
-      "reviewMethod": "PHB extracted page text read and quoted; page fingerprint matched; SRD feat text agrees; errata check pending (owner)"
+      "reviewMethod": "PHB extracted page text read and quoted; page fingerprint matched; SRD feat text agrees. Rechecked 2026-12-24 against a fresh text extraction of the owner's PDF; Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast) has no entry for this feat."
     },
     "requirements": {
       "op": "all",
@@ -1044,8 +1037,7 @@
     "effects": [],
     "limitations": [
       "Feat benefit automation and continued-use rules are outside this record.",
-      "Selection snapshot only; legacy feat acquisition history is unavailable.",
-      "Errata check against the owner's sourcebooks is pending."
+      "Selection snapshot only; legacy feat acquisition history is unavailable."
     ],
     "verification": {
       "extracted": true,
@@ -1086,7 +1078,7 @@
       "pdfSha256": "37babc167165ea776c720b0af651d0a5a1f84da9f7df810bd8b6eb669c473861",
       "extractedPageSha256": "bda6b0d8eb05cea3831de4e1ba142a567acd928b01de8e433caebfaa85479e60",
       "reviewedOn": "2026-12-06",
-      "reviewMethod": "PHB extracted page text read and quoted; page fingerprint matched; SRD feat text agrees; errata check pending (owner)"
+      "reviewMethod": "PHB extracted page text read and quoted; page fingerprint matched; SRD feat text agrees. Rechecked 2026-12-24 against a fresh text extraction of the owner's PDF; Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast) has no entry for this feat."
     },
     "requirements": {
       "op": "all",
@@ -1122,8 +1114,7 @@
     "effects": [],
     "limitations": [
       "Feat benefit automation and continued-use rules are outside this record.",
-      "Selection snapshot only; legacy feat acquisition history is unavailable.",
-      "Errata check against the owner's sourcebooks is pending."
+      "Selection snapshot only; legacy feat acquisition history is unavailable."
     ],
     "verification": {
       "extracted": true,
