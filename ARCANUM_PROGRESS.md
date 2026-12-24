@@ -1,6 +1,6 @@
 # Arcanum progress — 2026-10-31
 
-Latest milestone: **Version 22D — SRD prestige class skill points (DATA-003)**, 2026-12-17 (follows 22C prestige class entry checks, 22B feat facts layer and 22A feat runtime adapter). See the final section. Versions 22A–27 from November 2026 were never pushed and are lost; 22A here is rebuilt from `ARCANUM_VERSION_22_READINESS.md`, not from the lost code. Earlier milestone entries remain historical.
+Latest milestone: **Version 22F — sourcebook and errata check of 22A-22E, supplement class hit dice and skill points (DATA-004)**, 2026-12-24 (follows 22E cleric domain class skills, 22D prestige class skill points, 22C prestige class entry checks, 22B feat facts layer and 22A feat runtime adapter). See the final section. Versions 22A–27 from November 2026 were never pushed and are lost; 22A here is rebuilt from `ARCANUM_VERSION_22_READINESS.md`, not from the lost code. Earlier milestone entries remain historical.
 
 Recovered the exact original directive from the uploaded text into `ARCANUM_MASTER_PLAN.md`. The interrupted session left substantial uncommitted work; live Site version 4 remained unchanged. Reused those changes instead of restarting the audit. Existing deterministic calculations in `src/rules.js` and persistent JSON reference catalogs were already present; the catalog is not a completely verified mechanical rules database.
 
@@ -743,3 +743,59 @@ Rules status: **SRD-verified, pending sourcebook/errata check by the owner** (`S
 Limitations: supplement domains (Complete Divine, Spell Compendium and others) are not recorded yet. The deity's domain list (Table 3-7) is not checked because no deity is stored. Domains from prestige classes or feats, domain changes after 1st cleric level and ex-cleric status are not modeled. Knowledge (psionics) is not credited by the Knowledge domain; the owner decided on 23 Dec 2026 that psionics stays out of scope (DOM-001). Other granted powers, domain spells and domain spell slots stay manual.
 
 Verification (23 Dec 2026, cloud container): new test file 11/11; affected suites (skills, skill advancement, skill history incl. UI, rules, creation, prestige skill points, class entry, feat facts, build packaging) 149/149. Production build passed. Browser check with Chromium (desktop 1366×900 and iPhone 13 emulation) on a human fighter 1 / cleric 1: domain picker renders, after saving Trickery/Travel the cleric-level allocator shows "Bluff · Class skill (Trickery domain) · Max 5", no page errors. Full regression `node --test --test-concurrency=1 --test-timeout=1200000 tests/*.test.js` on the 22E code: **539 passed / 0 failed / 0 cancelled** (528 from 22D + 11 new), exit 0. A fresh baseline on unchanged `main` was not completed; the 22D result plus PR 6 (build and import scripts only) is used as the baseline.
+
+## Version 22F · sourcebook and errata check of 22A-22E · 24 December 2026
+
+Check requested by the owner (plan approved in the project chat on 23 Dec 2026): compare the rules rebuilt in 22A-22E with the owner's own PDFs and the official errata. Until now they had only been checked against extracted book text and the SRD. The owner's rulebook folder was read only; no file there was changed, and no book content was sent to an outside service.
+
+Sources used:
+
+- Owner's PDFs, read on the owner's computer and copied into the session container for reading: Player's Handbook (SHA-256 `37babc16…3861`) and Dungeon Master's Guide (`c9eb62e8…3eab`). Both are byte-identical to the files the existing records cite (`pdfSha256`), so the page numbers in the records are the PDF pages. Every quote was compared with a fresh text extraction (`pdftotext`) of these PDFs; key pages were also read as page images: PHB pp. 31, 89, 93, 94, 96, 187 and DMG p. 185.
+- Official errata: `PHBErrata02172006.pdf` (Player's Handbook v.3.5 Errata, 02/17/2006) and `DMG_Errata032004.pdf` (Dungeon Master's Guide v.3.5 Errata, 3/10/04). Taken from the archived copies of `wizards.com/dnd/files/PHBErrata02062006.zip` and `DMG_Errata032004.zip` (web.archive.org, opened in the built-in browser on the owner's computer with the owner's approval). SHA-256 of the PDF members: `ec2e9cd6…1c82` and `76debbfd…d33c`, identical to the identities already recorded in `src/rules-data/sourcebook-registry.json` (`phb-2006-errata`) and `ability-effects.json`. Both files were read in full.
+
+Results:
+
+| Rules | Owner's PDF | Official errata | Change |
+| --- | --- | --- | --- |
+| 22A Improved Initiative +4, Great Fortitude +2, Iron Will +2 (PHB pp. 96, 94, 97) | agrees | no entry | none; the runtime adapter keeps its verification constant (it is part of the signed derivation and the real store has 0 bindings), see below |
+| 22B 28 class feat grants (PHB pp. 25-57, 89-101) | all 57 quotes found on their pages | no entry; the only proficiency entry (rogue sap, p. 50) is weapon proficiency, which the grants exclude | records marked `SOURCE_VERIFIED` / errata `CHECKED` |
+| 22B nine prerequisite records (PHB pp. 89-101) | prerequisite lines agree | no entry | pending-errata limitation removed |
+| PRO-001 bard medium armor | both conflicting passages present (pp. 28, 89) | not corrected | stays open for the DM; note updated |
+| 22C Duelist entry and timing (DMG pp. 176, 185) | agrees | no entry (DMG Arrow Deflection, p. 218, is a shield property) | record `VERIFIED` / `CHECKED` |
+| 22D skill points of the 15 DMG prestige classes (pp. 176-196) | all 15 agree | no entry | none |
+| 22E PHB domains and class-skill rule (pp. 31, 32, 185-189) | all 26 quotes found | no entry | data `VERIFIED` / `CHECKED` |
+
+The Rules Compendium (owner's PDF) was searched as well; it has no rules on armor proficiency feats, prestige class entry, class skills or domains that would change these results.
+
+Found while checking 22D, fixed here (DATA-004): the supplement class import (`src/book-classes.json`) had taken the hit die or skill points of a neighbouring class for ten prestige classes. A scan of all 275 supplement classes against the stored book text flagged candidates; each correction below was then confirmed on the page image of the owner's PDF:
+
+| Class (book, PDF page) | Hit die | Skill points |
+| --- | --- | --- |
+| Beloved of Valarian (BoED 53-54) | d4 → d10 | 4 → 2 |
+| Exalted Arcanist (BoED 61) | d4 (unchanged) | 2 → 4 |
+| Consecrated Harrier (Complete Divine 28) | d6 → d10 | 2 → 4 |
+| Divine Crusader (CD 33) | d6 → d8 | 2 (unchanged) |
+| Hospitaler (CD 48) | d10 → d8 | 2 (unchanged) |
+| Radiant Servant of Pelor (CD 52) | d10 → d6 | 2 (unchanged) |
+| Shining Blade of Heironeous (CD 63-64) | d8 → d10 | 6 → 2 |
+| Temple Raider of Olidammara (CD 67-68) | d8 → d6 | 2 → 4 |
+| Exorcist of the Silver Flame (ECS p. 77, PDF 80) | d8 (unchanged) | 6 → 2 |
+| Warforged Juggernaut (ECS p. 83, PDF 86) | d8 → d12 | unchanged |
+| Loremaster duplicate (DMG 191) | unchanged | 2 → 4 (SRD entry already wins at runtime) |
+
+The BAB and save tables of these classes were compared with the PDF tables and already agree. `public/book-options.json` (compendium metadata) now shows the same values. Supplement classes are not on the errata list above; no errata for Book of Exalted Deeds, Complete Divine or Eberron Campaign Setting were checked.
+
+Effect on saved characters: no migration and no stored data changed. Skill points earned at levels of these classes are computed from class data, so they change (up for Exalted Arcanist, Consecrated Harrier, Temple Raider; down for Beloved of Valarian, Shining Blade, Exorcist). Where points go down, the existing "skill points over budget" warning appears for that level; ranks are not removed. Stored hit die rolls are kept as they are, so current maximum HP does not change. A stored roll above a smaller new die (Hospitaler, Radiant Servant, Temple Raider) is not flagged by the app yet; the hit die input only clamps new edits.
+
+Not fixed, recorded as DATA-005: 86 supplement classes in `src/book-classes.json` have neither `classSkills` nor `classSkillsText`, so every skill is cross-class at their levels. All ten classes corrected above are among them. This needs a reviewed class-skill transcription per class and is a separate milestone.
+
+Also unchanged: `FEAT_RUNTIME_VERIFICATION` in `src/engine/feat-runtime.js` still reads `SRD_VERIFIED_PENDING_SOURCEBOOK_ERRATA_CHECK`. It is embedded in the signed runtime view derivation; changing it belongs with the next feat-runtime step, not with a data check. The check itself is recorded here.
+
+What changed:
+
+- `src/rules-data/class-feat-grants.json`, `core-feat-prerequisites.json`, `class-entry-requirements.json`, `cleric-domains.json`: verification fields and notes as above, each naming the errata file.
+- `src/book-classes.json`, `public/book-options.json`: DATA-004 values.
+- Tests: `tests/book-class-hit-dice-skill-points.test.js` (5 cases: catalog values, runtime values, page-text evidence per correction, compendium metadata, saved character keeps rolls and gets the corrected budget); status assertions in `class-entry`, `cleric-domains` and `feat-facts` tests updated.
+
+Verification (24 Dec 2026, cloud container): affected suites (sourcebooks, prestige skill points, prerequisites, feat facts, class entry, cleric domains, feat runtime, new test file) 87/87. Full regression and production build: see the result line below.
+
