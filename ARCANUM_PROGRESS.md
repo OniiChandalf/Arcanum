@@ -1127,3 +1127,13 @@ Effect on saved characters: none (nothing stored).
 Limitations: TCH-001 to TCH-003.
 
 Verification of the spellcasting blocks (24 Dec 2026, cloud container). Full `npm test` after the save DC, domain and metamagic blocks: 662 passed / 0 failed with `import-lifecycle` and `import-transactions` cancelled at the 300 s limit; both passed alone with a longer timeout (41/41). After the caster level check, duration and touch attack blocks, every other test file passed again on `b1211eb`: **674 passed / 0 failed**; the two slow import files do not use the sheet or the spell code. `npm run build` with the rules-data preflight (5, 27, 15, 6, 4 and 6 new quotes) passed. Browser check with Chromium via Vite (desktop 1400×1000, mobile 390×844): gnome wizard DCs, cleric domain slots, metamagic dialog and preparations, caster level and touch attack buttons, worked-out durations; no page errors, no horizontal overflow. Nothing merged or deployed.
+
+## Specialist wizard slots · 24 December 2026 (separate commit group on the same pull request)
+
+Started after PR 23 was described; it builds on the spellcasting blocks and can be split off from commit `3cd82a6` on.
+
+What changed: dual-school spells count as both schools for Spell Focus, Greater Spell Focus and the gnome trait, once only (`3cd82a6`; Rules Compendium p. 123). `src/rules-data/specialist-slots.json` (3 quotes: PHB pp. 57, 180; Rules Compendium p. 123; SPC-001, SPC-002), `src/engine/specialist-slots.js` (options of the specialty school at the slot level or lower from the known wizard spells, prepare, spend, refresh, import validation), `src/specialist-slots-panel.jsx` (Specialist slots panel on the Spells tab with school, save DC and duration), `src/main.jsx` (panel for specialist wizards, Refresh spells and full rest restore it, footnote and messages updated), `src/rules.js` (optional `specialistSlots` validated on import), build preflight block. Tests: `tests/specialist-slots.test.js` (3 cases), `tests/specialist-slots-ui.test.js` (2 bundled-app cases).
+
+Effect on saved characters: none until a specialist spell is chosen; choices are stored in the optional `specialistSlots` object.
+
+Limitations: SPC-001, SPC-002.

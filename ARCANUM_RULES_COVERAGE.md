@@ -598,3 +598,13 @@ Unsupported (CLC-002, DUR-001 to DUR-003): dispel check caps, caster level boost
 | Quoted, fingerprinted passages | — | 6 (Rules Compendium pp. 16, 126; PHB pp. 141, 175) |
 
 Unsupported (TCH-001 to TCH-003): weapon feats and options on touch spells, ray range penalties and shooting into melee, touch attacks in a grapple.
+
+## Specialist wizard slots · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Specialist slot | shown as "+1 school" with a pointer to a custom tracker | one slot per castable level (from 0); choose a known spell of the specialty school of that level or lower, cast it, restore it on refresh or rest |
+| Dual-school spells and school feats | first school only | both schools count, bonus once (Rules Compendium p. 123) |
+| Quoted, fingerprinted passages | — | 3 (PHB pp. 57, 180; Rules Compendium p. 123) plus 2 for dual-school save DCs |
+
+Unsupported (SPC-002): prohibited schools; metamagic in the specialist slot.
