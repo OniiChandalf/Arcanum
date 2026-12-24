@@ -9,6 +9,8 @@ import {evaluateNegativeLevels,negativeLevelImportErrors} from './engine/negativ
 import {domainSlotImportErrors} from './engine/domain-spells.js';
 import {metamagicImportErrors} from './engine/metamagic.js';
 import {specialistSlotImportErrors} from './engine/specialist-slots.js';
+import spellClassAbbreviations from './rules-data/spell-class-abbreviations.json' with {type:'json'};
+const spellLevelCorrections=new Map(spellClassAbbreviations.levelCorrections.map(c=>[c.entryId,c.levels]));
 import {spellTouchAttackEvaluation} from './engine/spell-touch-attacks.js';
 import {evaluateEncumbrance,effectiveArmorCategory,reducedSpeed,runMultiplier,speedExemptRace,ENCUMBRANCE_MODES} from './engine/encumbrance.js';
 import {createInitiativeEvaluation,evaluateInitiative,IMPROVED_INITIATIVE} from './engine/initiative.js';
@@ -94,7 +96,11 @@ export const bookHidden=bookId=>HIDDEN_BOOK_IDS.has(bookId);
 export const sourceHidden=entry=>!!entry?.bookId&&bookHidden(entry.bookId);
 export const sourceAllowed=(entry,enabled)=>!entry.bookId||!bookHidden(entry.bookId)&&(!enabled||enabled.includes(entry.bookId));
 export function spellLevel(entry,classId){
+ // Three PHB entries carry the Level line of a neighbouring spell (DATA-006); their cited PHB page gives the corrected levels.
+ const corrected=spellLevelCorrections.get(entry.id);if(corrected)return corrected[classId];
  const explicit=entry.meta?.levels?.[classId];if(explicit!==undefined)return explicit;
+ // Book entries keep the PHB abbreviations of their Level line (PHB p. 174: "Sor/Wiz 3").
+ const abbreviated=entry.meta?.levels?.[spellClassAbbreviations.abbreviations[classId]];if(abbreviated!==undefined)return abbreviated;
  const c=CASTER[classId],list=c?.list||classId,name=slug(entry.name);
  if(spellLists[list]?.[name]!==undefined)return spellLists[list][name];
  if(['cleric','druid'].includes(list))return entry.meta?.levels?.[list];

@@ -271,3 +271,22 @@ for(const [id,s] of specialistSources){
  else if(!squash(text).includes(squash(s.quote)))specialistErrors.push('Quoted rule text not found on cited page: '+id+' p. '+s.pdfPage);
 }
 if(specialistErrors.length){console.error(specialistErrors.join('\n'));process.exitCode=1;}else console.log('Validated specialist wizard slots and '+specialistSources.length+' quoted source passages.');
+
+// Spell class abbreviations: the PHB Level-line abbreviations on their fingerprinted page.
+const abbreviationRules=JSON.parse(await readFile(new URL('../src/rules-data/spell-class-abbreviations.json',import.meta.url),'utf8'));
+const abbreviationErrors=[];
+if(abbreviationRules.kind!=='spell-class-abbreviations'||abbreviationRules.schemaVersion!==1)abbreviationErrors.push('Unexpected spell class abbreviation schema.');
+for(const [cls,abbr] of Object.entries(abbreviationRules.abbreviations))if(!new RegExp('\\b'+cls+' '+abbr+'\\b','i').test(abbreviationRules.sources[0].quote))abbreviationErrors.push('Abbreviation not in the quoted passage: '+cls+' '+abbr);
+for(const s of abbreviationRules.sources){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)abbreviationErrors.push('Source page changed; review required: spell-class-abbreviations p. '+s.pdfPage);
+ else if(!squash(text).includes(squash(s.quote)))abbreviationErrors.push('Quoted rule text not found on cited page: spell-class-abbreviations p. '+s.pdfPage);
+}
+for(const c of abbreviationRules.levelCorrections||[]){
+ const s=c.source,text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)abbreviationErrors.push('Source page changed; review required: level correction '+c.entryId);
+ else if(!squash(text).includes(squash(s.quote)))abbreviationErrors.push('Quoted Level line not found on cited page: '+c.entryId);
+ const line=s.quote.match(/Level: Sor\/Wiz (\d)$/);
+ if(!line||c.levels.sorcerer!==+line[1]||c.levels.wizard!==+line[1])abbreviationErrors.push('Level correction does not match its quoted Level line: '+c.entryId);
+}
+if(abbreviationErrors.length){console.error(abbreviationErrors.join('\n'));process.exitCode=1;}else console.log('Validated '+Object.keys(abbreviationRules.abbreviations).length+' spell class abbreviations, '+abbreviationRules.levelCorrections.length+' level corrections and '+(abbreviationRules.sources.length+abbreviationRules.levelCorrections.length)+' quoted source passages.');
