@@ -4,6 +4,7 @@ import {createSkillEvaluation,evaluateSkill} from './engine/skills.js';
 import {evaluateCombatOptions,combatWeaponEffects,combatOptionImportErrors} from './engine/combat-options.js';
 import {evaluateNaturalAttacks,naturalStrengthDamage,naturalAttackImportErrors} from './engine/natural-attacks.js';
 import {evaluateConditions,conditionWeaponEffects,addedConditions} from './engine/conditions.js';
+import {evaluateClassResources,resourceUseImportErrors} from './engine/class-resources.js';
 import {evaluateEncumbrance,effectiveArmorCategory,reducedSpeed,runMultiplier,speedExemptRace,ENCUMBRANCE_MODES} from './engine/encumbrance.js';
 import {createInitiativeEvaluation,evaluateInitiative,IMPROVED_INITIATIVE} from './engine/initiative.js';
 import {modifierInputErrors} from './engine/modifier-input.js';
@@ -314,7 +315,7 @@ export function derive(ch,custom=[]){
  }
  const casterLevels={};for(const k of Object.keys(cls))if(CASTER[k])casterLevels[k]=cls[k];
  for(const l of ch.levels)for(const target of (Array.isArray(l.advance)?l.advance:l.advance?[l.advance]:[]))if(CASTER[target])casterLevels[target]=(casterLevels[target]||0)+1;
- return {level,ecl:level+(race.levelAdjustment||0),epicAttack,epicSave,cls,race,abilities,mods,abilityEvaluation,bab,ac,touch,flat,acTrace,acEvaluation,saves,saveTrace,saveEvaluation,hpMax,speed,acp,asf:(armor?.asf||0)+(shield?.asf||0),initiative:initiativeTrace.total,initiativeTrace,initiativeEvaluation,skills,skillEvaluation,ranks,attackPenalty:penalty+(cond.has('entangled')?-2:0),conditionEffects,damagePenalty:sick?-2:0,checkPenalty:penalty,size,casterLevels,combat,weight:encumbrance.weight,encumbrance:{...encumbrance,armorCategory,restricted,speedReduced,slowedBy,speedExempt,speedBase,speedReview,run,runSpeed:run?speed*run:null,armorDexCap,dexCap,loadLimitsDex:dexCap<armorDexCap}};
+ return {level,ecl:level+(race.levelAdjustment||0),epicAttack,epicSave,cls,race,abilities,mods,abilityEvaluation,bab,ac,touch,flat,acTrace,acEvaluation,saves,saveTrace,saveEvaluation,hpMax,speed,acp,asf:(armor?.asf||0)+(shield?.asf||0),initiative:initiativeTrace.total,initiativeTrace,initiativeEvaluation,skills,skillEvaluation,ranks,attackPenalty:penalty+(cond.has('entangled')?-2:0),conditionEffects,resources:evaluateClassResources({classLevels:cls,level,mods,abilities,featCount:name=>Math.max((ch.feats||[]).filter(f=>String(f.name).toLowerCase()===name.toLowerCase()).length,hasFeat(ch,name)?1:0)}),damagePenalty:sick?-2:0,checkPenalty:penalty,size,casterLevels,combat,weight:encumbrance.weight,encumbrance:{...encumbrance,armorCategory,restricted,speedReduced,slowedBy,speedExempt,speedBase,speedReview,run,runSpeed:run?speed*run:null,armorDexCap,dexCap,loadLimitsDex:dexCap<armorDexCap}};
 }
 export function spellSlots(ch,classId,custom=[]){
  const d=derive(ch,custom),caster=CASTER[classId],lv=d.casterLevels[classId]||0;
@@ -497,6 +498,7 @@ export function validateImport(data,custom=[]){
  for(const k of ['feats','inventory','spells','powers','conditions','effects','trackers','bookFeatures','skillTricks'])if(data[k]&&(!Array.isArray(data[k])||data[k].length>2000||data[k].some(v=>!v)))throw new Error('Invalid '+k+' data.');
  if(clericDomainImportErrors(data.clericDomains).length)throw new Error('Invalid cleric domain data.');
  if(combatOptionImportErrors(data.combatOptions).length)throw new Error('Invalid combat options.');
+ if(resourceUseImportErrors(data.resourceUses).length)throw new Error('Invalid resource uses.');
  if(naturalAttackImportErrors(data.naturalAttacks).length)throw new Error('Invalid natural attacks.');
  if(data.encumbrance!==undefined&&(!data.encumbrance||typeof data.encumbrance!=='object'||Array.isArray(data.encumbrance)||Object.keys(data.encumbrance).some(k=>!['mode','countCoins'].includes(k))||data.encumbrance.mode!==undefined&&!ENCUMBRANCE_MODES.includes(data.encumbrance.mode)||data.encumbrance.countCoins!==undefined&&typeof data.encumbrance.countCoins!=='boolean'))throw new Error('Invalid encumbrance settings.');
  if(experienceImportErrors(data.experience).length)throw new Error('Invalid experience point data.');

@@ -111,3 +111,4 @@
 .natural-attacks .natural-form input:not([type=checkbox]),.natural-attacks .natural-form select{min-width:0;width:110px}
 .natural-attacks .natural-note{display:flex;align-items:center;gap:6px;margin:6px 20px;font-size:12px}
 .natural-attacks .form-error{flex-basis:100%;color:var(--danger,#b42318);margin:0;font-size:12px}
+.class-resources strong small{display:block;font-size:8px;font-weight:400;color:#6a7161;margin-top:3px}.class-resources .resource-points{display:flex;align-items:center;gap:5px;flex:1}.class-resources .resource-points input{width:56px;min-height:28px;padding:4px 6px;font-size:10px}.class-resources .resource-points .button{min-height:28px;padding:4px 8px;font-size:10px}.class-resources>div>span{white-space:nowrap}
