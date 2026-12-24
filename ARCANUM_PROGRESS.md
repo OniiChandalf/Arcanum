@@ -1073,3 +1073,13 @@ Effect on saved characters: none without negative levels.
 Limitations: NEG-001 to NEG-003.
 
 Verification of both blocks (24 Dec 2026, cloud container). Class feature uses: new tests 9/9; full `npm test` 633 passed / 0 failed with `import-lifecycle` and `import-transactions` cancelled at the 300 s limit, both passed alone with a longer timeout (41/41). Negative levels: new tests 5/5; afterwards every test file except the two slow import files (which do not use the derived sheet) passed again: 638/638. Total **679 passed / 0 failed**. `npm run build` with the rules-data preflight (13 class feature uses, 26 quotes; negative levels, 6 quotes) passed. Browser check with Chromium via Vite (desktop 1400×1000, mobile 390×844): paladin 7 / cleric 2 with Charisma 16 shows turning 6/6, smite 1/2, lay on hands 15/21 points, remove disease per week next to a manual tracker; negative levels 2 show the summary in the Conditions panel; no page errors, no horizontal overflow on mobile. Nothing merged or deployed.
+
+## Spell save DCs per spell · 24 December 2026 (same pull request as class feature uses)
+
+First block of gap A4 (spellcasting depth). The spell list showed a DC from the slot level plus one for every Spell Focus or Greater Spell Focus entry whose school matched, so a duplicate entry for the same school added a second +1, and racial DC traits were missing.
+
+What changed: `src/rules-data/spell-save-dc.json` (formula, school feats and the gnome illusion trait; 5 quotes: Rules Compendium p. 113, PHB pp. 17, 94, 100, 177; SDC-001 to SDC-004), `src/engine/spell-dc.js` (pure `evaluateSpellSaveDc` with rows and sources, `spellDcExplanation`), Spells tab rows (DC from the engine, bonus summary after the DC, full explanation as the row's title and accessible label), build preflight block. Tests: `tests/spell-dc.test.js` (5 cases), `tests/spell-dc-ui.test.js` (2 bundled-app cases).
+
+Effect on saved characters: none stored. A character with two Spell Focus entries for the same school now shows one +1 instead of two.
+
+Limitations: SDC-001 to SDC-004. The per-slot DC in the slot summary stays 10 + slot level + ability modifier (no school feats).

@@ -59,5 +59,9 @@
 | NEG-001 | Interpretation | The loss of 5 hit points per negative level (RC p. 49, DMG p. 293) lowers the maximum hit points on the sheet; current hit points above the new maximum stay as entered and the player adjusts them. |
 | NEG-002 | Open · limitation | The −1 effective level per negative level reduces the caster level shown on the Spells tab only. Turning level, class feature uses, level-based save DCs, the lost spell and the missing highest-level slot are shown as reminders, not applied. Removal saves after 24 hours and level loss are left to the DM. |
 | NEG-003 | Interpretation | Initiative is a Dexterity check (PHB p. 136), so the ability check penalty of negative levels applies to it. |
+| SDC-001 | Interpretation | A spell's school for save DC feats is the first word of its School line (Conjuration in "Conjuration (Creation) [Acid]"); a school feat counts when its recorded school choice names that school. |
+| SDC-002 | Interpretation | Spell Focus or Greater Spell Focus recorded twice for the same school counts once, because their effects do not stack (PHB pp. 94, 100). Greater Spell Focus counts as recorded even without Spell Focus for that school; the feat prerequisite report flags that case. |
+| SDC-003 | Open · limitation | Only the Player's Handbook gnome gets +1 on the DC of its illusion spells (PHB p. 17). Supplement races with similar traits are not yet recorded, and spell-like abilities are not covered. |
+| SDC-004 | Open · limitation | Spell save DCs do not include metamagic (Heighten Spell raises the effective spell level), magic items, prestige class features or spell-specific DC rules. |
 
 The official PHB (02/17/2006) and DMG (3/10/04) errata are recorded inputs (`src/rules-data/sourcebook-registry.json`, 22F); no supplement errata have been reviewed. Conflicts remain unresolved until the relevant rule, scope, citations and decision are recorded. A DM override is a campaign decision, not an official erratum.

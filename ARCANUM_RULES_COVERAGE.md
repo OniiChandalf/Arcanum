@@ -549,3 +549,12 @@ Unsupported (RES-004): prestige and supplement class features, domain powers, fe
 | Quoted, fingerprinted passages | — | 6 (Rules Compendium p. 49, DMG p. 293, PHB p. 136) |
 
 Unsupported (NEG-002): other level-based numbers, the lost spell and slot, removal saves and level loss.
+
+## Spell save DCs per spell · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Save DC on each spell row | slot DC plus every matching Spell Focus feat, counted once per feat entry | 10 + spell level for the class + the class's DC ability modifier, Spell Focus and Greater Spell Focus once each for the spell's school, +1 for gnome illusion spells; explanation with sources on the row |
+| Quoted, fingerprinted passages | — | 5 (Rules Compendium p. 113; PHB pp. 17, 94, 100, 177) |
+
+Unsupported (SDC-003, SDC-004): supplement racial DC traits, metamagic, items, prestige class features and spell-specific DC rules.
