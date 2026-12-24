@@ -1,0 +1,307 @@
+{
+ "schemaVersion": 1,
+ "kind": "combat-options",
+ "ruleSet": "dnd-3.5",
+ "scope": "Attack options a character declares for a round (fighting defensively, total defense, Combat Expertise, Power Attack, charge) and full-attack sequences (two-weapon fighting, flurry of blows, Rapid Shot). Saved on the character as table state; the player turns them on and off. Movement, attacks of opportunity provoked, mounted charges and double weapons are not automated.",
+ "options": {
+  "fightingDefensively": {
+   "attack": -4,
+   "ac": 2,
+   "acWithTumble": 3,
+   "tumbleRanks": 5,
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 140,
+     "printedPage": 140,
+     "section": "Actions in Combat · Fighting Defensively as a Standard Action",
+     "extractedPageSha256": "6a15361cc030affa06f2ae0eaed1e6c484f05ebc2f868b093d3e073104bafd57",
+     "quote": "You can choose to fight defensively when attacking. If you do so, you take a –4 penalty on all attacks in a round to gain a +2 dodge bonus to AC for the same round. This bonus stacks with the AC bonus granted by the Combat Expertise feat (page 92)."
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 143,
+     "printedPage": 143,
+     "section": "Actions in Combat · Fighting Defensively as a Full-Round Action",
+     "extractedPageSha256": "981450404903eedd38176fdbdbb106a6c8d44fc3746550d1beca5ec9096720b6",
+     "quote": "You can choose to fight defensively when taking a full attack action. If you do so, you take a –4 penalty on all attacks in a round to gain a +2 dodge bonus to AC for the same round."
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 85,
+     "printedPage": 85,
+     "section": "Tumble · Special",
+     "extractedPageSha256": "912677dd1c0dd3f2b756f5b7535b8f457bd643578a03dee61b9d3cc159923cb6",
+     "quote": "If you have 5 or more ranks in Tumble, you gain a +3 dodge bonus to AC when fighting defensively instead of the usual +2 dodge bonus to AC (see Fighting Defensively, page 140)."
+    }
+   ]
+  },
+  "totalDefense": {
+   "ac": 4,
+   "acWithTumble": 6,
+   "tumbleRanks": 5,
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 142,
+     "printedPage": 142,
+     "section": "Actions in Combat · Total Defense",
+     "extractedPageSha256": "49141f9dd42e1554259e05d6f8d511c7bbc227c2700214447b86d44023609268",
+     "quote": "You get a +4 dodge bonus to your AC for 1 round. Your AC improves at the start of this action, so it helps you against any attacks of opportunity you incur during the round. You can’t combine total defense with fighting defensively or with the benefit of the Combat Expertise feat (since both of those require you to declare an attack or full attack). You can’t make attacks of opportunity while using total defense."
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 85,
+     "printedPage": 85,
+     "section": "Tumble · Special",
+     "extractedPageSha256": "912677dd1c0dd3f2b756f5b7535b8f457bd643578a03dee61b9d3cc159923cb6",
+     "quote": "If you have 5 or more ranks in Tumble, you gain a +6 dodge bonus to AC when executing the total defense standard action instead of the usual +4 dodge bonus to AC (see Total Defense, page 142)."
+    }
+   ]
+  },
+  "combatExpertise": {
+   "feat": "Combat Expertise",
+   "max": 5,
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 92,
+     "printedPage": 92,
+     "section": "Combat Expertise · Benefit",
+     "extractedPageSha256": "c5487f0ca7be775c00e3c6a1234558f48857cfecd1dd9f2163994659beeff819",
+     "quote": "When you use the attack action or the full attack action in melee, you can take a penalty of as much as –5 on your attack roll and add the same number (+5 or less) as a dodge bonus to your Armor Class. This number may not exceed your base attack bonus. The changes to attack rolls and Armor Class last until your next action."
+    }
+   ]
+  },
+  "powerAttack": {
+   "feat": "Power Attack",
+   "twoHandedMultiplier": 2,
+   "lightWeaponExceptions": [
+    "Unarmed strike"
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 98,
+     "printedPage": 98,
+     "section": "Power Attack · Benefit",
+     "extractedPageSha256": "a1453ccbe59bc489ee72beab11fadb26efbacda13be6c79bb3c096648d34a310",
+     "quote": "you may choose to subtract a number from all melee attack rolls and add the same number to all melee damage rolls. This number may not exceed your base attack bonus. The penalty on attacks and bonus on damage apply until your next turn."
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 98,
+     "printedPage": 98,
+     "section": "Power Attack · Special",
+     "extractedPageSha256": "a1453ccbe59bc489ee72beab11fadb26efbacda13be6c79bb3c096648d34a310",
+     "quote": "You can’t add the bonus from Power Attack to the damage dealt with a light weapon (except with unarmed strikes or natural weapon attacks), even though the penalty on attack rolls still applies."
+    }
+   ]
+  },
+  "charge": {
+   "attack": 2,
+   "ac": -2,
+   "singleAttack": true,
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 155,
+     "printedPage": 155,
+     "section": "Charge · Attacking on a Charge",
+     "extractedPageSha256": "bb12c947581f85ad641c1bba749e50293b2f0f73299121dd21fd92a66ba07378",
+     "quote": "After moving, you may make a single melee attack. Since you can use the momentum of the charge in your favor, you get a +2 bonus on the attack roll. Since a charge is a bit reckless, you also take a –2 penalty to your AC until the start of your next turn."
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 155,
+     "printedPage": 155,
+     "section": "Charge · Attacking on a Charge",
+     "extractedPageSha256": "bb12c947581f85ad641c1bba749e50293b2f0f73299121dd21fd92a66ba07378",
+     "quote": "Even if you have extra attacks, such as from having a high enough base attack bonus or from using multiple weapons, you only get to make one attack during a charge."
+    }
+   ]
+  },
+  "twoWeapon": {
+   "penalties": {
+    "normal": [
+     -6,
+     -10
+    ],
+    "lightOffHand": [
+     -4,
+     -8
+    ],
+    "feat": [
+     -4,
+     -4
+    ],
+    "lightOffHandAndFeat": [
+     -2,
+     -2
+    ]
+   },
+   "feat": "Two-Weapon Fighting",
+   "offHandStrengthMultiplier": 0.5,
+   "lightWeapons": [
+    "Unarmed strike"
+   ],
+   "extraOffHandAttacks": [
+    {
+     "feat": "Improved Two-Weapon Fighting",
+     "adjustment": -5
+    },
+    {
+     "feat": "Greater Two-Weapon Fighting",
+     "adjustment": -10
+    }
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 160,
+     "printedPage": 160,
+     "section": "Two-Weapon Fighting",
+     "extractedPageSha256": "ac11850e5fda4c29582cc3aebf43c72d42330696d3e79dbfb0cd5e5c27bd1285",
+     "quote": "If you wield a second weapon in your off hand, you can get one extra attack per round with that weapon. Fighting in this way is very hard, however, and you suffer a –6 penalty with your regular attack or attacks with your primary hand and a –10 penalty to the attack with your off hand."
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 160,
+     "printedPage": 160,
+     "section": "Table 8–10: Two-Weapon Fighting Penalties",
+     "extractedPageSha256": "ac11850e5fda4c29582cc3aebf43c72d42330696d3e79dbfb0cd5e5c27bd1285",
+     "quote": "Table 8–10: Two-Weapon Fighting Penalties Circumstances Primary Hand Off Hand Normal penalties –6 –10 Off-hand weapon is light –4 –8 Two-Weapon Fighting feat –4 –4 Off-hand weapon is light and –2 –2 Two-Weapon Fighting feat"
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 160,
+     "printedPage": 160,
+     "section": "Two-Weapon Fighting",
+     "extractedPageSha256": "ac11850e5fda4c29582cc3aebf43c72d42330696d3e79dbfb0cd5e5c27bd1285",
+     "quote": "If your off-hand weapon is light, the penalties are reduced by 2 each. (An unarmed strike is always considered light.)"
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 134,
+     "printedPage": 134,
+     "section": "Damage · Off-Hand Weapon",
+     "extractedPageSha256": "9539939b3950f5153bd947e9b1bcac2e0dc53626dd3318c7d23f518e7559de42",
+     "quote": "Off-Hand Weapon: When you deal damage with a weapon in your off hand, you add only 1/2 your Strength bonus."
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 96,
+     "printedPage": 96,
+     "section": "Improved Two-Weapon Fighting · Benefit",
+     "extractedPageSha256": "44aa003b92268d7a5e578d20ac603e76968a8a88ebb1e7f7605aa3a8a1f7d206",
+     "quote": "In addition to the standard single extra attack you get with an off-hand weapon, you get a second attack with it, albeit at a – 5 penalty (see Table 8–10, page 160)."
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 95,
+     "printedPage": 95,
+     "section": "Greater Two-Weapon Fighting · Benefit",
+     "extractedPageSha256": "a658659aaad70a843d8a2b0cca2f24f21ee78e587268c4487a1480c9ba5dca7b",
+     "quote": "You get a third attack with your off-hand weapon, albeit at a –10 penalty."
+    }
+   ]
+  },
+  "flurry": {
+   "classId": "monk",
+   "penalties": [
+    {
+     "fromLevel": 1,
+     "value": -2
+    },
+    {
+     "fromLevel": 5,
+     "value": -1
+    },
+    {
+     "fromLevel": 9,
+     "value": 0
+    }
+   ],
+   "greaterAtLevel": 11,
+   "weapons": [
+    "Unarmed strike",
+    "Kama",
+    "Nunchaku",
+    "Quarterstaff",
+    "Sai",
+    "Shuriken",
+    "Siangham"
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 40,
+     "printedPage": 40,
+     "section": "Monk · Flurry of Blows",
+     "extractedPageSha256": "13ea2369c5d5d671980eeeff9272ef33ac57b43009e6b7a989a47533974b2867",
+     "quote": "When unarmored, a monk may strike with a flurry of blows at the expense of accuracy. When doing so, she may make one extra attack in a round at her highest base attack bonus, but this attack takes a –2 penalty, as does each other attack made that round."
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 40,
+     "printedPage": 40,
+     "section": "Monk · Flurry of Blows",
+     "extractedPageSha256": "13ea2369c5d5d671980eeeff9272ef33ac57b43009e6b7a989a47533974b2867",
+     "quote": "When a monk reaches 5th level, the penalty lessens to –1, and at 9th level it disappears. A monk must use a full attack action (see page 143) to strike with a flurry of blows. When using flurry of blows, a monk may attack only with unarmed strikes or with special monk weapons (kama, nunchaku, quarterstaff, sai, shuriken, and siangham)."
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 41,
+     "printedPage": 41,
+     "section": "Monk · Flurry of Blows",
+     "extractedPageSha256": "011d4b6c8fd7421fb66b5d4e338245568a12737ce9d06049be94d06c6443bb39",
+     "quote": "When a monk reaches 11th level, her flurry of blows ability improves. In addition to the standard single extra attack she gets from flurry of blows, she gets a second extra attack at her full base attack bonus."
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 40,
+     "printedPage": 40,
+     "section": "Monk · AC Bonus",
+     "extractedPageSha256": "13ea2369c5d5d671980eeeff9272ef33ac57b43009e6b7a989a47533974b2867",
+     "quote": "When wearing armor, using a shield, or carrying a medium or heavy load, a monk loses her AC bonus, as well as her fast movement and flurry of blows abilities."
+    }
+   ]
+  },
+  "rapidShot": {
+   "feat": "Rapid Shot",
+   "penalty": -2,
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 99,
+     "printedPage": 99,
+     "section": "Rapid Shot · Benefit",
+     "extractedPageSha256": "a4411d0b0e591cc30c2ba133d725af0516b00b23f4801176ec9bc8f868fe59cf",
+     "quote": "You can get one extra attack per round with a ranged weapon. The attack is at your highest base attack bonus, but each attack you make in that round (the extra one and the normal ones) takes a –2 penalty. You must use the full attack action (see page 143) to use this feat."
+    }
+   ]
+  }
+ },
+ "interpretations": [
+  {
+   "id": "CBT-001",
+   "rule": "Power Attack doubles its damage bonus only for weapons listed as two-handed. A one-handed weapon wielded in two hands (PHB p. 98) is not detected; the sheet does not record grip.",
+   "status": "limitation"
+  },
+  {
+   "id": "CBT-002",
+   "rule": "An off-hand weapon adds half of a positive Strength bonus (PHB p. 134); a Strength penalty applies in full because the source speaks only of the bonus.",
+   "status": "open · DM review"
+  },
+  {
+   "id": "CBT-003",
+   "rule": "While two-weapon fighting, the primary-hand penalty applies to every other equipped one-handed, light or thrown weapon; two-handed weapons, bows and crossbows cannot be used alongside an off-hand weapon and are marked unavailable.",
+   "status": "interpretation"
+  },
+  {
+   "id": "CBT-004",
+   "rule": "Options are saved on the character until the player turns them off; the sheet does not track rounds or the start of the next turn.",
+   "status": "limitation"
+  }
+ ]
+}
