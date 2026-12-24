@@ -589,3 +589,12 @@ Unsupported (MM-001, MM-003, MM-004): supplement metamagic feats and rods, per-s
 | Quoted, fingerprinted passages | — | 6 for caster level checks (Rules Compendium pp. 31, 130; PHB pp. 95, 100, 177) and 4 for durations (PHB pp. 94, 171, 176) |
 
 Unsupported (CLC-002, DUR-001 to DUR-003): dispel check caps, caster level boosts for particular spells, durations that are not per level or timed.
+
+## Spell touch attacks · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Melee and ranged touch attacks for spells | manual (only the warlock's eldritch blast had one) | "Melee touch" and "Ranged touch" roll buttons on the Spells tab with the modifier breakdown as tooltip |
+| Quoted, fingerprinted passages | — | 6 (Rules Compendium pp. 16, 126; PHB pp. 141, 175) |
+
+Unsupported (TCH-001 to TCH-003): weapon feats and options on touch spells, ray range penalties and shooting into melee, touch attacks in a grapple.

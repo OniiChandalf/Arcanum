@@ -1115,3 +1115,13 @@ What changed: `src/rules-data/caster-level-checks.json` and `src/engine/caster-l
 Effect on saved characters: none (nothing stored).
 
 Limitations: CLC-001, CLC-002, DUR-001 to DUR-003.
+
+## Spell touch attacks · 24 December 2026 (same pull request as class feature uses)
+
+D&D Beyond shows a spell attack bonus; the sheet had none for touch spells and rays.
+
+What changed: `src/rules-data/spell-touch-attacks.json` (6 quotes: Rules Compendium pp. 16, 126; PHB pp. 141, 175; TCH-001 to TCH-003), `src/engine/spell-touch-attacks.js` (pure attack evaluation for melee touch with Strength and ranged touch with Dexterity), `src/rules.js` (`spellTouchAttacks`: values from `derive`, totals from the shared `evaluateAttack`), Spells tab (two roll buttons next to the caster level checks; tooltip with every applied modifier; notice while grappling or when a condition limits actions), build preflight block. Tests: `tests/spell-touch-attacks.test.js` and a bundled-app case in `tests/spell-dc-ui.test.js`.
+
+Effect on saved characters: none (nothing stored).
+
+Limitations: TCH-001 to TCH-003.
