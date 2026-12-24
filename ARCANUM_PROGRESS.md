@@ -954,3 +954,18 @@ Rules status: **verified** (`VERIFIED`, errata `CHECKED`). All 21 quotes, the th
 Limitations: encounter awards (DMG Table 2-6), story awards and level loss (death, energy drain) are not automated; a DM correction records them. Racial Hit Dice are not modeled. Favored classes of supplement races are not recorded yet. Prestige classes are left out of the multiclass penalty by the owner's ruling (XP-001), not by a book rule. PHB Bergwin example inconsistency: XP-002.
 
 Verification (24 Dec 2026, cloud container): new test file 14/14. Full regression `npm test`: 512 passed / 0 failed; the two slow import files (import-lifecycle, import-transactions) hit the 300 s per-file limit under the full run and were re-run in isolation with `--test-timeout=1200000`: 41/41 passed. Together 553 tests (539 from 22E + 14 new), 0 failures. Production build (`npm run build`, including the rules-data preflight) passed. Browser check with Chromium via Vite (desktop 1440×950 and iPhone 13 emulation): character cards with "Level up ready", XP strip, XP dialog with multiclass penalty preview, level-up XP warning with DM override, untracked character; no page errors.
+## Savage Species hidden (owner decision) · 24 December 2026
+
+The owner decided on 24 Dec 2026 that Savage Species, a D&D 3.0 book, is ignored at this table, and asked to hide its content in the app rather than delete it.
+
+What changed:
+
+- `src/rules-data/hidden-sourcebooks.json`: list of hidden books with date and reason; currently only `savage-species`. Removing the entry shows the book again.
+- `src/rules.js`: `sourceAllowed` refuses entries of a hidden book whatever a stored `enabledBooks` list says; new `bookHidden` and `sourceHidden`. Every builder picker that already used `sourceAllowed` or `preferredOptions` (feats, spells, classes, races, gear, powers, invocations, skill tricks, book options) stops offering the book's content.
+- `src/books.jsx`: the library, its search and the PDF count leave hidden books out; the reader still opens them, so source links of content a character already has keep working.
+- `src/book-panels.jsx`: the compendium leaves hidden entries out, including under "All sources" and in the source filter.
+- `src/main.jsx`: the character edit dialog lists a hidden book's race only if the character already has it (Savage Species adds no race to `book-races.json`, so this is a safeguard).
+
+Not changed: nothing is deleted. The 495 catalog entries in `public/book-options.json`, the 9 classes in `src/book-classes.json`, `public/books/savage-species.json`, the PDF and the registry entries stay. Saved characters that already use a Savage Species class, feat or spell keep it: lookups by ID, derivation, the sheet and the class picker for the current value do not filter hidden books.
+
+Tests: new `tests/hidden-sourcebooks.test.js` (4 cases: the list, no option offered even with a stored enabled list, a saved wizard/sybil character still derives, and a bundled-app check that the library, book search and compendium show nothing from the book while that character's sheet still opens). The app check was confirmed to fail with an empty hidden list.
