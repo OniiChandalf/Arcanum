@@ -1,0 +1,71 @@
+{
+ "schemaVersion": 1,
+ "kind": "book-class-skills",
+ "ruleSet": "dnd-3.5",
+ "bookId": "complete-arcane",
+ "title": "Complete Arcane",
+ "pdfSha256": "a8c81b356ef53895745d09314f17558982640f1c35821c016dceddd7e3a2e15a",
+ "scope": "Class skill lists of supplement classes whose catalog entry in src/book-classes.json has none (issue DATA-005). Each list quotes the class's Class Skills paragraph.",
+ "skillMapping": {
+  "knowledgeAll": "\"Knowledge (all skills taken individually)\" is the ten PHB Knowledge skills. Knowledge (psionics) is not credited: psionics is out of scope (owner decision, DOM-001).",
+  "categories": "Arcanum has one Craft, one Perform and one Profession skill without categories. A listed category (for example Craft (alchemy)) makes the whole skill a class skill; each such case is noted on the record.",
+  "unrepresented": "Speak Language is not a skill in Arcanum. Skills that do not exist in 3.5 (for example 3.0 Alchemy or Read/Write Language) are listed as unrepresented and not converted."
+ },
+ "errata": "No errata for this book were checked.",
+ "limitations": [
+  "Only the two Complete Arcane classes without a catalog list are covered; the other 20 already have one."
+ ],
+ "records": [
+  {
+   "classId": "acolyte-of-the-skin",
+   "referenceId": "complete-arcane-class-acolyte-of-the-skin",
+   "pdfPage": 19,
+   "printedPage": 19,
+   "extractedPageSha256": "870e0386a992272067ebe9f4e3fef527f4437ee46cf3928b66cda86878eee47a",
+   "quote": "The acolyte of the skin’s class skills (and the key ability for each skill) are Concentration (Con), Craft (Int), Intimidate (Cha), Knowledge (arcana) (Int), Knowledge (the planes) (Int), Profession (Wis), and Spellcraft (Int).",
+   "skills": [
+    "concentration",
+    "craft",
+    "intimidate",
+    "knowledge-arcana",
+    "knowledge-the-planes",
+    "profession",
+    "spellcraft"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "enlightened-fist",
+   "referenceId": "complete-arcane-class-enlightened-fist",
+   "pdfPage": 35,
+   "printedPage": 35,
+   "extractedPageSha256": "e9691a61c51a92db2b46860d2e4bc46ec0b2f34aeb0c9133f60f1bb9c74696de",
+   "quote": "The enlightened fi st’s class skills (and the key ability for each skill) are Balance (Dex), Climb (Str), Concentration (Con), Craft (Int), Escape Artist (Dex), Hide (Dex), Jump (Str), Knowledge (arcana) (Int), Knowledge (religion) (Int), Listen (Wis), Move Silently (Dex), Profession (Wis), Spellcraft (Int), Spot (Wis), Swim (Str), and Tumble (Dex).",
+   "skills": [
+    "balance",
+    "climb",
+    "concentration",
+    "craft",
+    "escape-artist",
+    "hide",
+    "jump",
+    "knowledge-arcana",
+    "knowledge-religion",
+    "listen",
+    "move-silently",
+    "profession",
+    "spellcraft",
+    "spot",
+    "swim",
+    "tumble"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  }
+ ]
+}

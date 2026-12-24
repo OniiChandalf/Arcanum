@@ -851,3 +851,17 @@ What changed:
 Not done: errata for Complete Adventurer were not checked.
 
 Verification (24 Dec 2026, cloud container): affected suites (the three class-skill test files, skills, rules, class entry, cleric domains, creation, sourcebooks) 124/124; `node scripts/validate-rules-data.mjs` passes (66 lists from 3 books).
+
+## Version 22G · supplement class skill lists (DATA-005), part 4: Eberron Campaign Setting and Complete Arcane · 24 December 2026
+
+What changed:
+
+- `src/rules-data/class-skills/eberron-campaign-setting.json`: 7 records for the 8 Eberron classes without a catalog list (PDF pp. 77-88, printed pp. 74-85; PDF page = printed page + 3). PDF SHA-256 `1d1d1c83…`, the file registered in `sourcebook-registry.json`. PDF pages 83 and 87 were read as page images. Dragonmark heir and extreme explorer list Speak Language (not credited).
+- Heir of Siberys: "Any skill that is a class skill for one of an heir of Siberys's other classes is a class skill for his heir of Siberys class as well." That depends on the character, so it has no record; it is listed under `excludedClasses` and stays cross-class for every skill until the engine supports the rule (new open item in DATA-005).
+- `src/rules-data/class-skills/complete-arcane.json`: acolyte of the skin (p. 19) and enlightened fist (p. 35), PDF SHA-256 `a8c81b35…`, registered.
+- `src/engine/book-class-skills.js`: imports both books.
+- `tests/book-class-skills-eberron-arcane.test.js`: 5 cases (both books: coverage with the exclusion, hand-written list for every record, quotes on pages; Eberron printed pages and Speak Language; heir of Siberys untouched; runtime cost and maximum for fighter 5 / warforged juggernaut 1).
+
+Not done: errata for these books were not checked; heir of Siberys needs engine support.
+
+Verification (24 Dec 2026, cloud container): affected suites (the four class-skill test files, skills, rules, class entry, cleric domains, creation, sourcebooks) 129/129; `node scripts/validate-rules-data.mjs` passes (75 lists from 5 books).
