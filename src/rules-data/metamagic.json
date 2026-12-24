@@ -1,0 +1,217 @@
+{
+ "schemaVersion": 1,
+ "kind": "metamagic",
+ "ruleSet": "dnd-3.5",
+ "scope": "The nine Player's Handbook metamagic feats: the spell slot a metamagic spell uses, the effective spell level for Heighten Spell, the restrictions for spontaneous casters and bards, and the casting time. The feats' effects on damage, range, area and duration are applied by the player.",
+ "rules": [
+  {
+   "bookId": "rules-compendium",
+   "pdfPage": 130,
+   "printedPage": 129,
+   "section": "Arcane Spells · Metamagic Feats",
+   "extractedPageSha256": "edab227739c1acbadc42f63bcb4f9d38785bb1c3ea9b86e3a536691671626224",
+   "quote": "During preparation, spellcasters who pre- pare spells choose which spells to pre- pare augmented by metamagic feats. Thus, the spellcast- er chooses which spells take up higher- level spell slots than normal. A spellcaster can apply multiple meta- magic feats to a single spell. Changes to a spell's level are cumulative. A spellcaster can't apply the same metamagic feat more than once to a single spell."
+  },
+  {
+   "bookId": "rules-compendium",
+   "pdfPage": 137,
+   "printedPage": 136,
+   "section": "Special Spell Effects · Metamagic Feats",
+   "extractedPageSha256": "671596ffe0521235cab3c9ad49c6fe71df05f1ed186e9d7bcf28cd2db3f97b98",
+   "quote": "In all ways, a metamagic spell (except for one prepared with Heighten Spell) operates at its origi- nal spell level, even though it's prepared and cast as a higher-level spell. Saving throw modifi cations aren't changed unless otherwise noted in the feat description."
+  },
+  {
+   "bookId": "rules-compendium",
+   "pdfPage": 140,
+   "printedPage": 139,
+   "section": "Spontaneous Spells · Spontaneous Metamagic Spells",
+   "extractedPageSha256": "49d7af0a10f8deb47cfc632592575c17556274d9e97213e85d9b141b5adaef33",
+   "quote": "As with other spellcasters, the improved spell uses up a higher-level spell slot. Since spontaneous spellcasters don't prepare metamagic spells in advance, they must apply a metamagic feat on the spot. If a spell's normal casting time is 1 standard action, casting a metamagic version of the spell is a full-round action for a spontaneous spellcaster."
+  },
+  {
+   "bookId": "rules-compendium",
+   "pdfPage": 140,
+   "printedPage": 139,
+   "section": "Spontaneous Spells · Spontaneous Metamagic Spells",
+   "extractedPageSha256": "49d7af0a10f8deb47cfc632592575c17556274d9e97213e85d9b141b5adaef33",
+   "quote": "Metamagic spells that have a longer casting time take an extra full-round action to cast spontaneously."
+  },
+  {
+   "bookId": "rules-compendium",
+   "pdfPage": 126,
+   "printedPage": 125,
+   "section": "Casting Time · Quickened Spells",
+   "extractedPageSha256": "feb67bed584394101e0467875595e65095461bc18d7d93c476f82c4b8a7fe6f9",
+   "quote": "cast- ing a spell modifi ed by the Quicken Spell metamagic feat is now a swift action instead of a free action that can be performed only during your turn."
+  }
+ ],
+ "feats": [
+  {
+   "name": "Empower Spell",
+   "adjustment": 2,
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 93,
+     "printedPage": 93,
+     "section": "Empower Spell",
+     "extractedPageSha256": "8c4375e0667ab3888614bf832908daf0cbdd0fbbfba7d2e194d686a09822fc6a",
+     "quote": "An empowered spell uses up a spell slot two levels higher than the spell's actual level."
+    }
+   ]
+  },
+  {
+   "name": "Enlarge Spell",
+   "adjustment": 1,
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 94,
+     "printedPage": 94,
+     "section": "Enlarge Spell",
+     "extractedPageSha256": "12c8a8034ee7e36499576a0f1b5375f75b30ef493674054a800de3cfd916f63c",
+     "quote": "An enlarged spell uses up a spell slot one level higher than the spell's actual level."
+    }
+   ]
+  },
+  {
+   "name": "Extend Spell",
+   "adjustment": 1,
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 94,
+     "printedPage": 94,
+     "section": "Extend Spell",
+     "extractedPageSha256": "12c8a8034ee7e36499576a0f1b5375f75b30ef493674054a800de3cfd916f63c",
+     "quote": "An extended spell uses up a spell slot one level higher than the spell's actual level."
+    }
+   ]
+  },
+  {
+   "name": "Heighten Spell",
+   "adjustment": "heighten",
+   "maxLevel": 9,
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 95,
+     "printedPage": 95,
+     "section": "Heighten Spell",
+     "extractedPageSha256": "a658659aaad70a843d8a2b0cca2f24f21ee78e587268c4487a1480c9ba5dca7b",
+     "quote": "Benefit: A heightened spell has a higher spell level than normal (up to a maximum of 9th level). Unlike other metamagic feats, Heighten Spell actually increases the effective level of the spell that it modifies. All effects dependent on spell level (such as saving throw DCs and ability to penetrate a lesser globe of invulnerability) are calculated according to the heightened level. The heightened spell is as difficult to prepare and cast as a spell of its effective level."
+    }
+   ]
+  },
+  {
+   "name": "Maximize Spell",
+   "adjustment": 3,
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 97,
+     "printedPage": 97,
+     "section": "Maximize Spell",
+     "extractedPageSha256": "eef5198cf5406417e0b8e7a361f8f3159a4d968f4cbcb2df35ce04b15264b168",
+     "quote": "A maximized spell uses up a spell slot three levels higher than the spell's actual level."
+    }
+   ]
+  },
+  {
+   "name": "Quicken Spell",
+   "adjustment": 4,
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 98,
+     "printedPage": 98,
+     "section": "Quicken Spell",
+     "extractedPageSha256": "a1453ccbe59bc489ee72beab11fadb26efbacda13be6c79bb3c096648d34a310",
+     "quote": "A spell whose casting time is more than 1 full-round action cannot be quickened. A quickened spell uses up a spell slot four levels higher than the spell's actual level."
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 98,
+     "printedPage": 98,
+     "section": "Quicken Spell",
+     "extractedPageSha256": "a1453ccbe59bc489ee72beab11fadb26efbacda13be6c79bb3c096648d34a310",
+     "quote": "Special: This feat can't be applied to any spell cast spontaneously (including sorcerer spells, bard spells, and cleric or druid spells cast spontaneously), since applying a metamagic feat to a spontaneously cast spell automatically increases the casting time to a full-round action."
+    }
+   ],
+   "notSpontaneous": true,
+   "castingTime": "swift action"
+  },
+  {
+   "name": "Silent Spell",
+   "adjustment": 1,
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 100,
+     "printedPage": 100,
+     "section": "Silent Spell",
+     "extractedPageSha256": "bda6b0d8eb05cea3831de4e1ba142a567acd928b01de8e433caebfaa85479e60",
+     "quote": "A silent spell uses up a spell slot one level higher than the spell's actual level. Special: Bard spells cannot be enhanced by this metamagic feat."
+    }
+   ],
+   "notClasses": [
+    "bard"
+   ]
+  },
+  {
+   "name": "Still Spell",
+   "adjustment": 1,
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 101,
+     "printedPage": 101,
+     "section": "Still Spell",
+     "extractedPageSha256": "f11d6acc8ca68eae18f5b63c5c315a42acd135f7451e8d8669cf21f44d4021ef",
+     "quote": "A stilled spell uses up a spell slot one level higher than the spell's actual level."
+    }
+   ]
+  },
+  {
+   "name": "Widen Spell",
+   "adjustment": 3,
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 102,
+     "printedPage": 102,
+     "section": "Widen Spell",
+     "extractedPageSha256": "7fb1159fcdd1c6ae58d4df8ff80662f49ed2f6c2ca92798dcd691994b931288d",
+     "quote": "A widened spell uses up a spell slot three levels higher than the spell's actual level."
+    }
+   ]
+  }
+ ],
+ "interpretations": [
+  {
+   "id": "MM-001",
+   "rule": "Only the nine Player's Handbook metamagic feats are recorded. Metamagic feats from supplements (for example Complete Arcane, Complete Mage), metamagic rods and reduced-cost features are not covered.",
+   "status": "limitation"
+  },
+  {
+   "id": "MM-002",
+   "rule": "Quicken Spell is refused for a spell whose casting time is given in rounds, minutes or hours. A casting time of 1 round is treated as more than 1 full-round action (PHB p. 98); DM review is advised if a table rules otherwise.",
+   "status": "interpretation"
+  },
+  {
+   "id": "MM-003",
+   "rule": "Whether a feat's effect applies to a given spell (for example Enlarge Spell on a touch spell, Silent Spell on a spell without verbal components) is not checked; the feats state that such spells are not affected, and the player chooses only useful feats.",
+   "status": "limitation"
+  },
+  {
+   "id": "MM-004",
+   "rule": "Metamagic is offered to prepared and spontaneous casters on the Spells tab. Domain slots, spontaneous cure, inflict and summon nature's ally conversion, and classes that retrieve spells or use infusions are not covered.",
+   "status": "limitation"
+  },
+  {
+   "id": "MM-005",
+   "rule": "The save DC of a metamagic spell uses its original level, or the heightened level with Heighten Spell (RC p. 136, PHB p. 95). A metamagic spell must fit a spell slot the caster has; a slot above 9th level or above the caster's highest slot is refused.",
+   "status": "interpretation"
+  }
+ ]
+}

@@ -216,3 +216,14 @@ for(const [id,s] of domainSpellSources){
  else if(!squash(text).includes(squash(s.quote)))domainSpellErrors.push('Quoted rule text not found on cited page: '+id+' p. '+s.pdfPage);
 }
 if(domainSpellErrors.length){console.error(domainSpellErrors.join('\n'));process.exitCode=1;}else console.log('Validated domain spells of '+domainSpellRules.domains.length+' domains and '+domainSpellSources.length+' quoted source passages.');
+
+// Metamagic: schema and every quoted passage on its fingerprinted page.
+import {metamagicRules,validateMetamagicRules,metamagicQuotes} from '../src/engine/metamagic.js';
+const metamagicErrors=[...validateMetamagicRules(metamagicRules)];
+const metamagicSources=metamagicQuotes(metamagicRules);
+for(const [id,s] of metamagicSources){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)metamagicErrors.push('Source page changed; review required: '+id+' p. '+s.pdfPage);
+ else if(!squash(text).includes(squash(s.quote)))metamagicErrors.push('Quoted rule text not found on cited page: '+id+' p. '+s.pdfPage);
+}
+if(metamagicErrors.length){console.error(metamagicErrors.join('\n'));process.exitCode=1;}else console.log('Validated '+metamagicRules.feats.length+' metamagic feats and '+metamagicSources.length+' quoted source passages.');
