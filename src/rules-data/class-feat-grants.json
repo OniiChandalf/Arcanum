@@ -27,7 +27,7 @@
           "quote": "Bards are proficient with light armor and shields (except tower shields)."
         }
       ],
-      "note": "The feat text lists bards; the 3.5 bard class grants only light armor. The more specific class rule is applied and no grant is recorded. Flagged for DM review."
+      "note": "The feat text lists bards; the 3.5 bard class grants only light armor. The more specific class rule is applied and no grant is recorded. Flagged for DM review. Rechecked 2026-12-24: both passages are present on the page images of the owner's PDF (pp. 28, 89), and the PHB errata of 02/17/2006 does not correct either one. Its Primary Sources rule names the PHB as primary source for base class descriptions but does not decide between two PHB passages, so the conflict stays open for the DM."
     }
   ],
   "excluded": [
@@ -65,10 +65,14 @@
         }
       ],
       "verification": {
-        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "status": "SOURCE_VERIFIED",
         "srd": "class and feat text agree with the Revised 3.5 SRD",
-        "sourcebook": "PHB extracted page text and fingerprint",
-        "errata": "PENDING_OWNER_CHECK"
+        "sourcebook": "Owner's PHB PDF (same SHA-256 as pdfSha256): every quote matches a fresh text extraction of that PDF (2026-12-24); pp. 31 (cleric) and 89 (armor proficiency feats) were also read as page images.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast)"
+        ],
+        "errataResult": "No entry for armor, shield or class bonus feat grants. The only proficiency entry (rogue weapons, PHB p. 50, adds the sap) concerns weapon proficiency, which this file excludes."
       }
     },
     {
@@ -98,10 +102,14 @@
         }
       ],
       "verification": {
-        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "status": "SOURCE_VERIFIED",
         "srd": "class and feat text agree with the Revised 3.5 SRD",
-        "sourcebook": "PHB extracted page text and fingerprint",
-        "errata": "PENDING_OWNER_CHECK"
+        "sourcebook": "Owner's PHB PDF (same SHA-256 as pdfSha256): every quote matches a fresh text extraction of that PDF (2026-12-24); pp. 31 (cleric) and 89 (armor proficiency feats) were also read as page images.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast)"
+        ],
+        "errataResult": "No entry for armor, shield or class bonus feat grants. The only proficiency entry (rogue weapons, PHB p. 50, adds the sap) concerns weapon proficiency, which this file excludes."
       }
     },
     {
@@ -131,10 +139,14 @@
         }
       ],
       "verification": {
-        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "status": "SOURCE_VERIFIED",
         "srd": "class and feat text agree with the Revised 3.5 SRD",
-        "sourcebook": "PHB extracted page text and fingerprint",
-        "errata": "PENDING_OWNER_CHECK"
+        "sourcebook": "Owner's PHB PDF (same SHA-256 as pdfSha256): every quote matches a fresh text extraction of that PDF (2026-12-24); pp. 31 (cleric) and 89 (armor proficiency feats) were also read as page images.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast)"
+        ],
+        "errataResult": "No entry for armor, shield or class bonus feat grants. The only proficiency entry (rogue weapons, PHB p. 50, adds the sap) concerns weapon proficiency, which this file excludes."
       }
     },
     {
@@ -164,10 +176,14 @@
         }
       ],
       "verification": {
-        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "status": "SOURCE_VERIFIED",
         "srd": "class and feat text agree with the Revised 3.5 SRD",
-        "sourcebook": "PHB extracted page text and fingerprint",
-        "errata": "PENDING_OWNER_CHECK"
+        "sourcebook": "Owner's PHB PDF (same SHA-256 as pdfSha256): every quote matches a fresh text extraction of that PDF (2026-12-24); pp. 31 (cleric) and 89 (armor proficiency feats) were also read as page images.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast)"
+        ],
+        "errataResult": "No entry for armor, shield or class bonus feat grants. The only proficiency entry (rogue weapons, PHB p. 50, adds the sap) concerns weapon proficiency, which this file excludes."
       }
     },
     {
@@ -197,10 +213,14 @@
         }
       ],
       "verification": {
-        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "status": "SOURCE_VERIFIED",
         "srd": "class and feat text agree with the Revised 3.5 SRD",
-        "sourcebook": "PHB extracted page text and fingerprint",
-        "errata": "PENDING_OWNER_CHECK"
+        "sourcebook": "Owner's PHB PDF (same SHA-256 as pdfSha256): every quote matches a fresh text extraction of that PDF (2026-12-24); pp. 31 (cleric) and 89 (armor proficiency feats) were also read as page images.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast)"
+        ],
+        "errataResult": "No entry for armor, shield or class bonus feat grants. The only proficiency entry (rogue weapons, PHB p. 50, adds the sap) concerns weapon proficiency, which this file excludes."
       }
     },
     {
@@ -230,10 +250,14 @@
         }
       ],
       "verification": {
-        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "status": "SOURCE_VERIFIED",
         "srd": "class and feat text agree with the Revised 3.5 SRD",
-        "sourcebook": "PHB extracted page text and fingerprint",
-        "errata": "PENDING_OWNER_CHECK"
+        "sourcebook": "Owner's PHB PDF (same SHA-256 as pdfSha256): every quote matches a fresh text extraction of that PDF (2026-12-24); pp. 31 (cleric) and 89 (armor proficiency feats) were also read as page images.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast)"
+        ],
+        "errataResult": "No entry for armor, shield or class bonus feat grants. The only proficiency entry (rogue weapons, PHB p. 50, adds the sap) concerns weapon proficiency, which this file excludes."
       }
     },
     {
@@ -263,10 +287,14 @@
         }
       ],
       "verification": {
-        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "status": "SOURCE_VERIFIED",
         "srd": "class and feat text agree with the Revised 3.5 SRD",
-        "sourcebook": "PHB extracted page text and fingerprint",
-        "errata": "PENDING_OWNER_CHECK"
+        "sourcebook": "Owner's PHB PDF (same SHA-256 as pdfSha256): every quote matches a fresh text extraction of that PDF (2026-12-24); pp. 31 (cleric) and 89 (armor proficiency feats) were also read as page images.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast)"
+        ],
+        "errataResult": "No entry for armor, shield or class bonus feat grants. The only proficiency entry (rogue weapons, PHB p. 50, adds the sap) concerns weapon proficiency, which this file excludes."
       }
     },
     {
@@ -296,10 +324,14 @@
         }
       ],
       "verification": {
-        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "status": "SOURCE_VERIFIED",
         "srd": "class and feat text agree with the Revised 3.5 SRD",
-        "sourcebook": "PHB extracted page text and fingerprint",
-        "errata": "PENDING_OWNER_CHECK"
+        "sourcebook": "Owner's PHB PDF (same SHA-256 as pdfSha256): every quote matches a fresh text extraction of that PDF (2026-12-24); pp. 31 (cleric) and 89 (armor proficiency feats) were also read as page images.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast)"
+        ],
+        "errataResult": "No entry for armor, shield or class bonus feat grants. The only proficiency entry (rogue weapons, PHB p. 50, adds the sap) concerns weapon proficiency, which this file excludes."
       }
     },
     {
@@ -329,10 +361,14 @@
         }
       ],
       "verification": {
-        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "status": "SOURCE_VERIFIED",
         "srd": "class and feat text agree with the Revised 3.5 SRD",
-        "sourcebook": "PHB extracted page text and fingerprint",
-        "errata": "PENDING_OWNER_CHECK"
+        "sourcebook": "Owner's PHB PDF (same SHA-256 as pdfSha256): every quote matches a fresh text extraction of that PDF (2026-12-24); pp. 31 (cleric) and 89 (armor proficiency feats) were also read as page images.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast)"
+        ],
+        "errataResult": "No entry for armor, shield or class bonus feat grants. The only proficiency entry (rogue weapons, PHB p. 50, adds the sap) concerns weapon proficiency, which this file excludes."
       }
     },
     {
@@ -362,10 +398,14 @@
         }
       ],
       "verification": {
-        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "status": "SOURCE_VERIFIED",
         "srd": "class and feat text agree with the Revised 3.5 SRD",
-        "sourcebook": "PHB extracted page text and fingerprint",
-        "errata": "PENDING_OWNER_CHECK"
+        "sourcebook": "Owner's PHB PDF (same SHA-256 as pdfSha256): every quote matches a fresh text extraction of that PDF (2026-12-24); pp. 31 (cleric) and 89 (armor proficiency feats) were also read as page images.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast)"
+        ],
+        "errataResult": "No entry for armor, shield or class bonus feat grants. The only proficiency entry (rogue weapons, PHB p. 50, adds the sap) concerns weapon proficiency, which this file excludes."
       }
     },
     {
@@ -395,10 +435,14 @@
         }
       ],
       "verification": {
-        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "status": "SOURCE_VERIFIED",
         "srd": "class and feat text agree with the Revised 3.5 SRD",
-        "sourcebook": "PHB extracted page text and fingerprint",
-        "errata": "PENDING_OWNER_CHECK"
+        "sourcebook": "Owner's PHB PDF (same SHA-256 as pdfSha256): every quote matches a fresh text extraction of that PDF (2026-12-24); pp. 31 (cleric) and 89 (armor proficiency feats) were also read as page images.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast)"
+        ],
+        "errataResult": "No entry for armor, shield or class bonus feat grants. The only proficiency entry (rogue weapons, PHB p. 50, adds the sap) concerns weapon proficiency, which this file excludes."
       }
     },
     {
@@ -428,10 +472,14 @@
         }
       ],
       "verification": {
-        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "status": "SOURCE_VERIFIED",
         "srd": "class and feat text agree with the Revised 3.5 SRD",
-        "sourcebook": "PHB extracted page text and fingerprint",
-        "errata": "PENDING_OWNER_CHECK"
+        "sourcebook": "Owner's PHB PDF (same SHA-256 as pdfSha256): every quote matches a fresh text extraction of that PDF (2026-12-24); pp. 31 (cleric) and 89 (armor proficiency feats) were also read as page images.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast)"
+        ],
+        "errataResult": "No entry for armor, shield or class bonus feat grants. The only proficiency entry (rogue weapons, PHB p. 50, adds the sap) concerns weapon proficiency, which this file excludes."
       }
     },
     {
@@ -461,10 +509,14 @@
         }
       ],
       "verification": {
-        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "status": "SOURCE_VERIFIED",
         "srd": "class and feat text agree with the Revised 3.5 SRD",
-        "sourcebook": "PHB extracted page text and fingerprint",
-        "errata": "PENDING_OWNER_CHECK"
+        "sourcebook": "Owner's PHB PDF (same SHA-256 as pdfSha256): every quote matches a fresh text extraction of that PDF (2026-12-24); pp. 31 (cleric) and 89 (armor proficiency feats) were also read as page images.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast)"
+        ],
+        "errataResult": "No entry for armor, shield or class bonus feat grants. The only proficiency entry (rogue weapons, PHB p. 50, adds the sap) concerns weapon proficiency, which this file excludes."
       }
     },
     {
@@ -494,10 +546,14 @@
         }
       ],
       "verification": {
-        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "status": "SOURCE_VERIFIED",
         "srd": "class and feat text agree with the Revised 3.5 SRD",
-        "sourcebook": "PHB extracted page text and fingerprint",
-        "errata": "PENDING_OWNER_CHECK"
+        "sourcebook": "Owner's PHB PDF (same SHA-256 as pdfSha256): every quote matches a fresh text extraction of that PDF (2026-12-24); pp. 31 (cleric) and 89 (armor proficiency feats) were also read as page images.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast)"
+        ],
+        "errataResult": "No entry for armor, shield or class bonus feat grants. The only proficiency entry (rogue weapons, PHB p. 50, adds the sap) concerns weapon proficiency, which this file excludes."
       }
     },
     {
@@ -527,10 +583,14 @@
         }
       ],
       "verification": {
-        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "status": "SOURCE_VERIFIED",
         "srd": "class and feat text agree with the Revised 3.5 SRD",
-        "sourcebook": "PHB extracted page text and fingerprint",
-        "errata": "PENDING_OWNER_CHECK"
+        "sourcebook": "Owner's PHB PDF (same SHA-256 as pdfSha256): every quote matches a fresh text extraction of that PDF (2026-12-24); pp. 31 (cleric) and 89 (armor proficiency feats) were also read as page images.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast)"
+        ],
+        "errataResult": "No entry for armor, shield or class bonus feat grants. The only proficiency entry (rogue weapons, PHB p. 50, adds the sap) concerns weapon proficiency, which this file excludes."
       }
     },
     {
@@ -560,10 +620,14 @@
         }
       ],
       "verification": {
-        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "status": "SOURCE_VERIFIED",
         "srd": "class and feat text agree with the Revised 3.5 SRD",
-        "sourcebook": "PHB extracted page text and fingerprint",
-        "errata": "PENDING_OWNER_CHECK"
+        "sourcebook": "Owner's PHB PDF (same SHA-256 as pdfSha256): every quote matches a fresh text extraction of that PDF (2026-12-24); pp. 31 (cleric) and 89 (armor proficiency feats) were also read as page images.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast)"
+        ],
+        "errataResult": "No entry for armor, shield or class bonus feat grants. The only proficiency entry (rogue weapons, PHB p. 50, adds the sap) concerns weapon proficiency, which this file excludes."
       }
     },
     {
@@ -593,10 +657,14 @@
         }
       ],
       "verification": {
-        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "status": "SOURCE_VERIFIED",
         "srd": "class and feat text agree with the Revised 3.5 SRD",
-        "sourcebook": "PHB extracted page text and fingerprint",
-        "errata": "PENDING_OWNER_CHECK"
+        "sourcebook": "Owner's PHB PDF (same SHA-256 as pdfSha256): every quote matches a fresh text extraction of that PDF (2026-12-24); pp. 31 (cleric) and 89 (armor proficiency feats) were also read as page images.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast)"
+        ],
+        "errataResult": "No entry for armor, shield or class bonus feat grants. The only proficiency entry (rogue weapons, PHB p. 50, adds the sap) concerns weapon proficiency, which this file excludes."
       }
     },
     {
@@ -626,10 +694,14 @@
         }
       ],
       "verification": {
-        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "status": "SOURCE_VERIFIED",
         "srd": "class and feat text agree with the Revised 3.5 SRD",
-        "sourcebook": "PHB extracted page text and fingerprint",
-        "errata": "PENDING_OWNER_CHECK"
+        "sourcebook": "Owner's PHB PDF (same SHA-256 as pdfSha256): every quote matches a fresh text extraction of that PDF (2026-12-24); pp. 31 (cleric) and 89 (armor proficiency feats) were also read as page images.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast)"
+        ],
+        "errataResult": "No entry for armor, shield or class bonus feat grants. The only proficiency entry (rogue weapons, PHB p. 50, adds the sap) concerns weapon proficiency, which this file excludes."
       }
     },
     {
@@ -659,10 +731,14 @@
         }
       ],
       "verification": {
-        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "status": "SOURCE_VERIFIED",
         "srd": "class and feat text agree with the Revised 3.5 SRD",
-        "sourcebook": "PHB extracted page text and fingerprint",
-        "errata": "PENDING_OWNER_CHECK"
+        "sourcebook": "Owner's PHB PDF (same SHA-256 as pdfSha256): every quote matches a fresh text extraction of that PDF (2026-12-24); pp. 31 (cleric) and 89 (armor proficiency feats) were also read as page images.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast)"
+        ],
+        "errataResult": "No entry for armor, shield or class bonus feat grants. The only proficiency entry (rogue weapons, PHB p. 50, adds the sap) concerns weapon proficiency, which this file excludes."
       }
     },
     {
@@ -692,10 +768,14 @@
         }
       ],
       "verification": {
-        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "status": "SOURCE_VERIFIED",
         "srd": "class and feat text agree with the Revised 3.5 SRD",
-        "sourcebook": "PHB extracted page text and fingerprint",
-        "errata": "PENDING_OWNER_CHECK"
+        "sourcebook": "Owner's PHB PDF (same SHA-256 as pdfSha256): every quote matches a fresh text extraction of that PDF (2026-12-24); pp. 31 (cleric) and 89 (armor proficiency feats) were also read as page images.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast)"
+        ],
+        "errataResult": "No entry for armor, shield or class bonus feat grants. The only proficiency entry (rogue weapons, PHB p. 50, adds the sap) concerns weapon proficiency, which this file excludes."
       }
     },
     {
@@ -725,10 +805,14 @@
         }
       ],
       "verification": {
-        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "status": "SOURCE_VERIFIED",
         "srd": "class and feat text agree with the Revised 3.5 SRD",
-        "sourcebook": "PHB extracted page text and fingerprint",
-        "errata": "PENDING_OWNER_CHECK"
+        "sourcebook": "Owner's PHB PDF (same SHA-256 as pdfSha256): every quote matches a fresh text extraction of that PDF (2026-12-24); pp. 31 (cleric) and 89 (armor proficiency feats) were also read as page images.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast)"
+        ],
+        "errataResult": "No entry for armor, shield or class bonus feat grants. The only proficiency entry (rogue weapons, PHB p. 50, adds the sap) concerns weapon proficiency, which this file excludes."
       }
     },
     {
@@ -758,10 +842,14 @@
         }
       ],
       "verification": {
-        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "status": "SOURCE_VERIFIED",
         "srd": "class and feat text agree with the Revised 3.5 SRD",
-        "sourcebook": "PHB extracted page text and fingerprint",
-        "errata": "PENDING_OWNER_CHECK"
+        "sourcebook": "Owner's PHB PDF (same SHA-256 as pdfSha256): every quote matches a fresh text extraction of that PDF (2026-12-24); pp. 31 (cleric) and 89 (armor proficiency feats) were also read as page images.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast)"
+        ],
+        "errataResult": "No entry for armor, shield or class bonus feat grants. The only proficiency entry (rogue weapons, PHB p. 50, adds the sap) concerns weapon proficiency, which this file excludes."
       }
     },
     {
@@ -791,10 +879,14 @@
         }
       ],
       "verification": {
-        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "status": "SOURCE_VERIFIED",
         "srd": "class and feat text agree with the Revised 3.5 SRD",
-        "sourcebook": "PHB extracted page text and fingerprint",
-        "errata": "PENDING_OWNER_CHECK"
+        "sourcebook": "Owner's PHB PDF (same SHA-256 as pdfSha256): every quote matches a fresh text extraction of that PDF (2026-12-24); pp. 31 (cleric) and 89 (armor proficiency feats) were also read as page images.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast)"
+        ],
+        "errataResult": "No entry for armor, shield or class bonus feat grants. The only proficiency entry (rogue weapons, PHB p. 50, adds the sap) concerns weapon proficiency, which this file excludes."
       }
     },
     {
@@ -824,10 +916,14 @@
         }
       ],
       "verification": {
-        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "status": "SOURCE_VERIFIED",
         "srd": "class and feat text agree with the Revised 3.5 SRD",
-        "sourcebook": "PHB extracted page text and fingerprint",
-        "errata": "PENDING_OWNER_CHECK"
+        "sourcebook": "Owner's PHB PDF (same SHA-256 as pdfSha256): every quote matches a fresh text extraction of that PDF (2026-12-24); pp. 31 (cleric) and 89 (armor proficiency feats) were also read as page images.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast)"
+        ],
+        "errataResult": "No entry for armor, shield or class bonus feat grants. The only proficiency entry (rogue weapons, PHB p. 50, adds the sap) concerns weapon proficiency, which this file excludes."
       }
     },
     {
@@ -857,10 +953,14 @@
         }
       ],
       "verification": {
-        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "status": "SOURCE_VERIFIED",
         "srd": "class and feat text agree with the Revised 3.5 SRD",
-        "sourcebook": "PHB extracted page text and fingerprint",
-        "errata": "PENDING_OWNER_CHECK"
+        "sourcebook": "Owner's PHB PDF (same SHA-256 as pdfSha256): every quote matches a fresh text extraction of that PDF (2026-12-24); pp. 31 (cleric) and 89 (armor proficiency feats) were also read as page images.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast)"
+        ],
+        "errataResult": "No entry for armor, shield or class bonus feat grants. The only proficiency entry (rogue weapons, PHB p. 50, adds the sap) concerns weapon proficiency, which this file excludes."
       }
     },
     {
@@ -890,10 +990,14 @@
         }
       ],
       "verification": {
-        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "status": "SOURCE_VERIFIED",
         "srd": "class and feat text agree with the Revised 3.5 SRD",
-        "sourcebook": "PHB extracted page text and fingerprint",
-        "errata": "PENDING_OWNER_CHECK"
+        "sourcebook": "Owner's PHB PDF (same SHA-256 as pdfSha256): every quote matches a fresh text extraction of that PDF (2026-12-24); pp. 31 (cleric) and 89 (armor proficiency feats) were also read as page images.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast)"
+        ],
+        "errataResult": "No entry for armor, shield or class bonus feat grants. The only proficiency entry (rogue weapons, PHB p. 50, adds the sap) concerns weapon proficiency, which this file excludes."
       }
     },
     {
@@ -923,10 +1027,14 @@
         }
       ],
       "verification": {
-        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "status": "SOURCE_VERIFIED",
         "srd": "class and feat text agree with the Revised 3.5 SRD",
-        "sourcebook": "PHB extracted page text and fingerprint",
-        "errata": "PENDING_OWNER_CHECK"
+        "sourcebook": "Owner's PHB PDF (same SHA-256 as pdfSha256): every quote matches a fresh text extraction of that PDF (2026-12-24); pp. 31 (cleric) and 89 (armor proficiency feats) were also read as page images.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast)"
+        ],
+        "errataResult": "No entry for armor, shield or class bonus feat grants. The only proficiency entry (rogue weapons, PHB p. 50, adds the sap) concerns weapon proficiency, which this file excludes."
       }
     },
     {
@@ -950,10 +1058,14 @@
         }
       ],
       "verification": {
-        "status": "SOURCE_TEXT_VERIFIED_PENDING_ERRATA",
+        "status": "SOURCE_VERIFIED",
         "srd": "class and feat text agree with the Revised 3.5 SRD",
-        "sourcebook": "PHB extracted page text and fingerprint",
-        "errata": "PENDING_OWNER_CHECK"
+        "sourcebook": "Owner's PHB PDF (same SHA-256 as pdfSha256): every quote matches a fresh text extraction of that PDF (2026-12-24); pp. 31 (cleric) and 89 (armor proficiency feats) were also read as page images.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Player's Handbook v.3.5 Errata 02/17/2006 (Wizards of the Coast)"
+        ],
+        "errataResult": "No entry for armor, shield or class bonus feat grants. The only proficiency entry (rogue weapons, PHB p. 50, adds the sap) concerns weapon proficiency, which this file excludes."
       }
     }
   ]

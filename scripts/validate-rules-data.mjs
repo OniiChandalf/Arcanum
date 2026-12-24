@@ -55,6 +55,65 @@ for(const [id,s,next] of domainQuotes){
  else if(next&&!page.slice(at+quote.length).trimStart().startsWith(next))domainErrors.push('Quote is not the complete granted-power section: '+id);
 }
 if(domainErrors.length){console.error(domainErrors.join('\n'));process.exitCode=1;}else console.log('Validated '+clericDomainRules.domains.length+' cleric domain records and '+domainQuotes.length+' quoted source passages.');
+// Supplement class skill lists (DATA-005): schema, fingerprinted source page and
+// the quoted Class Skills paragraph on that page.
+import {BOOKS as classSkillBooks,validateBookClassSkills,recordSources} from '../src/engine/book-class-skills.js';
+const classSkillErrors=[];let classSkillCount=0;
+for(const book of classSkillBooks){
+ classSkillErrors.push(...validateBookClassSkills(book,new Set(SKILLS.map(s=>s.id))));
+ for(const r of book.records){
+  classSkillCount++;
+  for(const part of recordSources(r)){
+   const text=await pageText(book.bookId,part.pdfPage);
+   if(!text||createHash('sha256').update(text).digest('hex')!==part.extractedPageSha256)classSkillErrors.push('Source page changed; review required: '+book.bookId+' '+r.classId+' p'+part.pdfPage);
+   else if(!squash(text).includes(squash(part.quote)))classSkillErrors.push('Quoted class skills not found on cited page: '+book.bookId+' '+r.classId+' p'+part.pdfPage);
+  }
+ }
+}
+if(classSkillErrors.length){console.error(classSkillErrors.join('\n'));process.exitCode=1;}else console.log('Validated '+classSkillCount+' supplement class skill lists from '+classSkillBooks.length+' book(s).');
+
+// Spellcasting traditions (arcane/divine) and the able-to-cast rule used by
+// prestige class spellcasting requirements: schema plus quoted passages on
+// their fingerprinted pages.
+import {spellcastingTraditions,validateSpellcastingTraditions} from '../src/engine/spellcasting.js';
+const traditionErrors=[...validateSpellcastingTraditions(spellcastingTraditions)];
+const traditionQuotes=[...spellcastingTraditions.ableToCast.sources.map(s=>['able-to-cast',s]),...spellcastingTraditions.classes.flatMap(c=>c.sources.map(s=>['tradition-'+c.classId,s]))];
+for(const [id,s] of traditionQuotes){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)traditionErrors.push('Source page changed; review required: '+id);
+ else if(!squash(text).includes(squash(s.quote)))traditionErrors.push('Quoted rule text not found on cited page: '+id);
+}
+if(traditionErrors.length){console.error(traditionErrors.join('\n'));process.exitCode=1;}else console.log('Validated '+spellcastingTraditions.classes.length+' spellcasting traditions and '+traditionQuotes.length+' quoted source passages.');
+// Martial weapon proficiency grants (eldritch knight requirement): schema plus
+// quoted class proficiency lines on their fingerprinted pages.
+import {martialWeaponProficiency,validateMartialWeaponProficiency} from '../src/engine/weapon-proficiency.js';
+const proficiencyErrors=[...validateMartialWeaponProficiency(martialWeaponProficiency)];
+const proficiencyQuotes=[...martialWeaponProficiency.rule.sources.map(s=>['martial-rule',s]),...[...martialWeaponProficiency.allMartial,...martialWeaponProficiency.notAllMartial].flatMap(c=>c.sources.map(s=>['proficiency-'+c.classId,s]))];
+for(const [id,s] of proficiencyQuotes){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)proficiencyErrors.push('Source page changed; review required: '+id);
+ else if(!squash(text).includes(squash(s.quote)))proficiencyErrors.push('Quoted rule text not found on cited page: '+id);
+}
+if(proficiencyErrors.length){console.error(proficiencyErrors.join('\n'));process.exitCode=1;}else console.log('Validated '+(martialWeaponProficiency.allMartial.length+martialWeaponProficiency.notAllMartial.length)+' martial weapon proficiency records and '+proficiencyQuotes.length+' quoted source passages.');
+
+// Encumbrance: schema, every quoted passage on its fingerprinted page, and
+// every carrying capacity row present on PHB p. 162 and Rules Compendium p. 47.
+import {encumbranceRules,validateEncumbranceRules,encumbranceQuotes} from '../src/engine/encumbrance.js';
+const encumbranceErrors=[...validateEncumbranceRules(encumbranceRules)];
+const encumbranceSources=encumbranceQuotes(encumbranceRules);
+for(const [id,s] of encumbranceSources){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)encumbranceErrors.push('Source page changed; review required: '+id);
+ else if(!squash(text).includes(squash(s.quote)))encumbranceErrors.push('Quoted rule text not found on cited page: '+id);
+}
+const phbCapacity=squash(await pageText('player-s-handbook',162)),rcCapacity=squash(await pageText('rules-compendium',48));
+for(const [str,l,m,h] of encumbranceRules.carryingCapacity.rows){
+ const heavy=h.toLocaleString('en-US');
+ if(!phbCapacity.includes(`${str} ${l} lb. or less ${l+1}–${m} lb. ${m+1}–${heavy} lb.`))encumbranceErrors.push('Carrying capacity row not found on PHB p. 162: Strength '+str);
+ if(!rcCapacity.includes(`${str} up to ${l} lb. ${l+1}–${m} lb. ${m+1}–${heavy} lb.`))encumbranceErrors.push('Carrying capacity row not found on Rules Compendium p. 47: Strength '+str);
+}
+if(encumbranceErrors.length){console.error(encumbranceErrors.join('\n'));process.exitCode=1;}else console.log('Validated '+encumbranceRules.carryingCapacity.rows.length+' carrying capacity rows and '+encumbranceSources.length+' quoted encumbrance passages.');
+
 // Version 22H: experience points. Schema, quoted passages on their
 // fingerprinted pages, and every threshold row must appear in its table on
 // the cited PHB or DMG page and agree with the beyond-table formula.

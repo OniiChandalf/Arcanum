@@ -1,6 +1,6 @@
 # Rules coverage
 
-Latest status is the Version 22E section at the end (cleric domain class skills; 22D prestige class skill points, 22C prestige class entry checks, 22B feat facts and 22A feat runtime adapter just before it); the latest import-integrity status remains the Version 21G section. Historical counts below are retained; approved data is still separate from executable gameplay support.
+Latest status is the Version 22J sections at the end (prestige class entry checks: part 1 spellcasting requirements, part 2 alignment and special requirements; 22F sourcebook and errata check of 22A-22E, supplement class hit dice and skill points; 22E cleric domain class skills, 22D prestige class skill points, 22C prestige class entry checks, 22B feat facts and 22A feat runtime adapter just before it); the latest import-integrity status remains the Version 21G section. Historical counts below are retained; approved data is still separate from executable gameplay support.
 
 ## Baseline, 2026-10-30
 
@@ -416,6 +416,55 @@ Supplement classes in `src/book-classes.json` (275 entries) were not reviewed in
 | Source verification | — | PHB extracted text and bundled SRD cleric entry agree; printed book and errata not re-read |
 
 Supplement domains, the deity domain table, other granted powers, domain spells and domain spell slots remain unsupported or manual. Conditional class-skill grants from other sources (not domains) remain outside the represented base lists.
+
+## Version 22F — sourcebook and errata check · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| 22A-22E rule records checked against the owner's PDFs (byte-identical to the cited files) | 0 | all: 3 feat benefits, 28 class feat grants, 17 prerequisite records, Duelist entry and timing, 15 DMG prestige skill point values, 22 domains and the class-skill rule |
+| 22A-22E rules checked against the official PHB 02/17/2006 and DMG 3/10/04 errata | 0 | all of the above; no errata entry applies |
+| Records marked errata `CHECKED` | 0 | class feat grants (28), Duelist entry, cleric domains; the nine 22B prerequisite records lost their pending-errata limitation |
+| Open rule conflicts | PRO-001 | PRO-001 (rechecked, unchanged) |
+| Supplement classes (`src/book-classes.json`, 275) whose hit die and skill points were compared with book text | 0 | scan of all 275; 10 wrong classes plus the loremaster duplicate confirmed on page images and corrected (DATA-004) |
+| Supplement classes without any class skill list | not tracked | 86 (DATA-005, open) |
+
+Passing the scan is not a page-by-page review of the other supplement classes. Supplement errata (Complete Divine, Book of Exalted Deeds, Eberron Campaign Setting and others) were not reviewed.
+
+## Version 22J part 1 — prestige class spellcasting requirements · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Prestige classes with a structured, quoted entry check | 1 (Duelist) | 4 (+ Mystic Theurge p. 192, Eldritch Knight p. 188, Arcane Archer p. 176) |
+| DMG prestige classes in the SRD catalog still on the review notice | 14 of 15 | 11 of 15 |
+| Prerequisite operations | all, any, ability, bab, feat, skill | + spellcasting, martialWeapons, race; feat choiceLabel and reviewChoices |
+| Classes with a reviewed spellcasting tradition | 0 | 9 (PHB bard, sorcerer, wizard, cleric, druid, paladin, ranger; DMG assassin, blackguard) |
+| Classes reviewed for proficiency with all martial weapons | 0 | 15 (8 grant it, 7 do not) |
+| Source verification | — | Quotes checked against fresh extractions of the owner's PHB, DMG and Complete Arcane PDFs; PHB and DMG errata checked (no entries); Complete Arcane errata not available; bundled SRD agrees |
+| New executable stat effects | — | 0 (entry checks only gate the level-up dialog) |
+
+Supplement spellcasting classes have no reviewed tradition yet and lead to review. The remaining DMG prestige classes with spellcasting requirements (archmage, loremaster, hierophant, arcane trickster, thaumaturgist, dragon disciple, Red Wizard) need further operations (ENTRY-003).
+
+## Version 22J part 2 — DMG prestige classes with alignment and special requirements · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Prestige classes with a structured, quoted entry check | 4 | 8 (+ Horizon Walker p. 189, Dwarven Defender p. 186, Assassin p. 180, Blackguard p. 181) |
+| DMG prestige classes in the SRD catalog still on the review notice | 11 of 15 | 7 of 15 (arcane trickster, archmage, dragon disciple, hierophant, loremaster, shadowdancer, thaumaturgist) |
+| Prerequisite operations | + spellcasting, martialWeapons, race | + alignment, special |
+| Source verification | — | Quotes checked against a fresh extraction of the owner's DMG PDF; DMG errata checked (no entries); bundled SRD agrees |
+
+## Encumbrance by weight · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Carrying capacity and load | weight sum only | Table 9–1, Tremendous Strength, size/quadruped multipliers, Table 9–2, overload |
+| Load effects applied (opt-in per character; default: shown only, owner decision) | none | max Dex, check penalty (worse of armor and load), speed, run, armor-restricted features (barbarian, monk, scout, swashbuckler, Tumble) |
+| Reduced speed values matching the sources | 20, 30, 60, 90 ft. | all nine listed base speeds (20–100 ft.); others flagged |
+| Quoted, fingerprinted passages | 0 | 25 (PHB, Rules Compendium, Races of Stone, Complete Adventurer, Complete Warrior) |
+| Table rows cross-checked between two books | 0 | 29 of 29 |
+| Source verification | — | extracted page text; printed books and errata not re-read |
+
+Unsupported: weights of armor and weapons sized for non-Medium wearers, carrying capacity modifiers other than Strength, container weights, quadruped race data, lifting/dragging automation, fly speed under load.
 
 ## Version 22H — experience points and level thresholds · 24 December 2026
 
