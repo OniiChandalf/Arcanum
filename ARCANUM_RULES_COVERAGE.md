@@ -538,3 +538,14 @@ Unsupported (NAT-004 to NAT-006): limb/hand checks, special attacks (rake, pounc
 | Source verification | — | DMG pp. 177, 184, 188, 195, 196 and the PHB/DMG fact pages re-checked against a fresh extraction of the owner's PDFs; DMG errata (no entry for pp. 176–207) and PHB errata (no entry for the pages used) checked |
 
 Not automated (ENTRY-003 to ENTRY-007): archmage, loremaster; Perform category; dragon disciple race and language; supplement metamagic feats and sneak attack sources; the assassin table/text conflict.
+
+## DMG prestige class entry checks, part 4 · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| DMG prestige classes with a structured, quoted entry check | 13 of 15 | 15 of 15 (added archmage, loremaster) |
+| Requirement operations | … plus feat type, sneak attack, named spell, spontaneous arcane, skill category | plus skill count, feat choice count, spell schools known, spells of a school able to cast; feat type lists, feat with several allowed choices |
+| Spell school data used for entry checks | — | 605 SRD spells; PHB entries credited where they agree with the SRD (601 of 602) |
+| Source verification | — | DMG pp. 178, 191 and PHB pp. 32, 172 against the stored page text (fingerprints); no fresh PDF extraction (owner's computer not connected); DMG errata result carried over from part 3 |
+
+Not automated (ENTRY-008, ENTRY-009, DATA-006): whether a cleric's or druid's class list counts as "knowledge" for the archmage; supplement spell schools; supplement spells on cleric and druid lists; Knowledge (psionics); wrong levels of four PHB spell entries.

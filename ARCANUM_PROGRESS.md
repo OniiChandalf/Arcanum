@@ -1060,3 +1060,23 @@ Effect on saved characters: none. Level-up now blocks these five classes until t
 Limitations: ENTRY-003 to ENTRY-007 in `ARCANUM_RULES_ISSUES.md`.
 
 Rules status: requirement quotes and fact quotes match the stored page text and a fresh extraction of the owner's DMG and PHB PDFs. DMG errata (2004-03) has no entry for pp. 176–207; PHB errata (2006-02-17) has entries for none of the PHB pages used (its p. 50 entry is the rogue's sap proficiency).
+
+## DMG prestige class entry checks, part 4: archmage and loremaster · 24 December 2026 (version label assigned at merge)
+
+Requested by the coordinator while the owner is away, as the follow-up of part 3 (built on its branch). With these two records all 15 DMG prestige classes of the SRD catalog check their entry requirements at level-up.
+
+What changed:
+
+- `src/rules-data/class-entry-requirements.json`: archmage (DMG p. 178) and loremaster (DMG p. 191), each with the quoted requirement paragraph; PHB p. 172 (universal spells belong to no school) and PHB p. 32 (domain spells) as supporting sources.
+- `src/engine/prerequisites.js`: new operations `skillCount` (Knowledge (any two) 10 ranks in each), `featChoices` (Spell Focus in two schools), `spellSchools` (knowledge of 5th-level or higher spells from five schools) and `schoolSpells` (seven different divination spells, one of 3rd level or higher). `featType` accepts a list of types (metamagic or item creation feats count together); `feat` accepts `choices` (Skill Focus in any individual Knowledge skill).
+- New `src/engine/spell-knowledge.js`: schools and levels of the recorded spells and of the spells a character can cast from whole class lists and recorded cleric domains, from the loaded catalog. A school is credited only from the SRD entry or a PHB entry that agrees with it (ENTRY-009).
+- `src/rules.js` / `src/main.jsx`: the entry report takes the loaded catalog as an optional argument; level-up passes it. Without it the two spell requirements show review.
+- Tests: new `tests/prestige-entry-archmage-loremaster.test.js` (9 engine and record cases, 1 bundled app case).
+
+Source check: both requirement quotes match the stored page text of the owner's DMG PDF (fingerprints; both pages are marked verified) and agree with the bundled SRD class entries. No fresh PDF extraction in this thread, because the owner's computer was not connected. Errata: the earlier book check thread found no DMG errata entry for pp. 176–207 (covers pp. 178 and 191); not re-read here. Spell school data: 601 of the 605 SRD spells have a PHB entry (574 by name, 27 more through the PHB wizard names such as "Melf's acid arrow"), and every one of them agrees on the school. Unmatched: phantom trap (PHB: Leomund's trap) and aid, fly and web, which have no PHB entry at all (DATA-006).
+
+Found and not fixed (DATA-006): the PHB spell extraction in `public/book-options.json` has no entry for aid, fly and web, and their level lines ended up in the neighbouring entries, so acid splash, flesh to stone and waves of fatigue carry a wrong level; cure minor wounds has an extra level key.
+
+Effect on saved characters: none. Level-up now blocks archmage and loremaster until the requirements are met or the DM checkbox is ticked; before, they showed a non-blocking review notice.
+
+Limitations: ENTRY-001, ENTRY-006, ENTRY-008, ENTRY-009 in `ARCANUM_RULES_ISSUES.md`.
