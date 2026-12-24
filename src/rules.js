@@ -1,7 +1,7 @@
 import {classifySkillHistory,skillTimingIssues,unverifiedSkillLevels,skillRankHistoryGap,recordDMHistoryConfirmation} from './engine/skill-history.js';
 import {skillPointIntelligence as permanentSkillInt,skillLevelLedger,auditSkillAdvancement,validateSkillPurchase} from './engine/skill-advancement.js';
 import {createSkillEvaluation,evaluateSkill} from './engine/skills.js';
-import {evaluateCombatOptions,combatOptionImportErrors} from './engine/combat-options.js';
+import {evaluateCombatOptions,combatWeaponEffects,combatOptionImportErrors} from './engine/combat-options.js';
 import {evaluateEncumbrance,effectiveArmorCategory,reducedSpeed,runMultiplier,speedExemptRace,ENCUMBRANCE_MODES} from './engine/encumbrance.js';
 import {createInitiativeEvaluation,evaluateInitiative,IMPROVED_INITIATIVE} from './engine/initiative.js';
 import {modifierInputErrors} from './engine/modifier-input.js';
@@ -385,7 +385,7 @@ export function weaponStats(ch,w,custom=[]){
  if(ch.conditions.includes('prone')&&!ranged)modifiers.push(row('Prone melee penalty (PHB 151)','condition:prone',-4));
  const shield=ch.inventory.find(i=>i.equipped&&i.kind==='shield');
  if(finesse&&shield?.acp)modifiers.push(row('Weapon Finesse shield penalty (PHB 102)','finesse:shield',shield.acp));
- const combat=d.combat.weapon(w);modifiers.push(...combat.rows);
+ const combat=combatWeaponEffects(d.combat,w);modifiers.push(...combat.rows);
  const attackEvaluation={bab:d.bab,ranged,modifiers,conditions:[...ch.conditions],...(combat.sequence?{sequence:combat.sequence}:{})};
  const attackTrace=evaluateAttack(attackEvaluation),attack=attackTrace.total;
  let strength=ranged?(thrown?d.mods.str:/crossbow/.test(w.name.toLowerCase())?0:/sling/.test(w.name.toLowerCase())?d.mods.str:Math.min(d.mods.str,0)):w.handed==='two-handed'&&d.mods.str>0?Math.floor(d.mods.str*1.5):d.mods.str;

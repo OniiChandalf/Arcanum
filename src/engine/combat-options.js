@@ -46,7 +46,7 @@ export function evaluateCombatOptions(raw,facts){
   acRows.push({source:'Total defense (PHB 142)'+(tumble?' with 5 Tumble ranks (PHB 85)':''),sourceId:'combat:total-defense',type:'dodge',value:tumble?O.totalDefense.acWithTumble:O.totalDefense.ac,sourceRef:cite('totalDefense')});
   for(const k of ['fightingDefensively','combatExpertise','powerAttack','charge','flurry','rapidShot'])if(o[k])problems.push('Total defense allows no attacks; '+label(k)+' is ignored (PHB 142).');
   if(o.offHand)problems.push('Total defense allows no attacks; two-weapon fighting is ignored (PHB 142).');
-  return {options:o,active,problems,acRows,weapon:()=>({rows:[],damage:0,sequence:null,unavailable:'Total defense: no attacks this round (PHB 142).'})};
+  return {options:o,active,problems,acRows,state:{totalDefense:true}};
  }
  if(o.fightingDefensively){
   active.fightingDefensively=true;
@@ -97,24 +97,8 @@ export function evaluateCombatOptions(raw,facts){
   else{rapid={value:O.rapidShot.penalty};active.rapidShot=rapid;}
  }
  const base=Array.from({length:Math.max(1,Math.min(4,Math.ceil(bab/5)))},(_,i)=>-i*5);
- function weapon(w){
-  const rows=[],ranged=w.handed==='ranged',melee=!ranged;
-  const row=(source,sourceId,value,key)=>rows.push({stat:'attacks',source,sourceId,value,type:'untyped',component:'combat',sourceRef:cite(key)});
-  let sequence=null,unavailable='',damage=0,strengthMultiplier=null;
-  if(o.fightingDefensively)row('Fighting defensively (PHB 140)','combat:fighting-defensively',O.fightingDefensively.attack,'fightingDefensively');
-  if(expertise&&melee)row('Combat Expertise (PHB 92)','combat:combat-expertise',-expertise,'combatExpertise');
-  if(power&&melee){row('Power Attack (PHB 98)','combat:power-attack',-power,'powerAttack');damage+=w.handed==='two-handed'?power*O.powerAttack.twoHandedMultiplier:isLight(w)&&!O.powerAttack.lightWeaponExceptions.some(n=>lower(n)===lower(w.name))?0:power;}
-  if(charge){if(melee){row('Charge (PHB 155)','combat:charge',O.charge.attack,'charge');sequence=[0];}else unavailable='A charge is a melee attack (PHB 154).';}
-  if(off){
-   if(w.instanceId===off.instanceId){row('Two-weapon fighting, off hand (PHB 160)','combat:two-weapon:off',penalties[1],'twoWeapon');sequence=[0,...offExtra];strengthMultiplier=tw.offHandStrengthMultiplier;}
-   else if(w.handed==='two-handed'||isProjectile(w))unavailable='Not usable while fighting with an off-hand weapon.';
-   else row('Two-weapon fighting, primary hand (PHB 160)','combat:two-weapon:primary',penalties[0],'twoWeapon');
-  }
-  if(flurry){if(isMonkWeapon(w)){if(flurry.value)row('Flurry of blows (PHB 40)','combat:flurry',flurry.value,'flurry');sequence=[...Array(flurry.extra).fill(0),...base];}else unavailable='Only unarmed strikes and special monk weapons can be used in a flurry (PHB 40).';}
-  if(rapid&&ranged){row('Rapid Shot (PHB 99)','combat:rapid-shot',rapid.value,'rapidShot');sequence=[0,...base];}
-  return {rows,damage,sequence,unavailable,strengthMultiplier,offHand:!!off&&w.instanceId===off.instanceId};
- }
- return {options:o,active,problems,acRows,weapon};
+ // Plain data only, so derived results stay comparable and serialisable.
+ return {options:o,active,problems,acRows,state:{fightingDefensively:!!o.fightingDefensively,expertise,power,charge,offHandId:off?off.instanceId:null,penalties,offExtra,flurry,rapid,base}};
 }
 function label(k){return {fightingDefensively:'fighting defensively',combatExpertise:'Combat Expertise',powerAttack:'Power Attack',charge:'charge',flurry:'flurry of blows',rapidShot:'Rapid Shot'}[k]||k;}
 
@@ -127,3 +111,25 @@ export function validateCombatOptionRules(r=rules){
  return errors;
 }
 export function combatOptionQuotes(r=rules){return Object.entries(r.options).flatMap(([k,v])=>v.sources.map(s=>[k,s]));}
+
+// Per-weapon effects of an evaluated set of combat options.
+export function combatWeaponEffects(combat,w){
+ const st=combat?.state||{};
+ if(st.totalDefense)return {rows:[],damage:0,sequence:null,unavailable:'Total defense: no attacks this round (PHB 142).',strengthMultiplier:null,offHand:false};
+ const {expertise=0,power=0,charge=false,offHandId=null,penalties=null,offExtra=[],flurry=null,rapid=null,base=[0]}=st,tw=O.twoWeapon;
+ const rows=[],ranged=w.handed==='ranged',melee=!ranged;
+ const row=(source,sourceId,value,key)=>rows.push({stat:'attacks',source,sourceId,value,type:'untyped',component:'combat',sourceRef:cite(key)});
+ let sequence=null,unavailable='',damage=0,strengthMultiplier=null;
+ if(st.fightingDefensively)row('Fighting defensively (PHB 140)','combat:fighting-defensively',O.fightingDefensively.attack,'fightingDefensively');
+ if(expertise&&melee)row('Combat Expertise (PHB 92)','combat:combat-expertise',-expertise,'combatExpertise');
+ if(power&&melee){row('Power Attack (PHB 98)','combat:power-attack',-power,'powerAttack');damage+=w.handed==='two-handed'?power*O.powerAttack.twoHandedMultiplier:isLight(w)&&!O.powerAttack.lightWeaponExceptions.some(n=>lower(n)===lower(w.name))?0:power;}
+ if(charge){if(melee){row('Charge (PHB 155)','combat:charge',O.charge.attack,'charge');sequence=[0];}else unavailable='A charge is a melee attack (PHB 154).';}
+ if(offHandId){
+  if(w.instanceId===offHandId){row('Two-weapon fighting, off hand (PHB 160)','combat:two-weapon:off',penalties[1],'twoWeapon');sequence=[0,...offExtra];strengthMultiplier=tw.offHandStrengthMultiplier;}
+  else if(w.handed==='two-handed'||isProjectile(w))unavailable='Not usable while fighting with an off-hand weapon.';
+  else row('Two-weapon fighting, primary hand (PHB 160)','combat:two-weapon:primary',penalties[0],'twoWeapon');
+ }
+ if(flurry){if(isMonkWeapon(w)){if(flurry.value)row('Flurry of blows (PHB 40)','combat:flurry',flurry.value,'flurry');sequence=[...Array(flurry.extra).fill(0),...base];}else unavailable='Only unarmed strikes and special monk weapons can be used in a flurry (PHB 40).';}
+ if(rapid&&ranged){row('Rapid Shot (PHB 99)','combat:rapid-shot',rapid.value,'rapidShot');sequence=[0,...base];}
+ return {rows,damage,sequence,unavailable,strengthMultiplier,offHand:!!offHandId&&w.instanceId===offHandId};
+}
