@@ -104,9 +104,10 @@
 
 /* Natural attacks panel */
 .natural-attacks .natural-edit{display:inline-flex;align-items:center;gap:6px;margin-left:8px}
-.natural-attacks .natural-form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;padding:10px 0}
+.natural-attacks .natural-form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;padding:12px 20px}
+.natural-attacks>.checkbox-label{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 20px}
 .natural-attacks .natural-form label{display:flex;flex-direction:column;gap:2px;font-size:12px}
 .natural-attacks .natural-form label.checkbox-label{flex-direction:row;align-items:center}
 .natural-attacks .natural-form input:not([type=checkbox]),.natural-attacks .natural-form select{min-width:0;width:110px}
-.natural-attacks .natural-note{display:flex;align-items:center;gap:6px;margin:6px 0;font-size:12px}
+.natural-attacks .natural-note{display:flex;align-items:center;gap:6px;margin:6px 20px;font-size:12px}
 .natural-attacks .form-error{flex-basis:100%;color:var(--danger,#b42318);margin:0;font-size:12px}
