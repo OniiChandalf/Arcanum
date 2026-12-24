@@ -579,3 +579,13 @@ Unsupported (DSP-002 to DSP-004): slots kept for lower-level spells when Wisdom 
 | Quoted, fingerprinted passages | — | 15 (Rules Compendium pp. 125, 129, 136, 139; PHB pp. 93–102) |
 
 Unsupported (MM-001, MM-003, MM-004): supplement metamagic feats and rods, per-spell applicability of a feat, domain slots and spontaneous conversion with metamagic.
+
+## Caster level checks and spell durations · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Caster level check | manual roll | "CL check" and "vs. SR" roll buttons on the Spells tab; Spell Penetration and Greater Spell Penetration +2 each against spell resistance |
+| Spell durations | Duration line only in the spell text | per-level durations worked out for the active class's caster level on spell rows, domain slots and metamagic preparations; Extend Spell doubles timed durations |
+| Quoted, fingerprinted passages | — | 6 for caster level checks (Rules Compendium pp. 31, 130; PHB pp. 95, 100, 177) and 4 for durations (PHB pp. 94, 171, 176) |
+
+Unsupported (CLC-002, DUR-001 to DUR-003): dispel check caps, caster level boosts for particular spells, durations that are not per level or timed.

@@ -1105,3 +1105,13 @@ What changed: `src/rules-data/metamagic.json` (the nine PHB metamagic feats with
 Effect on saved characters: none until a metamagic spell is prepared; preparations are stored in the optional `metamagicPrepared` list.
 
 Limitations: MM-001 to MM-005.
+
+## Caster level checks and spell durations · 24 December 2026 (same pull request as class feature uses)
+
+Last two items of gap A4.
+
+What changed: `src/rules-data/caster-level-checks.json` and `src/engine/caster-level-checks.js` (d20 + caster level; Spell Penetration and Greater Spell Penetration against spell resistance; 6 quotes; CLC-001, CLC-002), `src/rules-data/spell-durations.json` and `src/engine/spell-durations.js` (per-level parts of a Duration line multiplied out, Extend Spell doubling timed durations; 4 quotes; DUR-001 to DUR-003), Spells tab (two roll buttons next to the caster level with the bonus explanation as tooltip; worked-out durations on spell rows, domain slots, the metamagic dialog and metamagic preparations), build preflight blocks. Tests: `tests/caster-level-checks.test.js` (3 cases), `tests/spell-durations.test.js` (4 cases, including every distinct Duration line in the compendium), bundled-app checks in `tests/spell-dc-ui.test.js`.
+
+Effect on saved characters: none (nothing stored).
+
+Limitations: CLC-001, CLC-002, DUR-001 to DUR-003.
