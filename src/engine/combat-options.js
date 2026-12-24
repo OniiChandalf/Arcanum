@@ -136,11 +136,12 @@ export function combatWeaponEffects(combat,w){
  let sequence=null,unavailable='',damage=0,strengthMultiplier=null;
  if(st.fightingDefensively)row('Fighting defensively (PHB 140)','combat:fighting-defensively',O.fightingDefensively.attack,'fightingDefensively');
  if(expertise&&melee)row('Combat Expertise (PHB 92)','combat:combat-expertise',-expertise,'combatExpertise');
- if(power&&melee){row('Power Attack (PHB 98)','combat:power-attack',-power,'powerAttack');damage+=w.handed==='two-handed'||w.instanceId===twoHandsId?power*O.powerAttack.twoHandedMultiplier:isLight(w)&&!O.powerAttack.lightWeaponExceptions.some(n=>lower(n)===lower(w.name))?0:power;}
+ if(power&&melee){row('Power Attack (PHB 98)','combat:power-attack',-power,'powerAttack');damage+=w.handed==='two-handed'||w.instanceId===twoHandsId?power*O.powerAttack.twoHandedMultiplier:isLight(w)&&!w.natural&&!O.powerAttack.lightWeaponExceptions.some(n=>lower(n)===lower(w.name))?0:power;}
  if(charge){if(melee){row('Charge (PHB 155)','combat:charge',O.charge.attack,'charge');sequence=[0];}else unavailable='A charge is a melee attack (PHB 154).';}
  if(twoHandsId&&w.instanceId===twoHandsId)strengthMultiplier=O.twoHands.strengthMultiplier;
  if(offHandId){
   if(w.instanceId===offHandId){row('Two-weapon fighting, off hand (PHB 160)','combat:two-weapon:off',penalties[1],'twoWeapon');sequence=[0,...offExtra];strengthMultiplier=tw.offHandStrengthMultiplier;}
+  else if(w.natural){}
   else if(w.handed==='two-handed'||isProjectile(w))unavailable='Not usable while fighting with an off-hand weapon.';
   else row('Two-weapon fighting, primary hand (PHB 160)','combat:two-weapon:primary',penalties[0],'twoWeapon');
  }

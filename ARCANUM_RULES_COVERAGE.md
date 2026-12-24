@@ -496,7 +496,7 @@ Encounter awards (DMG Table 2-6), story awards, level loss (death, energy drain)
 | Quoted, fingerprinted passages | 0 | 26 (PHB, Rules Compendium) |
 | Source verification | — | all quotes re-checked against a fresh extraction of the owner's PHB PDF; PHB errata (02/17/2006) checked: the p. 99 entry (Run) and the p. 155 entry (overrun on a charge) change none of these rules |
 
-Unsupported (CBT-005): natural attacks, double weapons, Manyshot and Improved Rapid Shot, Spring Attack, Whirlwind Attack, Cleave, Two-Weapon Defense, shield-hand checks for two-handed grip, round tracking (CBT-004).
+Unsupported (CBT-005): double weapons, Manyshot and Improved Rapid Shot, Spring Attack, Whirlwind Attack, Cleave, Two-Weapon Defense, shield-hand checks for two-handed grip, round tracking (CBT-004).
 
 ## Conditions with automated effects · 24 December 2026
 
@@ -512,3 +512,18 @@ Unsupported (CBT-005): natural attacks, double weapons, Manyshot and Improved Ra
 | Source verification | — | fresh extraction of the owner's PHB, DMG and Rules Compendium PDFs; PHB 2006 and DMG 2004 errata checked (no condition entries) |
 
 Unsupported (CND-002, CND-005): paralyzed Strength/Dexterity 0 outside AC, blinded skill penalties other than Search, deafened Listen and spell failure, energy drain and negative levels, confusion behaviour, condition durations.
+
+## Natural attacks · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Natural weapons on the sheet | not modelled | listed per character (bite, claw, gore, slam, sting, tentacle, other; damage dice; count; primary flag), validated on import |
+| Attacks per natural weapon | — | one per weapon and per count, no iterative attacks from a high BAB (RC p. 100) |
+| Primary and secondary | — | primary at full bonus with full Strength, 1-1/2 × Strength bonus for a sole natural attack; secondary −5 and ½ Strength bonus; Strength penalty always in full (RC p. 100, MM p. 6) |
+| Multiattack, Improved Multiattack | — | secondary −2 (MM p. 304) or 0 with ½ Strength kept (Draconomicon p. 70); prerequisite reported |
+| Natural and manufactured weapons | — | weapon keeps its iteratives with no two-weapon penalty, all natural attacks secondary (RC p. 100, MM pp. 299, 311) |
+| Interaction | — | Power Attack adds damage (PHB p. 98), Weapon Finesse applies (PHB p. 102), grappling −4 and one natural weapon (PHB p. 156, RC p. 101), charge +2, total defense, two-weapon penalties not applied |
+| Quoted, fingerprinted passages | 0 | 16 (Rules Compendium, PHB, Monster Manual, Draconomicon) |
+| Source verification | — | RC, PHB and Draconomicon quotes re-checked against a fresh extraction of the owner's PDFs; Monster Manual quotes only against the stored book text (no MM PDF in the staged folder) |
+
+Unsupported (NAT-004 to NAT-006): limb/hand checks, special attacks (rake, pounce, rend, improved grab, constrict), Weapon Focus and Improved Natural Attack for natural weapons, size-scaled damage dice, monster entries as data.

@@ -1003,3 +1003,25 @@ Limitations: CND-001 to CND-005 in `ARCANUM_RULES_ISSUES.md`.
 Verification (24 Dec 2026, cloud container): new tests 16/16 (15 engine, 1 bundled app), together with the two-hands case 12 combat-option engine tests. Full `npm test` on the condition commits: 633 passed / 0 failed / 1 file cancelled (`import-transactions`, 300 s limit as before; passed alone with `--test-timeout=1200000`: 17/17). Total **650 passed / 0 failed**. A later commit only changed two action texts (pinned, paralyzed); the condition and combat suites passed again after it (28/28). `npm run build` with the rules-data preflight (24 condition entries, 27 quotes; 9 combat options, 26 quotes) passed. Browser check with Chromium via Vite (desktop 1400×1000, mobile 390×844), fighter with the longsword in two hands, Power Attack 2, dazzled and pinned: AC 5 (Dexterity −5), longsword +6/+1 for 1d8+8, all attacks disabled with "Pinned", grappling shown as included; no page errors. Nothing deployed.
 
 Book check of the conditions (book-check thread, 24 Dec 2026, PR head `ad7b6c7`): all 27 quotes match their fingerprints, the stored text and a fresh extraction of the owner's PHB, DMG and Rules Compendium PDFs; the effects match the quotes. PHB errata (2006) touch pp. 151 and 157 only for soft cover and overrun; the DMG errata (2004) have nothing on p. 300; neither mentions a condition. Two findings applied: panicked keeps the −2 on attack rolls per Rules Compendium p. 53, which takes precedence (p. 5), reverting the earlier removal (CND-003); and CND-001 (pinned) is resolved in favour of the current handling. The panicked entry now quotes Rules Compendium pp. 5 and 53 as well (29 condition quotes). Condition, combat and rules suites after the change: 51/51; preflight passed.
+
+## Natural attacks in the attack list · 24 December 2026 (version label assigned at merge)
+
+Requested by the coordinator after the book check of the combat options and conditions: build the missing natural attacks (primary and secondary attacks, Multiattack, combining with weapons) from the books, on a separate branch stacked on the combat options pull request (`dd79a1c`).
+
+Starting state: no natural weapon data on characters. CBT-005 and FULL-001 listed natural attack sequences as unsupported.
+
+What changed:
+
+- `src/rules-data/natural-attacks.json`: secondary penalties (−5, Multiattack −2, Improved Multiattack 0), Strength factors, weapon types and 16 quoted passages pinned to page fingerprints: Rules Compendium pp. 100–101 (attacks, primary and secondary, combining weapons, grappling), PHB pp. 98, 102, Monster Manual pp. 6, 299, 304, Draconomicon p. 70. Interpretations NAT-001 to NAT-006.
+- `src/engine/natural-attacks.js`: `normalizeNaturalAttacks`, `naturalAttackImportErrors`, `evaluateNaturalAttacks` (role, secondary penalty row, Strength factor and one-attack sequence per weapon, prerequisite notes), `naturalStrengthDamage`, schema validation and the quote list for the preflight.
+- `src/rules.js`: `naturalAttackStats` runs each natural weapon through `weaponStats` as a light melee weapon, so ability, size, effects, combat options and condition limits apply as for other weapons. `weaponStats` treats natural weapons as proficient, uses the natural sequence and Strength factor and adds the secondary penalty row. Import validation accepts `naturalAttacks`.
+- `src/engine/combat-options.js`: Power Attack adds damage to natural weapon attacks (PHB p. 98); two-weapon penalties do not apply to them.
+- UI: "Natural attacks" panel in the Combat tab under Attacks: add (name, type, damage, count, primary), mark primary, remove, roll each attack and its damage, "Full attack with a manufactured weapon too", notes for unmet prerequisites, charge, single attacks and grappling.
+- Build preflight: schema and all 16 quotes on their fingerprinted pages.
+- Tests: `tests/natural-attacks.test.js` (10 engine and sheet cases, 1 bundled app case).
+
+Effect on saved characters: none. Characters without `naturalAttacks` keep every statistic; the panel shows an empty state.
+
+Limitations: NAT-001 to NAT-006 in `ARCANUM_RULES_ISSUES.md`.
+
+Rules status: RC, PHB and Draconomicon quotes checked against a fresh extraction of the owner's PDFs; Monster Manual quotes only against the stored book text. Savage Species versions of these feats are not used (the book is hidden, SRC-006 on its own pull request). No errata entries for PHB p. 98 or p. 102 apply.

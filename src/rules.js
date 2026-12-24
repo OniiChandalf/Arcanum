@@ -2,6 +2,7 @@ import {classifySkillHistory,skillTimingIssues,unverifiedSkillLevels,skillRankHi
 import {skillPointIntelligence as permanentSkillInt,skillLevelLedger,auditSkillAdvancement,validateSkillPurchase} from './engine/skill-advancement.js';
 import {createSkillEvaluation,evaluateSkill} from './engine/skills.js';
 import {evaluateCombatOptions,combatWeaponEffects,combatOptionImportErrors} from './engine/combat-options.js';
+import {evaluateNaturalAttacks,naturalStrengthDamage,naturalAttackImportErrors} from './engine/natural-attacks.js';
 import {evaluateConditions,conditionWeaponEffects,addedConditions} from './engine/conditions.js';
 import {evaluateEncumbrance,effectiveArmorCategory,reducedSpeed,runMultiplier,speedExemptRace,ENCUMBRANCE_MODES} from './engine/encumbrance.js';
 import {createInitiativeEvaluation,evaluateInitiative,IMPROVED_INITIATIVE} from './engine/initiative.js';
@@ -378,7 +379,7 @@ export function weaponStats(ch,w,custom=[]){
  const d=derive(ch,custom),ranged=w.handed==='ranged',thrown=ranged&&!/bow|crossbow|sling/.test(w.name.toLowerCase()),finesse=!ranged&&(hasFeat(ch,'Weapon Finesse')||d.cls.swashbuckler)&&(w.handed==='light'||/rapier|whip|chain, spiked/i.test(w.name));
  const focus=new Set(ch.feats.filter(f=>['Weapon Focus','Greater Weapon Focus'].includes(f.name)&&f.choice===w.id).map(f=>f.name)).size;
  const spec=ch.feats.filter(f=>['Weapon Specialization','Greater Weapon Specialization'].includes(f.name)&&f.choice===w.id).length*2;
- const proficient=weaponProficient(ch,w,custom);
+ const natural=w.natural===true,proficient=natural||weaponProficient(ch,w,custom);
  const row=(source,sourceId,value,type='untyped',component)=>({stat:'attacks',source,sourceId,value,type,component});
  const modifiers=[row('Base attack bonus','attack:bab',d.bab,'untyped','bab'),row(ranged?'Dexterity':finesse?'Dexterity (Weapon Finesse)':'Strength','attack:ability',ranged||finesse?d.mods.dex:d.mods.str,'untyped','ability'),row('Size','attack:size',d.size,'size','size'),...collectAttackModifiers(ch)];
  if(ch.raceId==='halfling'&&ranged&&(thrown||/sling/i.test(w.name)))modifiers.push(row('Halfling thrown/sling bonus (PHB 20)','race:halfling:ranged',1,'racial'));
@@ -388,19 +389,32 @@ export function weaponStats(ch,w,custom=[]){
  if(focus)modifiers.push(row('Weapon Focus / Greater Weapon Focus','feat:weapon-focus',focus));
  if(d.attackPenalty)modifiers.push(row('Active attack condition penalties','condition:attack',d.attackPenalty));
  if(!proficient)modifiers.push(row('Nonproficient weapon','weapon:nonproficient',-4));
+ if(natural)modifiers.push(...w.rows);
  if(d.conditionEffects.active.includes('prone')&&!ranged)modifiers.push(row('Prone melee penalty (PHB 151)','condition:prone',-4));
  const shield=ch.inventory.find(i=>i.equipped&&i.kind==='shield');
  if(finesse&&shield?.acp)modifiers.push(row('Weapon Finesse shield penalty (PHB 102)','finesse:shield',shield.acp));
  const combat=combatWeaponEffects(d.combat,w),limits=conditionWeaponEffects(d.conditionEffects,w);modifiers.push(...combat.rows,...limits.rows);
- const baseSequence=Array.from({length:Math.max(1,Math.min(4,Math.ceil(d.bab/5)))},(_,i)=>-i*5),sequence=limits.singleAttack?[0]:combat.sequence,unavailable=limits.unavailable||combat.unavailable;
+ const baseSequence=Array.from({length:Math.max(1,Math.min(4,Math.ceil(d.bab/5)))},(_,i)=>-i*5),sequence=natural?w.sequence:limits.singleAttack?[0]:combat.sequence,unavailable=limits.unavailable||combat.unavailable;
  const attackEvaluation={bab:d.bab,ranged,modifiers,conditions:[...d.conditionEffects.active],...(sequence?{sequence}:{})};
  const attackTrace=evaluateAttack(attackEvaluation),attack=attackTrace.total;
- let strength=ranged?(thrown?d.mods.str:/crossbow/.test(w.name.toLowerCase())?0:/sling/.test(w.name.toLowerCase())?d.mods.str:Math.min(d.mods.str,0)):w.handed==='two-handed'&&d.mods.str>0?Math.floor(d.mods.str*1.5):d.mods.str;
+ let strength=natural?naturalStrengthDamage(d.mods.str,w.strength):ranged?(thrown?d.mods.str:/crossbow/.test(w.name.toLowerCase())?0:/sling/.test(w.name.toLowerCase())?d.mods.str:Math.min(d.mods.str,0)):w.handed==='two-handed'&&d.mods.str>0?Math.floor(d.mods.str*1.5):d.mods.str;
  const insightful=!ch.precisionSuppressed&&!ranged&&(d.cls.swashbuckler||0)>=3&&(w.handed==='light'||/rapier|whip|chain, spiked/i.test(w.name))&&!ch.inventory.some(i=>i.equipped&&i.kind==='armor'&&['medium','heavy'].includes(i.category))?Math.max(0,d.mods.int):0;
- if(combat.strengthMultiplier!==null&&strength>0)strength=Math.floor(strength*combat.strengthMultiplier);
+ if(!natural&&combat.strengthMultiplier!==null&&strength>0)strength=Math.floor(strength*combat.strengthMultiplier);
  const dmgMod=strength+(w.enhancement||0)+spec+bonus(ch,'damage')+d.damagePenalty+insightful+combat.damage;
  const damage=String(d.race.size==='Small'?w.damageSmall||w.damage:w.damage||'1d3').split('/')[0];
  return {attack,attackEvaluation,attackTrace,iterative:(sequence||baseSequence).map(adj=>attack+adj),damage:damage+(dmgMod?signed(dmgMod):''),damageMod:dmgMod,insightful,proficient,ranged,offHand:combat.offHand,unavailable,powerAttackDamage:combat.damage};
+}
+// Natural weapons as attack rows (Rules Compendium pp. 100-101): one attack per
+// natural weapon, no iterative attacks; see engine/natural-attacks.js.
+export function naturalAttackStats(ch,custom=[]){
+ const d=derive(ch,custom),feats=(ch.feats||[]).map(f=>({name:f.name}));
+ const manufactured=(ch.inventory||[]).some(i=>i.kind==='weapon'&&i.equipped);
+ const plan=evaluateNaturalAttacks(ch.naturalAttacks,{feats,manufactured});
+ const notes=[...plan.notes];
+ if(plan.withWeapons&&!manufactured)notes.push('No manufactured weapon is equipped, so the natural weapons attack on their own.');
+ if(d.combat?.state?.charge||d.conditionEffects.actions?.level==='single'||d.conditionEffects.grapple)notes.push(d.conditionEffects.grapple?'Grappling: attack with only one natural weapon (RC 101).':'Single attack this round: roll only one natural attack.');
+ const attacks=plan.weapons.map(n=>({weapon:n,stats:weaponStats(ch,{...n,id:'natural:'+n.id,instanceId:'natural:'+n.id,natural:true,handed:'light',damageType:n.type},custom)}));
+ return {...plan,notes,attacks};
 }
 export function rollDice(expression,rng=Math.random){
  const normalized=String(expression).replace(/\s/g,'').toLowerCase();
@@ -476,6 +490,7 @@ export function validateImport(data,custom=[]){
  for(const k of ['feats','inventory','spells','powers','conditions','effects','trackers','bookFeatures','skillTricks'])if(data[k]&&(!Array.isArray(data[k])||data[k].length>2000||data[k].some(v=>!v)))throw new Error('Invalid '+k+' data.');
  if(clericDomainImportErrors(data.clericDomains).length)throw new Error('Invalid cleric domain data.');
  if(combatOptionImportErrors(data.combatOptions).length)throw new Error('Invalid combat options.');
+ if(naturalAttackImportErrors(data.naturalAttacks).length)throw new Error('Invalid natural attacks.');
  if(data.encumbrance!==undefined&&(!data.encumbrance||typeof data.encumbrance!=='object'||Array.isArray(data.encumbrance)||Object.keys(data.encumbrance).some(k=>!['mode','countCoins'].includes(k))||data.encumbrance.mode!==undefined&&!ENCUMBRANCE_MODES.includes(data.encumbrance.mode)||data.encumbrance.countCoins!==undefined&&typeof data.encumbrance.countCoins!=='boolean'))throw new Error('Invalid encumbrance settings.');
  if(experienceImportErrors(data.experience).length)throw new Error('Invalid experience point data.');
  const safe={...defaultCharacter(),...data};

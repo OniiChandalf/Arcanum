@@ -158,3 +158,14 @@ for(const [id,s] of conditionSources){
  else if(!squash(text).includes(squash(s.quote)))conditionErrors.push('Quoted rule text not found on cited page: '+id);
 }
 if(conditionErrors.length){console.error(conditionErrors.join('\n'));process.exitCode=1;}else console.log('Validated '+conditionRules.conditions.length+' condition entries and '+conditionSources.length+' quoted source passages.');
+
+// Natural attacks: schema and every quoted passage on its fingerprinted page.
+import {naturalAttackRules,validateNaturalAttackRules,naturalAttackQuotes} from '../src/engine/natural-attacks.js';
+const naturalErrors=[...validateNaturalAttackRules(naturalAttackRules)];
+const naturalSources=naturalAttackQuotes(naturalAttackRules);
+for(const [id,s] of naturalSources){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)naturalErrors.push('Source page changed; review required: '+id);
+ else if(!squash(text).includes(squash(s.quote)))naturalErrors.push('Quoted rule text not found on cited page: '+id);
+}
+if(naturalErrors.length){console.error(naturalErrors.join('\n'));process.exitCode=1;}else console.log('Validated natural attack rules and '+naturalSources.length+' quoted source passages.');
