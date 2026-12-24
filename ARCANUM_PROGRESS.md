@@ -1040,3 +1040,15 @@ What changed:
 Not changed: nothing is deleted. The 495 catalog entries in `public/book-options.json`, the 9 classes in `src/book-classes.json`, `public/books/savage-species.json`, the PDF and the registry entries stay. Saved characters that already use a Savage Species class, feat or spell keep it: lookups by ID, derivation, the sheet and the class picker for the current value do not filter hidden books.
 
 Tests: new `tests/hidden-sourcebooks.test.js` (4 cases: the list, no option offered even with a stored enabled list, a saved wizard/sybil character still derives, and a bundled-app check that the library, book search and compendium show nothing from the book while that character's sheet still opens). The app check was confirmed to fail with an empty hidden list.
+
+## Architecture review before the Monster Manual II–V imports · 24 December 2026
+
+Independent review requested through the coordinator before large monster-book imports. Full findings and priorities: `ARCANUM_MONSTER_IMPORT_REVIEW.md`. No book was imported; nothing was merged or deployed.
+
+Verdict: adding Monster Manual II–V as PDF-only sourcebooks is ready after registration. Indexed reference import with the current pipeline is NOT READY (IMP-001 to IMP-004: the monster recognizer misses the newer stat block of MM IV/V, MM IV is image-only, a build rebuilds all books non-reproducibly). Structured monster data is NOT READY (CRE-001: no creature model; the signed pipeline has only a feat schema). Monster Manual II is a D&D 3.0 book (SRC-007).
+
+Evidence: the owner's MM I–V PDFs, read-only; a dry run of the repository's own extraction code (reproduces the 321 shipped Monster Manual monster entries exactly) on MM II, III and V, and the repository OCR routine on 20 MM IV pages. No book content committed.
+
+Fixed on the way: SAVE-001. Damaged or unknown-version browser saves are copied to a backup key before the session may save; saves from a newer version are left untouched and the session does not save; the recovery export contains the stored data. New `src/storage.js` and `tests/storage.test.js` (11 cases). Current saves behave as before; no migration.
+
+Next (owner decision): which of PDF-only, indexed reference or structured monster data the import should deliver; then the P0 items in the review (per-book append-only build, catalog ID gate, registry entries, DATA-001).

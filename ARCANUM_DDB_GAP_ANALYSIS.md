@@ -80,7 +80,7 @@ plan for it is kept on hold.
 | B1 | **Shared, server-side characters.** Characters live in each browser's `localStorage`; nothing syncs and a cleared browser loses them. | Precondition for everything in B. | **Yes**: storage in the owner's Cloudflare account (D1 free tier: 5 M reads/day, 100 k writes/day, 5 GB, [pricing](https://developers.cloudflare.com/d1/platform/pricing/)), who owns which character, migration of local saves. Plan on hold: "Arcanum: shared characters and DM party view — plan" (Claude Doc). |
 | B2 | **Shared game log.** Rolls from each sheet visible to everyone, with roll targets Everyone / Self / DM. | The owner's "everyone sees the rolls". | Depends on B1. |
 | B3 | **DM party view.** The DM opens every sheet; players see only their own. | The owner's "only the DM sees other sheets". | Depends on B1; needs a DM role under the shared password. |
-| B4 | **Combat tracker for the DM.** Initiative order, rounds, effect and condition durations, monster HP. | Runs every fight. | Depends on B1 for player data; monsters beyond the Monster Manual are blocked until the import architecture review. |
+| B4 | **Combat tracker for the DM.** Initiative order, rounds, effect and condition durations, monster HP. | Runs every fight. | Depends on B1 for player data; monsters beyond the Monster Manual are blocked until the import architecture review. Review done 24 Dec 2026 (`ARCANUM_MONSTER_IMPORT_REVIEW.md`): a tracker with monster statistics needs a creature data model first (CRE-001). |
 | B5 | **Scenes and battle maps.** DM room to build and switch scenes with images and maps, tokens. | The owner's target picture; D&D Beyond Maps. | Large; after B1–B4. Needs image storage (R2 already in use for PDFs). |
 
 ## Why combat options were built now
