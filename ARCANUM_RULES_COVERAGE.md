@@ -416,3 +416,16 @@ Supplement classes in `src/book-classes.json` (275 entries) were not reviewed in
 | Source verification | — | PHB extracted text and bundled SRD cleric entry agree; printed book and errata not re-read |
 
 Supplement domains, the deity domain table, other granted powers, domain spells and domain spell slots remain unsupported or manual. Conditional class-skill grants from other sources (not domains) remain outside the represented base lists.
+
+## Encumbrance by weight · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Carrying capacity and load | weight sum only | Table 9–1, Tremendous Strength, size/quadruped multipliers, Table 9–2, overload |
+| Load effects applied | none | max Dex, check penalty (worse of armor and load), speed, run, armor-restricted features (barbarian, monk, scout, swashbuckler, Tumble) |
+| Reduced speed values matching the sources | 20, 30, 60, 90 ft. | all nine listed base speeds (20–100 ft.); others flagged |
+| Quoted, fingerprinted passages | 0 | 25 (PHB, Rules Compendium, Races of Stone, Complete Adventurer, Complete Warrior) |
+| Table rows cross-checked between two books | 0 | 29 of 29 |
+| Source verification | — | extracted page text; printed books and errata not re-read |
+
+Unsupported: weights of armor and weapons sized for non-Medium wearers, carrying capacity modifiers other than Strength, container weights, quadruped race data, lifting/dragging automation, fly speed under load.
