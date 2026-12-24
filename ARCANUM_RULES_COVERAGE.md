@@ -416,3 +416,18 @@ Supplement classes in `src/book-classes.json` (275 entries) were not reviewed in
 | Source verification | — | PHB extracted text and bundled SRD cleric entry agree; printed book and errata not re-read |
 
 Supplement domains, the deity domain table, other granted powers, domain spells and domain spell slots remain unsupported or manual. Conditional class-skill grants from other sources (not domains) remain outside the represented base lists.
+
+## Version 22H — experience points and level thresholds · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| XP thresholds as structured, quoted data | none | levels 1-30 (PHB Table 3-2 p. 22, DMG Table 6-19 p. 206); beyond 30 by the DMG p. 206 rule |
+| XP stored on the character | no | `experience` ledger, optional (start, award, spend, DM correction) |
+| ECL used for thresholds (level adjustment, DMG p. 172) | — | yes; racial Hit Dice not modeled |
+| One level per award (PHB p. 58) | — | applied, with the excess shown as not kept |
+| XP spending limit (PHB pp. 88, 140) | — | applied |
+| Multiclass XP penalty (PHB p. 60) | — | applied for base classes and the 7 PHB races; DM ruling when a prestige or custom class or an unrecorded favored class changes the result (XP-001) |
+| Level-up check against XP | — | warning plus DM override when the XP is short |
+| Source verification | — | PHB and DMG extracted text; errata not checked |
+
+Encounter awards (DMG Table 2-6), story awards, level loss (death, energy drain), racial Hit Dice and favored classes of supplement races remain manual or unsupported.
