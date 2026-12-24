@@ -181,3 +181,14 @@ for(const [id,s] of entryFactSources){
  else if(!squash(text).includes(squash(s.quote)))entryFactErrors.push('Quoted rule text not found on cited page: '+id);
 }
 if(entryFactErrors.length){console.error(entryFactErrors.join('\n'));process.exitCode=1;}else console.log('Validated prestige entry facts and '+entryFactSources.length+' quoted source passages.');
+// Supplement prestige class spellcasting advancement (DATA-008): schema plus
+// every quoted table heading and spellcasting paragraph on its fingerprinted page.
+import {prestigeSpellcastingAdvancement,validatePrestigeSpellcastingAdvancement,prestigeAdvancementQuotes} from '../src/engine/spellcasting-advancement.js';
+const advancementErrors=[...validatePrestigeSpellcastingAdvancement(prestigeSpellcastingAdvancement)];
+const advancementSources=prestigeAdvancementQuotes(prestigeSpellcastingAdvancement);
+for(const [id,s] of advancementSources){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)advancementErrors.push('Source page changed; review required: '+id);
+ else if(!squash(text).includes(squash(s.quote)))advancementErrors.push('Quoted rule text not found on cited page: '+id);
+}
+if(advancementErrors.length){console.error(advancementErrors.join('\n'));process.exitCode=1;}else console.log('Validated '+prestigeSpellcastingAdvancement.records.length+' prestige spellcasting advancement records and '+advancementSources.length+' quoted source passages.');

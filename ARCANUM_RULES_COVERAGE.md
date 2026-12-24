@@ -561,3 +561,16 @@ Not automated (ENTRY-008, ENTRY-009, DATA-006): whether a cleric's or druid's cl
 | Source verification | — | stored page text of the PHB and DMG; no fresh PDF extraction (owner's computer not connected); errata not re-read for the class tables |
 
 Also re-read against the stored page text in this step, without finding errors: skills.json (synergies Table 4–5, feat and racial bonuses), the saving throw, save immunity, initiative, skill task, armor class and attack data, the bonus spell formula (Table 1–1), monk AC and speed, the encumbrance tables and the spellcasting traditions. The adept (DMG NPC class) table was not included.
+
+## Supplement prestige class spellcasting advancement (DATA-008) · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Supplement prestige classes whose "+1 level of existing class" levels advance spellcasting at level-up | 0 of 27 found | 25 (BoED 10, Complete Divine 4, Draconomicon 8, ECS 2, Races of the Dragon 1) |
+| Quoted, fingerprinted passages | 0 | 50 (class table heading and spellcasting paragraph per class) |
+| Classes limited to named classes | — | 4 (stalker of Kharash, swanmay, exorcist of the Silver Flame, dragon devotee) |
+| Not changed | — | uncanny trickster (class features, not spellcasting), yuan-ti cultist (Savage Species, hidden) |
+| Open | — | seeker of the Misty Isle 5th and 10th level (table and paragraph disagree) |
+| Source verification | — | stored page text only (owner's computer not connected); supplement errata not checked |
+
+For the PDF check: seeker of the Misty Isle (Complete Divine pp. 61-62) table versus paragraph at 5th and 10th level; and, as a spot check, the 50 quoted passages, since all come from the stored extraction.

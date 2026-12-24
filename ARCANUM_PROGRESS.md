@@ -1107,3 +1107,15 @@ Changed:
 
 Verified: the new test fails on the old catalog (archmage 3rd level) and passes now. Not verified: fresh PDF extraction and errata for the class tables; supplement class tables (DATA-008).
 
+## DATA-008: supplement prestige class spellcasting advancement · 24 December 2026 (version label assigned at merge)
+
+Changed:
+- `src/rules-data/prestige-spellcasting-advancement.json` (new): 25 reviewed records with levels, tradition, named classes and two quoted sources each.
+- `src/engine/spellcasting-advancement.js` (new): validation and the overlay applied to `src/book-classes.json` in `src/rules.js`; the import file itself is unchanged.
+- `src/rules.js`: `advancementChoices` honors named classes; new `advancementLabel`.
+- `src/main.jsx`: level-up shows the tradition in the label and no longer blocks when there is no class to advance (it says so instead).
+- `scripts/validate-rules-data.mjs`: preflight checks the 50 quotes and fingerprints.
+- `tests/prestige-spellcasting-advancement.test.js` (new, 8 tests, 2 of them bundled app tests).
+
+Verified against the stored page text: table rows and paragraph agree for 24 classes; seeker of the Misty Isle disagrees at 5th and 10th level, which stay unchanged. Not verified: printed books and supplement errata.
+
