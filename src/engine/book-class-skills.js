@@ -8,10 +8,19 @@
 // One file per book in src/rules-data/class-skills/. Add a new book by
 // importing its file and adding it to BOOKS.
 import bookOfExaltedDeeds from '../rules-data/class-skills/book-of-exalted-deeds.json' with {type:'json'};
+import completeDivine from '../rules-data/class-skills/complete-divine.json' with {type:'json'};
 
-export const BOOKS=[bookOfExaltedDeeds];
+export const BOOKS=[bookOfExaltedDeeds,completeDivine];
 const ID=/^[a-z0-9][a-z0-9-]*$/;
 const STATUS=['SOURCE_VERIFIED'];
+// "The X's class skills (and the key ability for each skill) are" and
+// "The class skills of a X (and the key ability for each skill) are".
+const PARAGRAPH=/class skills[^()]{0,60}\(and the key ability for each skill\)/i;
+const validPage=p=>Number.isInteger(p?.pdfPage)&&p.pdfPage>=1&&/^[a-f0-9]{64}$/.test(p?.extractedPageSha256||'');
+
+// The source parts of a record: its page, then the page the paragraph continues
+// on when a table or page break splits it.
+export function recordSources(r){return [{pdfPage:r.pdfPage,printedPage:r.printedPage,extractedPageSha256:r.extractedPageSha256,quote:r.quote},...(r.continuation?[r.continuation]:[])];}
 
 export function validateBookClassSkills(book,skillIds=null){
  if(book?.schemaVersion!==1||book.kind!=='book-class-skills'||book.ruleSet!=='dnd-3.5'||!Array.isArray(book.records))return ['Invalid book class skill schema.'];
@@ -23,8 +32,9 @@ export function validateBookClassSkills(book,skillIds=null){
   const at=at0+(r?.classId||'?')+': ';
   if(typeof r?.classId!=='string'||!ID.test(r.classId)||ids.has(r.classId))errors.push(at+'missing or duplicate class ID');ids.add(r?.classId);
   if(r?.referenceId!==book.bookId+'-class-'+r?.classId)errors.push(at+'reference ID must be the catalog entry of this book');
-  if(!Number.isInteger(r?.pdfPage)||r.pdfPage<1||!/^[a-f0-9]{64}$/.test(r?.extractedPageSha256||''))errors.push(at+'invalid source page');
-  if(typeof r?.quote!=='string'||!/class skills \(and the key ability for each skill\)/i.test(r.quote.replace(/\s+/g,' ')))errors.push(at+'quote is not a Class Skills paragraph');
+  if(!validPage(r))errors.push(at+'invalid source page');
+  if(typeof r?.quote!=='string'||!PARAGRAPH.test(r.quote.replace(/\s+/g,' ')))errors.push(at+'quote is not a Class Skills paragraph');
+  if(r?.continuation!==undefined&&(!validPage(r.continuation)||r.continuation.pdfPage!==r.pdfPage+1||typeof r.continuation.quote!=='string'||!r.continuation.quote.trim()))errors.push(at+'invalid continuation');
   if(!Array.isArray(r?.skills)||!r.skills.length||new Set(r.skills).size!==r.skills.length||r.skills.some(s=>typeof s!=='string'||!known(s)))errors.push(at+'invalid skill list');
   if(r?.skills?.includes('knowledge-psionics'))errors.push(at+'Knowledge (psionics) is out of scope (DOM-001)');
   if(r?.unrepresented!==undefined&&(!Array.isArray(r.unrepresented)||r.unrepresented.some(s=>typeof s!=='string'||!s)))errors.push(at+'invalid unrepresented list');

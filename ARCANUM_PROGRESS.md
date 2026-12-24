@@ -822,3 +822,17 @@ Not done: Complete Divine, Complete Adventurer, Eberron Campaign Setting, Comple
 
 Verification (24 Dec 2026, cloud container): new test file 7/7; affected suites (skills incl. UI, skill advancement and history incl. UI, skill tasks, rules, rules audit, creation, class entry, cleric domains, prestige skill points, sourcebooks) 198/198; `node scripts/validate-rules-data.mjs` passes. Full regression and build: see the 22G result line at the end of the last part.
 
+
+## Version 22G · supplement class skill lists (DATA-005), part 2: Complete Divine · 24 December 2026
+
+What changed:
+
+- `src/rules-data/class-skills/complete-divine.json`: 20 records, one per Complete Divine class without a catalog list (pp. 22-75; the three classes with a list are untouched). Each quotes the Class Skills paragraph from the extracted page text (fingerprinted) and was compared with a fresh text extraction of the owner's PDF (SHA-256 `b458841c…8634`, the file registered in `sourcebook-registry.json`); pp. 61 and 62 were read as page images. Five paragraphs were located by hand because the extracted text splits ligatures ("fl ame", "fi st"), uses the short name ("temple raider") or the phrasing "The class skills of a stormlord".
+- Seeker of the Misty Isle: the paragraph starts on p. 61 and continues on p. 62 after Table 2-19. Records can now carry a `continuation` (next page, its own fingerprint and quote); the validator, the build preflight and the tests check both parts.
+- Geomancer lists Scry (Int), a D&D 3.0 skill that 3.5 removed: recorded as unrepresented, not converted, DM review. Evangelist and seeker list Speak Language (not a skill in Arcanum). Evangelist and void disciple list "Knowledge (all skills, taken individually)": the ten PHB Knowledge skills, without Knowledge (psionics).
+- `src/engine/book-class-skills.js`: imports the new book, accepts both paragraph phrasings, validates `continuation`, exports `recordSources`.
+- `tests/book-class-skills-complete-divine.test.js`: 5 cases (coverage, hand-written lists for 13 classes, both quote parts on their pages, invalid continuations, runtime cost and maximum for cleric 5 / sacred fist 1).
+
+Not done: errata for Complete Divine were not checked.
+
+Verification (24 Dec 2026, cloud container): new test file 5/5; part 1 test file 7/7; affected suites (both class-skill test files, skills, rules, class entry, cleric domains, creation, sourcebooks) 119/119; `node scripts/validate-rules-data.mjs` passes (41 lists from 2 books).
