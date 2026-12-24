@@ -53,4 +53,23 @@ test('a human wizard gets Spell Focus but not the gnome bonus',async t=>{
  await until(()=>dcOf(document,'Color Spray'),'spell rows');
  assert.equal(normalize(dcOf(document,'Color Spray').textContent),'DC 15 (incl. Spell Focus +1)');
  assert.equal(normalize(dcOf(document,'Sleep').textContent),'DC 14');
+ // Durations are worked out for caster level 3 (Sleep: 1 min./level; Color Spray: 1d4 rounds stays as written).
+ const row=name=>[...document.querySelectorAll('.spell-row.known')].find(r=>r.querySelector('.rule-name')?.textContent===name);
+ assert.equal(normalize(row('Sleep').querySelector('.spell-duration').textContent),'· 3 min.');
+ assert.equal(row('Color Spray').querySelector('.spell-duration'),null);
+});
+
+test('caster level checks roll d20 + caster level, with Spell Penetration against spell resistance',async t=>{
+ const ch=wizard('human');ch.feats=[...ch.feats,{id:'feat-spell-penetration',name:'Spell Penetration',bonusFrom:'general'}];
+ const {w,document}=await app(t,ch);
+ const general=await until(()=>button(document,'Roll caster level check'),'caster level check button');
+ assert.equal(normalize(general.textContent),'CL check +3');
+ const sr=button(document,'Roll caster level check against spell resistance');
+ assert.equal(normalize(sr.textContent),'vs. SR +5');
+ assert.equal(sr.getAttribute('title'),'+3 Caster level (RC 31), +2 Spell Penetration (PHB 100)');
+ sr.click();
+ const rolls=()=>JSON.parse(w.localStorage.getItem('arcanum35-v1')).rolls||[];
+ await until(()=>rolls().length===1,'roll saved');
+ assert.equal(rolls()[0].label,'Wizard caster level check vs. spell resistance');
+ assert.equal(rolls()[0].expression,'1d20+5');
 });

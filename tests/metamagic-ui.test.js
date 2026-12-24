@@ -98,4 +98,5 @@ test('a sorcerer casts with metamagic from a higher slot as a full-round action 
  const d2=await until(()=>dialog(document,'Sleep'),'sleep dialog');
  check(d2,'Extend Spell').click();
  await until(()=>normalize(d2.textContent).includes('Casting time 1 round + 1 full-round action'),'longer casting time');
+ assert.match(normalize(d2.textContent),/Duration 10 min\./,'Extend Spell doubles 1 min./level at caster level 5');
 });
