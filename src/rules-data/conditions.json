@@ -90,10 +90,25 @@
    "name": "Panicked",
    "description": null,
    "effects": {
-    "actions": "none",
-    "noAttackPenalty": true
+    "actions": "none"
    },
    "sources": [
+    {
+     "bookId": "rules-compendium",
+     "pdfPage": 54,
+     "printedPage": 53,
+     "section": "Fear · Panicked",
+     "extractedPageSha256": "e4aa58a0977c68140ad564c6938ad642ec95417032481c732c738c155399b244",
+     "quote": "Panicked creatures take penalties as if shaken"
+    },
+    {
+     "bookId": "rules-compendium",
+     "pdfPage": 6,
+     "printedPage": 5,
+     "section": "Introduction",
+     "extractedPageSha256": "a418da80d0581997ea5bdc3507c06425db36f70d061d2bef51be3a3551f1003c",
+     "quote": "When a preexisting core book or supple- ment differs with the rules herein, Rules Compendium is meant to take precedence."
+    },
     {
      "bookId": "player-s-handbook",
      "pdfPage": 311,
@@ -550,8 +565,8 @@
  "interpretations": [
   {
    "id": "CND-001",
-   "rule": "Pinned follows the Rules Compendium (p. 35) and PHB Table 8–6 for Dexterity 0 (−5) to AC. PHB p. 157 mentions only the −4 against other opponents, and Table 8–6 lists −4 against melee. The −4 against others is shown as a note because it depends on the attacker.",
-   "status": "open · DM review"
+   "rule": "Pinned: Dexterity 0 (−5) for AC (PHB Table 8–6 note 4, Rules Compendium p. 35); the −4 to AC applies only against opponents other than the pinning creature (PHB p. 157, Rules Compendium p. 35, which takes precedence over the table entry '−4 melee'). Shown as a note because it depends on the attacker.",
+   "status": "resolved"
   },
   {
    "id": "CND-002",
@@ -560,8 +575,8 @@
   },
   {
    "id": "CND-003",
-   "rule": "Panicked no longer applies the −2 fear penalty to attack rolls: the panicked entry lists saving throws, skill checks and ability checks only, and a panicked creature cannot attack.",
-   "status": "correction"
+   "rule": "Panicked keeps the −2 on attack rolls: Rules Compendium p. 53 says panicked creatures take penalties as if shaken (attack rolls included) and takes precedence over older books (p. 5). The PHB glossary (p. 311) lists only saves, skill checks and ability checks. A panicked creature takes no actions other than fleeing, so attack buttons are disabled.",
+   "status": "resolved · source conflict noted"
   },
   {
    "id": "CND-004",

@@ -504,11 +504,11 @@ Unsupported (CBT-005): natural attacks, double weapons, Manyshot and Improved Ra
 | --- | --- | --- |
 | Conditions on the sheet | 12 | 27 (adds cowering, dazzled, deafened, disabled, dying, fascinated, flat-footed, grappling, helpless, invisible, paralyzed, pinned, stable, staggered, unconscious) |
 | Implied conditions | none | unconscious and paralyzed → helpless; dying and stable → unconscious; pinned → grappling |
-| Attack modifiers | fear, sickened, entangled, prone | + dazzled −1, invisible +2 (vs. sighted), grappling −4 (light weapons and unarmed only); panicked attack penalty removed (CND-003) |
+| Attack modifiers | fear, sickened, entangled, prone | + dazzled −1, invisible +2 (vs. sighted), grappling −4 (light weapons and unarmed only); panicked keeps −2 per Rules Compendium p. 53 (CND-003) |
 | Attack availability | none | no actions / unable to attack disables attack buttons; staggered and disabled allow one attack; prone allows only crossbows and shuriken among ranged weapons; fatigued, exhausted, entangled cannot charge; grappling forbids two-weapon fighting |
 | AC | blinded, stunned | + cowering −2 and no Dex; flat-footed no Dex (uncanny dodge keeps it); helpless and pinned Dex −5, dodge lost; helpless −4 against melee in the AC context check |
 | Initiative, skills, speed | fear, sickened | + deafened −4 initiative; dazzled −1 Search/Spot; fascinated −4 Listen/Spot; blinded −4 Search; disabled half speed |
-| Quoted, fingerprinted passages | — | 27 (PHB glossary and combat chapter, DMG p. 300, Rules Compendium p. 35) |
-| Source verification | — | extracted page text of the owner's PDFs; errata not re-read |
+| Quoted, fingerprinted passages | — | 29 (PHB glossary and combat chapter, DMG p. 300, Rules Compendium pp. 5, 35, 53) |
+| Source verification | — | fresh extraction of the owner's PHB, DMG and Rules Compendium PDFs; PHB 2006 and DMG 2004 errata checked (no condition entries) |
 
 Unsupported (CND-002, CND-005): paralyzed Strength/Dexterity 0 outside AC, blinded skill penalties other than Search, deafened Listen and spell failure, energy drain and negative levels, confusion behaviour, condition durations.

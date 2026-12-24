@@ -107,13 +107,12 @@ test('fatigued, exhausted and entangled characters cannot charge; staggered char
  const charging=withConditions({...base,combatOptions:{charge:true}},'staggered');
  assert.ok(acRow(R.derive(charging),'combat:charge'),'a character limited to a standard action can still charge (PHB 155)');
 });
-test('panicked no longer gives an attack penalty but keeps the save and skill penalty (CND-003)',()=>{
+test('panicked takes shaken penalties, attack rolls included (Rules Compendium p. 53, CND-003), and cannot attack',()=>{
  const sword=weapon('gear-longsword'),base=fighter(1,{inventory:[sword]}),p=withConditions(base,'panicked'),d0=R.derive(base),d=R.derive(p);
- assert.equal(R.weaponStats(p,sword).attackTrace.modifiers.find(m=>m.sourceId==='condition:attack'),undefined);
+ assert.equal(R.weaponStats(p,sword).attack,R.weaponStats(base,sword).attack-2);
+ assert.match(R.weaponStats(p,sword).unavailable,/Panicked/);
  assert.equal(d.saves.will,d0.saves.will-2);
  assert.equal(d.skills.spot.total,d0.skills.spot.total-2);
- const shaken=withConditions(base,'shaken');
- assert.equal(R.weaponStats(shaken,sword).attack,R.weaponStats(base,sword).attack-2);
 });
 test('warforged immunity still filters fatigue and nausea before implications',()=>{
  const sword=weapon('gear-longsword'),wf=withConditions(fighter(1,{raceId:'warforged',inventory:[sword]}),'nauseated');

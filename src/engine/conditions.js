@@ -23,7 +23,7 @@ export function expandConditions(ids){
 // facts: {uncannyDodge}
 export function evaluateConditions(ids,facts={}){
  const active=expandConditions(ids),implied=active.filter(id=>!(ids||[]).includes(id));
- const result={active,implied,attackRows:[],acRows:[],loseDex:[],dexForAc:null,initiativeRows:[],skillRows:{},speedHalf:[],actions:null,rangedOnly:null,grapple:null,noCharge:[],noAttackPenalty:[],notes:[]};
+ const result={active,implied,attackRows:[],acRows:[],loseDex:[],dexForAc:null,initiativeRows:[],skillRows:{},speedHalf:[],actions:null,rangedOnly:null,grapple:null,noCharge:[],notes:[]};
  for(const id of active){
   const c=byId.get(id);if(!c)continue;
   const e=c.effects,label=c.name+' ('+cite(c)+')',sourceId='condition:'+c.id,sourceRef=ref(c);
@@ -38,7 +38,6 @@ export function evaluateConditions(ids,facts={}){
   if(e.rangedOnly)result.rangedOnly={allowed:e.rangedOnly,condition:c.name,source:cite(c)};
   if(e.grapple)result.grapple={attack:e.grapple.attack,source:cite(c),sourceRef};
   if(e.noCharge)result.noCharge.push(c.name);
-  if(e.noAttackPenalty)result.noAttackPenalty.push(c.id);
   for(const text of e.notes||[])result.notes.push({condition:c.name,text});
  }
  if(result.actions)result.actions.reason=result.actions.level==='single'?result.actions.condition+': a single move or standard action, no full attack ('+result.actions.source+').':result.actions.condition+': '+(result.actions.text||(result.actions.level==='no-attacks'?'unable to attack':'no actions'))+' ('+result.actions.source+').';

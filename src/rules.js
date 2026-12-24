@@ -52,7 +52,7 @@ export const SKILLS=skillRows.map(([name,ability,trained=false,armor=false])=>({
 export const CONDITIONS=[
   {id:'shaken',name:'Shaken',description:'−2 attacks, saving throws, skill checks, and ability checks.'},
   {id:'frightened',name:'Frightened',description:'Shaken penalties; must flee when possible. Fear penalties do not stack.'},
-  {id:'panicked',name:'Panicked',description:'−2 saving throws, skill checks, and ability checks; drop held items and flee; no other actions.'},
+  {id:'panicked',name:'Panicked',description:'Shaken penalties (−2 attacks, saves, skill and ability checks); drop held items and flee; no other actions.'},
   {id:'sickened',name:'Sickened',description:'−2 attacks, weapon damage, saves, skill checks, and ability checks.'},
   {id:'fatigued',name:'Fatigued',description:'−2 Strength and Dexterity; cannot run or charge.'},
   {id:'exhausted',name:'Exhausted',description:'−6 Strength and Dexterity; half speed; cannot run or charge.'},
@@ -306,7 +306,7 @@ export function derive(ch,custom=[]){
  }
  const casterLevels={};for(const k of Object.keys(cls))if(CASTER[k])casterLevels[k]=cls[k];
  for(const l of ch.levels)for(const target of (Array.isArray(l.advance)?l.advance:l.advance?[l.advance]:[]))if(CASTER[target])casterLevels[target]=(casterLevels[target]||0)+1;
- return {level,ecl:level+(race.levelAdjustment||0),epicAttack,epicSave,cls,race,abilities,mods,abilityEvaluation,bab,ac,touch,flat,acTrace,acEvaluation,saves,saveTrace,saveEvaluation,hpMax,speed,acp,asf:(armor?.asf||0)+(shield?.asf||0),initiative:initiativeTrace.total,initiativeTrace,initiativeEvaluation,skills,skillEvaluation,ranks,attackPenalty:(['shaken','frightened'].some(c=>cond.has(c))?-2:0)+(sick?-2:0)+(cond.has('entangled')?-2:0),conditionEffects,damagePenalty:sick?-2:0,checkPenalty:penalty,size,casterLevels,combat,weight:encumbrance.weight,encumbrance:{...encumbrance,armorCategory,restricted,speedReduced,slowedBy,speedExempt,speedBase,speedReview,run,runSpeed:run?speed*run:null,armorDexCap,dexCap,loadLimitsDex:dexCap<armorDexCap}};
+ return {level,ecl:level+(race.levelAdjustment||0),epicAttack,epicSave,cls,race,abilities,mods,abilityEvaluation,bab,ac,touch,flat,acTrace,acEvaluation,saves,saveTrace,saveEvaluation,hpMax,speed,acp,asf:(armor?.asf||0)+(shield?.asf||0),initiative:initiativeTrace.total,initiativeTrace,initiativeEvaluation,skills,skillEvaluation,ranks,attackPenalty:penalty+(cond.has('entangled')?-2:0),conditionEffects,damagePenalty:sick?-2:0,checkPenalty:penalty,size,casterLevels,combat,weight:encumbrance.weight,encumbrance:{...encumbrance,armorCategory,restricted,speedReduced,slowedBy,speedExempt,speedBase,speedReview,run,runSpeed:run?speed*run:null,armorDexCap,dexCap,loadLimitsDex:dexCap<armorDexCap}};
 }
 export function spellSlots(ch,classId,custom=[]){
  const d=derive(ch,custom),caster=CASTER[classId],lv=d.casterLevels[classId]||0;
