@@ -169,3 +169,15 @@ for(const [id,s] of naturalSources){
  else if(!squash(text).includes(squash(s.quote)))naturalErrors.push('Quoted rule text not found on cited page: '+id);
 }
 if(naturalErrors.length){console.error(naturalErrors.join('\n'));process.exitCode=1;}else console.log('Validated natural attack rules and '+naturalSources.length+' quoted source passages.');
+
+// Prestige entry facts (feat types, sneak attack, spontaneous arcane casting,
+// spell access): schema and every quoted passage on its fingerprinted page.
+import {prestigeEntryFacts,validatePrestigeEntryFacts,prestigeEntryFactQuotes} from '../src/engine/prestige-entry-facts.js';
+const entryFactErrors=[...validatePrestigeEntryFacts(prestigeEntryFacts)];
+const entryFactSources=prestigeEntryFactQuotes(prestigeEntryFacts);
+for(const [id,s] of entryFactSources){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)entryFactErrors.push('Source page changed; review required: '+id);
+ else if(!squash(text).includes(squash(s.quote)))entryFactErrors.push('Quoted rule text not found on cited page: '+id);
+}
+if(entryFactErrors.length){console.error(entryFactErrors.join('\n'));process.exitCode=1;}else console.log('Validated prestige entry facts and '+entryFactSources.length+' quoted source passages.');

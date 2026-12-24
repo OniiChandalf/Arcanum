@@ -527,3 +527,14 @@ Unsupported (CND-002, CND-005): paralyzed Strength/Dexterity 0 outside AC, blind
 | Source verification | — | RC, PHB and Draconomicon quotes re-checked against a fresh extraction of the owner's PDFs; Monster Manual quotes only against the stored book text (no MM PDF in the staged folder) |
 
 Unsupported (NAT-004 to NAT-006): limb/hand checks, special attacks (rake, pounce, rend, improved grab, constrict), Weapon Focus and Improved Natural Attack for natural weapons, size-scaled damage dice, monster entries as data.
+
+## DMG prestige class entry checks, part 3 · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| DMG prestige classes with a structured, quoted entry check | 8 of 15 | 13 of 15 (added hierophant, shadowdancer, thaumaturgist, arcane trickster, dragon disciple) |
+| Requirement operations | ability, BAB, feat, race, skill, spellcasting, martial weapons, alignment, special | plus feat type, sneak attack dice, cast a named spell, spontaneous arcane casting, skill with category |
+| Reviewed entry facts | — | 17 PHB metamagic/item creation feats, sneak attack for rogue, assassin, blackguard, spontaneous arcane casting for bard, sorcerer, assassin, whole-list access for cleric and druid, wizard cantrips (32 quoted passages) |
+| Source verification | — | DMG pp. 177, 184, 188, 195, 196 and the PHB/DMG fact pages re-checked against a fresh extraction of the owner's PDFs; DMG errata (no entry for pp. 176–207) and PHB errata (no entry for the pages used) checked |
+
+Not automated (ENTRY-003 to ENTRY-007): archmage, loremaster; Perform category; dragon disciple race and language; supplement metamagic feats and sneak attack sources; the assassin table/text conflict.

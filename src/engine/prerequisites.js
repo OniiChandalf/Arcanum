@@ -9,7 +9,7 @@ export function validateRequirement(root){
  function visit(node,depth=0){
   if(++nodes>128||depth>12){errors.push('Requirement tree exceeds supported limits.');return;}
   if(!node||typeof node!=='object'||Array.isArray(node)){errors.push('Requirement must be an object.');return;}
-  const fields={all:['op','children'],any:['op','children'],ability:['op','ability','minimum'],bab:['op','minimum'],feat:['op','name','ids','choice','choiceLabel','reviewChoices'],race:['op','name','ids','reviewNames'],skill:['op','skill','name','minimum'],spellcasting:['op','tradition','minimumLevel'],martialWeapons:['op'],alignment:['op','name','allowed'],special:['op','text']};
+  const fields={all:['op','children'],any:['op','children'],ability:['op','ability','minimum'],bab:['op','minimum'],feat:['op','name','ids','choice','choiceLabel','reviewChoices'],race:['op','name','ids','reviewNames'],skill:['op','skill','name','minimum'],spellcasting:['op','tradition','minimumLevel'],martialWeapons:['op'],alignment:['op','name','allowed'],special:['op','text'],featType:['op','name','type','minimum'],sneakAttack:['op','minimumDice'],castSpell:['op','name','ids','classLevels'],spontaneousArcane:['op'],skillCategory:['op','skill','category','name','minimum']};
   const keys=Object.hasOwn(fields,node.op)?fields[node.op]:null;
   if(keys&&Object.keys(node).some(k=>!keys.includes(k)))errors.push('Unsupported requirement field.');
   if(['all','any'].includes(node.op)){
@@ -28,6 +28,17 @@ export function validateRequirement(root){
    // No parameters: proficiency with all martial weapons.
   }else if(node.op==='alignment'){
    if(typeof node.name!=='string'||!node.name.trim()||!Array.isArray(node.allowed)||!node.allowed.length||node.allowed.some(a=>!ALIGNMENT_NAMES.includes(a))||new Set(node.allowed).size!==node.allowed.length)errors.push('Alignment requirement needs a name and known, distinct alignments.');
+  }else if(node.op==='featType'){
+   if(!['metamagic','item-creation'].includes(node.type)||typeof node.name!=='string'||!node.name.trim()||!Number.isInteger(node.minimum)||node.minimum<1)errors.push('Feat type requirement needs a known type, a name and a positive minimum.');
+  }else if(node.op==='sneakAttack'){
+   if(!Number.isInteger(node.minimumDice)||node.minimumDice<1)errors.push('Sneak attack minimum must be a positive integer.');
+  }else if(node.op==='castSpell'){
+   if(typeof node.name!=='string'||!node.name.trim()||!Array.isArray(node.ids)||!node.ids.length||node.ids.some(id=>typeof id!=='string'||!id)||!node.classLevels||typeof node.classLevels!=='object'||Array.isArray(node.classLevels)||!Object.keys(node.classLevels).length||Object.values(node.classLevels).some(l=>!Number.isInteger(l)||l<0||l>9))errors.push('Spell requirement needs a name, spell IDs and class spell levels.');
+  }else if(node.op==='spontaneousArcane'){
+   // No parameters: able to cast arcane spells without preparation.
+  }else if(node.op==='skillCategory'){
+   if(typeof node.skill!=='string'||!/^[a-z0-9-]+$/.test(node.skill)||typeof node.category!=='string'||!node.category.trim()||typeof node.name!=='string'||!node.name.trim())errors.push('Skill category identity is incomplete.');
+   if(!Number.isInteger(node.minimum)||node.minimum<1)errors.push('Skill rank minimum must be a positive integer.');
   }else if(node.op==='special'){
    if(typeof node.text!=='string'||!node.text.trim())errors.push('Special requirement needs its text.');
   }else if(node.op==='feat'){
@@ -66,6 +77,49 @@ export function evaluatePrerequisite(requirement,facts={}){
    return {op:node.op,label,required:node.minimum,actual,status:actual>=node.minimum?'met':'unmet',reason:'Current ranks: '+actual};
   }
   if(node.op==='spellcasting')return evaluateSpellcasting(node,facts);
+  if(node.op==='featType'){
+   // facts.featTypes: {counts: {metamagic: n}, unknown: [feat names]} from
+   // reviewed feat type data; an unreviewed feat might be of the type.
+   const label=node.name,f=facts.featTypes;
+   if(!f||typeof f!=='object')return {op:node.op,label,status:'review',reason:'The snapshot has no feat types.'};
+   const actual=Number(f.counts?.[node.type]||0);
+   if(actual>=node.minimum)return {op:node.op,label,required:node.minimum,actual,status:'met',reason:'Reviewed '+node.type.replace('-',' ')+' feats: '+actual+'.'};
+   const unknown=Array.isArray(f.unknown)?f.unknown:[];
+   return {op:node.op,label,required:node.minimum,actual,status:unknown.length?'review':'unmet',reason:'Reviewed '+node.type.replace('-',' ')+' feats: '+actual+'.'+(unknown.length?' Feats whose type is not reviewed yet: '+unknown.join(', ')+'. Your DM decides whether they count.':'')};
+  }
+  if(node.op==='sneakAttack'){
+   // facts.sneakAttack: {dice, alternativeDice, unknown}. alternativeDice is
+   // the total under a second reading where a source's table and text differ.
+   const label='Sneak attack +'+node.minimumDice+'d6',f=facts.sneakAttack;
+   if(!f||!Number.isInteger(f.dice))return {op:node.op,label,status:'review',reason:'The snapshot has no sneak attack information.'};
+   const alt=Number.isInteger(f.alternativeDice)?f.alternativeDice:f.dice,low=Math.min(f.dice,alt),high=Math.max(f.dice,alt),unknown=Array.isArray(f.unknown)?f.unknown:[];
+   const reason='Sneak attack +'+f.dice+'d6'+(alt!==f.dice?' (+'+alt+'d6 by the other reading of the source)':'')+'.';
+   if(low>=node.minimumDice)return {op:node.op,label,required:node.minimumDice,actual:f.dice,status:'met',reason};
+   if(high>=node.minimumDice)return {op:node.op,label,required:node.minimumDice,actual:f.dice,status:'review',reason:reason+' The two readings of the source disagree here; your DM decides.'};
+   return {op:node.op,label,required:node.minimumDice,actual:f.dice,status:unknown.length?'review':'unmet',reason:reason+(unknown.length?' Not reviewed yet: sneak attack from '+unknown.join(', ')+'.':'')};
+  }
+  if(node.op==='castSpell')return evaluateCastSpell(node,facts);
+  if(node.op==='spontaneousArcane'){
+   // facts.spellcasting entries carry spontaneousArcane: true (reviewed class),
+   // false (reviewed or prepared) or null (not reviewed).
+   const label='Able to cast arcane spells without preparation';
+   if(!Array.isArray(facts.spellcasting))return {op:node.op,label,status:'review',reason:'The snapshot has no spellcasting information.'};
+   const casting=facts.spellcasting.filter(e=>e&&Number.isInteger(e.highestLevel)&&e.highestLevel>=0);
+   const met=casting.find(e=>e.spontaneousArcane===true);
+   if(met)return {op:node.op,label,status:'met',reason:met.name+' casts arcane spells without preparing them.'};
+   const unknown=casting.filter(e=>e.spontaneousArcane===null);
+   if(unknown.length)return {op:node.op,label,status:'review',reason:'Not reviewed yet: '+unknown.map(e=>e.name).join(', ')+'.'};
+   return {op:node.op,label,status:'unmet',reason:casting.length?'No class that casts arcane spells without preparation.':'No class that can cast spells yet.'};
+  }
+  if(node.op==='skillCategory'){
+   // The sheet stores one rank total per skill, not per category (for
+   // example Perform without the kind of performance): enough ranks need review.
+   const label=node.name+' '+node.minimum+' ranks';
+   if(!facts.ranks||typeof facts.ranks!=='object')return {op:node.op,label,required:node.minimum,actual:null,status:'review',reason:'The snapshot has no skill ranks.'};
+   const actual=Number(facts.ranks[node.skill]??0);
+   if(!Number.isFinite(actual)||actual<0)return {op:node.op,label,required:node.minimum,actual:null,status:'review',reason:'The recorded ranks are not a valid number.'};
+   return {op:node.op,label,required:node.minimum,actual,status:actual>=node.minimum?'review':'unmet',reason:'Current ranks: '+actual+(actual>=node.minimum?'. The sheet does not record whether they are in '+node.category+'; your DM decides.':'')};
+  }
   if(node.op==='race'){
    // facts.race: {id, name, bookId}. Only the listed IDs of the core race
    // list (no bookId) are credited; a race whose name contains one of
@@ -124,6 +178,27 @@ function evaluateSpellcasting(node,facts){
  if(unknown.length)return {...base,actual:null,status:'review',reason:unknown.map(e=>e.name).join(', ')+' can cast spells of this level, but whether '+(unknown.length===1?'it casts':'they cast')+' arcane or divine spells is not verified yet.'};
  const best=same[0];
  return {...base,actual:best&&best.highestLevel>=0?best.highestLevel:null,status:'unmet',reason:best?(best.highestLevel>=0?'Highest '+node.tradition+' spell level you can cast: '+best.highestLevel+' ('+best.name+').':best.name+' cannot cast '+node.tradition+' spells yet.'):'No class that casts '+node.tradition+' spells.'};
+}
+
+// "Able to cast <spell>": the spell is on the character's spell list for a
+// class that can cast spells of its level, or the class has access without a
+// list (facts.spellAccess: 'whole-list' for clerics and druids, PHB pp. 32,
+// 35; 'cantrips-unless-prohibited' for wizards, PHB p. 57).
+function evaluateCastSpell(node,facts){
+ const label='Able to cast '+node.name;
+ if(!Array.isArray(facts.spellcasting))return {op:node.op,label,status:'review',reason:'The snapshot has no spellcasting information.'};
+ const castable=classId=>facts.spellcasting.find(e=>e&&e.classId===classId&&Number.isInteger(e.highestLevel)&&e.highestLevel>=node.classLevels[classId]);
+ const recorded=(facts.spells||[]).find(s=>s&&node.ids.includes(s.id)&&Object.hasOwn(node.classLevels,s.classId)&&castable(s.classId));
+ if(recorded)return {op:node.op,label,status:'met',reason:castable(recorded.classId).name+' has '+node.name+' on its spell list.'};
+ const access=facts.spellAccess||{};
+ for(const classId of Object.keys(node.classLevels)){
+  const caster=castable(classId);
+  if(!caster)continue;
+  if(access[classId]==='whole-list')return {op:node.op,label,status:'met',reason:caster.name+' can prepare any spell on its class list, including '+node.name+'.'};
+  if(access[classId]==='cantrips-unless-prohibited'&&node.classLevels[classId]===0)return {op:node.op,label,status:'review',reason:'A wizard\'s spellbook holds every 0-level wizard spell except those of prohibited schools (PHB p. 57). Add '+node.name+' to the spell list, or your DM decides.'};
+ }
+ const anyCaster=Object.keys(node.classLevels).find(id=>facts.spellcasting.some(e=>e&&e.classId===id));
+ return {op:node.op,label,status:'unmet',reason:anyCaster?node.name+' is not on the spell list of a class that can cast it now.':'No class with '+node.name+' on its spell list.'};
 }
 
 export function unmetRequirements(trace){

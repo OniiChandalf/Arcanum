@@ -1040,3 +1040,23 @@ What changed:
 Not changed: nothing is deleted. The 495 catalog entries in `public/book-options.json`, the 9 classes in `src/book-classes.json`, `public/books/savage-species.json`, the PDF and the registry entries stay. Saved characters that already use a Savage Species class, feat or spell keep it: lookups by ID, derivation, the sheet and the class picker for the current value do not filter hidden books.
 
 Tests: new `tests/hidden-sourcebooks.test.js` (4 cases: the list, no option offered even with a stored enabled list, a saved wizard/sybil character still derives, and a bundled-app check that the library, book search and compendium show nothing from the book while that character's sheet still opens). The app check was confirmed to fail with an empty hidden list.
+
+## DMG prestige class entry checks, part 3 · 24 December 2026 (version label assigned at merge)
+
+Requested by the coordinator while the owner is away (about 36 hours from 24 Dec 2026): the DMG prestige classes that did not check their entry yet. This part covers five of the remaining seven; archmage and loremaster follow separately.
+
+What changed:
+
+- `src/rules-data/class-entry-requirements.json`: records for hierophant (DMG p. 188), shadowdancer (p. 195), thaumaturgist (p. 196), arcane trickster (p. 177) and dragon disciple (p. 184), each with the quoted requirement paragraph; spell level sources for mage hand (PHB p. 249) and lesser planar ally (PHB p. 261).
+- `src/rules-data/prestige-entry-facts.json` and `src/engine/prestige-entry-facts.js`: reviewed metamagic and item creation feats (PHB headings), sneak attack dice for rogue (PHB p. 50), assassin (DMG p. 180, both readings) and blackguard (DMG p. 182), stacking (DMG pp. 180, 182), spontaneous arcane casters (PHB pp. 28, 54; DMG p. 181), whole-list spell access for cleric and druid (PHB pp. 32, 35) and wizard cantrips (PHB p. 57).
+- `src/engine/prerequisites.js`: operations `featType`, `sneakAttack`, `castSpell`, `spontaneousArcane`, `skillCategory`, each with validation and a review result when the snapshot lacks the facts.
+- `src/rules.js`: the entry report passes feat types, sneak attack dice, recorded spells and spell access; spellcasting facts carry `spontaneousArcane`.
+- `src/prerequisite-report.jsx`: PHB sources show the book title.
+- Build preflight: the 32 fact quotes on their fingerprinted pages (record quotes were already checked).
+- Tests: `tests/prestige-entry-dmg-spells.test.js` (10 engine and record cases, 1 bundled app case). `tests/class-entry.test.js` uses a supplement class (Dervish, Red Wizard) as the unrecorded example, because shadowdancer now has a record.
+
+Effect on saved characters: none. Level-up now blocks these five classes until the requirements are met or the DM checkbox is ticked; before, they showed a non-blocking review notice.
+
+Limitations: ENTRY-003 to ENTRY-007 in `ARCANUM_RULES_ISSUES.md`.
+
+Rules status: requirement quotes and fact quotes match the stored page text and a fresh extraction of the owner's DMG and PHB PDFs. DMG errata (2004-03) has no entry for pp. 176–207; PHB errata (2006-02-17) has entries for none of the PHB pages used (its p. 50 entry is the rogue's sap proficiency).

@@ -421,6 +421,389 @@
         "The special requirement depends on events in play and cannot be read from the sheet; it is always shown for review, so taking the first level needs the DM checkbox.",
         "Only the next level-up is checked. Existing characters who already have blackguard levels are not re-checked."
       ]
+    },
+    {
+      "id": "dmg.prestige.hierophant.entry",
+      "classId": "hierophant",
+      "classReferenceId": "class-hierophant",
+      "name": "Hierophant",
+      "requirements": {
+        "op": "all",
+        "children": [
+          {
+            "op": "skill",
+            "skill": "knowledge-religion",
+            "name": "Knowledge (religion)",
+            "minimum": 15
+          },
+          {
+            "op": "featType",
+            "name": "Any metamagic feat",
+            "type": "metamagic",
+            "minimum": 1
+          },
+          {
+            "op": "spellcasting",
+            "tradition": "divine",
+            "minimumLevel": 7
+          }
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "dungeon-master-s-guide",
+          "pdfPage": 188,
+          "printedPage": 188,
+          "section": "Hierophant · Requirements",
+          "extractedPageSha256": "06b62b3e7de6faeb6c4382884696a423e9946fd4cbcdf839aac9c81040d31e50",
+          "quote": "To qualify to become a hierophant, a character must fulfill all the following criteria. Skills: Knowledge (religion) 15 ranks. Feats: Any metamagic feat. Spells: Able to cast 7th-level divine spells."
+        }
+      ],
+      "srd": {
+        "referenceId": "class-hierophant",
+        "agrees": true,
+        "checkedOn": "2026-12-24"
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "srd": "Requirements agree with the bundled Revised 3.5 SRD compendium entry.",
+        "sourcebook": "Book check thread, 2026-12-24: the quote matches the stored page text (fingerprint) and a fresh text extraction of the owner's DMG PDF.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Dungeon Master's Guide v.3.5 Errata 3/10/04, Version 032004 (Wizards of the Coast)",
+          "Player's Handbook v.3.5 Errata 2/17/06 (Wizards of the Coast)"
+        ],
+        "errataResult": "No DMG errata entry touches pages 176-207; the PHB errata entries cited by page do not include the PHB pages used here."
+      },
+      "limitations": [
+        "Metamagic feats are recognised from the reviewed PHB list (src/rules-data/prestige-entry-facts.json). A metamagic feat from another book is shown for review.",
+        "Only the next level-up is checked. Existing characters who already have hierophant levels are not re-checked."
+      ]
+    },
+    {
+      "id": "dmg.prestige.shadowdancer.entry",
+      "classId": "shadowdancer",
+      "classReferenceId": "class-shadowdancer",
+      "name": "Shadowdancer",
+      "requirements": {
+        "op": "all",
+        "children": [
+          {
+            "op": "skill",
+            "skill": "move-silently",
+            "name": "Move Silently",
+            "minimum": 8
+          },
+          {
+            "op": "skill",
+            "skill": "hide",
+            "name": "Hide",
+            "minimum": 10
+          },
+          {
+            "op": "skillCategory",
+            "skill": "perform",
+            "category": "dance",
+            "name": "Perform (dance)",
+            "minimum": 5
+          },
+          {
+            "op": "feat",
+            "name": "Combat Reflexes",
+            "ids": [
+              "feat-combat-reflexes",
+              "player-s-handbook-feat-combat-reflexes"
+            ]
+          },
+          {
+            "op": "feat",
+            "name": "Dodge",
+            "ids": [
+              "feat-dodge",
+              "player-s-handbook-feat-dodge"
+            ]
+          },
+          {
+            "op": "feat",
+            "name": "Mobility",
+            "ids": [
+              "feat-mobility",
+              "player-s-handbook-feat-mobility"
+            ]
+          }
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "dungeon-master-s-guide",
+          "pdfPage": 195,
+          "printedPage": 195,
+          "section": "Shadowdancer · Requirements",
+          "extractedPageSha256": "81621001b52659b3cd416a0d6f1ab06793371cae58661fa91044b8c4ac604c5d",
+          "quote": "To qualify to become a shadowdancer, a character must fulfill all the following criteria. Skills: Move Silently 8 ranks, Hide 10 ranks, Perform (dance) 5 ranks. Feats: Combat Reflexes, Dodge, Mobility."
+        }
+      ],
+      "srd": {
+        "referenceId": "class-shadowdancer",
+        "agrees": true,
+        "checkedOn": "2026-12-24"
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "srd": "Requirements agree with the bundled Revised 3.5 SRD compendium entry.",
+        "sourcebook": "Book check thread, 2026-12-24: the quote matches the stored page text (fingerprint) and a fresh text extraction of the owner's DMG PDF.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Dungeon Master's Guide v.3.5 Errata 3/10/04, Version 032004 (Wizards of the Coast)",
+          "Player's Handbook v.3.5 Errata 2/17/06 (Wizards of the Coast)"
+        ],
+        "errataResult": "No DMG errata entry touches pages 176-207; the PHB errata entries cited by page do not include the PHB pages used here."
+      },
+      "limitations": [
+        "The sheet records Perform ranks without the kind of performance. Five or more Perform ranks are shown for review, so taking the first level needs the DM checkbox.",
+        "Only the next level-up is checked."
+      ]
+    },
+    {
+      "id": "dmg.prestige.thaumaturgist.entry",
+      "classId": "thaumaturgist",
+      "classReferenceId": "class-thaumaturgist",
+      "name": "Thaumaturgist",
+      "requirements": {
+        "op": "all",
+        "children": [
+          {
+            "op": "feat",
+            "name": "Spell Focus",
+            "ids": [
+              "feat-spell-focus",
+              "player-s-handbook-feat-spell-focus"
+            ],
+            "choice": "Conjuration",
+            "choiceLabel": "conjuration"
+          },
+          {
+            "op": "castSpell",
+            "name": "lesser planar ally",
+            "ids": [
+              "spell-planar-ally-lesser",
+              "player-s-handbook-spell-planar-ally-lesser"
+            ],
+            "classLevels": {
+              "cleric": 4
+            }
+          }
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "dungeon-master-s-guide",
+          "pdfPage": 196,
+          "printedPage": 196,
+          "section": "Thaumaturgist · Requirements",
+          "extractedPageSha256": "507e6374a17b55d29e283b1f6369c63fa491c607478d813e35a78d118f8a929f",
+          "quote": "To qualify to become a thaumaturgist, a character must fulfill all the following criteria. Feats: Spell Focus (conjuration). Spells: Able to cast lesser planar ally."
+        },
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 261,
+          "printedPage": 261,
+          "section": "Planar Ally, Lesser · Level",
+          "extractedPageSha256": "8e3306afcff5ded42703445cf3b4448dc24717ce066c5d2d91ca680a556eea31",
+          "quote": "Planar Ally, Lesser Conjuration (Calling) [see text] Level: Clr 4"
+        }
+      ],
+      "srd": {
+        "referenceId": "class-thaumaturgist",
+        "agrees": true,
+        "checkedOn": "2026-12-24"
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "srd": "Requirements agree with the bundled Revised 3.5 SRD compendium entry.",
+        "sourcebook": "Book check thread, 2026-12-24: the quote matches the stored page text (fingerprint) and a fresh text extraction of the owner's DMG PDF.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Dungeon Master's Guide v.3.5 Errata 3/10/04, Version 032004 (Wizards of the Coast)",
+          "Player's Handbook v.3.5 Errata 2/17/06 (Wizards of the Coast)"
+        ],
+        "errataResult": "No DMG errata entry touches pages 176-207; the PHB errata entries cited by page do not include the PHB pages used here."
+      },
+      "limitations": [
+        "Lesser planar ally is a 4th-level cleric spell (PHB p. 261). A cleric who can cast 4th-level spells qualifies because clerics may prepare any cleric spell (PHB p. 32). Another class qualifies only when the spell is on its recorded spell list; domain spell slots are not checked.",
+        "Only the next level-up is checked."
+      ]
+    },
+    {
+      "id": "dmg.prestige.arcane-trickster.entry",
+      "classId": "arcane-trickster",
+      "classReferenceId": "class-arcane-trickster",
+      "name": "Arcane Trickster",
+      "requirements": {
+        "op": "all",
+        "children": [
+          {
+            "op": "alignment",
+            "name": "Any nonlawful",
+            "allowed": [
+              "Neutral good",
+              "Chaotic good",
+              "True neutral",
+              "Chaotic neutral",
+              "Neutral evil",
+              "Chaotic evil"
+            ]
+          },
+          {
+            "op": "skill",
+            "skill": "decipher-script",
+            "name": "Decipher Script",
+            "minimum": 7
+          },
+          {
+            "op": "skill",
+            "skill": "disable-device",
+            "name": "Disable Device",
+            "minimum": 7
+          },
+          {
+            "op": "skill",
+            "skill": "escape-artist",
+            "name": "Escape Artist",
+            "minimum": 7
+          },
+          {
+            "op": "skill",
+            "skill": "knowledge-arcana",
+            "name": "Knowledge (arcana)",
+            "minimum": 4
+          },
+          {
+            "op": "castSpell",
+            "name": "mage hand",
+            "ids": [
+              "spell-mage-hand",
+              "player-s-handbook-spell-mage-hand"
+            ],
+            "classLevels": {
+              "bard": 0,
+              "sorcerer": 0,
+              "wizard": 0
+            }
+          },
+          {
+            "op": "spellcasting",
+            "tradition": "arcane",
+            "minimumLevel": 3
+          },
+          {
+            "op": "sneakAttack",
+            "minimumDice": 2
+          }
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "dungeon-master-s-guide",
+          "pdfPage": 177,
+          "printedPage": 177,
+          "section": "Arcane Trickster · Requirements",
+          "extractedPageSha256": "9e28ccf2405a80801aa652ce74be0e6af0266db018cb54b77511744ef1285db6",
+          "quote": "To qualify to become an arcane trickster, a character must fulfill all of the following criteria. Alignment: Any nonlawful. Skills: Decipher Script 7 ranks, Disable Device 7 ranks, Escape Artist 7 ranks, Knowledge (arcana) 4 ranks. Spells: Ability to cast mage hand and at least one arcane spell of 3rd level or higher. Special: Sneak attack +2d6."
+        },
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 249,
+          "printedPage": 249,
+          "section": "Mage Hand · Level",
+          "extractedPageSha256": "422d4233888a6170983f8c8614153e58495cc8431044fb826f3562d6008730a9",
+          "quote": "Mage Hand Transmutation Level: Brd 0, Sor/Wiz 0"
+        }
+      ],
+      "srd": {
+        "referenceId": "class-arcane-trickster",
+        "agrees": true,
+        "checkedOn": "2026-12-24"
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "srd": "Requirements agree with the bundled Revised 3.5 SRD compendium entry.",
+        "sourcebook": "Book check thread, 2026-12-24: the quote matches the stored page text (fingerprint) and a fresh text extraction of the owner's DMG PDF.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Dungeon Master's Guide v.3.5 Errata 3/10/04, Version 032004 (Wizards of the Coast)",
+          "Player's Handbook v.3.5 Errata 2/17/06 (Wizards of the Coast)"
+        ],
+        "errataResult": "No DMG errata entry touches pages 176-207; the PHB errata entries cited by page do not include the PHB pages used here."
+      },
+      "limitations": [
+        "Mage hand counts when it is on the spell list of a bard, sorcerer or wizard who can cast 0-level spells. A wizard without it on the list is shown for review: the starting spellbook holds every 0-level spell except prohibited schools (PHB p. 57).",
+        "Sneak attack dice come from rogue, assassin and blackguard levels (prestige-entry-facts.json). The assassin table and text disagree (ENTRY-004); where the readings give different results the check asks the DM. Sneak attack from other classes is shown for review.",
+        "Only the next level-up is checked."
+      ]
+    },
+    {
+      "id": "dmg.prestige.dragon-disciple.entry",
+      "classId": "dragon-disciple",
+      "classReferenceId": "class-dragon-disciple",
+      "name": "Dragon Disciple",
+      "requirements": {
+        "op": "all",
+        "children": [
+          {
+            "op": "special",
+            "text": "Race: any nondragon (cannot already be a half-dragon)."
+          },
+          {
+            "op": "skill",
+            "skill": "knowledge-arcana",
+            "name": "Knowledge (arcana)",
+            "minimum": 8
+          },
+          {
+            "op": "special",
+            "text": "Languages: Draconic."
+          },
+          {
+            "op": "spontaneousArcane"
+          },
+          {
+            "op": "special",
+            "text": "The player chooses a dragon variety when taking the first level, subject to the DM’s approval."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "dungeon-master-s-guide",
+          "pdfPage": 184,
+          "printedPage": 184,
+          "section": "Dragon Disciple · Requirements",
+          "extractedPageSha256": "1985611a0dcf3c79ca3b8a47592a6549f434306c141293824ba369b4827144f4",
+          "quote": "To qualify to become a dragon disciple, a character must fulfill all the following criteria. Race: Any nondragon (cannot already be a half-dragon). Skills: Knowledge (arcana) 8 ranks. Languages: Draconic. Spellcasting: Ability to cast arcane spells without preparation. Special: The player chooses a dragon variety when taking the first level in this prestige class, subject to the DM’s approval."
+        }
+      ],
+      "srd": {
+        "referenceId": "class-dragon-disciple",
+        "agrees": true,
+        "checkedOn": "2026-12-24"
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "srd": "Requirements agree with the bundled Revised 3.5 SRD compendium entry.",
+        "sourcebook": "Book check thread, 2026-12-24: the quote matches the stored page text (fingerprint) and a fresh text extraction of the owner's DMG PDF.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Dungeon Master's Guide v.3.5 Errata 3/10/04, Version 032004 (Wizards of the Coast)",
+          "Player's Handbook v.3.5 Errata 2/17/06 (Wizards of the Coast)"
+        ],
+        "errataResult": "No DMG errata entry touches pages 176-207; the PHB errata entries cited by page do not include the PHB pages used here."
+      },
+      "limitations": [
+        "The sheet records neither creature type nor languages, and the dragon variety needs the DM's approval, so a qualifying character is always shown for review and taking the first level needs the DM checkbox.",
+        "Bards, sorcerers and assassins cast arcane spells without preparation (PHB pp. 28, 54; DMG p. 181). Other classes are shown for review.",
+        "Only the next level-up is checked."
+      ]
     }
   ]
 }
