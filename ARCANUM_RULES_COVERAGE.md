@@ -1,6 +1,6 @@
 # Rules coverage
 
-Latest status is the Version 22E section at the end (cleric domain class skills; 22D prestige class skill points, 22C prestige class entry checks, 22B feat facts and 22A feat runtime adapter just before it); the latest import-integrity status remains the Version 21G section. Historical counts below are retained; approved data is still separate from executable gameplay support.
+Latest status is the Version 22F section at the end (prestige class spellcasting requirements; 22E cleric domain class skills, 22D prestige class skill points, 22C prestige class entry checks, 22B feat facts and 22A feat runtime adapter just before it); the latest import-integrity status remains the Version 21G section. Historical counts below are retained; approved data is still separate from executable gameplay support.
 
 ## Baseline, 2026-10-30
 
@@ -416,3 +416,18 @@ Supplement classes in `src/book-classes.json` (275 entries) were not reviewed in
 | Source verification | — | PHB extracted text and bundled SRD cleric entry agree; printed book and errata not re-read |
 
 Supplement domains, the deity domain table, other granted powers, domain spells and domain spell slots remain unsupported or manual. Conditional class-skill grants from other sources (not domains) remain outside the represented base lists.
+
+## Version 22F — prestige class spellcasting requirements · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Prestige classes with a structured, quoted entry check | 1 (Duelist) | 4 (+ Mystic Theurge p. 192, Eldritch Knight p. 188, Arcane Archer p. 176) |
+| DMG prestige classes in the SRD catalog still on the review notice | 14 of 15 | 11 of 15 |
+| Prerequisite operations | all, any, ability, bab, feat, skill | + spellcasting, martialWeapons, race; feat choiceLabel and reviewChoices |
+| Classes with a reviewed spellcasting tradition | 0 | 9 (PHB bard, sorcerer, wizard, cleric, druid, paladin, ranger; DMG assassin, blackguard) |
+| Classes reviewed for proficiency with all martial weapons | 0 | 15 (8 grant it, 7 do not) |
+| Source verification | — | Extracted PHB, DMG and Complete Arcane text quoted and fingerprinted; bundled SRD agrees; errata pending owner check |
+| New executable stat effects | — | 0 (entry checks only gate the level-up dialog) |
+
+Supplement spellcasting classes have no reviewed tradition yet and lead to review. The remaining DMG prestige classes with spellcasting requirements (archmage, loremaster, hierophant, arcane trickster, thaumaturgist, dragon disciple, Red Wizard) need further operations (ENTRY-003).
+
