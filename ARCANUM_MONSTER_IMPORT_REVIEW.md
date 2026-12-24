@@ -119,6 +119,12 @@ Misclassification also goes the other way in the shipped Monster Manual data: Ab
 | Reproduction on unchanged `main` (scratch probe through the bundled app) | version-2 store and damaged store both replaced by an empty store on load; on this branch the version-2 store is unchanged and the damaged store is kept as a backup |
 | Full regression and production build | see the pull request description |
 
+## Outside sources consulted
+
+- Wikipedia, "Monster Manual II" (https://en.wikipedia.org/wiki/Monster_Manual_II): no 3.5 version; update errata offered by the publisher.
+- EN World thread "Monster Manual 2 Updated to 3.5?" (https://enworld.org/threads/monster-manual-2-updated-to-3-5.210600): reference to `DnD35_Monster_Manual_2.zip` on wizards.com; contents not checked.
+- Cloudflare, content compression (https://developers.cloudflare.com/speed/optimization/content/compression/): `cache-control: no-transform` from the origin keeps Cloudflare from changing a response's compression.
+
 ## Not verified
 
 - The dry run used today's PyMuPDF 1.28.7, not the unknown version that produced the shipped catalog. Its Monster Manual result matches the shipped catalog exactly, which supports but does not prove that the other books would come out the same with the original toolchain.
