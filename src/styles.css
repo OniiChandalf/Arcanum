@@ -128,3 +128,6 @@
 .metamagic-prepared{border-top:1px solid #edf1e5}
 .metamagic-prepared h4{margin:12px 20px 0;font-size:11px;color:#66705b;text-transform:uppercase;letter-spacing:.04em}
 .metamagic-prepared .spell-row.spent{opacity:.65}
+.caster-level-checks{display:inline-flex;gap:6px;flex-wrap:wrap}
+.caster-level-checks .button{font-size:10px;padding:4px 8px;min-height:26px}
+.spell-row .spell-duration{white-space:nowrap}
