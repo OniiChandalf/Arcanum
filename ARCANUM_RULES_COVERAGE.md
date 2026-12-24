@@ -492,7 +492,8 @@ Encounter awards (DMG Table 2-6), story awards, level loss (death, energy drain)
 | Flurry of blows, Greater Flurry | not modelled | −2/−1/0 by monk level, second extra attack at 11th, monk weapons only, lost in armor or with a medium/heavy load (PHB pp. 40–41) |
 | Rapid Shot | not modelled | extra ranged attack, −2 on each (PHB p. 99) |
 | Attack sequence per weapon | BAB iteratives only | explicit sequence per weapon, used by roll buttons, roll inspector and saved rolls |
-| Quoted, fingerprinted passages | 0 | 21 (PHB) |
-| Source verification | — | extracted PHB page text; printed book and PHB errata not re-read for these pages |
+| One-handed weapon held in two hands | not modelled | 1-1/2 × Strength bonus and Power Attack ×2 for the chosen weapon; nothing for light weapons (PHB pp. 98, 113, 134) |
+| Quoted, fingerprinted passages | 0 | 26 (PHB, Rules Compendium) |
+| Source verification | — | all quotes re-checked against a fresh extraction of the owner's PHB PDF; PHB errata (02/17/2006) checked: the p. 99 entry (Run) and the p. 155 entry (overrun on a charge) change none of these rules |
 
-Unsupported (CBT-005): natural attacks, double weapons, Manyshot and Improved Rapid Shot, Spring Attack, Whirlwind Attack, Cleave, Two-Weapon Defense, grip detection for one-handed weapons used two-handed (CBT-001), round tracking (CBT-004).
+Unsupported (CBT-005): natural attacks, double weapons, Manyshot and Improved Rapid Shot, Spring Attack, Whirlwind Attack, Cleave, Two-Weapon Defense, shield-hand checks for two-handed grip, round tracking (CBT-004).

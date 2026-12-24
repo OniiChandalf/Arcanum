@@ -94,7 +94,44 @@
      "printedPage": 98,
      "section": "Power Attack · Special",
      "extractedPageSha256": "a1453ccbe59bc489ee72beab11fadb26efbacda13be6c79bb3c096648d34a310",
+     "quote": "If you attack with a two-handed weapon, or with a one- handed weapon wielded in two hands, instead add twice the number subtracted from your attack rolls."
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 98,
+     "printedPage": 98,
+     "section": "Power Attack · Special",
+     "extractedPageSha256": "a1453ccbe59bc489ee72beab11fadb26efbacda13be6c79bb3c096648d34a310",
      "quote": "You can’t add the bonus from Power Attack to the damage dealt with a light weapon (except with unarmed strikes or natural weapon attacks), even though the penalty on attack rolls still applies."
+    }
+   ]
+  },
+  "twoHands": {
+   "strengthMultiplier": 1.5,
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 113,
+     "printedPage": 113,
+     "section": "Light, One-Handed, and Two-Handed Melee Weapons · One-Handed",
+     "extractedPageSha256": "f00dbc1461b1a40c69ab3bd5dc7814b9fe72b38310c47a6be04846efb8ab1688",
+     "quote": "If a one-handed weapon is wielded with two hands during melee combat, add 1-1/2 times the character's Strength bonus to damage rolls."
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 134,
+     "printedPage": 134,
+     "section": "Damage · Wielding a Weapon Two-Handed",
+     "extractedPageSha256": "9539939b3950f5153bd947e9b1bcac2e0dc53626dd3318c7d23f518e7559de42",
+     "quote": "Wielding a Weapon Two-Handed: When you deal damage with a weapon that you are wielding two-handed, you add 1-1/2 times your Strength bonus. However, you don't get this higher Strength bonus when using a light weapon with two hands"
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 113,
+     "printedPage": 113,
+     "section": "Light, One-Handed, and Two-Handed Melee Weapons · Light",
+     "extractedPageSha256": "f00dbc1461b1a40c69ab3bd5dc7814b9fe72b38310c47a6be04846efb8ab1688",
+     "quote": "Using two hands to wield a light weapon gives no advantage on damage; the Strength bonus applies as though the weapon were held in the wielder's primary hand only."
     }
    ]
   },
@@ -187,6 +224,14 @@
      "section": "Damage · Off-Hand Weapon",
      "extractedPageSha256": "9539939b3950f5153bd947e9b1bcac2e0dc53626dd3318c7d23f518e7559de42",
      "quote": "Off-Hand Weapon: When you deal damage with a weapon in your off hand, you add only 1/2 your Strength bonus."
+    },
+    {
+     "bookId": "rules-compendium",
+     "pdfPage": 152,
+     "printedPage": 151,
+     "section": "Light, One-Handed, and Two-Handed Melee Weapons",
+     "extractedPageSha256": "13d097b81ac4e25e68a06a5f7408229498291c72d442a43d0d397cf973d6cc39",
+     "quote": "Although the amount of Strength bonus applied on damage rolls can vary with how a melee weapon is used, a Strength penalty on damage rolls applies whenever a creature uses a melee weapon."
     },
     {
      "bookId": "player-s-handbook",
@@ -285,13 +330,13 @@
  "interpretations": [
   {
    "id": "CBT-001",
-   "rule": "Power Attack doubles its damage bonus only for weapons listed as two-handed. A one-handed weapon wielded in two hands (PHB p. 98) is not detected; the sheet does not record grip.",
-   "status": "limitation"
+   "rule": "Grip is recorded per round as a combat option (\"Two hands\"): a one-handed melee weapon held in two hands adds 1-1/2 times the Strength bonus (PHB pp. 113, 134) and doubles the Power Attack damage bonus (PHB p. 98). Light weapons gain nothing from two hands (PHB p. 113). Whether a shield or a second weapon leaves a hand free is not checked beyond the off-hand choice.",
+   "status": "resolved · limitation noted"
   },
   {
    "id": "CBT-002",
-   "rule": "An off-hand weapon adds half of a positive Strength bonus (PHB p. 134); a Strength penalty applies in full because the source speaks only of the bonus.",
-   "status": "open · DM review"
+   "rule": "An off-hand weapon adds half of a positive Strength bonus (PHB p. 134); a Strength penalty applies in full (Rules Compendium p. 151: a Strength penalty on damage rolls applies whenever a creature uses a melee weapon).",
+   "status": "resolved"
   },
   {
    "id": "CBT-003",

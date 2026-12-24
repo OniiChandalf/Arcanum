@@ -137,10 +137,34 @@ test('characters without combat options are unchanged; import validates the new 
 test('combat option data is schema-valid and every quote is on its fingerprinted page',async()=>{
  assert.deepEqual(validateCombatOptionRules(),[]);
  const squash=s=>String(s).replace(/’/g,"'").replace(/\s+/g,' ').trim();
- const book=JSON.parse(await readFile(new URL('../public/books/player-s-handbook.json',import.meta.url)));
+ const books={};
  for(const [id,s] of combatOptionQuotes()){
-  const text=book.pages[s.pdfPage-1].text;
+  books[s.bookId]??=JSON.parse(await readFile(new URL('../public/books/'+s.bookId+'.json',import.meta.url)));
+  const text=books[s.bookId].pages[s.pdfPage-1].text;
   assert.equal(createHash('sha256').update(text).digest('hex'),s.extractedPageSha256,id);
   assert.ok(squash(text).includes(squash(s.quote)),id);
  }
+});
+test('a one-handed weapon held in two hands adds 1-1/2 Strength and doubles Power Attack damage; light weapons gain nothing',()=>{
+ const long=weapon('gear-longsword'),short=weapon('gear-sword-short');
+ const opts={feats:feats('Power Attack'),inventory:[long,short]};
+ const base=fighter(4,opts);
+ // Strength 16 (+3): one hand +3, two hands +4 (1-1/2 rounded down).
+ const grip=fighter(4,{...opts,combatOptions:{twoHands:long.instanceId}});
+ assert.equal(stats(grip,long).damageMod,stats(base,long).damageMod+1);
+ assert.equal(stats(grip,short).damageMod,stats(base,short).damageMod,'only the chosen weapon');
+ const pa=fighter(4,{...opts,combatOptions:{twoHands:long.instanceId,powerAttack:3}});
+ assert.equal(stats(pa,long).damageMod,stats(base,long).damageMod+1+6);
+ assert.equal(stats(pa,long).attack,stats(base,long).attack-3);
+ const light=fighter(4,{...opts,combatOptions:{twoHands:short.instanceId}});
+ assert.match(R.derive(light).combat.problems[0],/light weapon gives no advantage/);
+ assert.equal(stats(light,short).damageMod,stats(base,short).damageMod);
+ const both=fighter(4,{...opts,feats:feats('Power Attack','Two-Weapon Fighting'),combatOptions:{twoHands:long.instanceId,offHand:short.instanceId}});
+ assert.match(R.derive(both).combat.problems[0],/cannot be held in two hands/);
+ assert.equal(stats(both,short).offHand,true);
+ assert.equal(stats(both,long).damageMod,stats(base,long).damageMod,'grip ignored while two-weapon fighting');
+ // A Strength penalty is not halved or multiplied (Rules Compendium p. 151).
+ const weak=(c={})=>fighter(4,{baseAbilities:abilities({str:8}),feats:feats('Two-Weapon Fighting'),inventory:[long,short],...c});
+ assert.equal(stats(weak({combatOptions:{offHand:short.instanceId}}),short).damageMod,-1);
+ assert.equal(stats(weak({combatOptions:{twoHands:long.instanceId}}),long).damageMod,-1);
 });
