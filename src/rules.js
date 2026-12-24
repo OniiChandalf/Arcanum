@@ -390,7 +390,7 @@ export function classEntryReport(ch,classId,custom=[]){
  const legacy=legacyVirtualFeats(ch).filter(v=>!feats.some(f=>f.name.toLowerCase()===v.name.toLowerCase()));
  const spellcasting=spellcastingFacts(ch,custom),race=RACES.find(r=>r.id===ch.raceId);
  const martialWeapons=martialWeaponFact(classLevels(ch),id=>getClass(id,custom),feats);
- return {...evaluateClassEntry(classId,cls,{abilities:d.abilities,bab:d.bab,ranks:ranksOf(ch),feats:[...feats,...legacy],spellcasting,martialWeapons,race:race?{id:race.id,name:race.name,bookId:race.bookId||null}:null}),classId,characterLevel:ch.levels.length};
+ return {...evaluateClassEntry(classId,cls,{abilities:d.abilities,bab:d.bab,ranks:ranksOf(ch),feats:[...feats,...legacy],spellcasting,martialWeapons,alignment:ch.alignment,race:race?{id:race.id,name:race.name,bookId:race.bookId||null}:null}),classId,characterLevel:ch.levels.length};
 }
 // One fact per spellcasting class (including levels added by prestige class
 // spellcasting advancement): the highest spell level it can cast now, from

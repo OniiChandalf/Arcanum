@@ -196,6 +196,199 @@
         "Spellcasting is read from the character sheet's spell slots: a class counts once it has at least one spell per day of that level, including bonus spells for a high ability score, and meets the ability minimum. Supplement spellcasting classes are shown for DM review.",
         "Only the next level-up is checked. Existing characters who already have arcane archer levels are not re-checked."
       ]
+    },
+    {
+      "id": "dmg.prestige.horizon-walker.entry",
+      "classId": "horizon-walker",
+      "classReferenceId": "class-horizon-walker",
+      "name": "Horizon Walker",
+      "requirements": {
+        "op": "all",
+        "children": [
+          {"op": "skill", "skill": "knowledge-geography", "name": "Knowledge (geography)", "minimum": 8},
+          {"op": "feat", "name": "Endurance", "ids": ["feat-endurance", "player-s-handbook-feat-endurance"]}
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "dungeon-master-s-guide",
+          "pdfPage": 189,
+          "printedPage": 189,
+          "section": "Horizon Walker · Requirements",
+          "extractedPageSha256": "ff982cdca6dc9a1a81e8bc40b55361a38cc6989d0b51e19d7bd13e4560c53702",
+          "quote": "To qualify to become a horizon walker, a character must fulfill all the following criteria. Skills: Knowledge (geography) 8 ranks. Feats: Endurance."
+        }
+      ],
+      "srd": {
+        "referenceId": "class-horizon-walker",
+        "url": "https://www.d20srd.org/srd/prestigeClasses/horizonWalker.htm",
+        "agrees": true,
+        "checkedOn": "2026-12-24"
+      },
+      "verification": {
+        "status": "SRD_VERIFIED_PENDING_SOURCEBOOK_ERRATA_CHECK",
+        "srd": "Requirements agree with the bundled Revised 3.5 SRD compendium entry class-horizon-walker. d20srd.org was not reachable from this session.",
+        "sourcebook": "DMG extracted page text and fingerprint; not a fresh reading of the printed book.",
+        "errata": "PENDING_OWNER_CHECK"
+      },
+      "limitations": [
+        "Endurance granted by ranger levels (PHB class feat grant) counts.",
+        "Only the next level-up is checked. Existing characters who already have horizon walker levels are not re-checked."
+      ]
+    },
+    {
+      "id": "dmg.prestige.dwarven-defender.entry",
+      "classId": "dwarven-defender",
+      "classReferenceId": "class-dwarven-defender",
+      "name": "Dwarven Defender",
+      "requirements": {
+        "op": "all",
+        "children": [
+          {"op": "race", "name": "Dwarf", "ids": ["dwarf"], "reviewNames": ["dwarf"]},
+          {
+            "op": "alignment",
+            "name": "Any lawful",
+            "allowed": [
+              "Lawful good",
+              "Lawful neutral",
+              "Lawful evil"
+            ]
+          },
+          {"op": "bab", "minimum": 7},
+          {"op": "feat", "name": "Dodge", "ids": ["feat-dodge", "player-s-handbook-feat-dodge"]},
+          {"op": "feat", "name": "Endurance", "ids": ["feat-endurance", "player-s-handbook-feat-endurance"]},
+          {"op": "feat", "name": "Toughness", "ids": ["feat-toughness", "player-s-handbook-feat-toughness"]}
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "dungeon-master-s-guide",
+          "pdfPage": 186,
+          "printedPage": 186,
+          "section": "Dwarven Defender · Requirements",
+          "extractedPageSha256": "69d3cb77f5a86177e8c0d38653570cc1225704ab7bf974e82298c64c33c9fcb4",
+          "quote": "To qualify to become a defender, a character must fulfill all the fol- lowing criteria. Race: Dwarf. Alignment: Any lawful. Base Attack Bonus: +7. Feats: Dodge, Endurance, Toughness."
+        }
+      ],
+      "srd": {
+        "referenceId": "class-dwarven-defender",
+        "url": "https://www.d20srd.org/srd/prestigeClasses/dwarvenDefender.htm",
+        "agrees": true,
+        "checkedOn": "2026-12-24"
+      },
+      "verification": {
+        "status": "SRD_VERIFIED_PENDING_SOURCEBOOK_ERRATA_CHECK",
+        "srd": "Requirements agree with the bundled Revised 3.5 SRD compendium entry class-dwarven-defender. d20srd.org was not reachable from this session.",
+        "sourcebook": "DMG extracted page text and fingerprint; not a fresh reading of the printed book.",
+        "errata": "PENDING_OWNER_CHECK"
+      },
+      "limitations": [
+        "Only the core dwarf race is credited. Another race with 'dwarf' in its name (for example the dream dwarf from Races of Stone) is shown for DM review.",
+        "Only the next level-up is checked. Existing characters who already have dwarven defender levels are not re-checked."
+      ]
+    },
+    {
+      "id": "dmg.prestige.assassin.entry",
+      "classId": "assassin",
+      "classReferenceId": "class-assassin",
+      "name": "Assassin",
+      "requirements": {
+        "op": "all",
+        "children": [
+          {
+            "op": "alignment",
+            "name": "Any evil",
+            "allowed": [
+              "Lawful evil",
+              "Neutral evil",
+              "Chaotic evil"
+            ]
+          },
+          {"op": "skill", "skill": "disguise", "name": "Disguise", "minimum": 4},
+          {"op": "skill", "skill": "hide", "name": "Hide", "minimum": 8},
+          {"op": "skill", "skill": "move-silently", "name": "Move Silently", "minimum": 8},
+          {"op": "special", "text": "The character must kill someone for no other reason than to join the assassins."}
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "dungeon-master-s-guide",
+          "pdfPage": 180,
+          "printedPage": 180,
+          "section": "Assassin · Requirements",
+          "extractedPageSha256": "ee197c223f6e339ca9f85ae8c12074b0ed04dc5ee079b6d73daff7b92279eadd",
+          "quote": "To qualify to become an assassin, a character must fulfill all the follow- ing criteria. Alignment: Any evil. Skills: Disguise 4 ranks, Hide 8 ranks, Move Silently 8 ranks. Special: The character must kill someone for no other reason than to join the assassins."
+        }
+      ],
+      "srd": {
+        "referenceId": "class-assassin",
+        "url": "https://www.d20srd.org/srd/prestigeClasses/assassin.htm",
+        "agrees": true,
+        "checkedOn": "2026-12-24"
+      },
+      "verification": {
+        "status": "SRD_VERIFIED_PENDING_SOURCEBOOK_ERRATA_CHECK",
+        "srd": "Requirements agree with the bundled Revised 3.5 SRD compendium entry class-assassin. d20srd.org was not reachable from this session.",
+        "sourcebook": "DMG extracted page text and fingerprint; not a fresh reading of the printed book.",
+        "errata": "PENDING_OWNER_CHECK"
+      },
+      "limitations": [
+        "The special requirement depends on events in play and cannot be read from the sheet; it is always shown for review, so taking the first level needs the DM checkbox.",
+        "Only the next level-up is checked. Existing characters who already have assassin levels are not re-checked."
+      ]
+    },
+    {
+      "id": "dmg.prestige.blackguard.entry",
+      "classId": "blackguard",
+      "classReferenceId": "class-blackguard",
+      "name": "Blackguard",
+      "requirements": {
+        "op": "all",
+        "children": [
+          {
+            "op": "alignment",
+            "name": "Any evil",
+            "allowed": [
+              "Lawful evil",
+              "Neutral evil",
+              "Chaotic evil"
+            ]
+          },
+          {"op": "bab", "minimum": 6},
+          {"op": "skill", "skill": "hide", "name": "Hide", "minimum": 5},
+          {"op": "skill", "skill": "knowledge-religion", "name": "Knowledge (religion)", "minimum": 2},
+          {"op": "feat", "name": "Cleave", "ids": ["feat-cleave", "player-s-handbook-feat-cleave"]},
+          {"op": "feat", "name": "Improved Sunder", "ids": ["feat-improved-sunder", "player-s-handbook-feat-improved-sunder"]},
+          {"op": "feat", "name": "Power Attack", "ids": ["feat-power-attack", "player-s-handbook-feat-power-attack"]},
+          {"op": "special", "text": "The character must have made peaceful contact with an evil outsider who was summoned by him or someone else."}
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "dungeon-master-s-guide",
+          "pdfPage": 181,
+          "printedPage": 181,
+          "section": "Blackguard · Requirements",
+          "extractedPageSha256": "280e5b41c7411e9f08c1dfbff848c666c79e6ef389f88adf8f296e263d342488",
+          "quote": "To qualify to become a blackguard, a character must fulfill all the following criteria. Alignment: Any evil. Base Attack Bonus: +6. Skills: Hide 5 ranks, Knowledge (religion) 2 ranks. Feats: Cleave, Improved Sunder, Power Attack. Special: The character must have made peaceful contact with an evil outsider who was summoned by him or someone else."
+        }
+      ],
+      "srd": {
+        "referenceId": "class-blackguard",
+        "url": "https://www.d20srd.org/srd/prestigeClasses/blackguard.htm",
+        "agrees": true,
+        "checkedOn": "2026-12-24"
+      },
+      "verification": {
+        "status": "SRD_VERIFIED_PENDING_SOURCEBOOK_ERRATA_CHECK",
+        "srd": "Requirements agree with the bundled Revised 3.5 SRD compendium entry class-blackguard. d20srd.org was not reachable from this session.",
+        "sourcebook": "DMG extracted page text and fingerprint; not a fresh reading of the printed book.",
+        "errata": "PENDING_OWNER_CHECK"
+      },
+      "limitations": [
+        "The special requirement depends on events in play and cannot be read from the sheet; it is always shown for review, so taking the first level needs the DM checkbox.",
+        "Only the next level-up is checked. Existing characters who already have blackguard levels are not re-checked."
+      ]
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Rules coverage
 
-Latest status is the Version 22F section at the end (prestige class spellcasting requirements; 22E cleric domain class skills, 22D prestige class skill points, 22C prestige class entry checks, 22B feat facts and 22A feat runtime adapter just before it); the latest import-integrity status remains the Version 21G section. Historical counts below are retained; approved data is still separate from executable gameplay support.
+Latest status is the Version 22G section at the end (DMG prestige classes with alignment and special requirements; 22F prestige class spellcasting requirements, 22E cleric domain class skills, 22D prestige class skill points, 22C prestige class entry checks, 22B feat facts and 22A feat runtime adapter just before it); the latest import-integrity status remains the Version 21G section. Historical counts below are retained; approved data is still separate from executable gameplay support.
 
 ## Baseline, 2026-10-30
 
@@ -430,4 +430,13 @@ Supplement domains, the deity domain table, other granted powers, domain spells 
 | New executable stat effects | — | 0 (entry checks only gate the level-up dialog) |
 
 Supplement spellcasting classes have no reviewed tradition yet and lead to review. The remaining DMG prestige classes with spellcasting requirements (archmage, loremaster, hierophant, arcane trickster, thaumaturgist, dragon disciple, Red Wizard) need further operations (ENTRY-003).
+
+## Version 22G — DMG prestige classes with alignment and special requirements · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Prestige classes with a structured, quoted entry check | 4 | 8 (+ Horizon Walker p. 189, Dwarven Defender p. 186, Assassin p. 180, Blackguard p. 181) |
+| DMG prestige classes in the SRD catalog still on the review notice | 11 of 15 | 7 of 15 (arcane trickster, archmage, dragon disciple, hierophant, loremaster, shadowdancer, thaumaturgist) |
+| Prerequisite operations | + spellcasting, martialWeapons, race | + alignment, special |
+| Source verification | — | DMG extracted text quoted and fingerprinted; bundled SRD agrees; errata pending owner check |
 

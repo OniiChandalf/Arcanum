@@ -2,12 +2,14 @@
 // parsing, implicit history reconstruction, I/O or imported-code execution.
 const abilities=['str','dex','con','int','wis','cha'];
 const normalized=s=>String(s??'').trim().toLowerCase();
+// The nine alignments as stored on characters (src/rules.js ALIGNMENTS).
+const ALIGNMENT_NAMES=['Lawful good','Neutral good','Chaotic good','Lawful neutral','True neutral','Chaotic neutral','Lawful evil','Neutral evil','Chaotic evil'];
 export function validateRequirement(root){
  const errors=[];let nodes=0;
  function visit(node,depth=0){
   if(++nodes>128||depth>12){errors.push('Requirement tree exceeds supported limits.');return;}
   if(!node||typeof node!=='object'||Array.isArray(node)){errors.push('Requirement must be an object.');return;}
-  const fields={all:['op','children'],any:['op','children'],ability:['op','ability','minimum'],bab:['op','minimum'],feat:['op','name','ids','choice','choiceLabel','reviewChoices'],race:['op','name','ids','reviewNames'],skill:['op','skill','name','minimum'],spellcasting:['op','tradition','minimumLevel'],martialWeapons:['op']};
+  const fields={all:['op','children'],any:['op','children'],ability:['op','ability','minimum'],bab:['op','minimum'],feat:['op','name','ids','choice','choiceLabel','reviewChoices'],race:['op','name','ids','reviewNames'],skill:['op','skill','name','minimum'],spellcasting:['op','tradition','minimumLevel'],martialWeapons:['op'],alignment:['op','name','allowed'],special:['op','text']};
   const keys=Object.hasOwn(fields,node.op)?fields[node.op]:null;
   if(keys&&Object.keys(node).some(k=>!keys.includes(k)))errors.push('Unsupported requirement field.');
   if(['all','any'].includes(node.op)){
@@ -24,6 +26,10 @@ export function validateRequirement(root){
    if(!Number.isInteger(node.minimumLevel)||node.minimumLevel<0||node.minimumLevel>9)errors.push('Spell level must be an integer from 0 to 9.');
   }else if(node.op==='martialWeapons'){
    // No parameters: proficiency with all martial weapons.
+  }else if(node.op==='alignment'){
+   if(typeof node.name!=='string'||!node.name.trim()||!Array.isArray(node.allowed)||!node.allowed.length||node.allowed.some(a=>!ALIGNMENT_NAMES.includes(a))||new Set(node.allowed).size!==node.allowed.length)errors.push('Alignment requirement needs a name and known, distinct alignments.');
+  }else if(node.op==='special'){
+   if(typeof node.text!=='string'||!node.text.trim())errors.push('Special requirement needs its text.');
   }else if(node.op==='feat'){
    if(typeof node.name!=='string'||!node.name.trim()||!Array.isArray(node.ids)||!node.ids.length||node.ids.some(id=>typeof id!=='string'||!id))errors.push('Feat identity is incomplete.');
    if(node.choice!==undefined&&(typeof node.choice!=='string'||!node.choice.trim()))errors.push('Feat choice is invalid.');
@@ -71,6 +77,16 @@ export function evaluatePrerequisite(requirement,facts={}){
    const lookalike=(node.reviewNames||[]).some(n=>words.includes(normalized(n)));
    return {op:node.op,label:node.name,status:lookalike?'review':'unmet',actual:race.name,reason:lookalike?'Race: '+race.name+'. Whether it counts is a DM decision.':'Race: '+race.name+'.'};
   }
+  if(node.op==='alignment'){
+   // The record lists the allowed alignments explicitly (for example
+   // "Any evil" = lawful evil, neutral evil, chaotic evil); nothing is parsed.
+   const actual=ALIGNMENT_NAMES.find(a=>normalized(a)===normalized(facts.alignment));
+   if(!actual)return {op:node.op,label:'Alignment: '+node.name,status:'review',reason:'The character has no recognised alignment.'};
+   return {op:node.op,label:'Alignment: '+node.name,actual,status:node.allowed.includes(actual)?'met':'unmet',reason:'Current alignment: '+actual+'.'};
+  }
+  // A requirement that depends on events in play (for example the assassin's
+  // kill) can never be checked from the sheet: always the DM's decision.
+  if(node.op==='special')return {op:node.op,label:'Special: '+node.text,status:'review',reason:'This cannot be checked from the character sheet. Your DM decides.'};
   if(node.op==='martialWeapons'){
    // facts.martialWeapons: {status, reason} from src/engine/weapon-proficiency.js.
    const fact=facts.martialWeapons,label='Proficient with all martial weapons';

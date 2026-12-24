@@ -1,6 +1,6 @@
 # Arcanum progress — 2026-10-31
 
-Latest milestone: **Version 22F — prestige class spellcasting requirements (Mystic Theurge, Eldritch Knight, Arcane Archer)**, 2026-12-24 (follows 22E cleric domain class skills, 22D SRD prestige class skill points (DATA-003), 22C prestige class entry checks, 22B feat facts layer and 22A feat runtime adapter). See the final section. Versions 22A–27 from November 2026 were never pushed and are lost; 22A here is rebuilt from `ARCANUM_VERSION_22_READINESS.md`, not from the lost code. Earlier milestone entries remain historical.
+Latest milestone: **Version 22G — DMG prestige class entry checks with alignment and special requirements (Horizon Walker, Dwarven Defender, Assassin, Blackguard)**, 2026-12-24 (follows 22F prestige class spellcasting requirements, 22E cleric domain class skills, 22D SRD prestige class skill points (DATA-003), 22C prestige class entry checks, 22B feat facts layer and 22A feat runtime adapter). See the final section. Versions 22A–27 from November 2026 were never pushed and are lost; 22A here is rebuilt from `ARCANUM_VERSION_22_READINESS.md`, not from the lost code. Earlier milestone entries remain historical.
 
 Recovered the exact original directive from the uploaded text into `ARCANUM_MASTER_PLAN.md`. The interrupted session left substantial uncommitted work; live Site version 4 remained unchanged. Reused those changes instead of restarting the audit. Existing deterministic calculations in `src/rules.js` and persistent JSON reference catalogs were already present; the catalog is not a completely verified mechanical rules database.
 
@@ -764,4 +764,23 @@ Rules status: all three records and both data files are **SRD-verified (bundled 
 Limitations: supplement spellcasting classes (favored soul, beguiler, warmage, duskblade, wu jen, spirit shaman and others) have no reviewed tradition and lead to DM review. A requirement met only through a temporary ability increase is not flagged (the sheet's spell slots count temporary effects). Weapon Focus with a composite bow is a DM decision (ENTRY-002). Other DMG prestige classes with spellcasting requirements need operations that do not exist yet: archmage and loremaster (spells known by school or divination spells, metamagic/item creation feat counts), hierophant (any metamagic feat), arcane trickster and thaumaturgist (specific spells, alignment, sneak attack), dragon disciple and Red Wizard (spontaneous casting, languages, region, Tattoo Focus); they keep the review notice (ENTRY-003). ENTRY-001 (only the next level-up is checked; creation wizard not checked) still applies.
 
 Verification (24 Dec 2026, cloud container): new test file 16/16; affected suites (class entry, feat facts, prerequisites, rules, creation, new file) 81/81. Production build passed (`npm run build`, including the new preflight checks). Browser check with Chromium (desktop 1366×900 and iPhone 13 emulation): a fighter 1 / wizard 4 choosing eldritch knight sees "Highest arcane spell level you can cast: 2 (Wizard)" with Continue blocked; an elf fighter 6 / wizard 1 with Weapon Focus (composite longbow) choosing arcane archer sees "review needed" and "Selected: Longbow, composite"; no page errors. Full regression `node --test --test-concurrency=1 --test-timeout=1200000 tests/*.test.js` on the 22F code: **555 passed / 0 failed / 0 cancelled** (539 from 22E + 16 new), 2045 s, exit 0.
+
+## Version 22G · DMG prestige class entry checks with alignment and special requirements · 24 December 2026
+
+Follow-up to 22F on the same branch, after the owner asked on 24 Dec 2026 to continue as far as possible without them. Same data-driven entry check; four more DMG prestige classes.
+
+Changes:
+
+- `src/engine/prerequisites.js`: new operations `alignment` (the record lists the allowed alignments explicitly, for example "Any evil" = lawful evil, neutral evil, chaotic evil; nothing is parsed) and `special` (a requirement that depends on events in play; always "review", so the DM checkbox is needed).
+- `src/rules.js`: the entry snapshot includes the character's alignment.
+- `src/rules-data/class-entry-requirements.json`: Horizon Walker (DMG p. 189: Knowledge (geography) 8, Endurance), Dwarven Defender (p. 186: dwarf, any lawful, BAB +7, Dodge, Endurance, Toughness), Assassin (p. 180: any evil, Disguise 4, Hide 8, Move Silently 8, special: a kill to join), Blackguard (p. 181: any evil, BAB +6, Hide 5, Knowledge (religion) 2, Cleave, Improved Sunder, Power Attack, special: peaceful contact with an evil outsider).
+- Behaviour change: choosing assassin or blackguard at level-up previously showed the non-blocking "no verified automatic entry check" notice. It now shows the full check, and Continue needs the DM checkbox because the special requirement can never be confirmed from the sheet.
+- `tests/class-entry.test.js`: the "unrecorded prestige class" examples now use the shadowdancer instead of the assassin.
+- `tests/prestige-entry-dmg.test.js`: 6 cases (data and SRD agreement, alignment/special operations, each class met and its gaps incl. ranger Endurance grant, dream dwarf review, cross-class half ranks, bundled-app assassin level-up with the DM checkbox).
+
+Rules status: **SRD-verified (bundled compendium), pending sourcebook/errata check by the owner**; DMG extracted page text quoted and fingerprinted.
+
+Limitations: only the core dwarf race is credited (dream dwarf and other "dwarf" races go to review). ENTRY-001 still applies. Remaining DMG prestige classes without a check: arcane trickster, archmage, dragon disciple, hierophant, loremaster, shadowdancer, thaumaturgist (ENTRY-003).
+
+Verification: see the end of this section.
 
