@@ -55,3 +55,20 @@ for(const [id,s,next] of domainQuotes){
  else if(next&&!page.slice(at+quote.length).trimStart().startsWith(next))domainErrors.push('Quote is not the complete granted-power section: '+id);
 }
 if(domainErrors.length){console.error(domainErrors.join('\n'));process.exitCode=1;}else console.log('Validated '+clericDomainRules.domains.length+' cleric domain records and '+domainQuotes.length+' quoted source passages.');
+// Encumbrance: schema, every quoted passage on its fingerprinted page, and
+// every carrying capacity row present on PHB p. 162 and Rules Compendium p. 47.
+import {encumbranceRules,validateEncumbranceRules,encumbranceQuotes} from '../src/engine/encumbrance.js';
+const encumbranceErrors=[...validateEncumbranceRules(encumbranceRules)];
+const encumbranceSources=encumbranceQuotes(encumbranceRules);
+for(const [id,s] of encumbranceSources){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)encumbranceErrors.push('Source page changed; review required: '+id);
+ else if(!squash(text).includes(squash(s.quote)))encumbranceErrors.push('Quoted rule text not found on cited page: '+id);
+}
+const phbCapacity=squash(await pageText('player-s-handbook',162)),rcCapacity=squash(await pageText('rules-compendium',48));
+for(const [str,l,m,h] of encumbranceRules.carryingCapacity.rows){
+ const heavy=h.toLocaleString('en-US');
+ if(!phbCapacity.includes(`${str} ${l} lb. or less ${l+1}–${m} lb. ${m+1}–${heavy} lb.`))encumbranceErrors.push('Carrying capacity row not found on PHB p. 162: Strength '+str);
+ if(!rcCapacity.includes(`${str} up to ${l} lb. ${l+1}–${m} lb. ${m+1}–${heavy} lb.`))encumbranceErrors.push('Carrying capacity row not found on Rules Compendium p. 47: Strength '+str);
+}
+if(encumbranceErrors.length){console.error(encumbranceErrors.join('\n'));process.exitCode=1;}else console.log('Validated '+encumbranceRules.carryingCapacity.rows.length+' carrying capacity rows and '+encumbranceSources.length+' quoted encumbrance passages.');
