@@ -260,3 +260,14 @@ for(const [id,s] of touchSources){
  else if(!squash(text).includes(squash(s.quote)))touchErrors.push('Quoted rule text not found on cited page: '+id+' p. '+s.pdfPage);
 }
 if(touchErrors.length){console.error(touchErrors.join('\n'));process.exitCode=1;}else console.log('Validated spell touch attacks and '+touchSources.length+' quoted source passages.');
+
+// Specialist wizard slots: schema and every quoted passage on its fingerprinted page.
+import {specialistSlotRules,validateSpecialistSlotRules,specialistSlotQuotes} from '../src/engine/specialist-slots.js';
+const specialistErrors=[...validateSpecialistSlotRules(specialistSlotRules)];
+const specialistSources=specialistSlotQuotes(specialistSlotRules);
+for(const [id,s] of specialistSources){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)specialistErrors.push('Source page changed; review required: '+id+' p. '+s.pdfPage);
+ else if(!squash(text).includes(squash(s.quote)))specialistErrors.push('Quoted rule text not found on cited page: '+id+' p. '+s.pdfPage);
+}
+if(specialistErrors.length){console.error(specialistErrors.join('\n'));process.exitCode=1;}else console.log('Validated specialist wizard slots and '+specialistSources.length+' quoted source passages.');
