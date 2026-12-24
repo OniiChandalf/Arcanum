@@ -568,3 +568,14 @@ Unsupported (SDC-003, SDC-004): supplement racial DC traits, metamagic, items, p
 | Quoted, fingerprinted passages | — | 27 (PHB pp. 32, 180, 185–189) |
 
 Unsupported (DSP-002 to DSP-004): slots kept for lower-level spells when Wisdom is too low, supplement domains, spontaneous cure or inflict conversion.
+
+## Metamagic · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Metamagic feats with slot rules | none (manual) | the nine PHB feats: slot adjustment, Heighten Spell's effective level, spontaneous and bard restrictions, casting time |
+| Prepared casters | — | prepare a metamagic spell in its higher slot, counted against that slot level; cast, refresh and rest |
+| Spontaneous casters | — | cast with metamagic from the higher slot; full-round action shown |
+| Quoted, fingerprinted passages | — | 15 (Rules Compendium pp. 125, 129, 136, 139; PHB pp. 93–102) |
+
+Unsupported (MM-001, MM-003, MM-004): supplement metamagic feats and rods, per-spell applicability of a feat, domain slots and spontaneous conversion with metamagic.

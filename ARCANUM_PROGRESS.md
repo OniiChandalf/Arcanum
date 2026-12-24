@@ -1095,3 +1095,13 @@ What changed: `src/rules-data/domain-spells.json` (the 22 PHB domain spell lists
 Effect on saved characters: none until a domain spell is chosen; the choices are stored in the optional `domainSlots` object.
 
 Limitations: DSP-002 to DSP-004; domain granted powers other than class skills stay manual (DOM-002).
+
+## Metamagic · 24 December 2026 (same pull request as class feature uses)
+
+Third block of gap A4: metamagic was manual ("Metamagic ... require manual tracking").
+
+What changed: `src/rules-data/metamagic.json` (the nine PHB metamagic feats with their slot adjustment and restrictions, 15 quotes from Rules Compendium pp. 125, 129, 136, 139 and PHB pp. 93–102; MM-001 to MM-005), `src/engine/metamagic.js` (pure `evaluateMetamagic`: slot level, effective level, casting time, problems; storage helpers for prepared metamagic spells), `src/metamagic-panel.jsx` (metamagic dialog and the "Prepared with metamagic" list), `src/main.jsx` (metamagic button on each known spell for characters with a PHB metamagic feat; prepared metamagic spells count against their slot level and show in the slot summary; spontaneous casters spend the higher slot; Refresh spells and full rest restore them), `src/rules.js` (optional `metamagicPrepared` validated on import), build preflight block. Tests: `tests/metamagic.test.js` (7 cases), `tests/metamagic-ui.test.js` (2 bundled-app cases).
+
+Effect on saved characters: none until a metamagic spell is prepared; preparations are stored in the optional `metamagicPrepared` list.
+
+Limitations: MM-001 to MM-005.
