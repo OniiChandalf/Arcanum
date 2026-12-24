@@ -782,5 +782,5 @@ Rules status: **SRD-verified (bundled compendium), pending sourcebook/errata che
 
 Limitations: only the core dwarf race is credited (dream dwarf and other "dwarf" races go to review). ENTRY-001 still applies. Remaining DMG prestige classes without a check: arcane trickster, archmage, dragon disciple, hierophant, loremaster, shadowdancer, thaumaturgist (ENTRY-003).
 
-Verification: see the end of this section.
+Verification (24 Dec 2026, cloud container): new test file 6/6; affected suites (class entry, feat facts, prerequisites, rules, creation, 22F and 22G files) 87/87. Production build passed. Browser check with Chromium (desktop 1366×900 and iPhone 13 emulation): a neutral evil rogue 5 with the listed ranks choosing assassin sees every checkable requirement met and the special requirement as review; Continue stays blocked until the DM checkbox is ticked; no page errors. Full regression `node --test --test-concurrency=1 --test-timeout=1200000 tests/*.test.js` on the 22G code: **561 passed / 0 failed / 0 cancelled** (555 from 22F + 6 new), exit 0.
 
