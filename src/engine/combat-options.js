@@ -62,7 +62,8 @@ export function evaluateCombatOptions(raw,facts){
   if(!hasFeat(O.powerAttack.feat))problems.push('Power Attack needs the feat.');
   else{power=Math.min(o.powerAttack,bab);if(power<o.powerAttack)problems.push('Power Attack is limited to your base attack bonus ('+bab+').');if(power)active.powerAttack=power;}
  }
- const charge=o.charge===true;
+ let charge=o.charge===true;
+ if(charge&&facts.cannotCharge){problems.push(facts.cannotCharge+' The charge is ignored.');charge=false;}
  if(charge){active.charge=true;acRows.push({source:'Charging (PHB 155)',sourceId:'combat:charge',type:'untyped',value:O.charge.ac,sourceRef:cite('charge')});}
  // Two-weapon fighting.
  let off=null;
@@ -72,6 +73,8 @@ export function evaluateCombatOptions(raw,facts){
   else if(off.handed==='two-handed'||isProjectile(off)){problems.push(off.name+' cannot be used as an off-hand weapon.');off=null;}
   else if(weapons.length<2){problems.push('Two-weapon fighting needs a second equipped weapon.');off=null;}
   else if(charge){problems.push('A charge allows only one attack; two-weapon fighting is ignored (PHB 155).');off=null;}
+  else if(facts.noTwoWeapon){problems.push(facts.noTwoWeapon+' The off-hand weapon is ignored.');off=null;}
+  else if(facts.singleAction){problems.push(facts.singleAction+' Two-weapon fighting is ignored.');off=null;}
  }
  // A one-handed melee weapon held in two hands (PHB pp. 98, 113, 134).
  let grip=null;
@@ -97,12 +100,14 @@ export function evaluateCombatOptions(raw,facts){
   else if(!facts.unarmored)problems.push('Flurry of blows is lost while wearing armor, using a shield or carrying a medium or heavy load (PHB 40).');
   else if(charge)problems.push('A charge allows only one attack; flurry of blows is ignored (PHB 155).');
   else if(off)problems.push('Flurry of blows is a monk full attack, not two-weapon fighting; choose one (PHB 40).');
+  else if(facts.singleAction)problems.push(facts.singleAction+' Flurry of blows is ignored.');
   else{const value=O.flurry.penalties.filter(p=>lv>=p.fromLevel).at(-1).value;flurry={value,extra:lv>=O.flurry.greaterAtLevel?2:1};active.flurry=flurry;}
  }
  let rapid=null;
  if(o.rapidShot){
   if(!hasFeat(O.rapidShot.feat))problems.push('Rapid Shot needs the feat.');
   else if(charge)problems.push('A charge allows only one attack; Rapid Shot is ignored (PHB 155).');
+  else if(facts.singleAction)problems.push(facts.singleAction+' Rapid Shot is ignored.');
   else{rapid={value:O.rapidShot.penalty};active.rapidShot=rapid;}
  }
  const base=Array.from({length:Math.max(1,Math.min(4,Math.ceil(bab/5)))},(_,i)=>-i*5);
