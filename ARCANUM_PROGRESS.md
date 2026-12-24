@@ -803,3 +803,22 @@ Verification (24 Dec 2026, cloud container): affected suites (sourcebooks, prest
 
 Deployment note: `book-options.json` is a reference file served from R2. After merging, a deploy also needs the reference upload step (`python scripts/import-rulebooks.py`, see `ARCANUM_DEPLOYMENT_CLOUDFLARE.md`), otherwise the compendium keeps showing the old hit die and skill points for these classes. Character calculations use the bundled `src/book-classes.json` and are correct after the Worker deploy alone.
 
+## Version 22G · supplement class skill lists (DATA-005), part 1: Book of Exalted Deeds · 24 December 2026
+
+Follows 22F, which found that 86 supplement classes in `src/book-classes.json` have no class skill list, so `classSkill` treated every skill as cross-class at their levels (double cost, half maximum). Scope set by the coordinator on the owner's instruction to keep working overnight: fill the lists book by book from the owner's PDFs, one pull request per book, psionic classes excluded.
+
+What changed:
+
+- `src/rules-data/class-skills/book-of-exalted-deeds.json`: 21 records, one per Book of Exalted Deeds class (pp. 50-82). Each quotes the class's Class Skills paragraph from the extracted page text (fingerprinted) and lists Arcanum skill IDs. Every quote was also compared with a fresh text extraction of the owner's PDF (SHA-256 `206dde56…0d60`, the file registered in `book-pdfs.json`); pp. 54, 61 and 70 were read as page images.
+- Mapping rules recorded in the file: "Knowledge (all skills taken individually)" is the ten PHB Knowledge skills, Knowledge (psionics) is not credited (DOM-001). Craft, Perform and Profession are single skills in Arcanum, so a listed category makes the whole skill a class skill (noted per record). Speak Language is not a skill in Arcanum. Printed key abilities that differ from the PHB (anointed knight "Heal (Dex)", apostle of peace "Handle Animal (Wis)") are noted; Arcanum keeps the PHB ability.
+- The sentinel of Bharrai paragraph is printed in D&D 3.0 form: Alchemy, Read/Write Language and "exclusive skill". Alchemy and Read/Write Language are recorded as unrepresented and not converted to Craft (alchemy); "exclusive" is ignored (no 3.5 rule). DM review.
+- `src/engine/book-class-skills.js`: schema validation and lookup. A record applies only to the catalog class with the same class ID, book and reference entry, and only while that entry has no list of its own; custom classes with the same ID get nothing. `classSkill` in `src/rules.js` uses it before the text fallback, so cost, multiclass maximum, the purchase validator, automatic distribution and the sheet marker all follow.
+- Build preflight (`scripts/validate-rules-data.mjs`): schema plus every quote on its fingerprinted page.
+- `tests/book-class-skills.test.js`: 7 cases (coverage of exactly the classes without a list, hand-written lists for six classes, quotes on pages, invalid records, runtime cost and maximum, custom/own-list isolation, saved characters).
+
+Effect on saved characters: no migration. Skills listed for these classes now cost 1 point per rank at their levels. Ranks already bought cross-class (half ranks) are kept and reported as a purchase-cost issue in the skill history; a DM confirmation of an affected character goes stale because the recorded budgets change.
+
+Not done: Complete Divine, Complete Adventurer, Eberron Campaign Setting, Complete Arcane and Savage Species classes (follow-up pull requests); errata for the Book of Exalted Deeds were not checked.
+
+Verification (24 Dec 2026, cloud container): new test file 7/7; affected suites (skills incl. UI, skill advancement and history incl. UI, skill tasks, rules, rules audit, creation, class entry, cleric domains, prestige skill points, sourcebooks) 198/198; `node scripts/validate-rules-data.mjs` passes. Full regression and build: see the 22G result line at the end of the last part.
+
