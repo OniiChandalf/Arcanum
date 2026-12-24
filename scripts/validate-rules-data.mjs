@@ -55,3 +55,25 @@ for(const [id,s,next] of domainQuotes){
  else if(next&&!page.slice(at+quote.length).trimStart().startsWith(next))domainErrors.push('Quote is not the complete granted-power section: '+id);
 }
 if(domainErrors.length){console.error(domainErrors.join('\n'));process.exitCode=1;}else console.log('Validated '+clericDomainRules.domains.length+' cleric domain records and '+domainQuotes.length+' quoted source passages.');
+// Version 22H: experience points. Schema, quoted passages on their
+// fingerprinted pages, and every threshold row must appear in its table on
+// the cited PHB or DMG page and agree with the beyond-table formula.
+import {experienceRules,validateExperienceRules,xpForLevel} from '../src/engine/experience.js';
+const xpErrors=[...validateExperienceRules(experienceRules)];
+const xpQuotes=[...['thresholds','effectiveLevel','advancement','spending','multiclassPenalty'].flatMap(k=>experienceRules[k].sources.map(s=>['xp-'+k,s])),...experienceRules.favoredClasses.flatMap(f=>f.sources.map(s=>['favored-'+f.raceId,s]))];
+for(const [id,s] of xpQuotes){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)xpErrors.push('Source page changed; review required: '+id);
+ else if(!squash(text).includes(squash(s.quote)))xpErrors.push('Quoted rule text not found on cited page: '+id);
+}
+const ordinal=n=>n+(n%100>=11&&n%100<=13?'th':['th','st','nd','rd'][n%10]||'th');
+for(const [key,s] of Object.entries(experienceRules.thresholds.tableSources)){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256){xpErrors.push('Threshold table page changed; review required: '+key);continue;}
+ const page=squash(text),table=page.slice(page.lastIndexOf(s.table));
+ if(!page.includes(s.table))xpErrors.push('Threshold table title not found: '+key);
+ for(const row of experienceRules.thresholds.table.filter(r=>r.source===key))if(!table.includes(ordinal(row.level)+' '+row.xp.toLocaleString('en-US')+' '))xpErrors.push('Threshold row not found in '+s.table+': level '+row.level);
+}
+// Beyond the table: DMG p. 206 example (31st level needs 465,000 XP).
+if(xpForLevel(31)!==465000)xpErrors.push('Beyond-table XP formula disagrees with the DMG p. 206 example.');
+if(xpErrors.length){console.error(xpErrors.join('\n'));process.exitCode=1;}else console.log('Validated '+experienceRules.thresholds.table.length+' XP thresholds, '+experienceRules.favoredClasses.length+' favored classes and '+xpQuotes.length+' quoted source passages.');
