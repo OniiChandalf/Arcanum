@@ -1,4 +1,5 @@
 import React,{useState} from 'react';
+import {domainCasterLevelBonus} from './engine/domain-caster-level.js';
 import {Sparkles,X} from 'lucide-react';
 import {evaluateMetamagic,metamagicFeatNames,metamagicLabel,metamagicRules} from './engine/metamagic.js';
 import {evaluateSpellSaveDc,spellDcExplanation,spellAllowsNoSave} from './engine/spell-dc.js';
