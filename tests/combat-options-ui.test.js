@@ -70,3 +70,23 @@ test('combat options change AC and attack buttons and are saved on the character
  assert.equal(ctx.stored().combatOptions,undefined);
  assert.equal(ctx.stored().notes,'Preserve this character.');
 });
+
+test('conditions restrict attacks, change AC and show included conditions',async t=>{
+ const ctx=await app(t,fighter()),{document}=ctx;
+ const baseAC=ac(document);
+ button(document,'Combat').click();
+ await until(()=>optionsPanel(document),'combat tab');
+ button(document,'Unconscious').click();
+ // Dex 14 (+2) becomes -5 while helpless.
+ await until(()=>ac(document)===baseAC-7,'helpless AC');
+ assert.ok([...row(document,'Longsword').querySelectorAll('.roll-button')].every(b=>b.disabled));
+ assert.match(normalize(row(document,'Longsword').textContent),/Unconscious: no actions/);
+ assert.match(normalize(document.querySelector('.condition-descriptions').textContent),/Helpless \(included\)/);
+ assert.deepEqual(ctx.stored().conditions,['unconscious']);
+ button(document,'Unconscious').click();
+ await until(()=>ac(document)===baseAC,'condition removed');
+ button(document,'Staggered').click();
+ await until(()=>rolls(document,'Longsword').length===1,'single attack while staggered');
+ assert.deepEqual(rolls(document,'Longsword'),['+9']);
+ assert.equal(ac(document),baseAC);
+});
