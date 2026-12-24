@@ -1,0 +1,254 @@
+{
+ "schemaVersion": 1,
+ "kind": "book-class-skills",
+ "ruleSet": "dnd-3.5",
+ "bookId": "savage-species",
+ "title": "Savage Species",
+ "pdfSha256": "b6d303e5ee51bba62e177631caf5eef6a10606ca74168ed81906710f30146359",
+ "scope": "Class skill lists of supplement classes whose catalog entry in src/book-classes.json has none (issue DATA-005). Each list quotes the class's Class Skills paragraph.",
+ "skillMapping": {
+  "knowledgeAll": "\"Knowledge (all skills taken individually)\" is the ten PHB Knowledge skills. Knowledge (psionics) is not credited: psionics is out of scope (owner decision, DOM-001).",
+  "categories": "Arcanum has one Craft, one Perform and one Profession skill without categories. A listed category (for example Craft (alchemy)) makes the whole skill a class skill; each such case is noted on the record.",
+  "unrepresented": "Speak Language is not a skill in Arcanum. Skills that do not exist in 3.5 (for example 3.0 Alchemy or Read/Write Language) are listed as unrepresented and not converted."
+ },
+ "errata": "No errata for this book were checked.",
+ "limitations": [
+  "Savage Species is registered as a D&D 3.0 book (sourcebook-registry.json, edition 3.0). Skills are credited only where the printed name matches an Arcanum 3.5 skill; 3.0-only skills (Scry, Control Shape) and the 3.0 notion of exclusive skills are recorded as unrepresented, not converted. Whether 3.0 class lists should be used unchanged is an owner decision.",
+  "Survivor (p. 89) adds no class skills of its own: it may buy any skill that a previous class or its base monster race made a class skill. That is character-dependent, so it has no record (see excludedClasses).",
+  "Illithid savant: Knowledge (any) is not credited (meaning unclear) and Acquire Skill is not modelled.",
+  "Page images were read for PDF pages 77 and 97 only."
+ ],
+ "records": [
+  {
+   "classId": "emancipated-spawn",
+   "referenceId": "savage-species-class-emancipated-spawn",
+   "pdfPage": 75,
+   "printedPage": 75,
+   "extractedPageSha256": "a7a8f9c462138d5a48d13c872a22c0302f98e68713ebd2cad3cbc266fdcc0cfa",
+   "quote": "The emancipated spawn's class skills (and the key ability for each skill) are Bluff (Cha), Climb (Str), Disguise (Cha), Hide (Dex), Intimidate (Cha), Jump (Str), Listen (Wis), Move Silently (Dex), Search (Int), Sense Motive (Wis), and Spot (Wis).",
+   "skills": [
+    "bluff",
+    "climb",
+    "disguise",
+    "hide",
+    "intimidate",
+    "jump",
+    "listen",
+    "move-silently",
+    "search",
+    "sense-motive",
+    "spot"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "illithid-savant",
+   "referenceId": "savage-species-class-illithid-savant",
+   "pdfPage": 77,
+   "printedPage": 77,
+   "extractedPageSha256": "ac35775778c40db3df414d1796c6f368a7af465bb2250dd4c75fa5434608ba5d",
+   "quote": "The illithid savant's class skills (and the key ability for each skill) are Bluff (Cha), Concentration (Con), Hide (Dex), Intimidate (Cha), Knowledge (any) (Int), Listen (Wis), Move Silently (Dex), Scry (Int, exclusive skill), Search (Int), Sense Motive (Wis), and Spot (Wis).",
+   "skills": [
+    "bluff",
+    "concentration",
+    "hide",
+    "intimidate",
+    "listen",
+    "move-silently",
+    "search",
+    "sense-motive",
+    "spot"
+   ],
+   "unrepresented": [
+    "Knowledge (any) (Int)",
+    "Scry (Int, exclusive skill)"
+   ],
+   "notes": [
+    "“Knowledge (any) (Int)”: the book does not say whether this means every Knowledge skill or one of the player’s choice; not credited until the DM decides.",
+    "“Scry (Int, exclusive skill)” has no matching 3.5 skill in Arcanum; not credited, DM review.",
+    "Acquire Skill (1st, 4th, 6th and 8th level) makes a skill of a consumed creature a class skill for the illithid savant; that is character-dependent and not modelled."
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "master-of-flies",
+   "referenceId": "savage-species-class-master-of-flies",
+   "pdfPage": 80,
+   "printedPage": 80,
+   "extractedPageSha256": "cba2c637742a54bff694a1a52438c4ca3c8d523724a0f23f342c48e4d2826106",
+   "quote": "The master of flies' class skills (and the key ability for each skill) are Balance (Dex), Climb (Str), Control Shape (Wis), Disguise (Cha), Escape Artist (Dex), Handle Animal (Cha), Hide (Dex), Jump (Str), Knowledge (nature) (Int), Move Silently (Dex), Survival (Wis), and Swim (Str).",
+   "skills": [
+    "balance",
+    "climb",
+    "disguise",
+    "escape-artist",
+    "handle-animal",
+    "hide",
+    "jump",
+    "knowledge-nature",
+    "move-silently",
+    "survival",
+    "swim"
+   ],
+   "unrepresented": [
+    "Control Shape (Wis)"
+   ],
+   "notes": [
+    "“Control Shape (Wis)” has no matching 3.5 skill in Arcanum; not credited, DM review."
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "scaled-horror",
+   "referenceId": "savage-species-class-scaled-horror",
+   "pdfPage": 83,
+   "printedPage": 83,
+   "extractedPageSha256": "89b36c015ab35151236913975263d124e91f7a2ead44ea9da221d2853f6cfb88",
+   "quote": "The scaled horror's class skills (and the key ability for each skill) are Climb (Str), Concentration (Con), Hide (Dex), Jump (Str), Listen (Wis), Move Silently (Dex), Search (Int), Spot (Wis), Survival (Wis), and Swim (Str).",
+   "skills": [
+    "climb",
+    "concentration",
+    "hide",
+    "jump",
+    "listen",
+    "move-silently",
+    "search",
+    "spot",
+    "survival",
+    "swim"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "slaad-brooder",
+   "referenceId": "savage-species-class-slaad-brooder",
+   "pdfPage": 86,
+   "printedPage": 86,
+   "extractedPageSha256": "fe95a8bb5082eee9201fe1510be54972d633b9b074c3f81c618b7444dda952b6",
+   "quote": "The slaad brooder's class skills (and the key ability for each skill) are Climb (Str), Concentration (Con), Hide (Dex), Jump (Str), Listen (Wis), Move Silently (Dex), Search (Int), and Spot (Wis).",
+   "skills": [
+    "climb",
+    "concentration",
+    "hide",
+    "jump",
+    "listen",
+    "move-silently",
+    "search",
+    "spot"
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "sybil",
+   "referenceId": "savage-species-class-sybil",
+   "pdfPage": 91,
+   "printedPage": 91,
+   "extractedPageSha256": "54f75154f80e20369051d918ac5746b2160b0499866260f4ff813d7584a6bcdb",
+   "quote": "The sybil's class skills (and the key ability for each skill) are Concentration (Con), Craft (any) (Int), Diplomacy (Cha), Gather Information (Cha), Hide (Dex), Knowledge (arcana) (Int), Knowledge (religion) (Int), listen (Wis), Profession (any) (Wis), Scry (exclusive skill, Int), and Sense Motive (Wis).",
+   "skills": [
+    "concentration",
+    "craft",
+    "diplomacy",
+    "gather-information",
+    "hide",
+    "knowledge-arcana",
+    "knowledge-religion",
+    "listen",
+    "profession",
+    "sense-motive"
+   ],
+   "unrepresented": [
+    "Scry (exclusive skill, Int)"
+   ],
+   "notes": [
+    "“Craft (any) (Int)”: Arcanum has a single Craft skill without categories; the whole skill counts as a class skill.",
+    "“Profession (any) (Wis)”: Arcanum has a single Profession skill without categories; the whole skill counts as a class skill.",
+    "“Scry (exclusive skill, Int)” has no matching 3.5 skill in Arcanum; not credited, DM review."
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "waverider",
+   "referenceId": "savage-species-class-waverider",
+   "pdfPage": 95,
+   "printedPage": 95,
+   "extractedPageSha256": "4399c9088b1afd2485b7eca8c75af9b6d907ab04ccad32c5c820ddafed554867",
+   "quote": "The waverider's class skills (and the key ability for each skill) are Diplomacy (Cha), Handle Animal (Cha), Intimidate (Cha), Jump (Str), Profession (any) (Wis), and Ride (Dex).",
+   "skills": [
+    "diplomacy",
+    "handle-animal",
+    "intimidate",
+    "jump",
+    "profession",
+    "ride"
+   ],
+   "notes": [
+    "“Profession (any) (Wis)”: Arcanum has a single Profession skill without categories; the whole skill counts as a class skill."
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  },
+  {
+   "classId": "yuan-ti-cultist",
+   "referenceId": "savage-species-class-yuan-ti-cultist",
+   "pdfPage": 97,
+   "printedPage": 97,
+   "extractedPageSha256": "5b03995b64ad30e994a574f1922366933fcfdf50900867561841bafd2bef7242",
+   "quote": "The yuan-ti cubist's class skills (and the key ability for each skill) are Concentration (Con), Craft (any) (Int), Diplomacy (Cha), Knowledge (arcana) (Int), Knowledge (architecture) (Int), Knowledge (religion) (Int), Perform (chant) (Wis), Profession (any) (Wis), Scry (Int, exclusive skill), and Spell- craft (Int).",
+   "skills": [
+    "concentration",
+    "craft",
+    "diplomacy",
+    "knowledge-arcana",
+    "knowledge-architecture-and-engineering",
+    "knowledge-religion",
+    "perform",
+    "profession",
+    "spellcraft"
+   ],
+   "unrepresented": [
+    "Scry (Int, exclusive skill)"
+   ],
+   "notes": [
+    "“Craft (any) (Int)”: Arcanum has a single Craft skill without categories; the whole skill counts as a class skill.",
+    "“Knowledge (architecture) (Int)”: read as Knowledge (architecture and engineering), the only Knowledge skill with that name; DM review.",
+    "“Perform (chant) (Wis)”: Arcanum has a single Perform skill without categories; the whole skill counts as a class skill.",
+    "“Perform (chant) (Wis)”: the book prints Wis as key ability; Arcanum uses the PHB key ability Cha.",
+    "“Profession (any) (Wis)”: Arcanum has a single Profession skill without categories; the whole skill counts as a class skill.",
+    "“Scry (Int, exclusive skill)” has no matching 3.5 skill in Arcanum; not credited, DM review.",
+    "The book prints “yuan-ti cubist’s class skills” (a misprint, confirmed on the page image); the heading and the rest of the entry name the yuan-ti cultist."
+   ],
+   "verification": {
+    "status": "SOURCE_VERIFIED",
+    "method": "Quote compared with the extracted page text and with a fresh text extraction of the owner's PDF (24 Dec 2026)."
+   }
+  }
+ ],
+ "edition": "3.0",
+ "excludedClasses": [
+  {
+   "classId": "survivor",
+   "reason": "Adds no class skills; uses the class skills of the character's previous classes and base monster race (p. 89). Character-dependent, needs engine support."
+  }
+ ]
+}

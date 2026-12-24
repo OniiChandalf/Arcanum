@@ -1,6 +1,6 @@
 # Rules coverage
 
-Latest status is the Version 22F section at the end (sourcebook and errata check of 22A-22E, supplement class hit dice and skill points; 22E cleric domain class skills, 22D prestige class skill points, 22C prestige class entry checks, 22B feat facts and 22A feat runtime adapter just before it); the latest import-integrity status remains the Version 21G section. Historical counts below are retained; approved data is still separate from executable gameplay support.
+Latest status is the Version 22G section at the end (supplement class skill lists; 22F sourcebook and errata check of 22A-22E, supplement class hit dice and skill points; 22E cleric domain class skills, 22D prestige class skill points, 22C prestige class entry checks, 22B feat facts and 22A feat runtime adapter just before it); the latest import-integrity status remains the Version 21G section. Historical counts below are retained; approved data is still separate from executable gameplay support.
 
 ## Baseline, 2026-10-30
 
@@ -430,3 +430,7 @@ Supplement domains, the deity domain table, other granted powers, domain spells 
 
 Passing the scan is not a page-by-page review of the other supplement classes. Supplement errata (Complete Divine, Book of Exalted Deeds, Eberron Campaign Setting and others) were not reviewed.
 
+
+## Version 22G — supplement class skill lists · 24 December 2026
+
+Structured data: `src/rules-data/class-skills/<book>.json` for six books, 83 records, each quoting the Class Skills paragraph with a page fingerprint (one record has a continuation page). Source verification: every quote compared with a fresh text extraction of the owner's PDF; page images read for a sample of pages per book (listed in each file). Errata: not checked for these books. Deterministic support: `classSkill` uses the list for the catalog class only, so skill cost, multiclass maximum ranks, purchase validation and the sheet marker follow. Tests: one file per book part, hand-written expected lists. Not covered: shadowmind (psionic), heir of Siberys and survivor (character-dependent rule), 3.0-only skills (Scry, Control Shape, Alchemy, Read/Write Language) and Speak Language.

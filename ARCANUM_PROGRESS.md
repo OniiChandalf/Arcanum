@@ -865,3 +865,18 @@ What changed:
 Not done: errata for these books were not checked; heir of Siberys needs engine support.
 
 Verification (24 Dec 2026, cloud container): affected suites (the four class-skill test files, skills, rules, class entry, cleric domains, creation, sourcebooks) 129/129; `node scripts/validate-rules-data.mjs` passes (75 lists from 5 books).
+
+## Version 22G · supplement class skill lists (DATA-005), part 5: Savage Species · 24 December 2026
+
+What changed:
+
+- `src/rules-data/class-skills/savage-species.json`: 8 records for the 9 Savage Species classes without a catalog list (pp. 75-97), PDF SHA-256 `b6d303e5…`, registered. The file carries `edition: "3.0"`: Savage Species is registered as a D&D 3.0 book. Only skills whose printed name matches an Arcanum skill are credited; 3.0-only skills (Scry for illithid savant, sybil and yuan-ti cultist; Control Shape for master of flies) and "exclusive skill" are recorded as unrepresented. PDF pages 77 and 97 were read as page images.
+- Survivor adds no class skills (it uses those of the character's previous classes and base monster race): no record, listed under `excludedClasses`, needs character-dependent engine support like heir of Siberys.
+- Illithid savant: "Knowledge (any)" is not credited because the book does not say whether it means every Knowledge skill or one chosen; Acquire Skill (class skills taken from consumed creatures) is not modelled. Yuan-ti cultist: "Knowledge (architecture)" is read as Knowledge (architecture and engineering), flagged for DM review; the book misprints "yuan-ti cubist" in the paragraph (confirmed on the page image).
+- `tests/book-class-skills-savage-species.test.js`: 4 cases (coverage with the exclusion, hand-written list for every record, 3.0 skills and unclear entries, quotes on pages, runtime).
+
+Not done: whether 3.0 lists should be used unchanged is an owner decision; survivor, heir of Siberys and illithid savant Acquire Skill need engine support.
+
+### 22G result (all five parts)
+
+DATA-005 coverage: 83 of 86 classes have a quoted, test-checked class skill list (Book of Exalted Deeds 21, Complete Divine 20, Complete Adventurer 25, Eberron Campaign Setting 7, Complete Arcane 2, Savage Species 8). Not covered, each documented under `excludedClasses`: shadowmind (psionic, out of scope), heir of Siberys and survivor (class skills depend on the character's other classes).
