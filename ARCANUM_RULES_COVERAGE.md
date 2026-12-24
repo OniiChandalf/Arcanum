@@ -527,3 +527,15 @@ Unsupported (CND-002, CND-005): paralyzed Strength/Dexterity 0 outside AC, blind
 | Source verification | — | RC, PHB and Draconomicon quotes re-checked against a fresh extraction of the owner's PDFs; Monster Manual quotes only against the stored book text (no MM PDF in the staged folder) |
 
 Unsupported (NAT-004 to NAT-006): limb/hand checks, special attacks (rake, pounce, rend, improved grab, constrict), Weapon Focus and Improved Natural Attack for natural weapons, size-scaled damage dice, monster entries as data.
+
+## Class feature uses per day and week · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Uses derived from class levels, abilities and feats | none (manual trackers only) | 13 PHB features: rage, bardic music, turn or rebuke undead (cleric, paladin, Extra Turning), wild shape, elemental wild shape, Stunning Fist, wholeness of body, abundant step, quivering palm, empty body, smite evil, lay on hands, remove disease |
+| Units | uses | uses, points (lay on hands, wholeness of body), rounds (empty body) |
+| Rest | manual trackers reset | daily uses restored; weekly uses (remove disease, quivering palm) kept, with a per-resource new-week reset |
+| Quoted, fingerprinted passages | — | 26 (PHB, Rules Compendium) |
+| Source verification | — | extracted page text; printed books, PDFs and errata not re-read in this session |
+
+Unsupported (RES-004): prestige and supplement class features, domain powers, feats from other books, ex-class ability loss.

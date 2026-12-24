@@ -1040,3 +1040,24 @@ What changed:
 Not changed: nothing is deleted. The 495 catalog entries in `public/book-options.json`, the 9 classes in `src/book-classes.json`, `public/books/savage-species.json`, the PDF and the registry entries stay. Saved characters that already use a Savage Species class, feat or spell keep it: lookups by ID, derivation, the sheet and the class picker for the current value do not filter hidden books.
 
 Tests: new `tests/hidden-sourcebooks.test.js` (4 cases: the list, no option offered even with a stored enabled list, a saved wizard/sybil character still derives, and a bundled-app check that the library, book search and compendium show nothing from the book while that character's sheet still opens). The app check was confirmed to fail with an empty hidden list.
+
+## Class feature uses per day and week · 24 December 2026 (version label assigned at merge)
+
+Gap A3 of `ARCANUM_DDB_GAP_ANALYSIS.md`. Chosen by the coordinator on Claude's recommendation while the owner was away; the owner has not confirmed the choice yet. Built on `main` at `10907e7` (after PRs 17–20).
+
+Starting state: the Resources panel had only manual trackers (name and maximum typed in by the player), reset by a full rest. No use count was derived from class levels, abilities or feats.
+
+What changed:
+
+- `src/rules-data/class-resources.json`: 13 PHB features with their formulas and 26 quoted passages pinned to page fingerprints: rage (PHB p. 25), bardic music (p. 29), turn or rebuke undead for clerics (p. 33) and paladins from 4th level (p. 44) with Extra Turning (p. 94) and the Rules Compendium pool rule (p. 146), wild shape and elemental wild shape (pp. 35, 37; Table 3–8 rows), Stunning Fist (p. 101, with the monk rule), wholeness of body, abundant step, quivering palm, empty body (p. 42), smite evil, lay on hands, remove disease (p. 44). Interpretations RES-001 to RES-004.
+- `src/engine/class-resources.js`: `evaluateClassResources` (plain data: id, name, unit, period, maximum, how it was derived, sources), `normalizeResourceUses`, `resourceUseImportErrors`, `restoreResources(uses, period)`, schema validation and quote listing.
+- `src/rules.js`: `derive` returns `d.resources`; import validation accepts the optional `resourceUses` field (`{resourceId: spent}`) and rejects malformed values.
+- UI (`src/class-resources-panel.jsx`): derived features appear at the top of the Resources panel on the Combat tab with how the maximum was derived and the source; uses as dots, points and rounds with −1/+1 and a number field; weekly features show "per week" and a new-week reset. The rest dialog restores daily uses and keeps weekly ones. Manual trackers are unchanged and still listed below.
+- Build preflight: schema and all 26 quotes on their fingerprinted pages.
+- Tests: `tests/class-resources.test.js` (8 cases: rage steps, smite/lay on hands incl. the PHB p. 44 example/remove disease, turning incl. Extra Turning, the shared cleric/paladin pool and negative Charisma, bardic music, wild shape and elemental steps, monk pools and Stunning Fist with and without monk levels, rest and import, no resources for other classes, quotes) and `tests/class-resources-ui.test.js` (bundled app: paladin 7 with Charisma 16, spend smite and lay on hands, rest restores daily uses and keeps the weekly one, manual tracker restored, new-week reset).
+
+Effect on saved characters: no stored data changes. Characters of these classes now see their derived uses in addition to any manual trackers they created (for example a manual "Rage" tracker stays; the player can remove it).
+
+Rules status: quotes checked against the extracted page text by the build preflight; not yet checked against the PDFs or errata by the book-check thread.
+
+Limitations: RES-001 to RES-004 in `ARCANUM_RULES_ISSUES.md`.
