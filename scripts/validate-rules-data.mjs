@@ -227,3 +227,25 @@ for(const [id,s] of metamagicSources){
  else if(!squash(text).includes(squash(s.quote)))metamagicErrors.push('Quoted rule text not found on cited page: '+id+' p. '+s.pdfPage);
 }
 if(metamagicErrors.length){console.error(metamagicErrors.join('\n'));process.exitCode=1;}else console.log('Validated '+metamagicRules.feats.length+' metamagic feats and '+metamagicSources.length+' quoted source passages.');
+
+// Caster level checks: schema and every quoted passage on its fingerprinted page.
+import {casterLevelCheckRules,validateCasterLevelCheckRules,casterLevelCheckQuotes} from '../src/engine/caster-level-checks.js';
+const clcErrors=[...validateCasterLevelCheckRules(casterLevelCheckRules)];
+const clcSources=casterLevelCheckQuotes(casterLevelCheckRules);
+for(const [id,s] of clcSources){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)clcErrors.push('Source page changed; review required: '+id+' p. '+s.pdfPage);
+ else if(!squash(text).includes(squash(s.quote)))clcErrors.push('Quoted rule text not found on cited page: '+id+' p. '+s.pdfPage);
+}
+if(clcErrors.length){console.error(clcErrors.join('\n'));process.exitCode=1;}else console.log('Validated caster level checks and '+clcSources.length+' quoted source passages.');
+
+// Spell durations: schema and every quoted passage on its fingerprinted page.
+import {spellDurationRules,validateSpellDurationRules,spellDurationQuotes} from '../src/engine/spell-durations.js';
+const durationErrors=[...validateSpellDurationRules(spellDurationRules)];
+const durationSources=spellDurationQuotes(spellDurationRules);
+for(const [id,s] of durationSources){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)durationErrors.push('Source page changed; review required: '+id+' p. '+s.pdfPage);
+ else if(!squash(text).includes(squash(s.quote)))durationErrors.push('Quoted rule text not found on cited page: '+id+' p. '+s.pdfPage);
+}
+if(durationErrors.length){console.error(durationErrors.join('\n'));process.exitCode=1;}else console.log('Validated spell duration rules and '+durationSources.length+' quoted source passages.');

@@ -1,0 +1,83 @@
+{
+ "schemaVersion": 1,
+ "kind": "caster-level-checks",
+ "ruleSet": "dnd-3.5",
+ "scope": "Caster level checks (d20 + caster level) from the Spells tab, with the Spell Penetration feats for checks against spell resistance. Dispel check maximums of individual spells and caster level adjustments from domains or items are applied by the player.",
+ "die": "1d20",
+ "sources": [
+  {
+   "bookId": "rules-compendium",
+   "pdfPage": 32,
+   "printedPage": 31,
+   "section": "Caster Level Checks",
+   "extractedPageSha256": "41f2758656c636357a232ec415d417f9f319f0ba95786a6bbadf2f72a5cb0297",
+   "quote": "To make such a check, roll a d20 and add your caster level for the spell or effect you're casting or using"
+  },
+  {
+   "bookId": "rules-compendium",
+   "pdfPage": 32,
+   "printedPage": 31,
+   "section": "Caster Level Checks",
+   "extractedPageSha256": "41f2758656c636357a232ec415d417f9f319f0ba95786a6bbadf2f72a5cb0297",
+   "quote": "Common caster level checks include the one required to overcome spell resistance, the dispel checks required when using dispel magic"
+  },
+  {
+   "bookId": "rules-compendium",
+   "pdfPage": 131,
+   "printedPage": 130,
+   "section": "Spell Resistance · Overcoming Spell Resistance",
+   "extractedPageSha256": "6b7d3ae265f37fa302744a1188da71dc89bc1067afbeac7393025779b647a93c",
+   "quote": "To affect a creature that has spell resistance, a spellcaster must make a caster level check (see page 31) at least equal to the creature's spell resistance."
+  },
+  {
+   "bookId": "player-s-handbook",
+   "pdfPage": 177,
+   "printedPage": 177,
+   "section": "Spell Resistance",
+   "extractedPageSha256": "df01487330dab757bbe0462a7c16ddace453acf72969b1193fe9ea36523c7724",
+   "quote": "If your spell is being resisted by a creature with spell resistance, you must make a caster level check (1d20 + caster level) at least equal to the creature's spell resistance for the spell to affect that creature."
+  }
+ ],
+ "spellResistanceFeats": [
+  {
+   "name": "Spell Penetration",
+   "bonus": 2,
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 100,
+     "printedPage": 100,
+     "section": "Spell Penetration",
+     "extractedPageSha256": "bda6b0d8eb05cea3831de4e1ba142a567acd928b01de8e433caebfaa85479e60",
+     "quote": "Benefit: You get a +2 bonus on caster level checks (1d20 + caster level) made to overcome a creature's spell resistance."
+    }
+   ]
+  },
+  {
+   "name": "Greater Spell Penetration",
+   "bonus": 2,
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 95,
+     "printedPage": 95,
+     "section": "Greater Spell Penetration",
+     "extractedPageSha256": "a658659aaad70a843d8a2b0cca2f24f21ee78e587268c4487a1480c9ba5dca7b",
+     "quote": "Benefit: You get a +2 bonus on caster level checks (1d20 + caster level) made to overcome a creature's spell resistance. This bonus stacks with the one from Spell Penetration (see page 100)."
+    }
+   ]
+  }
+ ],
+ "interpretations": [
+  {
+   "id": "CLC-001",
+   "rule": "The caster level used is the one shown on the Spells tab for the active class (including Practiced Spellcaster and negative levels). Adjustments for a particular spell, such as a domain granted power or a magic item, are not added automatically.",
+   "status": "interpretation"
+  },
+  {
+   "id": "CLC-002",
+   "rule": "The general caster level check is not capped. Spells that cap the caster level of a dispel check (for example +10 for dispel magic) are applied by the player.",
+   "status": "limitation"
+  }
+ ]
+}
