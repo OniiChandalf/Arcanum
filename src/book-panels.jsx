@@ -3,7 +3,8 @@ import {BookOpen,Plus,Search,X,Sparkles,Dices,RotateCcw,ChevronRight,Star,Info} 
 import * as R from './rules.js';
 import {books,useSources} from './books.jsx';
 
-export function BookCompendium({entries,query,setQuery,kind,setKind,openEntry,favorites,favorite,loadError}){
+export function BookCompendium({entries:allEntries,query,setQuery,kind,setKind,openEntry,favorites,favorite,loadError}){
+ const entries=allEntries.filter(e=>!R.sourceHidden(e));
  const {enabled}=useSources(),[source,setSource]=useState('enabled'),[level,setLevel]=useState('all'),[classId,setClassId]=useState('all'),[onlyFavorites,setOnlyFavorites]=useState(false),[limit,setLimit]=useState(60);
  const kinds=[['spell','Spells'],['feat','Feats'],['class','Classes'],['race','Races'],['magic item','Magic items'],['equipment','Equipment'],['power','Psionic powers'],['invocation','Invocations'],['skill trick','Skill tricks'],['monster','Monsters'],['skill','Skills'],['condition','Conditions'],['rules','Rules']];
  const list=entries.filter(e=>e.kind===kind&&(source==='all'||source==='enabled'&&R.sourceAllowed(e,enabled)||source==='srd'&&!e.bookId||e.bookId===source)&&(!onlyFavorites||favorites.includes(e.id))&&(!query||(e.name+' '+e.text+' '+e.source).toLowerCase().includes(query.toLowerCase()))&&(kind!=='spell'||classId==='all'||R.spellLevel(e,classId)!==undefined)&&(level==='all'||(classId==='all'?Object.values(e.meta?.levels||{}).includes(Number(level)):R.spellLevel(e,classId)===Number(level))));

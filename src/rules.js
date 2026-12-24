@@ -18,6 +18,7 @@ import bookClasses from './book-classes.json' with { type: 'json' };
 import spellLists from './book-spell-lists.json' with { type: 'json' };
 import psionicClasses from './psionic-classes.json' with { type: 'json' };
 import additionalRaces from './book-races.json' with { type: 'json' };
+import hiddenSourcebooks from './rules-data/hidden-sourcebooks.json' with { type: 'json' };
 import {RACE_OPTIONS, WARLOCK_KNOWN, WARLOCK_BLAST, ADEPT_KNOWN, PP_TABLES, swashbucklerLevel} from './book-mechanics.js';
 import {evaluateFeatRule,ruleForFeat} from './engine/feat-rules.js';
 import {featFacts,grantedFeats,hasGrantedFeat} from './engine/feat-facts.js';
@@ -79,7 +80,13 @@ export const signed=n=>n>=0?'+'+n:String(n);
 export const POINT_COST={8:0,9:1,10:2,11:3,12:4,13:5,14:6,15:8,16:10,17:13,18:16};
 export const pointCost=a=>ABILITIES.reduce((sum,k)=>sum+(POINT_COST[a[k]]??Infinity),0);
 export const allClasses=custom=>({...bookClasses,...psionicClasses,...srdClasses,...Object.fromEntries((custom||[]).filter(e=>e.kind==='class'&&e.classData).map(e=>[e.id,e.classData]))});
-export const sourceAllowed=(entry,enabled)=>!entry.bookId||!enabled||enabled.includes(entry.bookId);
+// Books the owner decided not to use (src/rules-data/hidden-sourcebooks.json).
+// They are never offered, whatever a stored enabledBooks list says. Lookups of
+// content a character already has do not go through this check.
+export const HIDDEN_BOOK_IDS=new Set(hiddenSourcebooks.books.map(b=>b.bookId));
+export const bookHidden=bookId=>HIDDEN_BOOK_IDS.has(bookId);
+export const sourceHidden=entry=>!!entry?.bookId&&bookHidden(entry.bookId);
+export const sourceAllowed=(entry,enabled)=>!entry.bookId||!bookHidden(entry.bookId)&&(!enabled||enabled.includes(entry.bookId));
 export function spellLevel(entry,classId){
  const explicit=entry.meta?.levels?.[classId];if(explicit!==undefined)return explicit;
  const c=CASTER[classId],list=c?.list||classId,name=slug(entry.name);

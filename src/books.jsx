@@ -2,9 +2,14 @@ import React, {createContext, useContext, useEffect, useState} from 'react';
 import {BookOpen, Search, ChevronLeft, ChevronRight, X, ArrowUpRight, Check, AlertCircle, Download, FileText} from 'lucide-react';
 import indexedBooks from './book-manifest.json';
 import pdfs from './book-pdfs.json';
+import {bookHidden} from './rules.js';
 
 export {pdfs};
-export const books=[...indexedBooks,...pdfs.filter((p,i)=>!indexedBooks.some(b=>b.id===p.bookId)&&pdfs.findIndex(v=>v.bookId===p.bookId)===i).map(p=>({id:p.bookId,title:p.title,code:p.bookId==='miniatures-handbook'?'MH':'KQ1',edition:'3.5',toc:[],pdfPages:p.pages,counts:{},pdfOnly:true}))];
+export const allBooks=[...indexedBooks,...pdfs.filter((p,i)=>!indexedBooks.some(b=>b.id===p.bookId)&&pdfs.findIndex(v=>v.bookId===p.bookId)===i).map(p=>({id:p.bookId,title:p.title,code:p.bookId==='miniatures-handbook'?'MH':'KQ1',edition:'3.5',toc:[],pdfPages:p.pages,counts:{},pdfOnly:true}))];
+// Library list without the books the owner hid; the reader still opens them
+// so source links of content a character already has keep working.
+export const books=allBooks.filter(b=>!bookHidden(b.id));
+const visiblePdfs=pdfs.filter(p=>!bookHidden(p.bookId));
 export const pdfUrl=(id,download=false)=>'/api/pdfs/'+id+'.pdf'+(download?'?download=1':'');
 export const SourceContext=createContext({enabled:books.map(b=>b.id)});
 export const useSources=()=>useContext(SourceContext);
@@ -51,7 +56,7 @@ export function BooksView({enabled,toggle,onOpen}){
   for(const {b,data} of loaded)for(const p of data.pages){const i=p.text.toLowerCase().indexOf(needle);if(i>=0)found.push({book:b,page:p,excerpt:p.text.slice(Math.max(0,i-100),i+250).replace(/\s+/g,' ')});}
   setResults(found);
  }catch(e){setError(e.message);}finally{setBusy(false);}}
- return <><div className="breadcrumbs">MY COLLECTION <ChevronRight size={13}/> SOURCEBOOKS</div><div className="page-heading"><div><h1>Your sourcebooks</h1><p>Choose the books your table uses. Follow every option back to its page.</p></div><span className="badge teal">{books.length} SOURCES · {pdfs.length} PDFS</span></div>
+ return <><div className="breadcrumbs">MY COLLECTION <ChevronRight size={13}/> SOURCEBOOKS</div><div className="page-heading"><div><h1>Your sourcebooks</h1><p>Choose the books your table uses. Follow every option back to its page.</p></div><span className="badge teal">{books.length} SOURCES · {visiblePdfs.length} PDFS</span></div>
   <form className="book-search-form" onSubmit={search}><div className="search"><Search size={19}/><input aria-label="Search sourcebook text" placeholder="Search every page of your books…" value={query} onChange={e=>setQuery(e.target.value)}/></div><select aria-label="Search in book" value={bookId} onChange={e=>setBookId(e.target.value)}><option value="all">All sourcebooks</option>{sortedBooks.filter(b=>!b.pdfOnly).map(b=><option key={b.id} value={b.id}>{b.title}</option>)}</select><button className="button primary" disabled={busy||query.trim().length<3}>{busy?'Searching…':'Search pages'}</button></form>
   <div className="book-sort-toolbar"><label htmlFor="book-sort">Sort sourcebooks</label><select id="book-sort" aria-label="Sort sourcebooks" value={sort} onChange={e=>setSort(e.target.value)}>{bookSortOptions.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></div>
   {error&&<div className="notice warning">{error}</div>}{searched&&<section className="panel book-search-results"><div className="panel-heading"><h2>{results.length} matching pages</h2><button className="text-link" onClick={()=>setSearched(false)}>Back to books</button></div>{sortedResults.slice(0,100).map(r=><button key={r.book.id+r.page.pdfPage} onClick={()=>onOpen(r.book.id,r.page.pdfPage,query)}><strong>{r.book.title} <span>p. {r.page.printedPage||'PDF '+r.page.pdfPage}</span></strong><p>{r.excerpt}</p><ChevronRight size={15}/></button>)}{results.length>100&&<p className="result-limit">Showing 100 pages. Choose a book or refine your search.</p>}{!results.length&&!busy&&<p className="result-limit">No pages found. Try a shorter phrase or another spelling.</p>}</section>}
@@ -60,7 +65,7 @@ export function BooksView({enabled,toggle,onOpen}){
 }
 
 export function BookReader({bookId,initialPage=1,query='',onClose}){
- const book=books.find(b=>b.id===bookId),[data,setData]=useState(null),[page,setPage]=useState(initialPage),[pageInput,setPageInput]=useState(''),[error,setError]=useState(''),[contents,setContents]=useState(false),[mode,setMode]=useState('pdf'),[pdfError,setPdfError]=useState('');
+ const book=allBooks.find(b=>b.id===bookId),[data,setData]=useState(null),[page,setPage]=useState(initialPage),[pageInput,setPageInput]=useState(''),[error,setError]=useState(''),[contents,setContents]=useState(false),[mode,setMode]=useState('pdf'),[pdfError,setPdfError]=useState('');
  const pdf=pdfs.find(p=>p.bookId===bookId);
  useEffect(()=>{let live=true;setPdfError('');if(pdf)fetch(pdfUrl(pdf.id),{method:'HEAD'}).then(r=>{if(!r.ok)throw Error('The PDF is temporarily unavailable. Please try opening it again.');}).catch(e=>{if(live)setPdfError(e.message);});return()=>{live=false;};},[bookId]);
  useEffect(()=>{let live=true;setData(null);setError('');setPage(initialPage);setMode('pdf');if(book?.pdfOnly)return;loadBook(bookId).then(v=>{if(live)setData(v);}).catch(e=>{if(live)setError(e.message);});return()=>{live=false;};},[bookId,initialPage]);
