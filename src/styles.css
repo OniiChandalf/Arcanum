@@ -113,3 +113,4 @@
 .natural-attacks .form-error{flex-basis:100%;color:var(--danger,#b42318);margin:0;font-size:12px}
 .class-resources strong small{display:block;font-size:8px;font-weight:400;color:#6a7161;margin-top:3px}.class-resources .resource-points{display:flex;align-items:center;gap:5px;flex:1}.class-resources .resource-points input{width:56px;min-height:28px;padding:4px 6px;font-size:10px}.class-resources .resource-points .button{min-height:28px;padding:4px 8px;font-size:10px}.class-resources>div>span{white-space:nowrap}
 .negative-levels{border-top:1px solid #ecefe4;padding:10px 16px}.negative-levels>label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:10px;color:#66705b}.negative-levels input{width:60px;min-height:28px;padding:4px 6px;font-size:10px}.negative-levels .condition-descriptions{border:0;padding:8px 0 0;background:none}
+.spell-row .spell-dc em{font-style:normal;opacity:.8}
