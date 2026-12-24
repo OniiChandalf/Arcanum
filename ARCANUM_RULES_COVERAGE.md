@@ -641,3 +641,12 @@ Unsupported (PRH-002): scrolls and wands of prohibited spells.
 
 Unsupported (RES-004): domain powers that are not daily uses (+1 caster level, Magic domain wand use, War domain Weapon Focus).
 
+## Domain caster level bonuses · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Chaos, Evil, Good, Law, Healing and Knowledge domain +1 caster level | not applied | shown as "CL n" on matching spell rows and used for their worked-out durations (PHB pp. 186-187) |
+| Quoted, fingerprinted passages | — | 8 (PHB pp. 173, 174, 186, 187) |
+
+Unsupported (DCL-003): the +1 in the caster level check buttons.
+

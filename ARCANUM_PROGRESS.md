@@ -1174,3 +1174,11 @@ Effect on saved characters: clerics with recorded domains see the new rows; stor
 
 Limitations: RES-004 (domain powers that are not daily uses).
 
+## Domain caster level bonuses · 24 December 2026 (same commit group as the specialist slots)
+
+What changed: `src/rules-data/domain-caster-level.json` (8 quotes: PHB pp. 173, 174, 186, 187; DCL-001 to DCL-003), `src/engine/domain-caster-level.js` (descriptor, subschool and school matching of the School line, +1 per matching recorded domain, explanation), `src/main.jsx` (a "CL n" tag with the explanation on matching spell rows; durations use that caster level), the domain, specialist, metamagic and conversion panels (durations use it too), build preflight block. Tests: `tests/domain-caster-level.test.js` (2 cases), `tests/domain-caster-level-ui.test.js` (2 bundled-app cases).
+
+Effect on saved characters: none; nothing is stored.
+
+Limitations: DCL-002 (two matching domains), DCL-003 (caster level check buttons).
+
