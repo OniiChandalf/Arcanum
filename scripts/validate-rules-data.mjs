@@ -169,3 +169,14 @@ for(const [id,s] of naturalSources){
  else if(!squash(text).includes(squash(s.quote)))naturalErrors.push('Quoted rule text not found on cited page: '+id);
 }
 if(naturalErrors.length){console.error(naturalErrors.join('\n'));process.exitCode=1;}else console.log('Validated natural attack rules and '+naturalSources.length+' quoted source passages.');
+
+// Class feature uses: schema and every quoted passage on its fingerprinted page.
+import {classResourceRules,validateClassResourceRules,classResourceQuotes} from '../src/engine/class-resources.js';
+const resourceErrors=[...validateClassResourceRules(classResourceRules)];
+const resourceSources=classResourceQuotes(classResourceRules);
+for(const [id,s] of resourceSources){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)resourceErrors.push('Source page changed; review required: '+id);
+ else if(!squash(text).includes(squash(s.quote)))resourceErrors.push('Quoted rule text not found on cited page: '+id);
+}
+if(resourceErrors.length){console.error(resourceErrors.join('\n'));process.exitCode=1;}else console.log('Validated '+classResourceRules.resources.length+' class feature uses and '+resourceSources.length+' quoted source passages.');
