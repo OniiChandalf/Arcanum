@@ -10,6 +10,7 @@ import {domainSlotImportErrors} from './engine/domain-spells.js';
 import {metamagicImportErrors} from './engine/metamagic.js';
 import {specialistSlotImportErrors} from './engine/specialist-slots.js';
 import {spontaneousEnergyImportErrors} from './engine/spontaneous-casting.js';
+import {spellProhibitedSchools,prohibitedSchoolImportErrors} from './engine/prohibited-schools.js';
 import spellClassAbbreviations from './rules-data/spell-class-abbreviations.json' with {type:'json'};
 const spellLevelCorrections=new Map(spellClassAbbreviations.levelCorrections.map(c=>[c.entryId,c.levels]));
 import {spellTouchAttackEvaluation} from './engine/spell-touch-attacks.js';
@@ -96,6 +97,8 @@ export const HIDDEN_BOOK_IDS=new Set(hiddenSourcebooks.books.map(b=>b.bookId));
 export const bookHidden=bookId=>HIDDEN_BOOK_IDS.has(bookId);
 export const sourceHidden=entry=>!!entry?.bookId&&bookHidden(entry.bookId);
 export const sourceAllowed=(entry,enabled)=>!entry.bookId||!bookHidden(entry.bookId)&&(!enabled||enabled.includes(entry.bookId));
+// Prohibited schools of a specialist wizard that rule out this spell (PHB p. 57; RC p. 123), lower case.
+export function spellProhibited(ch,entry,classId){return classId==='wizard'&&ch?.school?spellProhibitedSchools(entry?.meta?.School,ch.prohibitedSchools):[];}
 export function spellLevel(entry,classId){
  // Three PHB entries carry the Level line of a neighbouring spell (DATA-006); their cited PHB page gives the corrected levels.
  const corrected=spellLevelCorrections.get(entry.id);if(corrected)return corrected[classId];
@@ -528,6 +531,7 @@ export function validateImport(data,custom=[]){
  if(metamagicImportErrors(data.metamagicPrepared).length)throw new Error('Invalid prepared metamagic spells.');
  if(specialistSlotImportErrors(data.specialistSlots).length)throw new Error('Invalid specialist slots.');
  if(spontaneousEnergyImportErrors(data.spontaneousEnergy).length)throw new Error('Invalid spontaneous casting choice.');
+ if(prohibitedSchoolImportErrors(data.prohibitedSchools).length)throw new Error('Invalid prohibited schools.');
  if(naturalAttackImportErrors(data.naturalAttacks).length)throw new Error('Invalid natural attacks.');
  if(data.encumbrance!==undefined&&(!data.encumbrance||typeof data.encumbrance!=='object'||Array.isArray(data.encumbrance)||Object.keys(data.encumbrance).some(k=>!['mode','countCoins'].includes(k))||data.encumbrance.mode!==undefined&&!ENCUMBRANCE_MODES.includes(data.encumbrance.mode)||data.encumbrance.countCoins!==undefined&&typeof data.encumbrance.countCoins!=='boolean'))throw new Error('Invalid encumbrance settings.');
  if(experienceImportErrors(data.experience).length)throw new Error('Invalid experience point data.');

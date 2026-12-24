@@ -4,11 +4,12 @@ import {evaluateSpecialistSlots,prepareSpecialistSlot,spendSpecialistSlot} from 
 import {evaluateSpellSaveDc,spellDcExplanation,spellAllowsNoSave} from './engine/spell-dc.js';
 import {spellDuration} from './engine/spell-durations.js';
 import {ABILITY_NAMES} from './rules.js';
+import {spellProhibitedSchools} from './engine/prohibited-schools.js';
 
 // The specialist wizard's extra slot of the specialty school at each spell
 // level (PHB p. 57). The chosen spells are saved in ch.specialistSlots.
 export function SpecialistSlotPanel({ch,d,cls,slots,caster,casterLevel=0,entries,update,notify,openEntry,blocked}){
- const known=ch.spells.filter(s=>s.classId===cls).map(s=>{const e=entries.find(x=>x.id===s.id);return {spellId:s.id,level:s.level,school:e?.meta?.School||'',name:e?.name||s.id};});
+ const known=ch.spells.filter(s=>s.classId===cls).map(s=>{const e=entries.find(x=>x.id===s.id);return {spellId:s.id,level:s.level,school:e?.meta?.School||'',name:e?.name||s.id};}).filter(k=>!spellProhibitedSchools(k.school,ch.prohibitedSchools).length);
  const rows=evaluateSpecialistSlots({school:ch.school,slots,known,raw:ch.specialistSlots});
  if(!rows.length)return null;
  const dcAb=caster.dcAbility||caster.ability;

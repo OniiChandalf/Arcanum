@@ -301,3 +301,14 @@ for(const c of abbreviationRules.levelCorrections||[]){
  if(!line||c.levels.sorcerer!==+line[1]||c.levels.wizard!==+line[1])abbreviationErrors.push('Level correction does not match its quoted Level line: '+c.entryId);
 }
 if(abbreviationErrors.length){console.error(abbreviationErrors.join('\n'));process.exitCode=1;}else console.log('Validated '+Object.keys(abbreviationRules.abbreviations).length+' spell class abbreviations, '+abbreviationRules.levelCorrections.length+' level corrections and '+(abbreviationRules.sources.length+abbreviationRules.levelCorrections.length)+' quoted source passages.');
+
+// Prohibited schools: schema and every quoted passage on its fingerprinted page.
+import {prohibitedSchoolRules,validateProhibitedSchoolRules,prohibitedSchoolQuotes} from '../src/engine/prohibited-schools.js';
+const prohibitedErrors=[...validateProhibitedSchoolRules(prohibitedSchoolRules)];
+const prohibitedSources=prohibitedSchoolQuotes(prohibitedSchoolRules);
+for(const [id,s] of prohibitedSources){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)prohibitedErrors.push('Source page changed; review required: '+id+' p. '+s.pdfPage);
+ else if(!squash(text).includes(squash(s.quote)))prohibitedErrors.push('Quoted rule text not found on cited page: '+id+' p. '+s.pdfPage);
+}
+if(prohibitedErrors.length){console.error(prohibitedErrors.join('\n'));process.exitCode=1;}else console.log('Validated prohibited schools and '+prohibitedSources.length+' quoted source passages.');

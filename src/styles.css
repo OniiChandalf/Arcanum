@@ -136,3 +136,7 @@
 .specialist-slots{margin-top:0}
 .spontaneous-choice{display:flex;flex-wrap:wrap;gap:8px}
 .spontaneous-options .spell-row{padding:10px 0}
+.prohibited-schools{grid-column:1/-1;border:1px solid #e2e0d8;border-radius:5px;padding:10px 14px;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px}
+.prohibited-schools legend{font-size:12px;padding:0 4px;color:#6b6b63}
+.prohibited-schools label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.spell-prohibited{color:#9a4a3a;font-weight:600}
