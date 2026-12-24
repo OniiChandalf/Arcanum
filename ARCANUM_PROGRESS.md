@@ -1082,7 +1082,9 @@ What changed: `src/rules-data/spell-save-dc.json` (formula, school feats and the
 
 Effect on saved characters: none stored. A character with two Spell Focus entries for the same school now shows one +1 instead of two.
 
-Limitations: SDC-001 to SDC-004. The per-slot DC in the slot summary stays 10 + slot level + ability modifier (no school feats).
+A spell whose Saving Throw line is exactly "None" now shows "No save" instead of a DC (SDC-005).
+
+Limitations: SDC-001 to SDC-005. The per-slot DC in the slot summary stays 10 + slot level + ability modifier (no school feats).
 
 ## Domain spells and domain slots · 24 December 2026 (same pull request as class feature uses)
 

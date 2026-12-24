@@ -32,6 +32,8 @@ export function evaluateSpellSaveDc({spellLevel=0,abilityMod=0,abilityName='abil
  }
  return {dc:rows.reduce((t,r)=>t+r.value,0),school:schoolId,rows};
 }
+// A spell whose Saving Throw line is just "None" allows no save, so no DC is shown.
+export function spellAllowsNoSave(savingThrowLine){return /^\s*none\.?\s*$/i.test(String(savingThrowLine??''));}
 export function spellDcExplanation(result){
  return result.rows.map(r=>(r.value<0?'−'+Math.abs(r.value):(r.label==='Base'?'':'+')+r.value)+' '+r.label+' ('+r.source+')').join(', ')+' = DC '+result.dc;
 }

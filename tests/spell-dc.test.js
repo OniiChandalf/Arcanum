@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {evaluateSpellSaveDc,spellSchool,spellDcExplanation,validateSpellSaveDcRules,spellSaveDcRules,spellSaveDcQuotes} from '../src/engine/spell-dc.js';
+import {evaluateSpellSaveDc,spellAllowsNoSave,spellSchool,spellDcExplanation,validateSpellSaveDcRules,spellSaveDcRules,spellSaveDcQuotes} from '../src/engine/spell-dc.js';
 
 test('spell save DC is 10 + spell level + casting ability modifier (RC p. 113, PHB p. 177)',()=>{
  const r=evaluateSpellSaveDc({spellLevel:3,abilityMod:4,abilityName:'Intelligence',school:'Evocation [Fire]'});
@@ -44,4 +44,13 @@ test('spell save DC data is complete and every quote names its page',()=>{
  assert.equal(quotes.length,5);
  for(const [,s] of quotes){assert.ok(s.quote&&s.extractedPageSha256&&s.pdfPage);}
  assert.deepEqual(validateSpellSaveDcRules({kind:'spell-save-dc',schemaVersion:1,base:11,formulaSources:[],feats:[],racial:[]}),['Spell save DC base must be 10.','Missing formula sources.']);
+});
+
+test('only a Saving Throw line of exactly None hides the DC',()=>{
+ assert.equal(spellAllowsNoSave('None'),true);
+ assert.equal(spellAllowsNoSave(' none. '),true);
+ assert.equal(spellAllowsNoSave('None; see text'),false);
+ assert.equal(spellAllowsNoSave('None or Will negates (harmless)'),false);
+ assert.equal(spellAllowsNoSave('Will negates'),false);
+ assert.equal(spellAllowsNoSave(undefined),false,'unknown lines keep the DC');
 });

@@ -41,7 +41,8 @@ test('each spell row shows its own save DC with school feats and the gnome illus
  await until(()=>dcOf(document,'Color Spray'),'spell rows');
  // Int 16 (+3), 1st-level spells: base DC 14.
  assert.equal(normalize(dcOf(document,'Sleep').textContent),'DC 14');
- assert.equal(normalize(dcOf(document,'Magic Missile').textContent),'DC 14');
+ assert.equal(dcOf(document,'Magic Missile'),null,'Magic Missile allows no save');
+ assert.match(normalize([...document.querySelectorAll('.spell-row.known')].find(r=>r.querySelector('.rule-name')?.textContent==='Magic Missile').textContent),/Evocation \[Force\] · No save/);
  const spray=dcOf(document,'Color Spray');
  assert.equal(normalize(spray.textContent),'DC 16 (incl. Spell Focus +1, Gnome illusion spells +1)');
  assert.equal(spray.getAttribute('title'),'10 Base (RC 113), +1 Spell level (RC 113), +3 Intelligence modifier (RC 113), +1 Spell Focus (Illusion) (PHB 100), +1 Gnome illusion spells (PHB 17) = DC 16');
