@@ -497,3 +497,18 @@ Encounter awards (DMG Table 2-6), story awards, level loss (death, energy drain)
 | Source verification | — | all quotes re-checked against a fresh extraction of the owner's PHB PDF; PHB errata (02/17/2006) checked: the p. 99 entry (Run) and the p. 155 entry (overrun on a charge) change none of these rules |
 
 Unsupported (CBT-005): natural attacks, double weapons, Manyshot and Improved Rapid Shot, Spring Attack, Whirlwind Attack, Cleave, Two-Weapon Defense, shield-hand checks for two-handed grip, round tracking (CBT-004).
+
+## Conditions with automated effects · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Conditions on the sheet | 12 | 27 (adds cowering, dazzled, deafened, disabled, dying, fascinated, flat-footed, grappling, helpless, invisible, paralyzed, pinned, stable, staggered, unconscious) |
+| Implied conditions | none | unconscious and paralyzed → helpless; dying and stable → unconscious; pinned → grappling |
+| Attack modifiers | fear, sickened, entangled, prone | + dazzled −1, invisible +2 (vs. sighted), grappling −4 (light weapons and unarmed only); panicked attack penalty removed (CND-003) |
+| Attack availability | none | no actions / unable to attack disables attack buttons; staggered and disabled allow one attack; prone allows only crossbows and shuriken among ranged weapons; fatigued, exhausted, entangled cannot charge; grappling forbids two-weapon fighting |
+| AC | blinded, stunned | + cowering −2 and no Dex; flat-footed no Dex (uncanny dodge keeps it); helpless and pinned Dex −5, dodge lost; helpless −4 against melee in the AC context check |
+| Initiative, skills, speed | fear, sickened | + deafened −4 initiative; dazzled −1 Search/Spot; fascinated −4 Listen/Spot; blinded −4 Search; disabled half speed |
+| Quoted, fingerprinted passages | — | 27 (PHB glossary and combat chapter, DMG p. 300, Rules Compendium p. 35) |
+| Source verification | — | extracted page text of the owner's PDFs; errata not re-read |
+
+Unsupported (CND-002, CND-005): paralyzed Strength/Dexterity 0 outside AC, blinded skill penalties other than Search, deafened Listen and spell failure, energy drain and negative levels, confusion behaviour, condition durations.
