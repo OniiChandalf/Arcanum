@@ -465,3 +465,18 @@ Supplement spellcasting classes have no reviewed tradition yet and lead to revie
 | Source verification | — | extracted page text; printed books and errata not re-read |
 
 Unsupported: weights of armor and weapons sized for non-Medium wearers, carrying capacity modifiers other than Strength, container weights, quadruped race data, lifting/dragging automation, fly speed under load.
+
+## Version 22H — experience points and level thresholds · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| XP thresholds as structured, quoted data | none | levels 1-30 (PHB Table 3-2 p. 22, DMG Table 6-19 p. 206); beyond 30 by the DMG p. 206 rule |
+| XP stored on the character | no | `experience` ledger, optional (start, award, spend, DM correction) |
+| ECL used for thresholds (level adjustment, DMG p. 172) | — | yes; racial Hit Dice not modeled |
+| One level per award (PHB p. 58) | — | applied, with the excess shown as not kept |
+| XP spending limit (PHB pp. 88, 140) | — | applied |
+| Multiclass XP penalty (PHB p. 60) | — | applied for base classes and the 7 PHB races; prestige classes do not count (owner's campaign ruling, XP-001); DM ruling per award when a custom class or an unrecorded favored class changes the result |
+| Level-up check against XP | — | warning plus DM override when the XP is short |
+| Source verification | — | PHB and DMG extracted text and owner's PDFs; PHB 02/17/2006 and DMG 3/2004 errata checked (no entry applies) |
+
+Encounter awards (DMG Table 2-6), story awards, level loss (death, energy drain), racial Hit Dice and favored classes of supplement races remain manual or unsupported.
