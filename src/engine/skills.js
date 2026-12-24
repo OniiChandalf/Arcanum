@@ -5,6 +5,7 @@ import rules from '../rules-data/skills.json' with {type:'json'};
 export const SKILL_GROUPS=rules.groups;
 export const isSkillStat=stat=>typeof stat==='string'&&(stat==='skills'||stat.startsWith('skill:')||stat.startsWith('skill-group:'));
 const ref=pdfPage=>({bookId:'player-s-handbook',pdfPage});
+const title=s=>s.charAt(0).toUpperCase()+s.slice(1);
 export function skillModifierErrors(m){
  if(m.stat?.startsWith('skill-group:')&&!Object.hasOwn(SKILL_GROUPS,m.stat.slice(12)))return ['Choose a supported skill group.'];
  return isSkillStat(m.stat)?skillTaskModifierErrors(m):[];
@@ -19,7 +20,7 @@ function collectSkillModifiers(ch,skill){
  }
  return rows;
 }
-export function createSkillEvaluation(ch,{skill,ranks,ability,abilityScore,race,speed,armor,shield,conditions=[],hasFeat}){
+export function createSkillEvaluation(ch,{skill,ranks,ability,abilityScore,race,speed,armor,shield,load,speedReduced,slowedBy,conditions=[],hasFeat}){
  const rows=[],row=(source,sourceId,value,type='untyped',extra={})=>rows.push({source,sourceId,value,type,stat:'skill:'+skill.id,...extra});
  row('Purchased ranks','skill:ranks',Math.floor(ranks[skill.id]||0),'untyped',{component:'ranks',sourceRef:ref(62)});
  row('Effective '+skill.ability.toUpperCase(),'skill:ability',ability,'untyped',{component:'ability',sourceRef:ref(63)});
@@ -34,15 +35,21 @@ export function createSkillEvaluation(ch,{skill,ranks,ability,abilityScore,race,
  for(const s of skillTaskRules.conditionalSynergies)if(s.skill===skill.id)row(s.requires+' conditional synergy (5 ranks)','synergy:'+s.requires,s.value,s.type,{requiresRanks:s.ranks,actualRanks:ranks[s.requires]||0,requiredSkill:s.requires,when:s.when,whenReasons:s.whenReasons,sourceRef:s.sourceRef});
  for(const c of rules.conditions)if(c.ids.some(id=>conditions.includes(id)))row(c.source,c.sourceId,c.value,c.type,{sourceRef:c.sourceRef});
  rows.push(...collectSkillModifiers(ch,skill));
- return {skill,modifiers:rows,ranks:ranks[skill.id]||0,ability,abilityScore,conditions:[...conditions],equipment:[['armor',armor],['shield',shield]].filter(([,i])=>i).map(([kind,i])=>({kind,name:i.name||'Racial body armor',acp:i.acp||0,proficient:i.proficient})),armorSlows:!!armor&&['medium','heavy'].includes(armor.category)&&!['dwarf','dream-dwarf'].includes(race.id)};
+ return {skill,modifiers:rows,ranks:ranks[skill.id]||0,ability,abilityScore,conditions:[...conditions],equipment:[['armor',armor],['shield',shield]].filter(([,i])=>i).map(([kind,i])=>({kind,name:i.name||'Racial body armor',acp:i.acp||0,proficient:i.proficient})),load:load&&['medium','heavy','overloaded','beyond-lift'].includes(load.category)&&Number.isFinite(load.checkPenalty)&&load.checkPenalty<0?{category:load.category,checkPenalty:load.checkPenalty}:null,armorSlows:typeof speedReduced==='boolean'?speedReduced:!!armor&&['medium','heavy'].includes(armor.category)&&!['dwarf','dream-dwarf'].includes(race.id),slowedBy:Array.isArray(slowedBy)?[...slowedBy]:armor&&['medium','heavy'].includes(armor.category)?['armor']:[]};
 }
 export function evaluateSkill(evaluation,request={}){
  const e=evaluation,s=e.skill,normalized=normalizeSkillContext(e,request),{context,facts,definition:selected,resolution,opposition,dcSource}=normalized,task=context.task;
  const armorRows=e.equipment.map(i=>({stat:'skill:'+s.id,source:i.name+' armor check penalty',sourceId:'skill:acp:'+i.kind,type:'untyped',component:'armor',value:(s.id==='swim'?2:1)*i.acp,active:s.armor||selected.armor===true||i.proficient===false&&['str','dex'].includes(s.ability),sourceRef:ref(122)}));
+ // Load check penalty works like an armor check penalty; only the worse of
+ // armor (with shield) and load applies (PHB 161-162).
+ const loadApplies=!!e.load&&(s.armor||selected.armor===true),loadValue=e.load?(s.id==='swim'?2:1)*e.load.checkPenalty:0;
+ const armorTotal=armorRows.filter(r=>r.active).reduce((n,r)=>n+r.value,0),loadWins=loadApplies&&loadValue<armorTotal;
+ const loadRows=e.load?[{stat:'skill:'+s.id,source:title(e.load.category)+' load check penalty',sourceId:'skill:load',type:'untyped',component:'armor',value:loadValue,active:loadApplies,sourceRef:ref(162)}]:[];
  const taskRows=skillTaskRules.modifiers.filter(m=>m.skill===s.id).map(m=>({...m,stat:'skill:'+s.id}));
- const trace=evaluateModifiers([...e.modifiers,...armorRows,...taskRows],{stat:'skill:'+s.id,conditions:e.conditions,context:facts,applicability:m=>m.invalidTarget||(m.skillTask&&m.skillTask!=='any'&&m.skillTask!==task?'Task requirement not met: '+m.skillTask:'')||(m.requiresRanks&&m.actualRanks<m.requiresRanks?'Requires '+m.requiresRanks+' actual ranks in '+m.requiredSkill+' (has '+m.actualRanks+')':'')});
+ const nonstacking=m=>e.load&&loadApplies&&m.active!==false&&(m.sourceId==='skill:load'?!loadWins&&'Armor check penalty is equal or worse; armor and load penalties do not stack (PHB 161)':m.component==='armor'&&m.sourceId?.startsWith('skill:acp:')&&loadWins&&'Load check penalty is worse; armor and load penalties do not stack (PHB 161)')||'';
+ const trace=evaluateModifiers([...e.modifiers,...armorRows,...loadRows,...taskRows],{stat:'skill:'+s.id,conditions:e.conditions,context:facts,applicability:m=>nonstacking(m)||m.invalidTarget||(m.skillTask&&m.skillTask!=='any'&&m.skillTask!==task?'Task requirement not met: '+m.skillTask:'')||(m.requiresRanks&&m.actualRanks<m.requiresRanks?'Requires '+m.requiresRanks+' actual ranks in '+m.requiredSkill+' (has '+m.actualRanks+')':'')});
  for(const m of trace.modifiers)if(!m.applied&&m.whenReasons){const key=Object.keys(m.whenReasons).find(k=>m.reason.startsWith('Context requirement not met: '+k+' = '));if(key)m.reason=m.whenReasons[key];}
- const restriction=s.trained&&e.ranks<1?'Requires at least 1 actual skill rank; bonuses do not grant training.':s.id==='tumble'&&e.armorSlows?'Tumble unavailable while armor reduces speed (PHB 84).':'';
+ const restriction=s.trained&&e.ranks<1?'Requires at least 1 actual skill rank; bonuses do not grant training.':s.id==='tumble'&&e.armorSlows?(e.slowedBy?.includes('load')&&!e.slowedBy.includes('armor')?'Tumble unavailable while load reduces speed (PHB 84).':e.slowedBy?.includes('load')?'Tumble unavailable while armor and load reduce speed (PHB 84).':'Tumble unavailable while armor reduces speed (PHB 84).'):'';
  const limitation=e.ranks<1&&(s.id.startsWith('knowledge-')||s.id==='sleight-of-hand')?'Limited untrained uses exist (Knowledge DC ≤10; Sleight of Hand DC ≤10 or hiding an object). Use manual dice with DM adjudication for those exceptions.':'';
  return {...trace,armor:trace.modifiers.filter(m=>m.applied&&m.component==='armor').reduce((n,m)=>n+m.value,0),canRoll:!restriction,restriction,limitation,task,context,resolution,opposition,dcSource,taskNotes:selected.notes||'',taskSource:selected.sourceRef||null};
 }
