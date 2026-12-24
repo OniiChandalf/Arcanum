@@ -797,5 +797,9 @@ What changed:
 - `src/book-classes.json`, `public/book-options.json`: DATA-004 values.
 - Tests: `tests/book-class-hit-dice-skill-points.test.js` (5 cases: catalog values, runtime values, page-text evidence per correction, compendium metadata, saved character keeps rolls and gets the corrected budget); status assertions in `class-entry`, `cleric-domains` and `feat-facts` tests updated.
 
-Verification (24 Dec 2026, cloud container): affected suites (sourcebooks, prestige skill points, prerequisites, feat facts, class entry, cleric domains, feat runtime, new test file) 87/87. Full regression and production build: see the result line below.
+- `scripts/build/reference-inputs.json`: size and SHA-256 of `book-options.json` updated (reviewed reference change, as the build packaging rules require).
+
+Verification (24 Dec 2026, cloud container): affected suites (sourcebooks, prestige skill points, prerequisites, feat facts, class entry, cleric domains, feat runtime, new test file) 87/87. Full regression `node --test --test-concurrency=1 --test-timeout=1200000 tests/*.test.js`: **544 passed / 0 failed / 0 cancelled** (539 from 22E + 5 new), exit 0. The first `npm run build` stopped at the pinned reference check for the changed `book-options.json`; after updating that allowlist row the build passed (37 reference files, 4 embedded resources) and `tests/build-packaging.test.js` passed again (14/14). No browser check: the change is data shown as hit die and skill points, covered by engine tests.
+
+Deployment note: `book-options.json` is a reference file served from R2. After merging, a deploy also needs the reference upload step (`python scripts/import-rulebooks.py`, see `ARCANUM_DEPLOYMENT_CLOUDFLARE.md`), otherwise the compendium keeps showing the old hit die and skill points for these classes. Character calculations use the bundled `src/book-classes.json` and are correct after the Worker deploy alone.
 
