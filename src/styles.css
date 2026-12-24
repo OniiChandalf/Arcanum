@@ -131,3 +131,5 @@
 .caster-level-checks{display:inline-flex;gap:6px;flex-wrap:wrap}
 .caster-level-checks .button{font-size:10px;padding:4px 8px;min-height:26px}
 .spell-row .spell-duration{white-space:nowrap}
+.spell-row .spell-dc{white-space:nowrap}
+.spell-row .spell-dc em{white-space:normal}
