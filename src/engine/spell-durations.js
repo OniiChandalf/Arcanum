@@ -13,9 +13,9 @@ function unitText(unit,n){
  const base=u.replace(/s$/,'');
  return n+' '+base+(n===1?'':'s');
 }
-// "1 round + 2 rounds" -> "3 rounds" when both parts use the same unit.
+// "1 round + 2 rounds" -> "3 rounds" when both parts use the same unit; a die roll ("1d4 days") is never added.
 function combine(text){
- return text.replace(new RegExp('(\\d+) '+UNIT+' \\+ (\\d+) '+UNIT,'gi'),(m,a,u1,b,u2)=>u1.replace(/s$|\.$/,'').toLowerCase()===u2.replace(/s$|\.$/,'').toLowerCase()?unitText(u1,Number(a)+Number(b)):m);
+ return text.replace(new RegExp('(?<![\\dd])(\\d+) '+UNIT+' \\+ (\\d+) '+UNIT,'gi'),(m,a,u1,b,u2)=>u1.replace(/s$|\.$/,'').toLowerCase()===u2.replace(/s$|\.$/,'').toLowerCase()?unitText(u1,Number(a)+Number(b)):m);
 }
 export function spellDuration(line,casterLevel){
  const text=String(line??'').trim(),cl=Number.isInteger(casterLevel)&&casterLevel>0?casterLevel:0;
@@ -30,6 +30,9 @@ const NOT_TIMED=/concentration|instantaneous|permanent|see text|discharge|until|
 export function extendedDuration(line,casterLevel){
  const base=spellDuration(line,casterLevel);
  if(!base.text)return {text:'',doubled:false,note:''};
+ // A rolled duration such as "1d4+1 rounds" is timed too: roll it and double the result (PHB p. 94).
+ const dice=new RegExp('^(\\d+d\\d+(?:\\s*[+-]\\s*\\d+)?) '+UNIT+'(\\s*\\(D\\))?$','i').exec(base.text);
+ if(dice)return {text:'('+dice[1].replace(/\s+/g,'')+') × 2 '+(/^min/i.test(dice[2])?'min.':dice[2].replace(/^round$/i,'rounds').replace(/^minute$/i,'minutes').replace(/^hour$/i,'hours').replace(/^day$/i,'days'))+(dice[3]?' (D)':''),doubled:true,note:'Extend Spell: roll the duration and double it (PHB p. 94).'};
  if(NOT_TIMED.test(base.text)||!new RegExp('\\d+ '+UNIT,'i').test(base.text))return {text:base.text,doubled:false,note:'Extend Spell: only timed durations double (PHB p. 94); check the spell text.'};
  const text=base.text.replace(new RegExp('(\\d+) '+UNIT,'gi'),(m,n,u)=>unitText(u,Number(n)*2));
  return {text,doubled:true,note:''};

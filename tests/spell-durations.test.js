@@ -27,7 +27,13 @@ test('Extend Spell doubles timed durations only (PHB p. 94)',()=>{
  assert.deepEqual(extendedDuration('1 min./level (D)',7),{text:'14 min. (D)',doubled:true,note:''});
  assert.equal(extendedDuration('24 hours',3).text,'48 hours');
  assert.equal(extendedDuration('1 round + 1 round per three levels',9).text,'8 rounds');
- for(const l of ['Instantaneous','Permanent','Concentration, up to 1 round/level (D)','1d4+1 rounds','1 round/level or until discharged, whichever comes first','1 round per three levels; see text']){
+ assert.equal(spellDuration('1d4 days + one day/level',6).text,'1d4 days + 6 days','a die roll is not added to a fixed part');
+ // DUR-002: a rolled duration is timed, so it doubles too.
+ assert.deepEqual(extendedDuration('1d4+1 rounds',6),{text:'(1d4+1) × 2 rounds',doubled:true,note:'Extend Spell: roll the duration and double it (PHB p. 94).'});
+ assert.equal(extendedDuration('2d4 rounds (D)',6).text,'(2d4) × 2 rounds (D)');
+ assert.equal(extendedDuration('1d6 hours',6).text,'(1d6) × 2 hours');
+ assert.equal(extendedDuration('Instantaneous; 1d4 rounds; see text',6).doubled,false);
+ for(const l of ['Instantaneous','Permanent','Concentration, up to 1 round/level (D)','1d4 rounds; see text','1 round/level or until discharged, whichever comes first','1 round per three levels; see text']){
   const r=extendedDuration(l,6);assert.equal(r.doubled,false,l);assert.match(r.note,/PHB p. 94/);
  }
 });

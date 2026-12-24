@@ -45,7 +45,7 @@
   },
   {
    "id": "DUR-002",
-   "rule": "Extend Spell doubles a duration only when the whole line is timed: lines with concentration, instantaneous, permanent, dice, \"until discharged\" or \"see text\" are shown with a note instead of a doubled value.",
+   "rule": "Extend Spell doubles a duration only when the whole line is timed. A rolled duration (for example 1d4+1 rounds) is timed: it is shown as the roll times 2. Lines with concentration, instantaneous, permanent, \"until discharged\", \"see text\" or several parts are shown with a note instead of a doubled value.",
    "status": "interpretation"
   },
   {
