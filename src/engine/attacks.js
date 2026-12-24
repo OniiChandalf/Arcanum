@@ -3,13 +3,15 @@ export function collectAttackModifiers(ch){
  const rows=[];for(const [kind,items] of [['effect',ch.effects||[]],['item',(ch.inventory||[]).filter(i=>i.equipped)]])for(const [i,item] of items.entries())for(const b of item.bonuses||[])if(b.stat==='attacks')rows.push({...b,source:typeof b.source==='string'&&b.source||item.name||kind,sourceId:typeof b.sourceId==='string'&&b.sourceId.trim().toLowerCase()||item.ruleId||kind+':'+(item.name||item.id||i),active:item.active!==false&&b.active!==false});return rows;
 }
 export function evaluateAttack(evaluation,{index=0,context={},rangePenalty=0}={}){
- const count=Math.max(1,Math.min(4,Math.ceil(evaluation.bab/5))),opportunity=context.opportunity===true;
+ // A full-attack sequence (two-weapon off hand, flurry, Rapid Shot, charge) may
+ // replace the iterative adjustments derived from BAB.
+ const sequence=Array.isArray(evaluation.sequence)&&evaluation.sequence.length?evaluation.sequence:Array.from({length:Math.max(1,Math.min(4,Math.ceil(evaluation.bab/5)))},(_,i)=>-i*5),count=sequence.length,opportunity=context.opportunity===true;
  if(!Number.isInteger(index)||index<0||index>=count||opportunity&&index!==0)throw Error('Unsupported iterative attack index.');
  if(opportunity&&evaluation.ranged)throw Error('Attacks of opportunity require a melee weapon.');
  if(!Number.isInteger(rangePenalty)||rangePenalty>0||rangePenalty< -40)throw Error('Range penalty must be a whole number from −40 to 0.');
  const facts={attackKind:evaluation.ranged?'ranged':'melee',opportunity};
- const trace=evaluateModifiers([...evaluation.modifiers,...(evaluation.ranged&&rangePenalty?[{stat:'attacks',source:'Manual range penalty (PHB 134)',sourceId:'context:range',type:'untyped',value:rangePenalty}]:[])],{base:-index*5,stat:'attacks',conditions:evaluation.conditions,context:facts,applicability:m=>m.attackApplies&&m.attackApplies!=='any'&&m.attackApplies!==facts.attackKind?'Requires '+m.attackApplies+' attack':m.attackDuring&&m.attackDuring!=='any'&&(m.attackDuring!=='opportunity'||!opportunity)?'Requires attack of opportunity':''});
- return {...trace,index,context:facts,rangePenalty:evaluation.ranged?rangePenalty:0,iterativeAdjustment:-index*5};
+ const trace=evaluateModifiers([...evaluation.modifiers,...(evaluation.ranged&&rangePenalty?[{stat:'attacks',source:'Manual range penalty (PHB 134)',sourceId:'context:range',type:'untyped',value:rangePenalty}]:[])],{base:sequence[index],stat:'attacks',conditions:evaluation.conditions,context:facts,applicability:m=>m.attackApplies&&m.attackApplies!=='any'&&m.attackApplies!==facts.attackKind?'Requires '+m.attackApplies+' attack':m.attackDuring&&m.attackDuring!=='any'&&(m.attackDuring!=='opportunity'||!opportunity)?'Requires attack of opportunity':''});
+ return {...trace,index,context:facts,rangePenalty:evaluation.ranged?rangePenalty:0,iterativeAdjustment:sequence[index]};
 }
 export function attackRoll(evaluation,request={},dice){
  const trace=evaluateAttack(evaluation,request),d20=dice.detail?.[0]?.rolls?.[0],targetAC=request.targetAC??null;
