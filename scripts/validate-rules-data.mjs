@@ -71,3 +71,27 @@ for(const book of classSkillBooks){
  }
 }
 if(classSkillErrors.length){console.error(classSkillErrors.join('\n'));process.exitCode=1;}else console.log('Validated '+classSkillCount+' supplement class skill lists from '+classSkillBooks.length+' book(s).');
+
+// Spellcasting traditions (arcane/divine) and the able-to-cast rule used by
+// prestige class spellcasting requirements: schema plus quoted passages on
+// their fingerprinted pages.
+import {spellcastingTraditions,validateSpellcastingTraditions} from '../src/engine/spellcasting.js';
+const traditionErrors=[...validateSpellcastingTraditions(spellcastingTraditions)];
+const traditionQuotes=[...spellcastingTraditions.ableToCast.sources.map(s=>['able-to-cast',s]),...spellcastingTraditions.classes.flatMap(c=>c.sources.map(s=>['tradition-'+c.classId,s]))];
+for(const [id,s] of traditionQuotes){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)traditionErrors.push('Source page changed; review required: '+id);
+ else if(!squash(text).includes(squash(s.quote)))traditionErrors.push('Quoted rule text not found on cited page: '+id);
+}
+if(traditionErrors.length){console.error(traditionErrors.join('\n'));process.exitCode=1;}else console.log('Validated '+spellcastingTraditions.classes.length+' spellcasting traditions and '+traditionQuotes.length+' quoted source passages.');
+// Martial weapon proficiency grants (eldritch knight requirement): schema plus
+// quoted class proficiency lines on their fingerprinted pages.
+import {martialWeaponProficiency,validateMartialWeaponProficiency} from '../src/engine/weapon-proficiency.js';
+const proficiencyErrors=[...validateMartialWeaponProficiency(martialWeaponProficiency)];
+const proficiencyQuotes=[...martialWeaponProficiency.rule.sources.map(s=>['martial-rule',s]),...[...martialWeaponProficiency.allMartial,...martialWeaponProficiency.notAllMartial].flatMap(c=>c.sources.map(s=>['proficiency-'+c.classId,s]))];
+for(const [id,s] of proficiencyQuotes){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)proficiencyErrors.push('Source page changed; review required: '+id);
+ else if(!squash(text).includes(squash(s.quote)))proficiencyErrors.push('Quoted rule text not found on cited page: '+id);
+}
+if(proficiencyErrors.length){console.error(proficiencyErrors.join('\n'));process.exitCode=1;}else console.log('Validated '+(martialWeaponProficiency.allMartial.length+martialWeaponProficiency.notAllMartial.length)+' martial weapon proficiency records and '+proficiencyQuotes.length+' quoted source passages.');

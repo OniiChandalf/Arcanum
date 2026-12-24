@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "class-entry-requirements",
   "ruleSet": "dnd-3.5",
-  "scope": "Requirements a character must meet before taking the first level of a prestige class. Evaluated against the character as it stands before the new level is added.",
+  "scope": "Requirements a character must meet before taking the first level of a prestige class. Evaluated against the character as it stands before the new level is added. Spellcasting requirements use src/rules-data/spellcasting-traditions.json.",
   "timing": {
     "rule": "Requirements are checked before the first step of advancement (choosing the class). Feats, skill ranks and ability increases gained with the new level itself do not count.",
     "sources": [
@@ -66,6 +66,360 @@
         "Perform has no stored category in Arcanum; ranks in the single Perform skill are counted. A DM may require the 3 ranks to be in one Perform category.",
         "Only the next level-up is checked. Existing characters who already have duelist levels are not re-checked historically, because feat acquisition order is not stored.",
         "Feats granted by supplement classes through legacy name matching (for example the swashbuckler's Weapon Finesse) are shown for review rather than credited."
+      ]
+    },
+    {
+      "id": "dmg.prestige.mystic-theurge.entry",
+      "classId": "mystic-theurge",
+      "classReferenceId": "class-mystic-theurge",
+      "name": "Mystic Theurge",
+      "requirements": {
+        "op": "all",
+        "children": [
+          {"op": "skill", "skill": "knowledge-arcana", "name": "Knowledge (arcana)", "minimum": 6},
+          {"op": "skill", "skill": "knowledge-religion", "name": "Knowledge (religion)", "minimum": 6},
+          {"op": "spellcasting", "tradition": "divine", "minimumLevel": 2},
+          {"op": "spellcasting", "tradition": "arcane", "minimumLevel": 2}
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "dungeon-master-s-guide",
+          "pdfPage": 192,
+          "printedPage": 192,
+          "section": "Mystic Theurge · Requirements",
+          "extractedPageSha256": "48d43c4b5069ef3066927e93c1c05d0ea325b30ec101209ee5b123f73fbdc52a",
+          "quote": "To qualify to become a mystic theurge, a character must fulfill all the following criteria. Skills: Knowledge (arcana) 6 ranks, Knowledge (religion) 6 ranks. Spells: Able to cast 2nd-level divine spells and 2nd-level arcane spells."
+        }
+      ],
+      "srd": {
+        "referenceId": "class-mystic-theurge",
+        "url": "https://www.d20srd.org/srd/prestigeClasses/mysticTheurge.htm",
+        "agrees": true,
+        "checkedOn": "2026-12-24"
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "srd": "Requirements agree with the bundled Revised 3.5 SRD compendium entry class-mystic-theurge. d20srd.org was not reachable from this session.",
+        "sourcebook": "Book check thread, 2026-12-24: every quote matches the stored page text (fingerprint) and a fresh text extraction of the owner's PDF; DMG pp. 188 and 192 were also read as page images.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Dungeon Master's Guide v.3.5 Errata 3/10/04, Version 032004 (Wizards of the Coast)"
+        ],
+        "errataResult": "No entry for this prestige class or for prestige class requirements; the DMG errata touch no page between 176 and 192."
+      },
+      "limitations": [
+        "Spellcasting is read from the character sheet's spell slots: a class counts once it has at least one spell per day of that level, including bonus spells for a high ability score, and meets the ability minimum.",
+        "Supplement spellcasting classes (for example favored soul, beguiler, warmage) are not yet reviewed for their tradition and are shown for DM review.",
+        "Only the next level-up is checked. Existing characters who already have mystic theurge levels are not re-checked."
+      ]
+    },
+    {
+      "id": "dmg.prestige.eldritch-knight.entry",
+      "classId": "eldritch-knight",
+      "classReferenceId": "class-eldritch-knight",
+      "name": "Eldritch Knight",
+      "requirements": {
+        "op": "all",
+        "children": [
+          {"op": "martialWeapons"},
+          {"op": "spellcasting", "tradition": "arcane", "minimumLevel": 3}
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "dungeon-master-s-guide",
+          "pdfPage": 188,
+          "printedPage": 188,
+          "section": "Eldritch Knight · Requirements",
+          "extractedPageSha256": "06b62b3e7de6faeb6c4382884696a423e9946fd4cbcdf839aac9c81040d31e50",
+          "quote": "To qualify to become an eldritch knight, a character must fulfill all the following criteria. Weapon Proficiency: Must be proficient with all martial weapons. Spells: Able to cast 3rd-level arcane spells."
+        }
+      ],
+      "srd": {
+        "referenceId": "class-eldritch-knight",
+        "url": "https://www.d20srd.org/srd/prestigeClasses/eldritchKnight.htm",
+        "agrees": true,
+        "checkedOn": "2026-12-24"
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "srd": "Requirements agree with the bundled Revised 3.5 SRD compendium entry class-eldritch-knight. d20srd.org was not reachable from this session.",
+        "sourcebook": "Book check thread, 2026-12-24: every quote matches the stored page text (fingerprint) and a fresh text extraction of the owner's PDF; DMG pp. 188 and 192 were also read as page images.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Dungeon Master's Guide v.3.5 Errata 3/10/04, Version 032004 (Wizards of the Coast)"
+        ],
+        "errataResult": "No entry for this prestige class or for prestige class requirements; the DMG errata touch no page between 176 and 192."
+      },
+      "limitations": [
+        "Proficiency with all martial weapons is credited only from reviewed classes (PHB barbarian, fighter, paladin, ranger; DMG arcane archer, blackguard, duelist, dwarven defender). Other classes and Martial Weapon Proficiency feats lead to DM review.",
+        "Spellcasting is read from the character sheet's spell slots: a class counts once it has at least one spell per day of that level, including bonus spells for a high ability score, and meets the ability minimum. Supplement spellcasting classes are shown for DM review.",
+        "Only the next level-up is checked. Existing characters who already have eldritch knight levels are not re-checked."
+      ]
+    },
+    {
+      "id": "dmg.prestige.arcane-archer.entry",
+      "classId": "arcane-archer",
+      "classReferenceId": "class-arcane-archer",
+      "name": "Arcane Archer",
+      "requirements": {
+        "op": "all",
+        "children": [
+          {"op": "race", "name": "Elf or half-elf", "ids": ["elf", "half-elf"], "reviewNames": ["elf"]},
+          {"op": "bab", "minimum": 6},
+          {"op": "feat", "name": "Point Blank Shot", "ids": ["feat-point-blank-shot", "player-s-handbook-feat-point-blank-shot"]},
+          {"op": "feat", "name": "Precise Shot", "ids": ["feat-precise-shot", "player-s-handbook-feat-precise-shot"]},
+          {
+            "op": "any",
+            "children": [
+              {"op": "feat", "name": "Weapon Focus", "ids": ["feat-weapon-focus", "player-s-handbook-feat-weapon-focus"], "choice": "gear-longbow", "choiceLabel": "longbow", "reviewChoices": ["gear-longbow-composite"]},
+              {"op": "feat", "name": "Weapon Focus", "ids": ["feat-weapon-focus", "player-s-handbook-feat-weapon-focus"], "choice": "gear-shortbow", "choiceLabel": "shortbow", "reviewChoices": ["gear-shortbow-composite"]}
+            ]
+          },
+          {"op": "spellcasting", "tradition": "arcane", "minimumLevel": 1}
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "dungeon-master-s-guide",
+          "pdfPage": 176,
+          "printedPage": 176,
+          "section": "Arcane Archer · Requirements",
+          "extractedPageSha256": "49b0ce0d02ca1f8e5e3bd67ebb20df2d568c19dae607a8cf79daf71433ad3b62",
+          "quote": "To qualify to become an arcane archer, a charac- ter must fulfill all the following criteria. Race: Elf or half-elf. Base Attack Bonus: +6. Feats: Point Blank Shot, Precise Shot, Weap- on Focus (longbow or shortbow). Spells: Ability to cast 1st-level arcane spells."
+        }
+      ],
+      "srd": {
+        "referenceId": "class-arcane-archer",
+        "url": "https://www.d20srd.org/srd/prestigeClasses/arcaneArcher.htm",
+        "agrees": true,
+        "checkedOn": "2026-12-24"
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "srd": "Requirements agree with the bundled Revised 3.5 SRD compendium entry class-arcane-archer. d20srd.org was not reachable from this session.",
+        "sourcebook": "Book check thread, 2026-12-24: every quote matches the stored page text (fingerprint) and a fresh text extraction of the owner's PDF; DMG pp. 188 and 192 were also read as page images.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Dungeon Master's Guide v.3.5 Errata 3/10/04, Version 032004 (Wizards of the Coast)"
+        ],
+        "errataResult": "No entry for this prestige class or for prestige class requirements; the DMG errata touch no page between 176 and 192."
+      },
+      "limitations": [
+        "Only the core elf and half-elf races are credited. Another race with 'elf' in its name (for example a supplement elf subrace) is shown for DM review; races not in Arcanum's race list cannot be checked.",
+        "Weapon Focus with a composite longbow or composite shortbow is shown for DM review: Arcanum stores composite bows as separate weapons, and whether the feat counts is not settled in the cited text.",
+        "Spellcasting is read from the character sheet's spell slots: a class counts once it has at least one spell per day of that level, including bonus spells for a high ability score, and meets the ability minimum. Supplement spellcasting classes are shown for DM review.",
+        "Only the next level-up is checked. Existing characters who already have arcane archer levels are not re-checked."
+      ]
+    },
+    {
+      "id": "dmg.prestige.horizon-walker.entry",
+      "classId": "horizon-walker",
+      "classReferenceId": "class-horizon-walker",
+      "name": "Horizon Walker",
+      "requirements": {
+        "op": "all",
+        "children": [
+          {"op": "skill", "skill": "knowledge-geography", "name": "Knowledge (geography)", "minimum": 8},
+          {"op": "feat", "name": "Endurance", "ids": ["feat-endurance", "player-s-handbook-feat-endurance"]}
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "dungeon-master-s-guide",
+          "pdfPage": 189,
+          "printedPage": 189,
+          "section": "Horizon Walker · Requirements",
+          "extractedPageSha256": "ff982cdca6dc9a1a81e8bc40b55361a38cc6989d0b51e19d7bd13e4560c53702",
+          "quote": "To qualify to become a horizon walker, a character must fulfill all the following criteria. Skills: Knowledge (geography) 8 ranks. Feats: Endurance."
+        }
+      ],
+      "srd": {
+        "referenceId": "class-horizon-walker",
+        "url": "https://www.d20srd.org/srd/prestigeClasses/horizonWalker.htm",
+        "agrees": true,
+        "checkedOn": "2026-12-24"
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "srd": "Requirements agree with the bundled Revised 3.5 SRD compendium entry class-horizon-walker. d20srd.org was not reachable from this session.",
+        "sourcebook": "Book check thread, 2026-12-24: every quote matches the stored page text (fingerprint) and a fresh text extraction of the owner's PDF; DMG pp. 188 and 192 were also read as page images.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Dungeon Master's Guide v.3.5 Errata 3/10/04, Version 032004 (Wizards of the Coast)"
+        ],
+        "errataResult": "No entry for this prestige class or for prestige class requirements; the DMG errata touch no page between 176 and 192."
+      },
+      "limitations": [
+        "Endurance granted by ranger levels (PHB class feat grant) counts.",
+        "Only the next level-up is checked. Existing characters who already have horizon walker levels are not re-checked."
+      ]
+    },
+    {
+      "id": "dmg.prestige.dwarven-defender.entry",
+      "classId": "dwarven-defender",
+      "classReferenceId": "class-dwarven-defender",
+      "name": "Dwarven Defender",
+      "requirements": {
+        "op": "all",
+        "children": [
+          {"op": "race", "name": "Dwarf", "ids": ["dwarf"], "reviewNames": ["dwarf"]},
+          {
+            "op": "alignment",
+            "name": "Any lawful",
+            "allowed": [
+              "Lawful good",
+              "Lawful neutral",
+              "Lawful evil"
+            ]
+          },
+          {"op": "bab", "minimum": 7},
+          {"op": "feat", "name": "Dodge", "ids": ["feat-dodge", "player-s-handbook-feat-dodge"]},
+          {"op": "feat", "name": "Endurance", "ids": ["feat-endurance", "player-s-handbook-feat-endurance"]},
+          {"op": "feat", "name": "Toughness", "ids": ["feat-toughness", "player-s-handbook-feat-toughness"]}
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "dungeon-master-s-guide",
+          "pdfPage": 186,
+          "printedPage": 186,
+          "section": "Dwarven Defender · Requirements",
+          "extractedPageSha256": "69d3cb77f5a86177e8c0d38653570cc1225704ab7bf974e82298c64c33c9fcb4",
+          "quote": "To qualify to become a defender, a character must fulfill all the fol- lowing criteria. Race: Dwarf. Alignment: Any lawful. Base Attack Bonus: +7. Feats: Dodge, Endurance, Toughness."
+        }
+      ],
+      "srd": {
+        "referenceId": "class-dwarven-defender",
+        "url": "https://www.d20srd.org/srd/prestigeClasses/dwarvenDefender.htm",
+        "agrees": true,
+        "checkedOn": "2026-12-24"
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "srd": "Requirements agree with the bundled Revised 3.5 SRD compendium entry class-dwarven-defender. d20srd.org was not reachable from this session.",
+        "sourcebook": "Book check thread, 2026-12-24: every quote matches the stored page text (fingerprint) and a fresh text extraction of the owner's PDF; DMG pp. 188 and 192 were also read as page images.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Dungeon Master's Guide v.3.5 Errata 3/10/04, Version 032004 (Wizards of the Coast)"
+        ],
+        "errataResult": "No entry for this prestige class or for prestige class requirements; the DMG errata touch no page between 176 and 192."
+      },
+      "limitations": [
+        "Only the core dwarf race is credited. Another race with 'dwarf' in its name (for example the dream dwarf from Races of Stone) is shown for DM review.",
+        "Only the next level-up is checked. Existing characters who already have dwarven defender levels are not re-checked."
+      ]
+    },
+    {
+      "id": "dmg.prestige.assassin.entry",
+      "classId": "assassin",
+      "classReferenceId": "class-assassin",
+      "name": "Assassin",
+      "requirements": {
+        "op": "all",
+        "children": [
+          {
+            "op": "alignment",
+            "name": "Any evil",
+            "allowed": [
+              "Lawful evil",
+              "Neutral evil",
+              "Chaotic evil"
+            ]
+          },
+          {"op": "skill", "skill": "disguise", "name": "Disguise", "minimum": 4},
+          {"op": "skill", "skill": "hide", "name": "Hide", "minimum": 8},
+          {"op": "skill", "skill": "move-silently", "name": "Move Silently", "minimum": 8},
+          {"op": "special", "text": "The character must kill someone for no other reason than to join the assassins."}
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "dungeon-master-s-guide",
+          "pdfPage": 180,
+          "printedPage": 180,
+          "section": "Assassin · Requirements",
+          "extractedPageSha256": "ee197c223f6e339ca9f85ae8c12074b0ed04dc5ee079b6d73daff7b92279eadd",
+          "quote": "To qualify to become an assassin, a character must fulfill all the follow- ing criteria. Alignment: Any evil. Skills: Disguise 4 ranks, Hide 8 ranks, Move Silently 8 ranks. Special: The character must kill someone for no other reason than to join the assassins."
+        }
+      ],
+      "srd": {
+        "referenceId": "class-assassin",
+        "url": "https://www.d20srd.org/srd/prestigeClasses/assassin.htm",
+        "agrees": true,
+        "checkedOn": "2026-12-24"
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "srd": "Requirements agree with the bundled Revised 3.5 SRD compendium entry class-assassin. d20srd.org was not reachable from this session.",
+        "sourcebook": "Book check thread, 2026-12-24: every quote matches the stored page text (fingerprint) and a fresh text extraction of the owner's PDF; DMG pp. 188 and 192 were also read as page images.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Dungeon Master's Guide v.3.5 Errata 3/10/04, Version 032004 (Wizards of the Coast)"
+        ],
+        "errataResult": "No entry for this prestige class or for prestige class requirements; the DMG errata touch no page between 176 and 192."
+      },
+      "limitations": [
+        "The special requirement depends on events in play and cannot be read from the sheet; it is always shown for review, so taking the first level needs the DM checkbox.",
+        "Only the next level-up is checked. Existing characters who already have assassin levels are not re-checked."
+      ]
+    },
+    {
+      "id": "dmg.prestige.blackguard.entry",
+      "classId": "blackguard",
+      "classReferenceId": "class-blackguard",
+      "name": "Blackguard",
+      "requirements": {
+        "op": "all",
+        "children": [
+          {
+            "op": "alignment",
+            "name": "Any evil",
+            "allowed": [
+              "Lawful evil",
+              "Neutral evil",
+              "Chaotic evil"
+            ]
+          },
+          {"op": "bab", "minimum": 6},
+          {"op": "skill", "skill": "hide", "name": "Hide", "minimum": 5},
+          {"op": "skill", "skill": "knowledge-religion", "name": "Knowledge (religion)", "minimum": 2},
+          {"op": "feat", "name": "Cleave", "ids": ["feat-cleave", "player-s-handbook-feat-cleave"]},
+          {"op": "feat", "name": "Improved Sunder", "ids": ["feat-improved-sunder", "player-s-handbook-feat-improved-sunder"]},
+          {"op": "feat", "name": "Power Attack", "ids": ["feat-power-attack", "player-s-handbook-feat-power-attack"]},
+          {"op": "special", "text": "The character must have made peaceful contact with an evil outsider who was summoned by him or someone else."}
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "dungeon-master-s-guide",
+          "pdfPage": 181,
+          "printedPage": 181,
+          "section": "Blackguard · Requirements",
+          "extractedPageSha256": "280e5b41c7411e9f08c1dfbff848c666c79e6ef389f88adf8f296e263d342488",
+          "quote": "To qualify to become a blackguard, a character must fulfill all the following criteria. Alignment: Any evil. Base Attack Bonus: +6. Skills: Hide 5 ranks, Knowledge (religion) 2 ranks. Feats: Cleave, Improved Sunder, Power Attack. Special: The character must have made peaceful contact with an evil outsider who was summoned by him or someone else."
+        }
+      ],
+      "srd": {
+        "referenceId": "class-blackguard",
+        "url": "https://www.d20srd.org/srd/prestigeClasses/blackguard.htm",
+        "agrees": true,
+        "checkedOn": "2026-12-24"
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "srd": "Requirements agree with the bundled Revised 3.5 SRD compendium entry class-blackguard. d20srd.org was not reachable from this session.",
+        "sourcebook": "Book check thread, 2026-12-24: every quote matches the stored page text (fingerprint) and a fresh text extraction of the owner's PDF; DMG pp. 188 and 192 were also read as page images.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Dungeon Master's Guide v.3.5 Errata 3/10/04, Version 032004 (Wizards of the Coast)"
+        ],
+        "errataResult": "No entry for this prestige class or for prestige class requirements; the DMG errata touch no page between 176 and 192."
+      },
+      "limitations": [
+        "The special requirement depends on events in play and cannot be read from the sheet; it is always shown for review, so taking the first level needs the DM checkbox.",
+        "Only the next level-up is checked. Existing characters who already have blackguard levels are not re-checked."
       ]
     }
   ]
