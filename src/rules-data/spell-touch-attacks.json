@@ -65,12 +65,20 @@
    "section": "Casting Spells · Touch Attacks",
    "extractedPageSha256": "aefba95f1a269bbd7704fe0c3985dc7dff3cfd1adefafd9389453212a1a00202",
    "quote": "Touch attacks to deliver touch spells fol- low all normal rules for touch attacks—see Touch Attacks, page 16."
+  },
+  {
+   "bookId": "player-s-handbook",
+   "pdfPage": 102,
+   "printedPage": 102,
+   "section": "Weapon Focus · Benefit",
+   "extractedPageSha256": "7fb1159fcdd1c6ae58d4df8ff80662f49ed2f6c2ca92798dcd691994b931288d",
+   "quote": "You can also choose unarmed strike or grapple (or ray, if you are a spellcaster) as your weapon for purposes of this feat."
   }
  ],
  "interpretations": [
   {
    "id": "TCH-001",
-   "rule": "Weapon Finesse, Weapon Focus and other weapon feats, enhancement bonuses and the combat options (fighting defensively, Power Attack, Combat Expertise) are not added to spell touch attacks. Whether Weapon Finesse applies to a touch spell needs a DM ruling.",
+   "rule": "Weapon Finesse, Weapon Focus and other weapon feats, enhancement bonuses and the combat options (fighting defensively, Power Attack, Combat Expertise) are not added to spell touch attacks. Weapon Focus (ray) is a PHB rule (PHB p. 102: +1 on attack rolls with rays) that is not added yet; the player adds it. Whether Weapon Finesse applies to a touch spell needs a DM ruling.",
    "status": "interpretation"
   },
   {

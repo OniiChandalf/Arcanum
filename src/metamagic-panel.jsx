@@ -33,7 +33,7 @@ export function MetamagicDialog({ch,d,cls,caster,casterLevel=0,slots,spell,entry
     {n==='Heighten Spell'&&chosen.includes(n)&&<select aria-label="Heighten to level" value={heightenTo} onChange={e=>setHeightenTo(Number(e.target.value))}>{Array.from({length:9-spell.level},(_,i)=>spell.level+1+i).map(l=><option key={l} value={l}>Level {l}</option>)}</select>}</label>;})}</div>
    <div className="metamagic-result" aria-live="polite"><strong>{r.feats.length?'Uses a level '+r.slotLevel+' slot':'Choose at least one feat'}</strong><span title={dc.title}>{dc.text}</span><span>Casting time {r.castingTime||'as the spell'}</span>{(()=>{const dur=durationText(entry,casterLevel,r.feats.includes('Extend Spell'));return dur?<span>Duration {dur.text}</span>:null;})()}</div>{r.feats.includes('Extend Spell')&&durationText(entry,casterLevel,true)?.note&&<p className="muted small-text">{durationText(entry,casterLevel,true).note}</p>}
    {r.timeNote&&<p className="muted small-text">{r.timeNote}</p>}
-   {r.problems.length>0&&<ul className="metamagic-problems">{r.problems.map(p=><li key={p}>{p}</li>)}</ul>}
+   {r.problems.length>0&&<ul className="metamagic-problems">{r.problems.map(p=><li key={p}>{p}</li>)}</ul>}{r.reviews?.length>0&&<ul className="metamagic-reviews muted small-text">{r.reviews.map(p=><li key={p}>{p}</li>)}</ul>}
   </div>
  </Modal>;
 }

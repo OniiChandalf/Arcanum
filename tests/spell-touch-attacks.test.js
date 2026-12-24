@@ -39,5 +39,6 @@ test('the pure evaluation matches evaluateAttack and the data is complete',()=>{
  assert.equal(e.ranged,true);
  assert.throws(()=>spellTouchAttackEvaluation('thrown',{}),/Unknown touch attack/);
  assert.deepEqual(validateSpellTouchAttackRules(spellTouchAttackRules),[]);
- assert.equal(spellTouchAttackQuotes().length,6);
+ assert.equal(spellTouchAttackQuotes().length,7);
+ assert.match(spellTouchAttackRules.interpretations.find(i=>i.id==='TCH-001').rule,/Weapon Focus \(ray\) is a PHB rule \(PHB p\. 102/);
 });

@@ -39,7 +39,12 @@ test('spontaneous casters take a full-round action and cannot quicken (RC p. 139
  const p=evaluateMetamagic({spellLevel:0,classId:'wizard',mode:'prepared',feats:['Quicken Spell'],knownFeats:all,castingTime:'1 standard action',slots:slots(4)});
  assert.deepEqual(p.problems,[]);assert.equal(p.castingTime,'1 swift action','quickened casting is a swift action (RC p. 125)');
  assert.match(evaluateMetamagic({spellLevel:0,mode:'prepared',feats:['Quicken Spell'],knownFeats:all,castingTime:'10 minutes',slots:slots(4)}).problems[0],/cannot be quickened/);
- assert.match(evaluateMetamagic({spellLevel:0,mode:'prepared',feats:['Quicken Spell'],knownFeats:all,castingTime:'1 round',slots:slots(4)}).problems[0],/cannot be quickened/,'MM-002');
+ // MM-002: 1 round is a full-round action by PHB p. 174, so it is allowed with a DM review note (RC p. 139 reads differently).
+ const round=evaluateMetamagic({spellLevel:0,mode:'prepared',feats:['Quicken Spell'],knownFeats:all,castingTime:'1 round',slots:slots(4)});
+ assert.deepEqual(round.problems,[]);assert.match(round.reviews[0],/PHB p\. 174.*RC 139.*MM-002/);
+ assert.match(evaluateMetamagic({spellLevel:0,mode:'prepared',feats:['Quicken Spell'],knownFeats:all,castingTime:'1 minute',slots:slots(4)}).problems[0],/cannot be quickened/);
+ assert.match(evaluateMetamagic({spellLevel:0,mode:'prepared',feats:['Quicken Spell'],knownFeats:all,castingTime:'2 rounds',slots:slots(4)}).problems[0],/cannot be quickened/);
+ assert.deepEqual(p.reviews,[]);
  assert.deepEqual(evaluateMetamagic({spellLevel:0,mode:'prepared',feats:['Quicken Spell'],knownFeats:all,castingTime:'1 full-round action',slots:slots(4)}).problems,[]);
 });
 
@@ -72,5 +77,5 @@ test('feat names, labels, storage and import validation',()=>{
 
 test('metamagic data is complete',()=>{
  assert.deepEqual(validateMetamagicRules(metamagicRules),[]);
- assert.equal(metamagicQuotes().length,15);
+ assert.equal(metamagicQuotes().length,17);
 });

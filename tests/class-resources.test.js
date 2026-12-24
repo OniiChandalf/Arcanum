@@ -30,6 +30,7 @@ test('turning: 3 + Charisma modifier, +4 per Extra Turning, one pool for clerics
  assert.equal(uses(character([['cleric',1]],{cha:14},{feats:feats('Extra Turning','Extra Turning')}),'turn-undead').max,13);
  assert.equal(uses(character([['paladin',3]],{cha:14}),'turn-undead'),undefined);
  assert.equal(uses(character([['paladin',4]],{cha:14}),'turn-undead').max,5);
+ assert.match(uses(character([['cleric',1]],{cha:14}),'turn-undead').summary,/\+2 for a cleric with 5 or more ranks in Knowledge \(religion\)/,'PHB p. 33');
  assert.equal(uses(character([['cleric',2],['paladin',4]],{cha:14}),'turn-undead').max,5,'RES-001: one pool');
  assert.equal(uses(character([['cleric',1]],{cha:3}),'turn-undead').max,0,'never negative');
 });

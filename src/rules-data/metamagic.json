@@ -43,6 +43,22 @@
    "section": "Casting Time · Quickened Spells",
    "extractedPageSha256": "feb67bed584394101e0467875595e65095461bc18d7d93c476f82c4b8a7fe6f9",
    "quote": "cast- ing a spell modifi ed by the Quicken Spell metamagic feat is now a swift action instead of a free action that can be performed only during your turn."
+  },
+  {
+   "bookId": "player-s-handbook",
+   "pdfPage": 174,
+   "printedPage": 174,
+   "section": "Spell Descriptions · Casting Time",
+   "extractedPageSha256": "2fcb527ad5d8682ee2815e578e6e75b1a23b483ecb72c2e0f40ad25e469b0932",
+   "quote": "A spell that takes 1 round to cast is a full-round action."
+  },
+  {
+   "bookId": "rules-compendium",
+   "pdfPage": 140,
+   "printedPage": 139,
+   "section": "Spontaneous Spells · Spontaneous Metamagic Spells",
+   "extractedPageSha256": "49d7af0a10f8deb47cfc632592575c17556274d9e97213e85d9b141b5adaef33",
+   "quote": "This isn't the same as a casting time of 1 full round—the spell takes effect during the same turn that the spellcaster begins casting it."
   }
  ],
  "feats": [
@@ -195,8 +211,8 @@
   },
   {
    "id": "MM-002",
-   "rule": "Quicken Spell is refused for a spell whose casting time is given in rounds, minutes or hours. A casting time of 1 round is treated as more than 1 full-round action (PHB p. 98); DM review is advised if a table rules otherwise.",
-   "status": "interpretation"
+   "rule": "Quicken Spell is refused for a casting time of 1 minute or longer, or of more than 1 round (PHB p. 98). A casting time of exactly 1 round is allowed with a DM review note: PHB p. 174 calls such a spell a full-round action, while Rules Compendium p. 139 distinguishes a full-round action from a casting time of 1 full round.",
+   "status": "open"
   },
   {
    "id": "MM-003",

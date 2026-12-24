@@ -1146,3 +1146,15 @@ Effect on saved characters: none until a neutral cleric records a choice in the 
 
 Limitations: SPN-002, SPN-003; the PHB entries for aid, fly and web are still missing from the book data (DATA-006 in the PR 23 source review).
 
+## Fixes from the PR 23 rules source review · 24 December 2026
+
+The independent source review (`/mnt/project-files/reviews/PR23_RULES_SOURCE_REVIEW.md`, thread "Archmage und Loremaster prüfen") found all 95 quotes verbatim on their pages and reported five findings.
+
+- F1 (MM-002): Quicken Spell with a casting time of exactly 1 round is no longer refused; the metamagic dialog shows a DM review note quoting PHB p. 174 and Rules Compendium p. 139 (2 new quotes). 1 minute and 2 rounds stay refused.
+- F2 (SDC-001): already fixed in `3cd82a6` (both schools count for dual-school spells, Rules Compendium p. 123).
+- F3 (TCH-001): names Weapon Focus (ray) as a PHB p. 102 rule that is not added yet (1 new quote).
+- F4: the turn undead summary adds the +2 on turning checks for a cleric with 5 or more ranks in Knowledge (religion) (PHB p. 33; quote extended).
+- F5 (DATA-006): the three misplaced PHB Level lines are corrected in `spellLevel` (SLV-001); the missing aid, fly and web entries need a data fix.
+
+Tests: `tests/metamagic.test.js`, `tests/spell-touch-attacks.test.js`, `tests/class-resources.test.js` updated; metamagic and class resource UI tests pass.
+

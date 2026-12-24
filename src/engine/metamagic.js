@@ -19,7 +19,7 @@ const longCasting=t=>/\b(round|rounds|minute|minutes|hour|hours|day|days)\b/i.te
 //         knownFeats (names the character has), castingTime (the spell's line), slots (spellSlots rows)}
 export function evaluateMetamagic({spellLevel=0,classId='',mode='prepared',feats=[],heightenTo=null,knownFeats=[],castingTime='',slots=[]}={}){
  const chosen=[...new Set((Array.isArray(feats)?feats:[]).filter(n=>byName.has(n)))].sort((a,b)=>rules.feats.findIndex(f=>f.name===a)-rules.feats.findIndex(f=>f.name===b));
- const problems=[],rows=[],known=new Set(knownFeats);
+ const problems=[],reviews=[],rows=[],known=new Set(knownFeats);
  const level=Number.isInteger(spellLevel)&&spellLevel>=0?spellLevel:0;
  let slotLevel=level,effectiveLevel=level;
  for(const name of chosen){
@@ -31,7 +31,8 @@ export function evaluateMetamagic({spellLevel=0,classId='',mode='prepared',feats
    rows.push({name,levels:to-level,source:cite(src)});slotLevel+=to-level;effectiveLevel=to;
   }else{rows.push({name,levels:f.adjustment,source:cite(src)});slotLevel+=f.adjustment;}
   if(f.notSpontaneous&&mode==='spontaneous')problems.push(name+' cannot be applied to a spell cast spontaneously ('+cite(f.sources[1]||src)+').');
-  if(f.name==='Quicken Spell'&&longCasting(castingTime))problems.push('A spell whose casting time is more than 1 full-round action cannot be quickened ('+cite(src)+').');
+  if(f.name==='Quicken Spell'&&/^\s*1 round\s*$/i.test(castingTime))reviews.push('Casting time 1 round: PHB p. 174 calls it a full-round action, so it can be quickened ('+cite(src)+'), but '+cite(rules.rules[6])+' separates a full-round action from a casting time of 1 full round. DM review (MM-002).');
+  else if(f.name==='Quicken Spell'&&longCasting(castingTime))problems.push('A spell whose casting time is more than 1 full-round action cannot be quickened ('+cite(src)+').');
   if((f.notClasses||[]).includes(classId))problems.push(name+' cannot enhance '+classId+' spells ('+cite(src)+').');
  }
  const available=(Array.isArray(slots)?slots:[]).filter(s=>s.available&&s.max>0).map(s=>s.level);
@@ -45,7 +46,7 @@ export function evaluateMetamagic({spellLevel=0,classId='',mode='prepared',feats
   else if(/full-round action/i.test(base)||longCasting(base)){time=base+' + 1 full-round action';timeNote='Spontaneous metamagic: a longer casting time takes an extra full-round action ('+cite(rules.rules[3])+').';}
   else if(base){timeNote='The casting time change for this spell with spontaneous metamagic needs a DM ruling.';}
  }
- return {feats:chosen,rows,spellLevel:level,slotLevel,effectiveLevel,heightenTo:chosen.includes('Heighten Spell')?effectiveLevel:null,castingTime:time,timeNote,problems};
+ return {feats:chosen,rows,spellLevel:level,slotLevel,effectiveLevel,heightenTo:chosen.includes('Heighten Spell')?effectiveLevel:null,castingTime:time,timeNote,problems,reviews};
 }
 export function metamagicLabel(feats,heightenTo){
  return (feats||[]).map(n=>n==='Heighten Spell'&&heightenTo?'Heightened to '+heightenTo:n.replace(/ Spell$/,'').replace(/^(Empower|Enlarge|Extend|Maximize|Quicken|Silent|Still|Widen)$/,m=>({Empower:'Empowered',Enlarge:'Enlarged',Extend:'Extended',Maximize:'Maximized',Quicken:'Quickened',Silent:'Silent',Still:'Stilled',Widen:'Widened'})[m])).join(', ');
@@ -72,7 +73,7 @@ export function refreshMetamagic(raw,classId=null){
 export function validateMetamagicRules(r=rules){
  const errors=[];
  if(r?.kind!=='metamagic'||r.schemaVersion!==1)errors.push('Unexpected metamagic schema.');
- if(!Array.isArray(r?.rules)||r.rules.length<5)errors.push('Missing metamagic rule sources.');
+ if(!Array.isArray(r?.rules)||r.rules.length<7)errors.push('Missing metamagic rule sources.');
  for(const f of r?.feats||[]){
   if(!f.name||!(Number.isInteger(f.adjustment)&&f.adjustment>0||f.adjustment==='heighten'))errors.push('Invalid metamagic feat: '+f.name);
   if(!f.sources?.length)errors.push('Missing sources for '+f.name);

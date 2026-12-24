@@ -98,7 +98,7 @@
     "feat": "Extra Turning",
     "perFeat": 4
    },
-   "summary": "Standard action; turning check 1d20 + Cha modifier; turning damage 2d6 + turning level + Cha modifier.",
+   "summary": "Standard action; turning check 1d20 + Cha modifier (+2 for a cleric with 5 or more ranks in Knowledge (religion)); turning damage 2d6 + turning level + Cha modifier.",
    "sources": [
     {
      "bookId": "player-s-handbook",
@@ -106,7 +106,7 @@
      "printedPage": 33,
      "section": "Cleric · Turn or Rebuke Undead (Su)",
      "extractedPageSha256": "b91203fbf114d92234865b1c04f65f66c8931ab4bab5c28bc7d291cf8c941bb4",
-     "quote": "number of times per day equal to 3 + his Charisma modifier."
+     "quote": "number of times per day equal to 3 + his Charisma modifier. A cleric with 5 or more ranks in Knowledge (religion) gets a +2 bonus on turning checks against undead."
     },
     {
      "bookId": "player-s-handbook",
