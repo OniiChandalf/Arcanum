@@ -880,3 +880,5 @@ Not done: whether 3.0 lists should be used unchanged is an owner decision; survi
 ### 22G result (all five parts)
 
 DATA-005 coverage: 83 of 86 classes have a quoted, test-checked class skill list (Book of Exalted Deeds 21, Complete Divine 20, Complete Adventurer 25, Eberron Campaign Setting 7, Complete Arcane 2, Savage Species 8). Not covered, each documented under `excludedClasses`: shadowmind (psionic, out of scope), heir of Siberys and survivor (class skills depend on the character's other classes).
+
+Verification of the whole 22G stack (24 Dec 2026, cloud container, branch `claude/class-skills-savage-species`): full regression `node --test --test-concurrency=1 tests/*.test.js` 570/570, exit 0; `npm run build` passes, including the rules-data preflight (83 supplement class skill lists from 6 books). No browser check was done: the change has no new UI, and the skill screens use `classSkill` as before. No pinned reference file changed, so the deployment needs no reference upload for 22G (22F still does).
