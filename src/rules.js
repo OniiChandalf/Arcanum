@@ -26,6 +26,7 @@ import {unmetRequirements} from './engine/prerequisites.js';
 import {bookClassSkillRecord} from './engine/book-class-skills.js';
 import {evaluateClassEntry,needsEntryCheck} from './engine/class-entry.js';
 import {featTypeFacts,sneakAttackFacts,spontaneousArcaneClass,spellAccessFor} from './engine/prestige-entry-facts.js';
+import {buildSpellKnowledge} from './engine/spell-knowledge.js';
 import {spellcastingFact} from './engine/spellcasting.js';
 import {martialWeaponFact} from './engine/weapon-proficiency.js';
 import {experienceStatus,multiclassXpPenalty,penaltyClassKind,experienceImportErrors,isTracked} from './engine/experience.js';
@@ -440,14 +441,22 @@ export function featPrerequisiteReport(ch,entry,custom=[]){
 // Prestige class entry (DMG p. 176): requirements are checked against the
 // character before the new level, so `ch` must not yet contain that level.
 // Returns null when the class needs no entry check at this point.
-export function classEntryReport(ch,classId,custom=[]){
+// `catalog` is the loaded rules catalog (compendium, book options and custom
+// entries). Without it, requirements that count spells by school need review.
+export function classEntryReport(ch,classId,custom=[],catalog=null){
  const cls=getClass(classId,custom),before=classLevels(ch)[classId]||0;
  if(!allClasses(custom)[classId]||!needsEntryCheck(cls,before))return null;
  const d=derive(ch,custom),feats=featFacts(ch,classLevels(ch)).all;
  const legacy=legacyVirtualFeats(ch).filter(v=>!feats.some(f=>f.name.toLowerCase()===v.name.toLowerCase()));
  const spellcasting=spellcastingFacts(ch,custom),race=RACES.find(r=>r.id===ch.raceId);
  const martialWeapons=martialWeaponFact(classLevels(ch),id=>getClass(id,custom),feats);
- return {...evaluateClassEntry(classId,cls,{abilities:d.abilities,bab:d.bab,ranks:ranksOf(ch),feats:[...feats,...legacy],spellcasting,martialWeapons,alignment:ch.alignment,featTypes:featTypeFacts([...feats,...legacy]),sneakAttack:sneakAttackFacts(classLevels(ch),id=>getClass(id,custom)),spells:ch.spells||[],spellAccess:Object.fromEntries(Object.keys(classLevels(ch)).map(id=>[id,spellAccessFor(id,getClass(id,custom))]).filter(([,a])=>a)),race:race?{id:race.id,name:race.name,bookId:race.bookId||null}:null}),classId,characterLevel:ch.levels.length};
+ const spellAccess=Object.fromEntries(Object.keys(classLevels(ch)).map(id=>[id,spellAccessFor(id,getClass(id,custom))]).filter(([,a])=>a));
+ const withAccess=a=>Object.keys(spellAccess).filter(id=>spellAccess[id]===a);
+ // Domain spells only for the PHB cleric, from recorded domains that are known.
+ const domainClass=classLevels(ch).cleric&&domainGrantsApply('cleric',getClass('cleric',custom))?'cleric':null;
+ const domains=Array.isArray(ch.clericDomains)?[...new Set(ch.clericDomains)].filter(id=>domainRecord(id)):[];
+ const spellKnowledge=catalog?buildSpellKnowledge({spells:ch.spells||[],casting:spellcasting,catalog,wholeList:withAccess('whole-list'),cantrips:withAccess('cantrips-unless-prohibited'),domainClass,domains,domainsComplete:domains.length>=clericDomainRules.selection.count}):null;
+ return {...evaluateClassEntry(classId,cls,{abilities:d.abilities,bab:d.bab,ranks:ranksOf(ch),feats:[...feats,...legacy],spellcasting,martialWeapons,alignment:ch.alignment,featTypes:featTypeFacts([...feats,...legacy]),sneakAttack:sneakAttackFacts(classLevels(ch),id=>getClass(id,custom)),spells:ch.spells||[],spellAccess,spellKnowledge,race:race?{id:race.id,name:race.name,bookId:race.bookId||null}:null}),classId,characterLevel:ch.levels.length};
 }
 // One fact per spellcasting class (including levels added by prestige class
 // spellcasting advancement): the highest spell level it can cast now, from
