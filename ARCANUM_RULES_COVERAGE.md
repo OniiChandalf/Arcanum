@@ -426,7 +426,7 @@ Supplement domains, the deity domain table, other granted powers, domain spells 
 | Prerequisite operations | all, any, ability, bab, feat, skill | + spellcasting, martialWeapons, race; feat choiceLabel and reviewChoices |
 | Classes with a reviewed spellcasting tradition | 0 | 9 (PHB bard, sorcerer, wizard, cleric, druid, paladin, ranger; DMG assassin, blackguard) |
 | Classes reviewed for proficiency with all martial weapons | 0 | 15 (8 grant it, 7 do not) |
-| Source verification | — | Extracted PHB, DMG and Complete Arcane text quoted and fingerprinted; bundled SRD agrees; errata pending owner check |
+| Source verification | — | Quotes checked against fresh extractions of the owner's PHB, DMG and Complete Arcane PDFs; PHB and DMG errata checked (no entries); Complete Arcane errata not available; bundled SRD agrees |
 | New executable stat effects | — | 0 (entry checks only gate the level-up dialog) |
 
 Supplement spellcasting classes have no reviewed tradition yet and lead to review. The remaining DMG prestige classes with spellcasting requirements (archmage, loremaster, hierophant, arcane trickster, thaumaturgist, dragon disciple, Red Wizard) need further operations (ENTRY-003).
@@ -438,5 +438,5 @@ Supplement spellcasting classes have no reviewed tradition yet and lead to revie
 | Prestige classes with a structured, quoted entry check | 4 | 8 (+ Horizon Walker p. 189, Dwarven Defender p. 186, Assassin p. 180, Blackguard p. 181) |
 | DMG prestige classes in the SRD catalog still on the review notice | 11 of 15 | 7 of 15 (arcane trickster, archmage, dragon disciple, hierophant, loremaster, shadowdancer, thaumaturgist) |
 | Prerequisite operations | + spellcasting, martialWeapons, race | + alignment, special |
-| Source verification | — | DMG extracted text quoted and fingerprinted; bundled SRD agrees; errata pending owner check |
+| Source verification | — | Quotes checked against a fresh extraction of the owner's DMG PDF; DMG errata checked (no entries); bundled SRD agrees |
 

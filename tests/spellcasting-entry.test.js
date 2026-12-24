@@ -30,13 +30,13 @@ function theurge({cleric=3,wizard=3,int=14,wis=14,arcana=6,religion=6}={}){
 const labels=report=>unmetRequirements(report.trace);
 const node=(tradition,minimumLevel)=>({op:'spellcasting',tradition,minimumLevel});
 
-test('tradition data and the mystic theurge record are valid, quoted and pending the owner errata check',async()=>{
+test('tradition data and the mystic theurge record are valid, quoted and carry their errata status',async()=>{
  assert.deepEqual(validateSpellcastingTraditions(spellcastingTraditions),[]);
  assert.deepEqual(validateClassEntryRequirements(classEntryRequirements),[]);
  assert.deepEqual(spellcastingTraditions.classes.map(c=>[c.classId,c.tradition]),[['bard','arcane'],['sorcerer','arcane'],['wizard','arcane'],['cleric','divine'],['druid','divine'],['paladin','divine'],['ranger','divine'],['assassin','arcane'],['blackguard','divine']]);
- assert.equal(spellcastingTraditions.verification.errata,'PENDING_OWNER_CHECK');
+ assert.equal(spellcastingTraditions.verification.errata,'PENDING_OWNER_CHECK','Complete Arcane errata were not available');
  const theurge=classEntryRequirements.records.find(r=>r.classId==='mystic-theurge');
- assert.equal(theurge.verification.errata,'PENDING_OWNER_CHECK');
+ assert.equal(theurge.verification.errata,'CHECKED');assert.equal(theurge.verification.status,'VERIFIED');
  const quotes=[...spellcastingTraditions.ableToCast.sources,...spellcastingTraditions.classes.flatMap(c=>c.sources),...theurge.sources];
  for(const s of quotes){
   const text=await page(s.bookId,s.pdfPage);

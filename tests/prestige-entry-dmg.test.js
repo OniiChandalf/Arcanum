@@ -30,7 +30,7 @@ test('the four records are valid, quoted, and agree with the bundled SRD',async(
  for(const id of IDS){
   const record=classEntryRequirements.records.find(r=>r.classId===id);
   assert.ok(record,id);
-  assert.equal(record.verification.errata,'PENDING_OWNER_CHECK');
+  assert.equal(record.verification.errata,'CHECKED');
   const meta=compendium.find(e=>e.id===record.classReferenceId).meta,quote=record.sources[0].quote.replace(/- /g,'');
   for(const k of ['Race','Alignment','Base Attack Bonus','Skills','Feats','Special'])if(meta[k])assert.ok(quote.includes(k+': '+meta[k]),id+' '+k);
  }

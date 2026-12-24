@@ -23,6 +23,22 @@
         "quote": "To learn, prepare, or cast a spell, the wizard must have an Intelligence score equal to at least 10 + the spell level (Int 10 for 0-level spells, Int 11 for 1st-level spells, and so forth)."
       },
       {
+        "bookId": "player-s-handbook",
+        "pdfPage": 31,
+        "printedPage": 31,
+        "section": "Cleric · Table 3–6 note",
+        "extractedPageSha256": "6a1f87206ddc5ec46056135c022ad8a2643b40c4f6fe064c9a044ab5d9fb80fb",
+        "quote": "In addition to the stated number of spells per day for 1st- through 9th-level spells, a cleric gets a domain spell for each spell level, starting at 1st."
+      },
+      {
+        "bookId": "player-s-handbook",
+        "pdfPage": 57,
+        "printedPage": 57,
+        "section": "Wizard · School Specialization",
+        "extractedPageSha256": "8a2be8c7a55f1232d4e78d4ef025b5c743e96fc3bdff5c5ddf124b55a029c8b4",
+        "quote": "A specialist wizard can prepare one additional spell of her specialty school per spell level each day."
+      },
+      {
         "bookId": "complete-arcane",
         "pdfPage": 72,
         "printedPage": 72,
@@ -180,9 +196,14 @@
   ],
   "verification": {
     "status": "SOURCEBOOK_VERIFIED_PENDING_ERRATA",
-    "sourcebook": "PHB glossary (pp. 305, 307) and DMG class text (pp. 181, 182) from the extracted page text with fingerprints; not a fresh reading of the printed books.",
+    "sourcebook": "Book check thread, 2026-12-24: every quote matches the stored page text (fingerprint) and a fresh text extraction of the owner's PDF. The PHB p. 31 (domain spell) and p. 57 (specialist slot) quotes were added after that check and are compared with the stored page text only.",
     "srd": "Each listed class's entry in the bundled Revised 3.5 SRD compendium (class-<id>) states the same tradition, for example 'A wizard casts arcane spells'.",
-    "errata": "PENDING_OWNER_CHECK"
+    "errata": "PENDING_OWNER_CHECK",
+    "errataSources": [
+      "Player's Handbook v.3.5 Errata 2/17/06, PHBErrata02172006.pdf (Wizards of the Coast)",
+      "Dungeon Master's Guide v.3.5 Errata 3/10/04, Version 032004 (Wizards of the Coast)"
+    ],
+    "errataResult": "PHB and DMG errata have no entry for arcane/divine spells, 'able to cast' or the quoted class spellcasting lines. Complete Arcane errata (p. 72 quote) were not available, so the file stays pending."
   },
   "limitations": [
     "Supplement spellcasting classes (for example beguiler, duskblade, warmage, wu jen, favored soul, spirit shaman) are not listed yet. Their spells are shown for DM review instead of being credited or rejected.",

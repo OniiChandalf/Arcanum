@@ -246,9 +246,14 @@
     }
   ],
   "verification": {
-    "status": "SOURCEBOOK_VERIFIED_PENDING_ERRATA",
-    "sourcebook": "PHB and DMG class 'Weapon and Armor Proficiency' lines from the extracted page text with fingerprints; not a fresh reading of the printed books.",
-    "errata": "PENDING_OWNER_CHECK"
+    "status": "VERIFIED",
+    "sourcebook": "Book check thread, 2026-12-24: every quote matches the stored page text (fingerprint) and a fresh text extraction of the owner's PDF.",
+    "errata": "CHECKED",
+    "errataSources": [
+      "Player's Handbook v.3.5 Errata 2/17/06, PHBErrata02172006.pdf (Wizards of the Coast)",
+      "Dungeon Master's Guide v.3.5 Errata 3/10/04, Version 032004 (Wizards of the Coast)"
+    ],
+    "errataResult": "No entry for Martial Weapon Proficiency or for the quoted class proficiency lines, except the PHB p. 50 rogue entry adding the sap, which the quote already contains."
   },
   "limitations": [
     "Supplement and other DMG prestige classes are not classified yet and lead to DM review.",
