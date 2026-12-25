@@ -195,15 +195,16 @@
     }
   ],
   "verification": {
-    "status": "SOURCEBOOK_VERIFIED_PENDING_ERRATA",
-    "sourcebook": "Book check thread, 2026-12-24: every quote matches the stored page text (fingerprint) and a fresh text extraction of the owner's PDF. The PHB p. 31 (domain spell) and p. 57 (specialist slot) quotes were added after that check and are compared with the stored page text only.",
+    "status": "VERIFIED",
+    "sourcebook": "Book check thread, 2026-12-24: every quote matches the stored page text (fingerprint) and a fresh text extraction of the owner's PDF. The PHB p. 31 (domain spell) and p. 57 (specialist slot) quotes were added later and checked against a fresh extraction on 2026-12-25.",
     "srd": "Each listed class's entry in the bundled Revised 3.5 SRD compendium (class-<id>) states the same tradition, for example 'A wizard casts arcane spells'.",
-    "errata": "PENDING_OWNER_CHECK",
+    "errata": "CHECKED",
     "errataSources": [
       "Player's Handbook v.3.5 Errata 2/17/06, PHBErrata02172006.pdf (Wizards of the Coast)",
+      "Complete Arcane Errata 3/16/05, CompArcaneErrata03162005.pdf (Wizards of the Coast)",
       "Dungeon Master's Guide v.3.5 Errata 3/10/04, Version 032004 (Wizards of the Coast)"
     ],
-    "errataResult": "PHB and DMG errata have no entry for arcane/divine spells, 'able to cast' or the quoted class spellcasting lines. Complete Arcane errata (p. 72 quote) were not available, so the file stays pending."
+    "errataResult": "PHB and DMG errata have no entry for arcane/divine spells, 'able to cast' or the quoted class spellcasting lines (PHB pp. 23, 31, 56, 57, 305, 307; DMG pp. 181, 182). The Complete Arcane errata (2005-03-16) corrects pp. 7, 8, 73, 101, 121, 123 and 189, not p. 72. Checked 2026-12-25 against the official 3ECollectedErrata.ZIP."
   },
   "limitations": [
     "Supplement spellcasting classes (for example beguiler, duskblade, warmage, wu jen, favored soul, spirit shaman) are not listed yet. Their spells are shown for DM review instead of being credited or rejected.",

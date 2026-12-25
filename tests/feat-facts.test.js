@@ -42,10 +42,11 @@ test('core classes receive exactly their unconditional bonus feats by class leve
  assert.deepEqual(names({duelist:10,'custom-class':5,swashbuckler:3}),[],'non-core, prestige and custom classes grant nothing here');
 });
 
-test('the bard medium-armor conflict is recorded and resolved to the class rule',()=>{
+test('the bard medium-armor conflict is recorded and resolved to the class rule (Main 3.5 FAQ)',()=>{
  assert.deepEqual(names({bard:1}),['Armor Proficiency (Light)','Shield Proficiency']);
  const conflict=classFeatGrants.conflicts.find(c=>c.id==='PRO-001');
- assert.equal(conflict.decision,'NOT_GRANTED_PENDING_DM_REVIEW');
+ assert.equal(conflict.decision,'NOT_GRANTED');
+ assert.equal(conflict.resolution.pdfPage,10);assert.match(conflict.resolution.answer,/class description takes precedence/);
  assert.deepEqual(conflict.sources.map(s=>s.pdfPage),[89,28]);
 });
 

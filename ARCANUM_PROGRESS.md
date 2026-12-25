@@ -1056,6 +1056,21 @@ Effect on saved characters: scouts get Disable Device as a class skill (cheaper 
 
 Rules status: errata quotes copied from the official archive PDFs (SHA-256 recorded per file). The shugenja table on the owner's PDF (Complete Divine p. 11) matches the uncorrected catalog rows 1-19; row 20 comes from a fresh extraction because the stored page text stops in row 19. Limitations: ERRATA-001.
 
+## Errata check of older core rules data · 25 December 2026 (version label assigned at merge)
+
+Part of the coordinator's follow-up while the owner is away: check rules data that the coverage report lists as not errata-checked, core books first.
+
+What changed:
+
+- `src/rules-data/armor-class-rules.json`, `attacks.json`, `modifier-stacking.json`, `save-immunities.json`, `saving-throws.json`: an `errata` block naming the official PHB errata file (SHA-256) and the result of the review. `saving-throws.json` replaced the old note that no PHB errata file was available.
+- `src/rules-data/spellcasting-traditions.json`: verification `VERIFIED`, errata `CHECKED`; the Complete Arcane errata (2005-03-16) has no entry for p. 72, and the PHB pp. 31 and 57 quotes match a fresh extraction of the owner's PDF.
+- `src/rules-data/class-feat-grants.json`: PRO-001 (bard and Armor Proficiency (medium)) now records the official FAQ answer; the decision is unchanged (not granted), only its status changed from pending DM review to resolved.
+- Tests: `tests/spellcasting-entry.test.js` and `tests/feat-facts.test.js` expect the new statuses.
+
+Effect on characters and play: none. No calculation changed.
+
+Rules status: see the coverage section "Errata check of older core rules data". The errata archive was downloaded on 25 Dec 2026 after the owner allowed media.wizards.com for this environment; it is used read-only and is not stored in the repository.
+
 ## DMG prestige class entry checks, part 3 · 24 December 2026 (version label assigned at merge)
 
 Requested by the coordinator while the owner is away (about 36 hours from 24 Dec 2026): the DMG prestige classes that did not check their entry yet. This part covers five of the remaining seven; archmage and loremaster follow separately.
