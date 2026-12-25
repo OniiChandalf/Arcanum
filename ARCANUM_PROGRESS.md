@@ -1310,9 +1310,14 @@ Effect on saved characters: none; nothing is stored.
 
 Limitations: DCL-002 (two matching domains), DCL-003 (caster level check buttons).
 
+## DATA-009: halfling outrider saves · 25 December 2026 (version label assigned at merge)
+
+Changed: `src/book-classes.json` halfling outrider Fort, Ref and Will for all ten levels, and the leading Will value removed from its class features (Complete Warrior p. 39, Table 2–13). New `tests/halfling-outrider-table.test.js` (4 tests; 3 fail on the old catalog).
+
+Verified against the stored page text (fingerprinted). Not verified: printed book and Complete Warrior errata. Effect on saved characters: their Fort, Ref and Will saves change on load to the corrected values; nothing stored changes. Not represented: the class's AC bonus column.
+
 ## Archmage entry: cleric and druid class lists (owner ruling, ENTRY-008) · 25 December 2026 (version label assigned at merge)
 
 Changed: the archmage requirement "knowledge of 5th-level or higher spells from at least five schools" now counts a cleric's or druid's whole class list up to the highest castable level. This is the owner's campaign ruling of 25 Dec 2026, recorded as `classListKnowledge` (basis campaign-ruling) on the archmage record; the DMG text does not settle it. `src/engine/prerequisites.js` validates the ruling and applies it only where a record carries it. Tests: two new cases in `tests/prestige-entry-archmage-loremaster.test.js` (ruling unit case and a wizard 13 / cleric 9 entry report).
 
 Not changed: domain spells, the loremaster (its "able to cast" requirement already counts whole class lists), and spell school requirements of other classes. Effect on saved characters: none; nothing is stored.
-

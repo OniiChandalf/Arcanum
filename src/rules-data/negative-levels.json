@@ -69,7 +69,7 @@
   },
   {
    "id": "NEG-002",
-   "rule": "The −1 effective level is applied to the caster level shown on the Spells tab. Other level-based numbers (class feature uses, turning level, save DCs that use level) are not reduced automatically; the sheet shows a reminder. The lost spell and the missing highest-level slot are shown as a notice, not removed from the slots.",
+   "rule": "The −1 effective level is applied to the caster level shown on the Spells tab. Other level-based numbers (class feature uses, turning level, save DCs that use level) are not reduced automatically; the sheet shows a reminder. The lost spell and the missing highest-level slot are shown as a notice, not removed from the slots. DMG p. 293 reduces every level used in a die roll or calculation; the Main 3.5 FAQ (2008) names the level-based features this covers: bardic music uses, turning level, the wild shape Hit Dice limit, the monk's wholeness of body, abundant step and quivering palm, smite evil, lay on hands and caster level. These are the candidates for automatic reduction.",
    "status": "limitation"
   },
   {
