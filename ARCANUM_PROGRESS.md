@@ -1119,3 +1119,23 @@ Changed:
 
 Verified against the stored page text: table rows and paragraph agree for 24 classes; seeker of the Misty Isle disagrees at 5th and 10th level, which stay unchanged. Not verified: printed books and supplement errata.
 
+## Architecture review before the Monster Manual II–V imports · 24 December 2026
+
+Independent review requested through the coordinator before large monster-book imports. Full findings and priorities: `ARCANUM_MONSTER_IMPORT_REVIEW.md`. No book was imported; nothing was merged or deployed.
+
+Verdict: adding Monster Manual II–V as PDF-only sourcebooks is ready after registration. Indexed reference import with the current pipeline is NOT READY (IMP-001 to IMP-004: the monster recognizer misses the newer stat block of MM IV/V, MM IV is image-only, a build rebuilds all books non-reproducibly). Structured monster data is NOT READY (CRE-001: no creature model; the signed pipeline has only a feat schema). Monster Manual II is a D&D 3.0 book (SRC-007).
+
+Evidence: the owner's MM I–V PDFs, read-only; a dry run of the repository's own extraction code (reproduces the 321 shipped Monster Manual monster entries exactly) on MM II, III and V, and the repository OCR routine on 20 MM IV pages. No book content committed.
+
+Fixed on the way: SAVE-001. Damaged or unknown-version browser saves are copied to a backup key before the session may save; saves from a newer version are left untouched and the session does not save; the recovery export contains the stored data. New `src/storage.js` and `tests/storage.test.js` (11 cases). Current saves behave as before; no migration.
+
+Verification: full regression on unchanged `main` 665/665; on the branch 676/676 (665 + 11 new), one serialized run each with a 1200 s per-file limit; production build passed. No browser check beyond the jsdom app tests: the only UI change is a notice shown for unreadable saves.
+
+Owner decision (25 Dec 2026): the Monster Manual II–V import is to deliver structured monster data (option C of the review). Next, as its own milestone: the remaining P0 items (per-book append-only build, registry entries with MM II as 3.0), then the creature schema with consistency checks and a Monster Manual I pilot against the SRD (review items 10–13). No book is imported before that.
+
+Follow-up the same day, chosen by the coordinator from the review's P0 list:
+
+- DATA-001 (recommendation 5): a class ID missing from the catalog now resolves to an explicit "Unknown class (id)" placeholder instead of a silent Fighter; the build review lists the affected levels. The placeholder keeps the Fighter base attack, saves and hit die, so saved characters compute as before. `tests/unknown-class.test.js` (8 cases). Open for the DM/owner: whether an unknown class should contribute nothing instead.
+- Catalog ID gate (recommendation 3, IMP-005; IMP-003 in part): `npm run build` runs `scripts/check-catalog-ids.mjs` against the 17,156 IDs recorded in `scripts/build/catalog-ids.json`; removed or re-typed IDs need a reviewed `retired` record, new IDs must be recorded, duplicates fail. `build-books.py` now reports dropped same-ID entries in `src/book-manifest.json` (`collapsedDuplicates`), which the gate requires to be acknowledged. No catalog was rebuilt. `tests/catalog-ids.test.js` (9 cases).
+
+Verification of the follow-up: full regression 693/693 (676 + 8 + 9 new), one serialized run with a 1200 s per-file limit; `npm run build` passed with the new gate. A scratch copy with one compendium spell removed made the gate and `--record` both fail. Not run: `build-books.py` end to end, since that regenerates the catalog.
