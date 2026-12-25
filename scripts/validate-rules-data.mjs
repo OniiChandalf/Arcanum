@@ -169,6 +169,17 @@ for(const [id,s] of naturalSources){
  else if(!squash(text).includes(squash(s.quote)))naturalErrors.push('Quoted rule text not found on cited page: '+id);
 }
 if(naturalErrors.length){console.error(naturalErrors.join('\n'));process.exitCode=1;}else console.log('Validated natural attack rules and '+naturalSources.length+' quoted source passages.');
+// Official errata on supplement catalog classes: valid records, matching
+// catalog classes, and an unchanged page for extraction fixes.
+import {classErrata,validateClassErrata} from '../src/engine/class-errata.js';
+const catalogClasses=JSON.parse(await readFile(new URL('../src/book-classes.json',import.meta.url)));
+const classErrataErrors=validateClassErrata(classErrata,catalogClasses);
+for(const c of classErrata.corrections.filter(c=>c.bookSource)){
+ const text=await pageText(c.bookId,c.bookSource.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==c.bookSource.extractedPageSha256)classErrataErrors.push('Source page changed; review required: '+c.id);
+}
+if(classErrataErrors.length){console.error(classErrataErrors.join('\n'));process.exitCode=1;}else console.log('Validated '+classErrata.corrections.length+' class errata corrections.');
+
 
 // Prestige entry facts (feat types, sneak attack, spontaneous arcane casting,
 // spell access): schema and every quoted passage on its fingerprinted page.

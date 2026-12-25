@@ -528,6 +528,16 @@ Unsupported (CND-002, CND-005): paralyzed Strength/Dexterity 0 outside AC, blind
 
 Unsupported (NAT-004 to NAT-006): limb/hand checks, special attacks (rake, pounce, rend, improved grab, constrict), Weapon Focus and Improved Natural Attack for natural weapons, size-scaled damage dice, monster entries as data.
 
+## Supplement class errata · 25 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Supplement errata reviewed for catalog class data | none | Complete Adventurer (2005-08-02), Complete Divine (2004-09-10), Complete Arcane (2005-03-16), Complete Warrior (2005-08-01), Eberron Campaign Setting (2006-02-06), Book of Exalted Deeds (2006-02-06) |
+| Corrections applied to class data | 0 | 2 errata (scout class skill, shugenja spell table) and 1 extraction fix (shugenja 20th-level 0-level spells) |
+| Build preflight | — | `class-errata.json` records valid, names its catalog class and reference entry, fingerprinted page for the extraction fix |
+
+The errata entries of these books were read against the class data Arcanum stores (hit die, skill points, class skills, spell tables). Only the two above change stored data. Entries for class features, spells, feats, items and sample characters are noted in ERRATA-001 for when those are modeled.
+
 ## Errata check of older core rules data · 25 December 2026
 
 | Measure | Before | After |
