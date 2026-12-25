@@ -1310,3 +1310,9 @@ Effect on saved characters: none; nothing is stored.
 
 Limitations: DCL-002 (two matching domains), DCL-003 (caster level check buttons).
 
+## DATA-009: halfling outrider saves · 25 December 2026 (version label assigned at merge)
+
+Changed: `src/book-classes.json` halfling outrider Fort, Ref and Will for all ten levels, and the leading Will value removed from its class features (Complete Warrior p. 39, Table 2–13). New `tests/halfling-outrider-table.test.js` (4 tests; 3 fail on the old catalog).
+
+Verified against the stored page text (fingerprinted). Not verified: printed book and Complete Warrior errata. Effect on saved characters: their Fort, Ref and Will saves change on load to the corrected values; nothing stored changes. Not represented: the class's AC bonus column.
+
