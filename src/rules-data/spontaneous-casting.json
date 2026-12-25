@@ -1,0 +1,75 @@
+{
+ "schemaVersion": 1,
+ "kind": "spontaneous-casting",
+ "ruleSet": "dnd-3.5",
+ "scope": "Spontaneous casting by clerics (cure or inflict spells) and druids (summon nature's ally): losing a prepared spell that is not a domain spell to cast a conversion spell of the same level or lower.",
+ "classes": {
+  "cleric": {
+   "kinds": {
+    "cure": {
+     "nameWord": "cure"
+    },
+    "inflict": {
+     "nameWord": "inflict"
+    }
+   },
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 32,
+     "printedPage": 32,
+     "section": "Cleric · Spontaneous Casting",
+     "extractedPageSha256": "f4d70e34dfc68c81fe5cf6308b5c65cafd95556edd093b08b1867a08d7251760",
+     "quote": "A good cleric (or a neutral cleric of a good deity) can channel stored spell energy into healing spells that the cleric did not prepare ahead of time. The cleric can “lose” any prepared spell that is not a domain spell in order to cast any cure spell of the same spell level or lower (a cure spell is any spell with “cure” in its name)."
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 33,
+     "printedPage": 33,
+     "section": "Cleric · Spontaneous Casting",
+     "extractedPageSha256": "b91203fbf114d92234865b1c04f65f66c8931ab4bab5c28bc7d291cf8c941bb4",
+     "quote": "An evil cleric (or a neutral cleric of an evil deity), on the other hand, can't convert prepared spells to cure spells but can convert them to inflict spells (an inflict spell is one with “inflict” in its name). A cleric who is neither good nor evil and whose deity is neither good nor evil can convert spells to either cure spells or inflict spells (player's choice), depending on whether the cleric is more proficient at wielding positive or negative energy. Once the player makes this choice, it cannot be reversed."
+    }
+   ]
+  },
+  "druid": {
+   "kinds": {
+    "summon": {
+     "nameStartsWith": "summon nature's ally"
+    }
+   },
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 35,
+     "printedPage": 35,
+     "section": "Druid · Spontaneous Casting",
+     "extractedPageSha256": "dc1db05cc8bc7dab0291a1cd5d94a6abc1c333ae517ed1abef6918fb5869ce4e",
+     "quote": "She can “lose” a prepared spell in order to cast any summon nature's ally spell of the same level or lower."
+    }
+   ]
+  }
+ },
+ "interpretations": [
+  {
+   "id": "SPN-001",
+   "rule": "A cleric's conversion follows the recorded alignment: good converts to cure spells, evil to inflict spells. A cleric who is neither good nor evil records the choice once on the Spells tab. The deity is not stored, so a neutral cleric of a good or evil deity and the PHB p. 33 deity exceptions (Wee Jas, St. Cuthbert, Obad-Hai) record the matching choice by hand.",
+   "status": "interpretation"
+  },
+  {
+   "id": "SPN-002",
+   "rule": "Only regular prepared spells can be lost; domain slot, specialist slot and metamagic preparations are not offered. Metamagic on a converted spell is not supported (see MM-004).",
+   "status": "limitation"
+  },
+  {
+   "id": "SPN-004",
+   "rule": "\"Cure\" and \"inflict\" are matched as whole words in the spell name, so obscure object does not count as a cure spell.",
+   "status": "interpretation"
+  },
+  {
+   "id": "SPN-003",
+   "rule": "The cure or inflict energy choice also decides turning or rebuking undead (PHB p. 33); the class feature uses list keeps its combined name \"Turn or rebuke undead\" (RES-001).",
+   "status": "limitation"
+  }
+ ]
+}

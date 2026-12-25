@@ -528,6 +528,28 @@ Unsupported (CND-002, CND-005): paralyzed Strength/Dexterity 0 outside AC, blind
 
 Unsupported (NAT-004 to NAT-006): limb/hand checks, special attacks (rake, pounce, rend, improved grab, constrict), Weapon Focus and Improved Natural Attack for natural weapons, size-scaled damage dice, monster entries as data.
 
+## Supplement class errata · 25 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Supplement errata reviewed for catalog class data | none | Complete Adventurer (2005-08-02), Complete Divine (2004-09-10), Complete Arcane (2005-03-16), Complete Warrior (2005-08-01), Eberron Campaign Setting (2006-02-06), Book of Exalted Deeds (2006-02-06) |
+| Corrections applied to class data | 0 | 2 errata (scout class skill, shugenja spell table) and 1 extraction fix (shugenja 20th-level 0-level spells) |
+| Build preflight | — | `class-errata.json` records valid, names its catalog class and reference entry, fingerprinted page for the extraction fix |
+
+The errata entries of these books were read against the class data Arcanum stores (hit die, skill points, class skills, spell tables). Only the two above change stored data. Entries for class features, spells, feats, items and sample characters are noted in ERRATA-001 for when those are modeled.
+
+## Errata check of older core rules data · 25 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Core rules-data files with a recorded errata review | ability effects, ability floors, initiative, skills, skill tasks, skill advancement and the 22A-22J records | plus armor class, attack rolls, modifier stacking, save immunities, saving throws; spellcasting traditions moved from pending to `CHECKED` |
+| Spellcasting traditions verification | `SOURCEBOOK_VERIFIED_PENDING_ERRATA` (Complete Arcane errata missing; two quotes compared with stored text only) | `VERIFIED`, errata `CHECKED` (Complete Arcane errata has no p. 72 entry; PHB pp. 31 and 57 quotes match a fresh extraction) |
+| Open rule conflicts | PRO-001 | none in this area: PRO-001 resolved by the official D&D FAQ v.3.5 (p. 10) in favour of the rule Arcanum already applies |
+
+Method: every PHB and DMG page cited by a rules-data file was compared with the page list of the PHB errata (2006-02-17) and DMG errata (2004-03). The overlapping entries were read: PHB p. 37 (wild shape, a thousand faces), p. 44 (special mount spell level), p. 151 (soft cover vs ranged attacks), p. 155 and p. 157 (no overrun on a charge), p. 203 (baleful polymorph), p. 208 (chaos hammer), p. 78 (Listen DC modifiers, already recorded in `skills.json`) and DMG p. 290 (supernatural abilities cannot be dispelled). None changes a modeled rule: cover and overrun are not modeled, and the spell and class feature entries concern other text on the same pages. The Main 3.5 FAQ was searched for the modeled topics; it agrees with Divine Grace using the current Charisma modifier, uncanny dodge covering only flat-footed and invisible attackers, and Weapon Finesse applying to every qualifying weapon.
+
+Not checked here: supplement errata other than Complete Arcane, the 3.0-era PHB corrections in the archive (not applicable to 3.5), and the files reviewed in their own milestones (combat options, conditions, encumbrance, natural attacks).
+
 ## DMG prestige class entry checks, part 3 · 24 December 2026
 
 | Measure | Before | After |
@@ -537,4 +559,162 @@ Unsupported (NAT-004 to NAT-006): limb/hand checks, special attacks (rake, pounc
 | Reviewed entry facts | — | 17 PHB metamagic/item creation feats, sneak attack for rogue, assassin, blackguard, spontaneous arcane casting for bard, sorcerer, assassin, whole-list access for cleric and druid, wizard cantrips (32 quoted passages) |
 | Source verification | — | DMG pp. 177, 184, 188, 195, 196 and the PHB/DMG fact pages re-checked against a fresh extraction of the owner's PDFs; DMG errata (no entry for pp. 176–207) and PHB errata (no entry for the pages used) checked |
 
-Not automated (ENTRY-003 to ENTRY-007): archmage, loremaster; Perform category; dragon disciple race and language; supplement metamagic feats and sneak attack sources; the assassin table/text conflict is settled by the errata primary-source rule (text).
+Not automated (ENTRY-004 to ENTRY-007): Perform category; dragon disciple race and language; supplement metamagic feats and sneak attack sources (archmage and loremaster are automated since part 4; the assassin table/text conflict is settled by the errata primary-source rule: text).
+
+## DMG prestige class entry checks, part 4 · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| DMG prestige classes with a structured, quoted entry check | 13 of 15 | 15 of 15 (added archmage, loremaster) |
+| Requirement operations | … plus feat type, sneak attack, named spell, spontaneous arcane, skill category | plus skill count, feat choice count, spell schools known, spells of a school able to cast; feat type lists, feat with several allowed choices |
+| Spell school data used for entry checks | — | 605 SRD spells; PHB entries credited where they agree with the SRD (601 of 602) |
+| Source verification | — | DMG pp. 178, 191 and PHB pp. 32, 172 against the stored page text (fingerprints); no fresh PDF extraction (owner's computer not connected); DMG errata result carried over from part 3 |
+
+Not automated (ENTRY-008, ENTRY-009, DATA-006): whether a cleric's or druid's class list counts as "knowledge" for the archmage; supplement spell schools; supplement spells on cleric and druid lists; Knowledge (psionics); wrong levels of four PHB spell entries.
+
+## PHB and DMG class tables against the stored book text · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Class tables checked by a test against the stored book page text | 0 (built from the SRD only) | 26: 11 PHB base classes (hit die, base attack, Fort/Ref/Will for all 20 levels, spells per day of the 7 casters) and 15 DMG prestige classes (hit die, base attack, saves, spells per day of assassin and blackguard, spellcasting advancement per level) |
+| PHB base class skill lists and skill points checked against the class descriptions | not by test | 11 of 11 (Speak Language is not an Arcanum skill) |
+| Errors found | — | 1: archmage 3rd level did not advance arcane spellcasting (DATA-007, fixed) |
+| Supplement prestige classes with "+1 level of existing class" rows not offered at level-up | not tracked | 27 (DATA-008, open, needs a book check per table) |
+| Source verification | — | stored page text of the PHB and DMG; no fresh PDF extraction (owner's computer not connected); errata not re-read for the class tables |
+
+Also re-read against the stored page text in this step, without finding errors: skills.json (synergies Table 4–5, feat and racial bonuses), the saving throw, save immunity, initiative, skill task, armor class and attack data, the bonus spell formula (Table 1–1), monk AC and speed, the encumbrance tables and the spellcasting traditions. The adept (DMG NPC class) table was not included.
+
+## Supplement prestige class spellcasting advancement (DATA-008) · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Supplement prestige classes whose "+1 level of existing class" levels advance spellcasting at level-up | 0 of 27 found | 25 (BoED 10, Complete Divine 4, Draconomicon 8, ECS 2, Races of the Dragon 1) |
+| Quoted, fingerprinted passages | 0 | 50 (class table heading and spellcasting paragraph per class) |
+| Classes limited to named classes | — | 4 (stalker of Kharash, swanmay, exorcist of the Silver Flame, dragon devotee) |
+| Not changed | — | uncanny trickster (class features, not spellcasting), yuan-ti cultist (Savage Species, hidden) |
+| Open | — | seeker of the Misty Isle 5th and 10th level (table and paragraph disagree) |
+| Source verification | — | stored page text only (owner's computer not connected); supplement errata not checked |
+
+For the PDF check: seeker of the Misty Isle (Complete Divine pp. 61-62) table versus paragraph at 5th and 10th level; and, as a spot check, the 50 quoted passages, since all come from the stored extraction.
+## Class feature uses per day and week · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Uses derived from class levels, abilities and feats | none (manual trackers only) | 13 PHB features: rage, bardic music, turn or rebuke undead (cleric, paladin, Extra Turning), wild shape, elemental wild shape, Stunning Fist, wholeness of body, abundant step, quivering palm, empty body, smite evil, lay on hands, remove disease |
+| Units | uses | uses, points (lay on hands, wholeness of body), rounds (empty body) |
+| Rest | manual trackers reset | daily uses restored; weekly uses (remove disease, quivering palm) kept, with a per-resource new-week reset |
+| Quoted, fingerprinted passages | — | 26 (PHB, Rules Compendium) |
+| Source verification | — | extracted page text; printed books, PDFs and errata not re-read in this session |
+
+Unsupported (RES-004): prestige and supplement class features, domain powers, feats from other books, ex-class ability loss.
+
+## Negative levels (energy drain) · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Negative levels on the character | not stored | optional `negativeLevels` count, entered in the Conditions panel |
+| Penalties applied | none | −1 per level on attacks, saves, skill checks, ability checks and initiative; −5 maximum hit points per level; caster level shown −1 per level; slain warning at negative levels equal to level |
+| Quoted, fingerprinted passages | — | 6 (Rules Compendium p. 49, DMG p. 293, PHB p. 136) |
+
+Unsupported (NEG-002): other level-based numbers, the lost spell and slot, removal saves and level loss.
+
+## Spell save DCs per spell · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Save DC on each spell row | slot DC plus every matching Spell Focus feat, counted once per feat entry | 10 + spell level for the class + the class's DC ability modifier, Spell Focus and Greater Spell Focus once each for the spell's school, +1 for gnome illusion spells; explanation with sources on the row |
+| Quoted, fingerprinted passages | — | 5 (Rules Compendium p. 113; PHB pp. 17, 94, 100, 177) |
+
+Unsupported (SDC-003, SDC-004): supplement racial DC traits, metamagic, items, prestige class features and spell-specific DC rules.
+
+## Domain spells and domain slots · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Domain spell lists | compendium spells carry domain levels; not used by the sheet | 22 PHB domains × 9 levels recorded with quotes and compendium links (`src/rules-data/domain-spells.json`) |
+| Domain spell slot | shown as "+1 domain" with a pointer to a custom tracker | one slot per castable level from 1st; choose a spell of that level or lower from the two recorded domains, cast it, restore it on refresh or rest |
+| Quoted, fingerprinted passages | — | 27 (PHB pp. 32, 180, 185–189) |
+
+Unsupported (DSP-002 to DSP-004): slots kept for lower-level spells when Wisdom is too low, supplement domains, spontaneous cure or inflict conversion.
+
+## Metamagic · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Metamagic feats with slot rules | none (manual) | the nine PHB feats: slot adjustment, Heighten Spell's effective level, spontaneous and bard restrictions, casting time |
+| Prepared casters | — | prepare a metamagic spell in its higher slot, counted against that slot level; cast, refresh and rest |
+| Spontaneous casters | — | cast with metamagic from the higher slot; full-round action shown |
+| Quoted, fingerprinted passages | — | 15 (Rules Compendium pp. 125, 129, 136, 139; PHB pp. 93–102) |
+
+Unsupported (MM-001, MM-003, MM-004): supplement metamagic feats and rods, per-spell applicability of a feat, domain slots and spontaneous conversion with metamagic.
+
+## Caster level checks and spell durations · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Caster level check | manual roll | "CL check" and "vs. SR" roll buttons on the Spells tab; Spell Penetration and Greater Spell Penetration +2 each against spell resistance |
+| Spell durations | Duration line only in the spell text | per-level durations worked out for the active class's caster level on spell rows, domain slots and metamagic preparations; Extend Spell doubles timed durations |
+| Quoted, fingerprinted passages | — | 6 for caster level checks (Rules Compendium pp. 31, 130; PHB pp. 95, 100, 177) and 4 for durations (PHB pp. 94, 171, 176) |
+
+Unsupported (CLC-002, DUR-001 to DUR-003): dispel check caps, caster level boosts for particular spells, durations that are not per level or timed.
+
+## Spell touch attacks · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Melee and ranged touch attacks for spells | manual (only the warlock's eldritch blast had one) | "Melee touch" and "Ranged touch" roll buttons on the Spells tab with the modifier breakdown as tooltip |
+| Quoted, fingerprinted passages | — | 6 (Rules Compendium pp. 16, 126; PHB pp. 141, 175) |
+
+Unsupported (TCH-001 to TCH-003): weapon feats and options on touch spells, ray range penalties and shooting into melee, touch attacks in a grapple.
+
+## Specialist wizard slots · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Specialist slot | shown as "+1 school" with a pointer to a custom tracker | one slot per castable level (from 0); choose a known spell of the specialty school of that level or lower, cast it, restore it on refresh or rest |
+| Dual-school spells and school feats | first school only | both schools count, bonus once (Rules Compendium p. 123) |
+| Quoted, fingerprinted passages | — | 3 (PHB pp. 57, 180; Rules Compendium p. 123) plus 2 for dual-school save DCs |
+
+Unsupported (SPC-002): prohibited schools; metamagic in the specialist slot.
+
+## Spontaneous casting · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Cleric cure or inflict conversion | reminder only (DSP-004) | "Convert" on a prepared spell with a use left: pick a cure (good) or inflict (evil) spell of that level or lower; the prepared spell is used and the converted spell is rolled and shown |
+| Druid summon nature's ally conversion | not supported | same flow with summon nature's ally spells (PHB p. 35) |
+| Neutral cleric energy choice | not recorded | recorded once per character (PHB p. 33) |
+| Class spell lists with the PHB enabled | PHB core spells missing (SLV-001) | every PHB entry gives the SRD class levels (574 checked); 3 misplaced Level lines corrected from their pages |
+| Quoted, fingerprinted passages | — | 3 (PHB pp. 32, 33, 35) plus 4 for class abbreviations and level corrections (PHB pp. 174, 196, 232, 301) |
+
+Unsupported (SPN-002, SPN-003): conversion of domain, specialist or metamagic preparations; metamagic on a converted spell; the turn or rebuke name.
+
+## Prohibited schools · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Prohibited schools of a specialist wizard | not recorded (SPC-002) | chosen on Edit character: two schools, one for a diviner, never divination or the specialty (PHB p. 57) |
+| Spells of a prohibited school | could be learned, prepared and cast | cannot be learned; known ones are marked and cannot be prepared, cast, used with metamagic or put in the specialist slot |
+| Dual-school spells | — | ruled out if either school is prohibited (Rules Compendium p. 123) |
+| Quoted, fingerprinted passages | — | 5 (PHB p. 57 four times; Rules Compendium p. 123) |
+
+Unsupported (PRH-002): scrolls and wands of prohibited spells.
+
+## Cleric domain powers with daily uses · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Domain granted powers with uses per day | manual trackers (RES-004) | 13 powers derived from the recorded domains: Air, Earth, Fire, Water and Plant turning (3 + Cha, +4 per Extra Turning each), Animal, Death, Destruction, Luck, Protection, Strength and Sun once per day, Travel 1 round per cleric level |
+| Quoted, fingerprinted passages | — | the 13 domain passages from `cleric-domains.json` (PHB pp. 185-189) and Extra Turning for several kinds of creatures (PHB p. 94) |
+
+Unsupported (RES-004): domain powers that are not daily uses (+1 caster level, Magic domain wand use, War domain Weapon Focus).
+
+## Domain caster level bonuses · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Chaos, Evil, Good, Law, Healing and Knowledge domain +1 caster level | not applied | shown as "CL n" on matching spell rows and used for their worked-out durations (PHB pp. 186-187) |
+| Quoted, fingerprinted passages | — | 8 (PHB pp. 173, 174, 186, 187) |
+
+Unsupported (DCL-003): the +1 in the caster level check buttons.
+

@@ -804,6 +804,223 @@
         "Bards, sorcerers and assassins cast arcane spells without preparation (PHB pp. 28, 54; DMG p. 181). Other classes are shown for review.",
         "Only the next level-up is checked."
       ]
+    },
+    {
+      "id": "dmg.prestige.archmage.entry",
+      "classId": "archmage",
+      "classReferenceId": "class-archmage",
+      "name": "Archmage",
+      "requirements": {
+        "op": "all",
+        "children": [
+          {
+            "op": "skill",
+            "skill": "knowledge-arcana",
+            "name": "Knowledge (arcana)",
+            "minimum": 15
+          },
+          {
+            "op": "skill",
+            "skill": "spellcraft",
+            "name": "Spellcraft",
+            "minimum": 15
+          },
+          {
+            "op": "feat",
+            "name": "Skill Focus",
+            "ids": [
+              "feat-skill-focus",
+              "player-s-handbook-feat-skill-focus"
+            ],
+            "choice": "spellcraft",
+            "choiceLabel": "Spellcraft"
+          },
+          {
+            "op": "featChoices",
+            "name": "Spell Focus in two schools of magic",
+            "feat": "Spell Focus",
+            "ids": [
+              "feat-spell-focus",
+              "player-s-handbook-feat-spell-focus"
+            ],
+            "choices": [
+              "Abjuration",
+              "Conjuration",
+              "Divination",
+              "Enchantment",
+              "Evocation",
+              "Illusion",
+              "Necromancy",
+              "Transmutation"
+            ],
+            "minimum": 2
+          },
+          {
+            "op": "spellcasting",
+            "tradition": "arcane",
+            "minimumLevel": 7
+          },
+          {
+            "op": "spellSchools",
+            "name": "Knowledge of 5th-level or higher spells from at least five schools",
+            "minimumLevel": 5,
+            "minimumSchools": 5
+          }
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "dungeon-master-s-guide",
+          "pdfPage": 178,
+          "printedPage": 178,
+          "section": "Archmage · Requirements",
+          "extractedPageSha256": "e4ba8ea743fafd39017ad27463375f00f656c7ff1c50d4b4d10db86420cd0cd5",
+          "quote": "To qualify to become an archmage, a character must fulfill all the following criteria. Skills: Knowledge (arcana) 15 ranks, Spellcraft 15 ranks. Feats: Skill Focus (Spellcraft), Spell Focus in two schools of magic. Spells: Ability to cast 7th-level arcane spells, knowledge of 5th- level or higher spells from at least five schools."
+        },
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 172,
+          "printedPage": 172,
+          "section": "Magic · School (Subschool)",
+          "extractedPageSha256": "567d510c86cd3d53b6818ecdec44a85f51dc9492c72b74a546927a5cc99af5d3",
+          "quote": "A small number of spells (arcane mark, limited wish, permanency, pres- tidigitation, and wish) are universal, belonging to no school."
+        }
+      ],
+      "srd": {
+        "referenceId": "class-archmage",
+        "agrees": true,
+        "checkedOn": "2026-12-24"
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "srd": "Requirements agree with the bundled Revised 3.5 SRD compendium entry.",
+        "sourcebook": "Archmage/loremaster thread, 2026-12-24: the quote matches the stored page text of the owner's DMG PDF (fingerprint; the page is marked verified). No fresh PDF extraction in this thread: the owner's computer was not connected.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Dungeon Master's Guide v.3.5 Errata 3/10/04, Version 032004 (Wizards of the Coast)",
+          "Player's Handbook v.3.5 Errata 2/17/06 (Wizards of the Coast)"
+        ],
+        "errataResult": "No DMG errata entry touches pages 176-207; the PHB errata entries cited by page do not include the PHB pages used here."
+      },
+      "limitations": [
+        "Spells known are the spells recorded on the sheet (spellbook or spells known) at their recorded level, for any class. Universal spells belong to no school (PHB p. 172) and do not count.",
+        "A spell school is credited automatically only from the SRD entry or a Player's Handbook entry that agrees with it. Spells from other books, custom spells and spells with two schools lead to DM review.",
+        "A cleric's or druid's whole class list is not counted as knowledge of spells; such a character is shown for DM review (ENTRY-008).",
+        "Only the next level-up is checked."
+      ]
+    },
+    {
+      "id": "dmg.prestige.loremaster.entry",
+      "classId": "loremaster",
+      "classReferenceId": "class-loremaster",
+      "name": "Loremaster",
+      "requirements": {
+        "op": "all",
+        "children": [
+          {
+            "op": "skillCount",
+            "name": "Knowledge (any two) 10 ranks in each",
+            "skills": [
+              "knowledge-arcana",
+              "knowledge-architecture-and-engineering",
+              "knowledge-dungeoneering",
+              "knowledge-geography",
+              "knowledge-history",
+              "knowledge-local",
+              "knowledge-nature",
+              "knowledge-nobility-and-royalty",
+              "knowledge-religion",
+              "knowledge-the-planes"
+            ],
+            "reviewSkills": [
+              "knowledge-psionics"
+            ],
+            "minimum": 10,
+            "count": 2
+          },
+          {
+            "op": "featType",
+            "name": "Any three metamagic or item creation feats",
+            "type": [
+              "metamagic",
+              "item-creation"
+            ],
+            "minimum": 3
+          },
+          {
+            "op": "feat",
+            "name": "Skill Focus",
+            "ids": [
+              "feat-skill-focus",
+              "player-s-handbook-feat-skill-focus"
+            ],
+            "choices": [
+              "knowledge-arcana",
+              "knowledge-architecture-and-engineering",
+              "knowledge-dungeoneering",
+              "knowledge-geography",
+              "knowledge-history",
+              "knowledge-local",
+              "knowledge-nature",
+              "knowledge-nobility-and-royalty",
+              "knowledge-religion",
+              "knowledge-the-planes"
+            ],
+            "choiceLabel": "any individual Knowledge skill",
+            "reviewChoices": [
+              "knowledge-psionics"
+            ]
+          },
+          {
+            "op": "schoolSpells",
+            "name": "Able to cast seven different divination spells, one of 3rd level or higher",
+            "school": "divination",
+            "minimum": 7,
+            "highLevel": 3
+          }
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "dungeon-master-s-guide",
+          "pdfPage": 191,
+          "printedPage": 191,
+          "section": "Loremaster · Requirements",
+          "extractedPageSha256": "d98b9c0f3d5bdb9442c3324c76df8bc56612b320c577cb4c71826ff54cb7cec1",
+          "quote": "To qualify to become a loremaster, a character must fulfill all the following criteria. Skills: Knowledge (any two) 10 ranks in each. Feats: Any three metamagic or item creation feats, plus Skill Focus (Knowledge [any individual Knowledge skill]). Spells: Able to cast seven different divination spells, one of which must be 3rd level or higher."
+        },
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 32,
+          "printedPage": 32,
+          "section": "Cleric · Spells",
+          "extractedPageSha256": "f4d70e34dfc68c81fe5cf6308b5c65cafd95556edd093b08b1867a08d7251760",
+          "quote": "A cleric also gets one domain spell of each spell level he can cast, starting at 1st level. When a cleric prepares a spell in a domain spell slot, it must come from one of his two domains"
+        }
+      ],
+      "srd": {
+        "referenceId": "class-loremaster",
+        "agrees": true,
+        "checkedOn": "2026-12-24"
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "srd": "Requirements agree with the bundled Revised 3.5 SRD compendium entry.",
+        "sourcebook": "Archmage/loremaster thread, 2026-12-24: the quote matches the stored page text of the owner's DMG PDF (fingerprint; the page is marked verified). No fresh PDF extraction in this thread: the owner's computer was not connected.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Dungeon Master's Guide v.3.5 Errata 3/10/04, Version 032004 (Wizards of the Coast)",
+          "Player's Handbook v.3.5 Errata 2/17/06 (Wizards of the Coast)"
+        ],
+        "errataResult": "No DMG errata entry touches pages 176-207; the PHB errata entries cited by page do not include the PHB pages used here."
+      },
+      "limitations": [
+        "The ten PHB Knowledge skills count automatically. Knowledge (psionics) is a supplement skill and leads to DM review, for the ranks and for Skill Focus.",
+        "Metamagic and item creation feats are recognised from the reviewed PHB list (src/rules-data/prestige-entry-facts.json). Feats from other books lead to review.",
+        "Divination spells the character can cast: recorded spells of a level the class can cast now, the whole SRD cleric and druid lists up to the highest level they can cast (PHB pp. 32, 35), and domain spells of the recorded PHB domains. A wizard's 0-level divination spells that are not recorded count only toward review, because prohibited schools are not recorded (PHB p. 57).",
+        "Supplement spells on a cleric's or druid's list are not added automatically; recorded supplement spells lead to review because their school is not reviewed.",
+        "A recorded spell counts at its recorded level. Only the next level-up is checked."
+      ]
     }
   ]
 }

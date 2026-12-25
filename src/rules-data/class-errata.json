@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "kind": "class-errata",
+  "ruleSet": "dnd-3.5",
+  "scope": "Official errata corrections to supplement classes in src/book-classes.json. The catalog keeps the extracted book text; these corrections are applied on top of it when the class is loaded. Custom classes are never changed.",
+  "archive": {
+    "url": "https://media.wizards.com/2014/downloads/dnd/3ECollectedErrata.ZIP",
+    "sha256": "7434bcc9fdad6989f8d76c1c3617e26a4144ff03047d3ccf819b938cc55d97bd",
+    "checkedOn": "2026-12-25"
+  },
+  "corrections": [
+    {
+      "id": "complete-adventurer.scout.disable-device",
+      "classId": "scout",
+      "referenceId": "complete-adventurer-class-scout",
+      "bookId": "complete-adventurer",
+      "printedPage": 11,
+      "errata": {
+        "document": "Complete Adventurer Errata 08/02/2005",
+        "member": "CompleteAdventurer_Errata08022005.pdf",
+        "sha256": "1e94de023787da750c220d8530032d69086b6cb58912cc81f25ab0c806af3a7e",
+        "heading": "Page 11: Scout’s Class Skills",
+        "quote": "Add Disable Device to the scout’s list of class skills."
+      },
+      "change": {
+        "op": "addClassSkill",
+        "skill": "disable-device"
+      }
+    },
+    {
+      "id": "complete-divine.shugenja.level-20-cantrips",
+      "classId": "shugenja",
+      "referenceId": "complete-divine-class-shugenja",
+      "bookId": "complete-divine",
+      "printedPage": 11,
+      "bookSource": {
+        "pdfPage": 11,
+        "extractedPageSha256": "3f888a299bdd69c11d369ff41a5aa85cccb1d04af3f36d1a71f9f5a8d4b02467",
+        "row": "20th +10 +6 +6 +12 — 6 6 6 6 6 6 6 6 6 6",
+        "note": "Extraction fix, not errata: the stored page text stops in the 19th-level row, so the catalog has no 0-level entry at 20th level. The row is read from a fresh text extraction of the owner's PDF (Table 1-2: The Shugenja)."
+      },
+      "change": {
+        "op": "setSpellSlots",
+        "level": 20,
+        "spellLevel": 0,
+        "value": 6
+      }
+    },
+    {
+      "id": "complete-divine.shugenja.spell-progression",
+      "classId": "shugenja",
+      "referenceId": "complete-divine-class-shugenja",
+      "bookId": "complete-divine",
+      "printedPage": 11,
+      "errata": {
+        "document": "Complete Divine Errata 09/10/2004",
+        "member": "CompDiv_Errata09102004.pdf",
+        "sha256": "25ec087f369a645250ad9b860210024343f4cd87281a0aee7cf6725d660c85b4",
+        "heading": "Page 11: Shugenja Spell Progression",
+        "quote": "The shugenja’s spell progression chart is misaligned. The 8th-level and 9th-level columns should shift down two levels (with 8th-level spells becoming available at 16th level and 9th-level spells at 18th level)."
+      },
+      "change": {
+        "op": "shiftSpellColumns",
+        "spellLevels": [
+          8,
+          9
+        ],
+        "levels": 2
+      }
+    }
+  ]
+}

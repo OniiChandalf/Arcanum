@@ -4,6 +4,16 @@ import {createSkillEvaluation,evaluateSkill} from './engine/skills.js';
 import {evaluateCombatOptions,combatWeaponEffects,combatOptionImportErrors} from './engine/combat-options.js';
 import {evaluateNaturalAttacks,naturalStrengthDamage,naturalAttackImportErrors} from './engine/natural-attacks.js';
 import {evaluateConditions,conditionWeaponEffects,addedConditions} from './engine/conditions.js';
+import {evaluateClassResources,resourceUseImportErrors} from './engine/class-resources.js';
+import {evaluateNegativeLevels,negativeLevelImportErrors} from './engine/negative-levels.js';
+import {domainSlotImportErrors} from './engine/domain-spells.js';
+import {metamagicImportErrors} from './engine/metamagic.js';
+import {specialistSlotImportErrors} from './engine/specialist-slots.js';
+import {spontaneousEnergyImportErrors} from './engine/spontaneous-casting.js';
+import {spellProhibitedSchools,prohibitedSchoolImportErrors} from './engine/prohibited-schools.js';
+import spellClassAbbreviations from './rules-data/spell-class-abbreviations.json' with {type:'json'};
+const spellLevelCorrections=new Map(spellClassAbbreviations.levelCorrections.map(c=>[c.entryId,c]));
+import {spellTouchAttackEvaluation} from './engine/spell-touch-attacks.js';
 import {evaluateEncumbrance,effectiveArmorCategory,reducedSpeed,runMultiplier,speedExemptRace,ENCUMBRANCE_MODES} from './engine/encumbrance.js';
 import {createInitiativeEvaluation,evaluateInitiative,IMPROVED_INITIATIVE} from './engine/initiative.js';
 import {modifierInputErrors} from './engine/modifier-input.js';
@@ -14,7 +24,12 @@ import {collectSaveModifiers,evaluateSavingThrows} from './engine/saving-throws.
 import {calculateArmorClass} from './engine/armor-class.js';
 import srdClasses from './srd-classes.json' with { type: 'json' };
 import equipment from './equipment.json' with { type: 'json' };
-import bookClasses from './book-classes.json' with { type: 'json' };
+import importedBookClasses from './book-classes.json' with { type: 'json' };
+import {applySpellcastingAdvancement} from './engine/spellcasting-advancement.js';
+import {applyClassErrata} from './engine/class-errata.js';
+// Reviewed spellcasting advancement levels of supplement prestige classes
+// (DATA-008), then official errata (src/rules-data/class-errata.json).
+const bookClasses=applyClassErrata(applySpellcastingAdvancement(importedBookClasses)).classes;
 import spellLists from './book-spell-lists.json' with { type: 'json' };
 import psionicClasses from './psionic-classes.json' with { type: 'json' };
 import additionalRaces from './book-races.json' with { type: 'json' };
@@ -26,6 +41,7 @@ import {unmetRequirements} from './engine/prerequisites.js';
 import {bookClassSkillRecord} from './engine/book-class-skills.js';
 import {evaluateClassEntry,needsEntryCheck} from './engine/class-entry.js';
 import {featTypeFacts,sneakAttackFacts,spontaneousArcaneClass,spellAccessFor} from './engine/prestige-entry-facts.js';
+import {buildSpellKnowledge} from './engine/spell-knowledge.js';
 import {spellcastingFact} from './engine/spellcasting.js';
 import {martialWeaponFact} from './engine/weapon-proficiency.js';
 import {experienceStatus,multiclassXpPenalty,penaltyClassKind,experienceImportErrors,isTracked} from './engine/experience.js';
@@ -88,8 +104,14 @@ export const HIDDEN_BOOK_IDS=new Set(hiddenSourcebooks.books.map(b=>b.bookId));
 export const bookHidden=bookId=>HIDDEN_BOOK_IDS.has(bookId);
 export const sourceHidden=entry=>!!entry?.bookId&&bookHidden(entry.bookId);
 export const sourceAllowed=(entry,enabled)=>!entry.bookId||!bookHidden(entry.bookId)&&(!enabled||enabled.includes(entry.bookId));
+// Prohibited schools of a specialist wizard that rule out this spell (PHB p. 57; RC p. 123), lower case.
+export function spellProhibited(ch,entry,classId){return classId==='wizard'&&ch?.school?spellProhibitedSchools(entry?.meta?.School,ch.prohibitedSchools):[];}
 export function spellLevel(entry,classId){
+ // Three PHB entries carry the Level line of a neighbouring spell (DATA-006); while they still do, their cited PHB page gives the levels.
+ const corrected=spellLevelCorrections.get(entry.id);if(corrected&&entry.meta?.Level===corrected.wrongLevelLine)return corrected.levels[classId];
  const explicit=entry.meta?.levels?.[classId];if(explicit!==undefined)return explicit;
+ // Book entries keep the PHB abbreviations of their Level line (PHB p. 174: "Sor/Wiz 3").
+ const abbreviated=entry.meta?.levels?.[spellClassAbbreviations.abbreviations[classId]];if(abbreviated!==undefined)return abbreviated;
  const c=CASTER[classId],list=c?.list||classId,name=slug(entry.name);
  if(spellLists[list]?.[name]!==undefined)return spellLists[list][name];
  if(['cleric','druid'].includes(list))return entry.meta?.levels?.[list];
@@ -108,7 +130,19 @@ export function classListAdditions(ch,entries,classId,enabled,custom=[]){
  const existing=new Set(ch.spells.filter(s=>s.classId===classId).map(s=>slug(entries.find(e=>e.id===s.id)?.name||s.id)));
  return preferredOptions(entries,'spell',enabled).filter(e=>available.has(spellLevel(e,classId))&&!existing.has(slug(e.name))).map(e=>({id:e.id,classId,level:spellLevel(e,classId),prepared:0,spent:0}));
 }
-export function getClass(id,custom=[]){return allClasses(custom)[id] || srdClasses.fighter;}
+// DATA-001: a class ID that is not in the class catalog (a deleted custom
+// class, or an entry a catalog change removed) is never presented as a real
+// Fighter. Its levels keep the Fighter base attack, saves and hit die they
+// have always had (skill points were already 'review'), so no saved character
+// changes, but the class is named as unknown, opens no Fighter rules and
+// `validation` reports the affected levels.
+export function unknownClass(id){return {...srdClasses.fighter,id:String(id),name:`Unknown class (${id})`,referenceId:null,unknown:true,placeholderFor:'fighter'};}
+export function getClass(id,custom=[]){const classes=allClasses(custom);return Object.hasOwn(classes,id)?classes[id]:unknownClass(id);}
+export function unknownClassLevels(ch,custom=[]){
+ const classes=allClasses(custom),found=new Map();
+ (ch.levels||[]).forEach((l,i)=>{if(!Object.hasOwn(classes,l.classId)){if(!found.has(l.classId))found.set(l.classId,[]);found.get(l.classId).push(i+1);}});
+ return [...found].map(([classId,levels])=>({classId,levels}));
+}
 export function classRow(id,level,custom=[]){
   const c=getClass(id,custom);
   if(c.rows?.[level-1])return c.rows[level-1];
@@ -122,6 +156,8 @@ export function classSkill(classId,skillId,custom=[]){
   const cls=getClass(classId,custom),sk=SKILLS.find(s=>s.id===skillId);
   if(!sk)return false;
   if(cls.classSkills)return cls.classSkills.includes(skillId);
+  // Class skills added by official errata to a catalog class (class-errata.json).
+  if(cls.errataClassSkills?.includes(skillId))return true;
   // Quoted list for a supplement class whose catalog entry has none (DATA-005).
   const listed=bookClassSkillRecord(classId,cls);
   if(listed)return listed.skills.includes(skillId);
@@ -277,8 +313,9 @@ export function derive(ch,custom=[]){
  const acTrace=calculateArmorClass(acEvaluation.modifiers,acEvaluation.options);
  const ac=acTrace.normal.total,touch=acTrace.touch.total,flat=acTrace.flat.total;
  const penalty=(fear?-2:0)+(sick?-2:0);
+ const negativeLevels=evaluateNegativeLevels(ch.negativeLevels,{level});
  const initiativeEvaluation=createInitiativeEvaluation(ch,{dexterity:mods.dex,abilityScore:abilities.dex,conditions:[...cond],improvedInitiative:hasFeat(ch,IMPROVED_INITIATIVE.name)});
- initiativeEvaluation.modifiers.push(...conditionEffects.initiativeRows);
+ initiativeEvaluation.modifiers.push(...conditionEffects.initiativeRows,...negativeLevels.initiativeRows);
  const initiativeTrace=evaluateInitiative(initiativeEvaluation);
  const intrinsic={};for(const [save,a,feat] of [['fort','con','Great Fortitude'],['ref','dex','Lightning Reflexes'],['will','wis','Iron Will']]){
   const sw=swashbucklerLevel(ch,cls,hasFeat),grace=save==='ref'&&sw>=2&&!['medium','heavy'].includes(restricted)?sw>=20?3:sw>=11?2:1:0;
@@ -292,10 +329,11 @@ export function derive(ch,custom=[]){
   if(grace)intrinsic[save].push(row('Swashbuckler grace','class:swashbuckler:grace',grace,'competence'));
   if(fear)intrinsic[save].push(row('Fear condition','condition:fear',-2));
   if(sick)intrinsic[save].push(row('Sickened','condition:sickened',-2));
+  intrinsic[save].push(...negativeLevels.saveRows);
  }
  const saveEvaluation={immunities:immunityCandidates(cls),intrinsic,modifiers:collectSaveModifiers(ch),conditions:[...cond]};
  const saveTrace=evaluateSavingThrows(saveEvaluation),saves=Object.fromEntries(Object.entries(saveTrace).map(([k,t])=>[k,t.total]));
- const hpMax=ch.levels.reduce((n,l)=>n+Math.max(1,(Number(l.hpRoll)||1)+mods.con),0)+(ch.feats||[]).filter(f=>f.name.toLowerCase()==='toughness').length*3+(hasFeat(ch,'Improved Toughness')?level:0)+bonus(ch,'hp');
+ const hpMax=ch.levels.reduce((n,l)=>n+Math.max(1,(Number(l.hpRoll)||1)+mods.con),0)+(ch.feats||[]).filter(f=>f.name.toLowerCase()==='toughness').length*3+(hasFeat(ch,'Improved Toughness')?level:0)+bonus(ch,'hp')+negativeLevels.hitPoints;
  let speed=race.speed+bonus(ch,'speed')+(cls.barbarian&&restricted!=='heavy'?10:0)+(monk&&restricted==='none'?Math.floor(monk/3)*10:0);
  const speedExempt=speedExemptRace(race.id),slowedBy=[['medium','heavy'].includes(armorCategory)&&'armor',encumbrance.reducesSpeed&&'load'].filter(Boolean),speedReduced=slowedBy.length>0&&!speedExempt,speedBase=speed;
  let speedReview='';
@@ -308,14 +346,14 @@ export function derive(ch,custom=[]){
  const ranks=ranksOf(ch),skills={},skillEvaluation={};
  for(const skill of SKILLS){
   const evaluation=createSkillEvaluation(ch,{skill,ranks,ability:mods[skill.ability],abilityScore:abilities[skill.ability],race,speed,armor,shield,load:{category:encumbrance.applied,checkPenalty:encumbrance.checkPenalty},speedReduced,slowedBy,conditions:[...cond],hasFeat:name=>hasFeat(ch,name)});
-  evaluation.modifiers.push(...(conditionEffects.skillRows[skill.id]||[]));
+  evaluation.modifiers.push(...(conditionEffects.skillRows[skill.id]||[]),...negativeLevels.skillRows.map(r=>({...r,stat:'skill:'+skill.id})));
   skillEvaluation[skill.id]=evaluation;
   const trace=evaluateSkill(evaluation);
   skills[skill.id]={...trace,ranks:ranks[skill.id]||0,ability:mods[skill.ability],misc:trace.total-Math.floor(ranks[skill.id]||0)-mods[skill.ability]-trace.armor};
  }
  const casterLevels={};for(const k of Object.keys(cls))if(CASTER[k])casterLevels[k]=cls[k];
  for(const l of ch.levels)for(const target of (Array.isArray(l.advance)?l.advance:l.advance?[l.advance]:[]))if(CASTER[target])casterLevels[target]=(casterLevels[target]||0)+1;
- return {level,ecl:level+(race.levelAdjustment||0),epicAttack,epicSave,cls,race,abilities,mods,abilityEvaluation,bab,ac,touch,flat,acTrace,acEvaluation,saves,saveTrace,saveEvaluation,hpMax,speed,acp,asf:(armor?.asf||0)+(shield?.asf||0),initiative:initiativeTrace.total,initiativeTrace,initiativeEvaluation,skills,skillEvaluation,ranks,attackPenalty:penalty+(cond.has('entangled')?-2:0),conditionEffects,damagePenalty:sick?-2:0,checkPenalty:penalty,size,casterLevels,combat,weight:encumbrance.weight,encumbrance:{...encumbrance,armorCategory,restricted,speedReduced,slowedBy,speedExempt,speedBase,speedReview,run,runSpeed:run?speed*run:null,armorDexCap,dexCap,loadLimitsDex:dexCap<armorDexCap}};
+ return {level,ecl:level+(race.levelAdjustment||0),epicAttack,epicSave,cls,race,abilities,mods,abilityEvaluation,bab,ac,touch,flat,acTrace,acEvaluation,saves,saveTrace,saveEvaluation,hpMax,speed,acp,asf:(armor?.asf||0)+(shield?.asf||0),initiative:initiativeTrace.total,initiativeTrace,initiativeEvaluation,skills,skillEvaluation,ranks,attackPenalty:penalty+(cond.has('entangled')?-2:0),conditionEffects,resources:evaluateClassResources({classLevels:cls,level,mods,abilities,domains:Array.isArray(ch.clericDomains)?ch.clericDomains:[],featCount:name=>Math.max((ch.feats||[]).filter(f=>String(f.name).toLowerCase()===name.toLowerCase()).length,hasFeat(ch,name)?1:0)}),damagePenalty:sick?-2:0,checkPenalty:penalty+negativeLevels.abilityCheck,negativeLevels,size,casterLevels,combat,weight:encumbrance.weight,encumbrance:{...encumbrance,armorCategory,restricted,speedReduced,slowedBy,speedExempt,speedBase,speedReview,run,runSpeed:run?speed*run:null,armorDexCap,dexCap,loadLimitsDex:dexCap<armorDexCap}};
 }
 export function spellSlots(ch,classId,custom=[]){
  const d=derive(ch,custom),caster=CASTER[classId],lv=d.casterLevels[classId]||0;
@@ -342,6 +380,8 @@ export function psionicStats(ch,classId,custom=[]){
 }
 export function advancementChoices(ch,classId,row,slot=0,custom=[]){
  const d=derive(ch,custom),all=[...Object.keys(d.casterLevels),...powerPointPool(ch,custom).classes,...['warlock','dragonfire-adept'].filter(k=>invokerStats(ch,k,custom).level)],arcane=k=>CASTER[k]?.arcane||['wizard','sorcerer','bard','assassin'].includes(k);
+ // A class that names the classes it advances (for example ranger only) offers just those.
+ if(row.advanceClasses)return all.filter(k=>row.advanceClasses.includes(k));
  if(row.advanceKind==='arcaneDual')return all.filter(k=>CASTER[k]&&arcane(k)&&CASTER[k].mode===(slot?'spontaneous':'prepared'));
  if(['arcaneInvoker','divineInvoker'].includes(row.advanceKind))return all.filter(k=>slot?['warlock','dragonfire-adept'].includes(k):CASTER[k]&&(row.advanceKind==='arcaneInvoker'?arcane(k):!arcane(k)));
  if(row.advanceKind==='manifesting')return all.filter(k=>getClass(k,custom).psionic);
@@ -350,6 +390,11 @@ export function advancementChoices(ch,classId,row,slot=0,custom=[]){
  if(row.dualAdvance)return all.filter(k=>CASTER[k]&&(slot?!arcane(k):arcane(k)));
  if(classId==='ultimate-magus'){const eligible=all.filter(k=>CASTER[k]&&arcane(k)),lowest=Math.min(...eligible.map(k=>casterLevel(ch,k,custom)));return eligible.filter(k=>casterLevel(ch,k,custom)===lowest);}
  return all;
+}
+// Label of the level-up choice, with the tradition the class text asks for.
+export function advancementLabel(row,slot=0){
+ if(slot===0&&row.dualAdvance)return 'Advance an arcane spellcasting class';
+ return {divine:'Advance an existing divine spellcasting class',arcane:'Advance an existing arcane spellcasting class','arcane-spontaneous':'Advance an existing spontaneous arcane spellcasting class'}[row.advanceTradition]||'Advance an existing spellcasting class';
 }
 export function powerPointPool(ch,custom=[]){
  const cls=classLevels(ch),classes=Object.keys(cls).filter(k=>getClass(k,custom).psionic),talents=ch.feats.filter(f=>f.name==='Psionic Talent').length,calculated=classes.reduce((n,k)=>n+psionicStats(ch,k,custom).total,0)+(ch.raceId==='kalashtar'?ch.levels.length:0)+(hasFeat(ch,'Wild Talent')&&!cls['divine-mind']?2:0)+talents*(talents+3)/2;
@@ -396,6 +441,7 @@ export function weaponStats(ch,w,custom=[]){
  if(w.masterwork)modifiers.push(row(w.name+' masterwork','weapon:masterwork',1,'enhancement'));
  if(focus)modifiers.push(row('Weapon Focus / Greater Weapon Focus','feat:weapon-focus',focus));
  if(d.attackPenalty)modifiers.push(row('Active attack condition penalties','condition:attack',d.attackPenalty));
+ modifiers.push(...d.negativeLevels.attackRows);
  if(!proficient)modifiers.push(row('Nonproficient weapon','weapon:nonproficient',-4));
  if(natural)modifiers.push(...w.rows);
  if(d.conditionEffects.active.includes('prone')&&!ranged)modifiers.push(row('Prone melee penalty (PHB 151)','condition:prone',-4));
@@ -411,6 +457,15 @@ export function weaponStats(ch,w,custom=[]){
  const dmgMod=strength+(w.enhancement||0)+spec+bonus(ch,'damage')+d.damagePenalty+insightful+combat.damage;
  const damage=String(d.race.size==='Small'?w.damageSmall||w.damage:w.damage||'1d3').split('/')[0];
  return {attack,attackEvaluation,attackTrace,iterative:(sequence||baseSequence).map(adj=>attack+adj),damage:damage+(dmgMod?signed(dmgMod):''),damageMod:dmgMod,insightful,proficient,ranged,offHand:combat.offHand,unavailable,powerAttackDamage:combat.damage};
+}
+// Melee and ranged touch attacks for spells (Rules Compendium p. 16, PHB pp. 141,
+// 175): the attack roll rules without a weapon's feats, enhancement or options.
+export function spellTouchAttacks(ch,custom=[]){
+ const d=derive(ch,custom),c=d.conditionEffects||{};
+ const facts={bab:d.bab,mods:d.mods,size:d.size,epicAttack:d.epicAttack,collected:collectAttackModifiers(ch),attackPenalty:d.attackPenalty,negativeRows:d.negativeLevels.attackRows,conditionRows:c.attackRows||[],conditions:c.active||[]};
+ const notice=c.actions&&c.actions.level!=='single'?c.actions.reason:c.grapple?'Grappling: casting and touch attacks in a grapple follow the grapple rules; resolve with the DM.':'';
+ const one=kind=>{const evaluation=spellTouchAttackEvaluation(kind,facts),trace=evaluateAttack(evaluation);return {evaluation,trace,total:trace.total};};
+ return {melee:one('melee'),ranged:one('ranged'),notice};
 }
 // Natural weapons as attack rows (Rules Compendium pp. 100-101): one attack per
 // natural weapon, no iterative attacks; see engine/natural-attacks.js.
@@ -440,14 +495,22 @@ export function featPrerequisiteReport(ch,entry,custom=[]){
 // Prestige class entry (DMG p. 176): requirements are checked against the
 // character before the new level, so `ch` must not yet contain that level.
 // Returns null when the class needs no entry check at this point.
-export function classEntryReport(ch,classId,custom=[]){
+// `catalog` is the loaded rules catalog (compendium, book options and custom
+// entries). Without it, requirements that count spells by school need review.
+export function classEntryReport(ch,classId,custom=[],catalog=null){
  const cls=getClass(classId,custom),before=classLevels(ch)[classId]||0;
  if(!allClasses(custom)[classId]||!needsEntryCheck(cls,before))return null;
  const d=derive(ch,custom),feats=featFacts(ch,classLevels(ch)).all;
  const legacy=legacyVirtualFeats(ch).filter(v=>!feats.some(f=>f.name.toLowerCase()===v.name.toLowerCase()));
  const spellcasting=spellcastingFacts(ch,custom),race=RACES.find(r=>r.id===ch.raceId);
  const martialWeapons=martialWeaponFact(classLevels(ch),id=>getClass(id,custom),feats);
- return {...evaluateClassEntry(classId,cls,{abilities:d.abilities,bab:d.bab,ranks:ranksOf(ch),feats:[...feats,...legacy],spellcasting,martialWeapons,alignment:ch.alignment,featTypes:featTypeFacts([...feats,...legacy]),sneakAttack:sneakAttackFacts(classLevels(ch),id=>getClass(id,custom)),spells:ch.spells||[],spellAccess:Object.fromEntries(Object.keys(classLevels(ch)).map(id=>[id,spellAccessFor(id,getClass(id,custom))]).filter(([,a])=>a)),race:race?{id:race.id,name:race.name,bookId:race.bookId||null}:null}),classId,characterLevel:ch.levels.length};
+ const spellAccess=Object.fromEntries(Object.keys(classLevels(ch)).map(id=>[id,spellAccessFor(id,getClass(id,custom))]).filter(([,a])=>a));
+ const withAccess=a=>Object.keys(spellAccess).filter(id=>spellAccess[id]===a);
+ // Domain spells only for the PHB cleric, from recorded domains that are known.
+ const domainClass=classLevels(ch).cleric&&domainGrantsApply('cleric',getClass('cleric',custom))?'cleric':null;
+ const domains=Array.isArray(ch.clericDomains)?[...new Set(ch.clericDomains)].filter(id=>domainRecord(id)):[];
+ const spellKnowledge=catalog?buildSpellKnowledge({spells:ch.spells||[],casting:spellcasting,catalog,wholeList:withAccess('whole-list'),cantrips:withAccess('cantrips-unless-prohibited'),domainClass,domains,domainsComplete:domains.length>=clericDomainRules.selection.count}):null;
+ return {...evaluateClassEntry(classId,cls,{abilities:d.abilities,bab:d.bab,ranks:ranksOf(ch),feats:[...feats,...legacy],spellcasting,martialWeapons,alignment:ch.alignment,featTypes:featTypeFacts([...feats,...legacy]),sneakAttack:sneakAttackFacts(classLevels(ch),id=>getClass(id,custom)),spells:ch.spells||[],spellAccess,spellKnowledge,race:race?{id:race.id,name:race.name,bookId:race.bookId||null}:null}),classId,characterLevel:ch.levels.length};
 }
 // One fact per spellcasting class (including levels added by prestige class
 // spellcasting advancement): the highest spell level it can cast now, from
@@ -470,6 +533,7 @@ export function featProblems(ch,entry,custom=[]){
 }
 export function validation(ch,custom=[]){
  const warnings=[];
+ for(const u of unknownClassLevels(ch,custom))warnings.push(`Character level${u.levels.length===1?'':'s'} ${u.levels.join(', ')}: class "${u.classId}" is not in the class catalog (a deleted custom class or a changed sourcebook catalog). ${u.levels.length===1?'It uses':'They use'} the Fighter base attack, saves and hit die as a placeholder; restore the class or have the DM correct the class history.`);
  const exceeded=new Set();
  for(let i=0;i<ch.levels.length;i++){const free=skillBudget(ch,i,custom)-skillSpent(ch,i,custom);if(free>0)warnings.push(`Level ${i+1}: ${free} unspent skill points.`);if(free<0)warnings.push(`Level ${i+1}: ${-free} skill points over budget.`);for(const [s,n] of Object.entries(ranksOf({...ch,levels:ch.levels.slice(0,i+1)})))if(n>maxRankAtLevel(ch,s,i,custom)&&!exceeded.has(s)){warnings.push(`Level ${i+1}: ${SKILLS.find(x=>x.id===s)?.name||s} ranks exceed maximum.`);exceeded.add(s);}}
  for(const i of skillAdvancementReport(ch,custom).issues)if(!warnings.includes(i.message))warnings.push(i.message+(i.detail?' '+i.detail:''));
@@ -498,6 +562,13 @@ export function validateImport(data,custom=[]){
  for(const k of ['feats','inventory','spells','powers','conditions','effects','trackers','bookFeatures','skillTricks'])if(data[k]&&(!Array.isArray(data[k])||data[k].length>2000||data[k].some(v=>!v)))throw new Error('Invalid '+k+' data.');
  if(clericDomainImportErrors(data.clericDomains).length)throw new Error('Invalid cleric domain data.');
  if(combatOptionImportErrors(data.combatOptions).length)throw new Error('Invalid combat options.');
+ if(resourceUseImportErrors(data.resourceUses).length)throw new Error('Invalid resource uses.');
+ if(negativeLevelImportErrors(data.negativeLevels).length)throw new Error('Invalid negative levels.');
+ if(domainSlotImportErrors(data.domainSlots).length)throw new Error('Invalid domain spell slots.');
+ if(metamagicImportErrors(data.metamagicPrepared).length)throw new Error('Invalid prepared metamagic spells.');
+ if(specialistSlotImportErrors(data.specialistSlots).length)throw new Error('Invalid specialist slots.');
+ if(spontaneousEnergyImportErrors(data.spontaneousEnergy).length)throw new Error('Invalid spontaneous casting choice.');
+ if(prohibitedSchoolImportErrors(data.prohibitedSchools).length)throw new Error('Invalid prohibited schools.');
  if(naturalAttackImportErrors(data.naturalAttacks).length)throw new Error('Invalid natural attacks.');
  if(data.encumbrance!==undefined&&(!data.encumbrance||typeof data.encumbrance!=='object'||Array.isArray(data.encumbrance)||Object.keys(data.encumbrance).some(k=>!['mode','countCoins'].includes(k))||data.encumbrance.mode!==undefined&&!ENCUMBRANCE_MODES.includes(data.encumbrance.mode)||data.encumbrance.countCoins!==undefined&&typeof data.encumbrance.countCoins!=='boolean'))throw new Error('Invalid encumbrance settings.');
  if(experienceImportErrors(data.experience).length)throw new Error('Invalid experience point data.');

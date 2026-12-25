@@ -40,6 +40,14 @@
       }
     ]
   },
+  "errata": {
+    "archiveURL": "https://media.wizards.com/2014/downloads/dnd/3ECollectedErrata.ZIP",
+    "archiveSha256": "7434bcc9fdad6989f8d76c1c3617e26a4144ff03047d3ccf819b938cc55d97bd",
+    "member": "PHBErrata02172006.pdf",
+    "sha256": "ec2e9cd645226f74547b3c83017c22b1a567ff0766c76ac8edce56dd067c1d82",
+    "checkedOn": "2026-12-25",
+    "review": "No correction to AC composition, stacking, touch, flat-footed, prone or uncanny dodge rules in the official 2006 PHB errata. Its p. 151 entry (soft cover works against ranged attacks, not melee) concerns cover, which this file does not model. The Main 3.5 FAQ (2008-03-14) agrees that uncanny dodge covers only flat-footed and invisible attackers (not a feint)."
+  },
   "verified": "2026-10-31",
   "mechanics": [
     "AC base 10; capped Dexterity and size",

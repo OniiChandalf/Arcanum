@@ -12,7 +12,7 @@
       "id": "PRO-001",
       "feat": "Armor Proficiency (Medium)",
       "classId": "bard",
-      "decision": "NOT_GRANTED_PENDING_DM_REVIEW",
+      "decision": "NOT_GRANTED",
       "sources": [
         {
           "bookId": "player-s-handbook",
@@ -27,7 +27,16 @@
           "quote": "Bards are proficient with light armor and shields (except tower shields)."
         }
       ],
-      "note": "The feat text lists bards; the 3.5 bard class grants only light armor. The more specific class rule is applied and no grant is recorded. Flagged for DM review. Rechecked 2026-12-24: both passages are present on the page images of the owner's PDF (pp. 28, 89), and the PHB errata of 02/17/2006 does not correct either one. Its Primary Sources rule names the PHB as primary source for base class descriptions but does not decide between two PHB passages, so the conflict stays open for the DM."
+      "note": "The feat text lists bards; the 3.5 bard class grants only light armor. The more specific class rule is applied and no grant is recorded. Flagged for DM review. Rechecked 2026-12-24: both passages are present on the page images of the owner's PDF (pp. 28, 89), and the PHB errata of 02/17/2006 does not correct either one. Its Primary Sources rule names the PHB as primary source for base class descriptions but does not decide between two PHB passages, so the conflict stays open for the DM. Resolved 2026-12-25: the official Main 3.5 FAQ (2008-03-14, p. 10) answers that bards do not have the feat because the class description takes precedence, which is the rule Arcanum already applies. The DM can still grant the feat as a campaign override.",
+      "resolution": {
+        "document": "D&D FAQ v.3.5 (Main35FAQv03142008.pdf, Wizards of the Coast, 2008-03-14)",
+        "archiveURL": "https://media.wizards.com/2014/downloads/dnd/3ECollectedErrata.ZIP",
+        "sha256": "312db30e76d5342b9f9e319d66aa60d86042a25535ba7524cba3193ae0bb08c6",
+        "pdfPage": 10,
+        "question": "Do bards have the Armor Proficiency (Medium) feat? The class description and feat description don't agree.",
+        "answer": "No, they don't. The class description takes precedence over the feat description.",
+        "checkedOn": "2026-12-25"
+      }
     }
   ],
   "excluded": [

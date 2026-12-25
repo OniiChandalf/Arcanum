@@ -1,0 +1,1436 @@
+{
+ "schemaVersion": 1,
+ "kind": "domain-spells",
+ "ruleSet": "dnd-3.5",
+ "scope": "Domain spells of the 22 Player's Handbook cleric domains and the cleric's daily domain spell slots. Each recorded domain spell links to the compendium spell of the same name; five PHB names differ from their SRD names.",
+ "classId": "cleric",
+ "slotSources": [
+  {
+   "bookId": "player-s-handbook",
+   "pdfPage": 32,
+   "printedPage": 32,
+   "section": "Cleric · Spells",
+   "extractedPageSha256": "f4d70e34dfc68c81fe5cf6308b5c65cafd95556edd093b08b1867a08d7251760",
+   "quote": "A cleric also gets one domain spell of each spell level he can cast, starting at 1st level. When a cleric prepares a spell in a domain spell slot, it must come from one of his two domains"
+  },
+  {
+   "bookId": "player-s-handbook",
+   "pdfPage": 32,
+   "printedPage": 32,
+   "section": "Cleric · Deity, Domains, and Domain Spells",
+   "extractedPageSha256": "f4d70e34dfc68c81fe5cf6308b5c65cafd95556edd093b08b1867a08d7251760",
+   "quote": "With access to two domain spells at a given spell level, a cleric prepares one or the other each day in his domain spell slot. If a domain spell is not on the cleric spell list (page 183), a cleric can prepare it only in his domain spell slot."
+  },
+  {
+   "bookId": "player-s-handbook",
+   "pdfPage": 180,
+   "printedPage": 180,
+   "section": "Preparing Divine Spells · Spell Slots",
+   "extractedPageSha256": "94105d4a5bc7a4d0b376be9c278a9434b55c0dee7259f24716a5d43263aa8856",
+   "quote": "Similarly, he could fill his 4th-level domain spell slot with a lower-level domain spell."
+  },
+  {
+   "bookId": "player-s-handbook",
+   "pdfPage": 180,
+   "printedPage": 180,
+   "section": "Spontaneous Casting of Cure and Inflict Spells",
+   "extractedPageSha256": "94105d4a5bc7a4d0b376be9c278a9434b55c0dee7259f24716a5d43263aa8856",
+   "quote": "A good cleric (or a cleric of a good deity) can spontaneously cast a cure spell in place of a prepared spell of the same level or higher, but not in place of a domain spell."
+  }
+ ],
+ "domains": [
+  {
+   "domainId": "air",
+   "name": "Air",
+   "spells": [
+    {
+     "level": 1,
+     "name": "Obscuring Mist",
+     "spellId": "spell-obscuring-mist"
+    },
+    {
+     "level": 2,
+     "name": "Wind Wall",
+     "spellId": "spell-wind-wall"
+    },
+    {
+     "level": 3,
+     "name": "Gaseous Form",
+     "spellId": "spell-gaseous-form"
+    },
+    {
+     "level": 4,
+     "name": "Air Walk",
+     "spellId": "spell-air-walk"
+    },
+    {
+     "level": 5,
+     "name": "Control Winds",
+     "spellId": "spell-control-winds"
+    },
+    {
+     "level": 6,
+     "name": "Chain Lightning",
+     "spellId": "spell-chain-lightning"
+    },
+    {
+     "level": 7,
+     "name": "Control Weather",
+     "spellId": "spell-control-weather"
+    },
+    {
+     "level": 8,
+     "name": "Whirlwind",
+     "spellId": "spell-whirlwind"
+    },
+    {
+     "level": 9,
+     "name": "Elemental Swarm",
+     "spellId": "spell-elemental-swarm",
+     "note": "Cast as an air spell only."
+    }
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 185,
+     "printedPage": 185,
+     "section": "Air Domain · Domain Spells",
+     "extractedPageSha256": "6bf1558ff057015b7c77f0370ca928aefde981705f04c661e9610c4c611a0c63",
+     "quote": "Air Domain Spells 1 Obscuring Mist: Fog surrounds you. 2 Wind Wall: Deflects arrows, smaller creatures, and gases. 3 Gaseous Form: Subject becomes insubstantial and can fly slowly. 4 Air Walk: Subject treads on air as if solid (climb at 45-degree angle). 5 Control Winds: Change wind direction and speed. 6 Chain Lightning: 1d6/level damage; 1 secondary bolt/level each deals half damage. 7 Control Weather: Changes weather in local area. 8 Whirlwind: Cyclone deals damage and can pick up creatures. 9 Elemental Swarm*: Summons multiple elementals. *Cast as an air spell only."
+    }
+   ]
+  },
+  {
+   "domainId": "animal",
+   "name": "Animal",
+   "spells": [
+    {
+     "level": 1,
+     "name": "Calm Animals",
+     "spellId": "spell-calm-animals"
+    },
+    {
+     "level": 2,
+     "name": "Hold Animal",
+     "spellId": "spell-hold-animal"
+    },
+    {
+     "level": 3,
+     "name": "Dominate Animal",
+     "spellId": "spell-dominate-animal"
+    },
+    {
+     "level": 4,
+     "name": "Summon Nature's Ally IV",
+     "spellId": "spell-summon-natures-ally-iv",
+     "note": "Can only summon animals."
+    },
+    {
+     "level": 5,
+     "name": "Commune with Nature",
+     "spellId": "spell-commune-with-nature"
+    },
+    {
+     "level": 6,
+     "name": "Antilife Shell",
+     "spellId": "spell-antilife-shell"
+    },
+    {
+     "level": 7,
+     "name": "Animal Shapes",
+     "spellId": "spell-animal-shapes"
+    },
+    {
+     "level": 8,
+     "name": "Summon Nature's Ally VIII",
+     "spellId": "spell-summon-natures-ally-viii",
+     "note": "Can only summon animals."
+    },
+    {
+     "level": 9,
+     "name": "Shapechange",
+     "spellId": "spell-shapechange"
+    }
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 186,
+     "printedPage": 186,
+     "section": "Animal Domain · Domain Spells",
+     "extractedPageSha256": "36375628cd49d8a15650751abe15f890da8b26fad6167784e75d0bb505888a27",
+     "quote": "Animal Domain Spells 1 Calm Animals: Calms (2d4 + level) HD of animals. 2 Hold Animal: Paralyzes one animal for 1 round/level. 3 Dominate Animal: Subject animal obeys silent mental commands. 4 Summon Nature's Ally IV*: Calls creature to fight. 5 Commune with Nature: Learn about terrain for 1 mile/level. 6 Antilife Shell: 10-ft. field hedges out living creatures. 7 Animal Shapes: One ally/level polymorphs into chosen animal. 8 Summon Nature's Ally VIII*: Calls creature to fight. 9 Shapechange F: Transforms you into any creature, and change forms once per round. *Can only summon animals."
+    }
+   ]
+  },
+  {
+   "domainId": "chaos",
+   "name": "Chaos",
+   "spells": [
+    {
+     "level": 1,
+     "name": "Protection from Law",
+     "spellId": "spell-protection-from-law"
+    },
+    {
+     "level": 2,
+     "name": "Shatter",
+     "spellId": "spell-shatter"
+    },
+    {
+     "level": 3,
+     "name": "Magic Circle against Law",
+     "spellId": "spell-magic-circle-against-law"
+    },
+    {
+     "level": 4,
+     "name": "Chaos Hammer",
+     "spellId": "spell-chaos-hammer"
+    },
+    {
+     "level": 5,
+     "name": "Dispel Law",
+     "spellId": "spell-dispel-law"
+    },
+    {
+     "level": 6,
+     "name": "Animate Objects",
+     "spellId": "spell-animate-objects"
+    },
+    {
+     "level": 7,
+     "name": "Word of Chaos",
+     "spellId": "spell-word-of-chaos"
+    },
+    {
+     "level": 8,
+     "name": "Cloak of Chaos",
+     "spellId": "spell-cloak-of-chaos"
+    },
+    {
+     "level": 9,
+     "name": "Summon Monster IX",
+     "spellId": "spell-summon-monster-ix",
+     "note": "Cast as a chaos spell only."
+    }
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 186,
+     "printedPage": 186,
+     "section": "Chaos Domain · Domain Spells",
+     "extractedPageSha256": "36375628cd49d8a15650751abe15f890da8b26fad6167784e75d0bb505888a27",
+     "quote": "Chaos Domain Spells 1 Protection from Law: +2 to AC and saves, counter mind control, hedge out elementals and outsiders. 2 Shatter: Sonic vibration damages objects or crystalline creatures. 3 Magic Circle against Law: As protection spells, but 10-ft. radius and 10 min./level. 4 Chaos Hammer: Damages and staggers lawful creatures. 5 Dispel Law: +4 bonus against attacks by lawful creatures. 6 Animate Objects: Objects attack your foes. 7 Word of Chaos: Kills, confuses, stuns, or deafens nonchaotic subjects. 8 Cloak of Chaos F: +4 to AC, +4 resistance, SR 25 against lawful spells. 9 Summon Monster IX*: Calls extraplanar creature to fight for you. *Cast as a chaos spell only."
+    }
+   ]
+  },
+  {
+   "domainId": "death",
+   "name": "Death",
+   "spells": [
+    {
+     "level": 1,
+     "name": "Cause Fear",
+     "spellId": "spell-cause-fear"
+    },
+    {
+     "level": 2,
+     "name": "Death Knell",
+     "spellId": "spell-death-knell"
+    },
+    {
+     "level": 3,
+     "name": "Animate Dead",
+     "spellId": "spell-animate-dead"
+    },
+    {
+     "level": 4,
+     "name": "Death Ward",
+     "spellId": "spell-death-ward"
+    },
+    {
+     "level": 5,
+     "name": "Slay Living",
+     "spellId": "spell-slay-living"
+    },
+    {
+     "level": 6,
+     "name": "Create Undead",
+     "spellId": "spell-create-undead"
+    },
+    {
+     "level": 7,
+     "name": "Destruction",
+     "spellId": "spell-destruction"
+    },
+    {
+     "level": 8,
+     "name": "Create Greater Undead",
+     "spellId": "spell-create-greater-undead"
+    },
+    {
+     "level": 9,
+     "name": "Wail of the Banshee",
+     "spellId": "spell-wail-of-the-banshee"
+    }
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 186,
+     "printedPage": 186,
+     "section": "Death Domain · Domain Spells",
+     "extractedPageSha256": "36375628cd49d8a15650751abe15f890da8b26fad6167784e75d0bb505888a27",
+     "quote": "Death Domain Spells 1 Cause Fear: One creature of 5 HD or less flees for 1d4 rounds. 2 Death Knell: Kill dying creature and gain 1d8 temporary hp, +2 to Str, and +1 caster level. 3 Animate Dead M: Creates undead skeletons and zombies. 4 Death Ward: Grants immunity to death spells and negative energy effects. 5 Slay Living: Touch attack kills subject. 6 Create Undead M: Create ghouls, ghasts, mummies, or mohrgs. 7 Destruction F: Kills subject and destroys remains. 8 Create Greater Undead M: Create shadows, wraiths, spectres, r devourers. 9 Wail of the Banshee: Kills one creature/level."
+    }
+   ]
+  },
+  {
+   "domainId": "destruction",
+   "name": "Destruction",
+   "spells": [
+    {
+     "level": 1,
+     "name": "Inflict Light Wounds",
+     "spellId": "spell-inflict-light-wounds"
+    },
+    {
+     "level": 2,
+     "name": "Shatter",
+     "spellId": "spell-shatter"
+    },
+    {
+     "level": 3,
+     "name": "Contagion",
+     "spellId": "spell-contagion"
+    },
+    {
+     "level": 4,
+     "name": "Inflict Critical Wounds",
+     "spellId": "spell-inflict-critical-wounds"
+    },
+    {
+     "level": 5,
+     "name": "Inflict Light Wounds, Mass",
+     "spellId": "spell-inflict-light-wounds-mass"
+    },
+    {
+     "level": 6,
+     "name": "Harm",
+     "spellId": "spell-harm"
+    },
+    {
+     "level": 7,
+     "name": "Disintegrate",
+     "spellId": "spell-disintegrate"
+    },
+    {
+     "level": 8,
+     "name": "Earthquake",
+     "spellId": "spell-earthquake"
+    },
+    {
+     "level": 9,
+     "name": "Implosion",
+     "spellId": "spell-implosion"
+    }
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 186,
+     "printedPage": 186,
+     "section": "Destruction Domain · Domain Spells",
+     "extractedPageSha256": "36375628cd49d8a15650751abe15f890da8b26fad6167784e75d0bb505888a27",
+     "quote": "Destruction Domain Spells 1 Inflict Light Wounds: Touch attack, 1d8 damage +1/level (max +5). 2 Shatter: Sonic vibration damages objects or crystalline creatures. 3 Contagion: Infects subject with chosen disease. 4 Inflict Critical Wounds: Touch attack, 4d8 damage +1/level (max +20). 5 Inflict Light Wounds, Mass: Deals 1d8 damage +1/level to any creatures. 6 Harm: Deals 10 points/level damage to target. 7 Disintegrate: Makes one creature or object vanish. 8 Earthquake: Intense tremor shakes 5-ft./level radius. 9 Implosion: Kills one creature/round."
+    }
+   ]
+  },
+  {
+   "domainId": "earth",
+   "name": "Earth",
+   "spells": [
+    {
+     "level": 1,
+     "name": "Magic Stone",
+     "spellId": "spell-magic-stone"
+    },
+    {
+     "level": 2,
+     "name": "Soften Earth and Stone",
+     "spellId": "spell-soften-earth-and-stone"
+    },
+    {
+     "level": 3,
+     "name": "Stone Shape",
+     "spellId": "spell-stone-shape"
+    },
+    {
+     "level": 4,
+     "name": "Spike Stones",
+     "spellId": "spell-spike-stones"
+    },
+    {
+     "level": 5,
+     "name": "Wall of Stone",
+     "spellId": "spell-wall-of-stone"
+    },
+    {
+     "level": 6,
+     "name": "Stoneskin",
+     "spellId": "spell-stoneskin"
+    },
+    {
+     "level": 7,
+     "name": "Earthquake",
+     "spellId": "spell-earthquake"
+    },
+    {
+     "level": 8,
+     "name": "Iron Body",
+     "spellId": "spell-iron-body"
+    },
+    {
+     "level": 9,
+     "name": "Elemental Swarm",
+     "spellId": "spell-elemental-swarm",
+     "note": "Cast as an earth spell only."
+    }
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 186,
+     "printedPage": 186,
+     "section": "Earth Domain · Domain Spells",
+     "extractedPageSha256": "36375628cd49d8a15650751abe15f890da8b26fad6167784e75d0bb505888a27",
+     "quote": "Earth Domain Spells 1 Magic Stone: Three stones become +1 projectiles, 1d6 +1 damage. 2 Soften Earth and Stone: Turns stone to clay or dirt to sand or mud. 3 Stone Shape: Sculpts stone into any shape. 4 Spike Stones: Creatures in area take 1d8 damage, may be lowed. 5 Wall of Stone: Creates a stone wall that can be shaped. 6 Stoneskin M: Ignore 10 points of damage per attack. 7 Earthquake: Intense tremor shakes 5-ft./level radius. 8 Iron Body: Your body becomes living iron. 9 Elemental Swarm*: Summons multiple elementals. *Cast as an earth spell only."
+    }
+   ]
+  },
+  {
+   "domainId": "evil",
+   "name": "Evil",
+   "spells": [
+    {
+     "level": 1,
+     "name": "Protection from Good",
+     "spellId": "spell-protection-from-good"
+    },
+    {
+     "level": 2,
+     "name": "Desecrate",
+     "spellId": "spell-desecrate"
+    },
+    {
+     "level": 3,
+     "name": "Magic Circle against Good",
+     "spellId": "spell-magic-circle-against-good"
+    },
+    {
+     "level": 4,
+     "name": "Unholy Blight",
+     "spellId": "spell-unholy-blight"
+    },
+    {
+     "level": 5,
+     "name": "Dispel Good",
+     "spellId": "spell-dispel-good"
+    },
+    {
+     "level": 6,
+     "name": "Create Undead",
+     "spellId": "spell-create-undead"
+    },
+    {
+     "level": 7,
+     "name": "Blasphemy",
+     "spellId": "spell-blasphemy"
+    },
+    {
+     "level": 8,
+     "name": "Unholy Aura",
+     "spellId": "spell-unholy-aura"
+    },
+    {
+     "level": 9,
+     "name": "Summon Monster IX",
+     "spellId": "spell-summon-monster-ix",
+     "note": "Cast as an evil spell only."
+    }
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 186,
+     "printedPage": 186,
+     "section": "Evil Domain · Domain Spells",
+     "extractedPageSha256": "36375628cd49d8a15650751abe15f890da8b26fad6167784e75d0bb505888a27",
+     "quote": "Evil Domain Spells 1 Protection from Good: +2 to AC and saves, counter mind control, hedge out elementals and outsiders. 2 Desecrate M: Fills area with negative energy, making undead stronger. 3 Magic Circle against Good: As protection spells, but 10-ft. radius and 10 min./level. 4 Unholy Blight: Damages and sickens good creatures. 5 Dispel Good: +4 bonus against attacks by good creatures. 6 Create Undead M: Create ghouls, ghasts, mummies, or mohrgs. 7 Blasphemy: Kills, paralyzes, weakens, or dazes nonevil subjects. 8 Unholy Aura F: +4 to AC, +4 resistance, SR 25 against good spells. 9 Summon Monster IX*: Calls extraplanar creature to fight for you. *Cast as an evil spell only."
+    }
+   ]
+  },
+  {
+   "domainId": "fire",
+   "name": "Fire",
+   "spells": [
+    {
+     "level": 1,
+     "name": "Burning Hands",
+     "spellId": "spell-burning-hands"
+    },
+    {
+     "level": 2,
+     "name": "Produce Flame",
+     "spellId": "spell-produce-flame"
+    },
+    {
+     "level": 3,
+     "name": "Resist Energy",
+     "spellId": "spell-resist-energy",
+     "note": "Resist cold or fire only."
+    },
+    {
+     "level": 4,
+     "name": "Wall of Fire",
+     "spellId": "spell-wall-of-fire"
+    },
+    {
+     "level": 5,
+     "name": "Fire Shield",
+     "spellId": "spell-fire-shield"
+    },
+    {
+     "level": 6,
+     "name": "Fire Seeds",
+     "spellId": "spell-fire-seeds"
+    },
+    {
+     "level": 7,
+     "name": "Fire Storm",
+     "spellId": "spell-fire-storm"
+    },
+    {
+     "level": 8,
+     "name": "Incendiary Cloud",
+     "spellId": "spell-incendiary-cloud"
+    },
+    {
+     "level": 9,
+     "name": "Elemental Swarm",
+     "spellId": "spell-elemental-swarm",
+     "note": "Cast as a fire spell only."
+    }
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 187,
+     "printedPage": 187,
+     "section": "Fire Domain · Domain Spells",
+     "extractedPageSha256": "c79be278e25c9d5e14a7b7e5ff5ae99f7a395c20673c8c3b6f69f366332984cd",
+     "quote": "Fire Domain Spells 1 Burning Hands: 1d4/level fire damage (max 5d4). 2 Produce Flame: 1d6 damage +1/ level, touch or thrown. 3 Resist Energy*: Ignores 10 (or more) points of damage/attack from specified energy type. 4 Wall of Fire: Deals 2d4 fire damage out to 10 ft. and 1d4 out to 20 ft. Passing through wall deals 2d6 damage +1/level. 5 Fire Shield: Creatures attacking you take fire damage; you're protected from heat or cold. 6 Fire Seeds: Acorns and berries become grenades and bombs. 7 Fire Storm: Deals 1d6/level fire damage. 8 Incendiary Cloud: Cloud deals 4d6 fire damage/round. 9 Elemental Swarm**: Summons multiple elementals. *Resist cold or fire only. **Cast as a fire spell only."
+    }
+   ]
+  },
+  {
+   "domainId": "good",
+   "name": "Good",
+   "spells": [
+    {
+     "level": 1,
+     "name": "Protection from Evil",
+     "spellId": "spell-protection-from-evil"
+    },
+    {
+     "level": 2,
+     "name": "Aid",
+     "spellId": "spell-aid"
+    },
+    {
+     "level": 3,
+     "name": "Magic Circle against Evil",
+     "spellId": "spell-magic-circle-against-evil"
+    },
+    {
+     "level": 4,
+     "name": "Holy Smite",
+     "spellId": "spell-holy-smite"
+    },
+    {
+     "level": 5,
+     "name": "Dispel Evil",
+     "spellId": "spell-dispel-evil"
+    },
+    {
+     "level": 6,
+     "name": "Blade Barrier",
+     "spellId": "spell-blade-barrier"
+    },
+    {
+     "level": 7,
+     "name": "Holy Word",
+     "spellId": "spell-holy-word"
+    },
+    {
+     "level": 8,
+     "name": "Holy Aura",
+     "spellId": "spell-holy-aura"
+    },
+    {
+     "level": 9,
+     "name": "Summon Monster IX",
+     "spellId": "spell-summon-monster-ix",
+     "note": "Cast as a good spell only."
+    }
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 187,
+     "printedPage": 187,
+     "section": "Good Domain · Domain Spells",
+     "extractedPageSha256": "c79be278e25c9d5e14a7b7e5ff5ae99f7a395c20673c8c3b6f69f366332984cd",
+     "quote": "Good Domain Spells 1 Protection from Evil: +2 to AC and saves, counter mind control, hedge out elementals and outsiders. 2 Aid: +1 on attack rolls, +1 on saves against fear, 1d8 temporary hp +1/level (max +10). 3 Magic Circle against Evil: As protection spells, but 10-ft. radius and 10 min./level. 4 Holy Smite: Damages and blinds evil creatures. 5 Dispel Evil: +4 bonus against attacks by evil creatures. 6 Blade Barrier: Wall of blades deals 1d6/level damage. 7 Holy Word F: Kills, paralyzes, slows, or deafens nongood subjects. 8 Holy Aura: +4 to AC, +4 resistance, and SR 25 against evil spells. 9 Summon Monster IX*: Calls extraplanar creature to fight for you. *Cast as a good spell only."
+    }
+   ]
+  },
+  {
+   "domainId": "healing",
+   "name": "Healing",
+   "spells": [
+    {
+     "level": 1,
+     "name": "Cure Light Wounds",
+     "spellId": "spell-cure-light-wounds"
+    },
+    {
+     "level": 2,
+     "name": "Cure Moderate Wounds",
+     "spellId": "spell-cure-moderate-wounds"
+    },
+    {
+     "level": 3,
+     "name": "Cure Serious Wounds",
+     "spellId": "spell-cure-serious-wounds"
+    },
+    {
+     "level": 4,
+     "name": "Cure Critical Wounds",
+     "spellId": "spell-cure-critical-wounds"
+    },
+    {
+     "level": 5,
+     "name": "Cure Light Wounds, Mass",
+     "spellId": "spell-cure-light-wounds-mass"
+    },
+    {
+     "level": 6,
+     "name": "Heal",
+     "spellId": "spell-heal"
+    },
+    {
+     "level": 7,
+     "name": "Regenerate",
+     "spellId": "spell-regenerate"
+    },
+    {
+     "level": 8,
+     "name": "Cure Critical Wounds, Mass",
+     "spellId": "spell-cure-critical-wounds-mass"
+    },
+    {
+     "level": 9,
+     "name": "Heal, Mass",
+     "spellId": "spell-heal-mass"
+    }
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 187,
+     "printedPage": 187,
+     "section": "Healing Domain · Domain Spells",
+     "extractedPageSha256": "c79be278e25c9d5e14a7b7e5ff5ae99f7a395c20673c8c3b6f69f366332984cd",
+     "quote": "Healing Domain Spells 1 Cure Light Wounds: Cures 1d8 damage +1/level (max +5). 2 Cure Moderate Wounds: Cures 2d8 damage +1/level (max +10). 3 Cure Serious Wounds: Cures 3d8 damage +1/level (max +15). 4 Cure Critical Wounds: Cures 4d8 damage +1/level (max +20). 5 Cure Light Wounds, Mass: Cures 1d8 damage +1/level (max +25) for many creatures. 6 Heal: Cures 10 points/level of damage, all diseases and mental conditions. 7 Regenerate: Subject's severed limbs grow back, cures 4d8 damage +1/level (max +35). 8 Cure Critical Wounds, Mass: Cures 4d8 damage +1/level (max +40) for many creatures. 9 Heal, Mass: As heal, but with several subjects."
+    }
+   ]
+  },
+  {
+   "domainId": "knowledge",
+   "name": "Knowledge",
+   "spells": [
+    {
+     "level": 1,
+     "name": "Detect Secret Doors",
+     "spellId": "spell-detect-secret-doors"
+    },
+    {
+     "level": 2,
+     "name": "Detect Thoughts",
+     "spellId": "spell-detect-thoughts"
+    },
+    {
+     "level": 3,
+     "name": "Clairaudience/Clairvoyance",
+     "spellId": "spell-clairaudience-clairvoyance"
+    },
+    {
+     "level": 4,
+     "name": "Divination",
+     "spellId": "spell-divination"
+    },
+    {
+     "level": 5,
+     "name": "True Seeing",
+     "spellId": "spell-true-seeing"
+    },
+    {
+     "level": 6,
+     "name": "Find the Path",
+     "spellId": "spell-find-the-path"
+    },
+    {
+     "level": 7,
+     "name": "Legend Lore",
+     "spellId": "spell-legend-lore"
+    },
+    {
+     "level": 8,
+     "name": "Discern Location",
+     "spellId": "spell-discern-location"
+    },
+    {
+     "level": 9,
+     "name": "Foresight",
+     "spellId": "spell-foresight"
+    }
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 187,
+     "printedPage": 187,
+     "section": "Knowledge Domain · Domain Spells",
+     "extractedPageSha256": "c79be278e25c9d5e14a7b7e5ff5ae99f7a395c20673c8c3b6f69f366332984cd",
+     "quote": "Knowledge Domain Spells 1 Detect Secret Doors: Reveals hidden doors within 60 ft. 2 Detect Thoughts: Allows “listening” to surface thoughts. 3 Clairaudience/Clairvoyance: Hear or see at a distance for 1 min./level. 4 Divination M: Provides useful advice for specific proposed actions. 5 True Seeing M: Lets you see all things as they really are. 6 Find the Path: Shows most direct way to a location. 7 Legend Lore M F: Lets you learn tales about a person, place, or thing. 8 Discern Location: Reveals exact location of creature or object. 9 Foresight: “Sixth sense” warns of impending danger."
+    }
+   ]
+  },
+  {
+   "domainId": "law",
+   "name": "Law",
+   "spells": [
+    {
+     "level": 1,
+     "name": "Protection from Chaos",
+     "spellId": "spell-protection-from-chaos"
+    },
+    {
+     "level": 2,
+     "name": "Calm Emotions",
+     "spellId": "spell-calm-emotions"
+    },
+    {
+     "level": 3,
+     "name": "Magic Circle against Chaos",
+     "spellId": "spell-magic-circle-against-chaos"
+    },
+    {
+     "level": 4,
+     "name": "Order's Wrath",
+     "spellId": "spell-orders-wrath"
+    },
+    {
+     "level": 5,
+     "name": "Dispel Chaos",
+     "spellId": "spell-dispel-chaos"
+    },
+    {
+     "level": 6,
+     "name": "Hold Monster",
+     "spellId": "spell-hold-monster"
+    },
+    {
+     "level": 7,
+     "name": "Dictum",
+     "spellId": "spell-dictum"
+    },
+    {
+     "level": 8,
+     "name": "Shield of Law",
+     "spellId": "spell-shield-of-law"
+    },
+    {
+     "level": 9,
+     "name": "Summon Monster IX",
+     "spellId": "spell-summon-monster-ix",
+     "note": "Cast as a law spell only."
+    }
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 187,
+     "printedPage": 187,
+     "section": "Law Domain · Domain Spells",
+     "extractedPageSha256": "c79be278e25c9d5e14a7b7e5ff5ae99f7a395c20673c8c3b6f69f366332984cd",
+     "quote": "Law Domain Spells 1 Protection from Chaos: +2 to AC and saves, counter mind control, hedge out elementals and outsiders. 2 Calm Emotions: Calms creatures, negating emotion effects. 3 Magic Circle against Chaos: As protection spells, but 10-ft. radius and 10 min./level. 4 Order's Wrath: Damages and dazes chaotic creatures. 5 Dispel Chaos: +4 bonus against attacks by chaotic creatures. 6 Hold Monster: As hold person, but any creature. 7 Dictum: Kills, paralyzes, slows, or deafens nonlawful subjects. 8 Shield of Law F: +4 to AC, +4 resistance, and SR 25 against chaotic spells. 9 Summon Monster IX*: Calls extraplanar creature to fight for you. *Cast as a law spell only."
+    }
+   ]
+  },
+  {
+   "domainId": "luck",
+   "name": "Luck",
+   "spells": [
+    {
+     "level": 1,
+     "name": "Entropic Shield",
+     "spellId": "spell-entropic-shield"
+    },
+    {
+     "level": 2,
+     "name": "Aid",
+     "spellId": "spell-aid"
+    },
+    {
+     "level": 3,
+     "name": "Protection from Energy",
+     "spellId": "spell-protection-from-energy"
+    },
+    {
+     "level": 4,
+     "name": "Freedom of Movement",
+     "spellId": "spell-freedom-of-movement"
+    },
+    {
+     "level": 5,
+     "name": "Break Enchantment",
+     "spellId": "spell-break-enchantment"
+    },
+    {
+     "level": 6,
+     "name": "Mislead",
+     "spellId": "spell-mislead"
+    },
+    {
+     "level": 7,
+     "name": "Spell Turning",
+     "spellId": "spell-spell-turning"
+    },
+    {
+     "level": 8,
+     "name": "Moment of Prescience",
+     "spellId": "spell-moment-of-prescience"
+    },
+    {
+     "level": 9,
+     "name": "Miracle",
+     "spellId": "spell-miracle"
+    }
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 187,
+     "printedPage": 187,
+     "section": "Luck Domain · Domain Spells",
+     "extractedPageSha256": "c79be278e25c9d5e14a7b7e5ff5ae99f7a395c20673c8c3b6f69f366332984cd",
+     "quote": "Luck Domain Spells 1 Entropic Shield: Ranged attacks against you have 20% miss chance. 2 Aid: +1 on attack rolls, +1 against fear, 1d8 temporary hp +1/level (max +10). 3 Protection from Energy: Absorb 12 points/level of damage from one kind of energy. 4 Freedom of Movement: Subject moves normally despite imped- iments. 5 Break Enchantment: Frees subjects from enchantments, alter- ations, curses, and petrification. 6 Mislead: Turns you invisible and creates illusory double. 7 Spell Turning: Reflect 1d4+6 spell levels back at caster. 8 Moment of Prescience: You gain insight bonus on single attack roll, check, or save. 9 Miracle X: Requests a deity's intercession."
+    }
+   ]
+  },
+  {
+   "domainId": "magic",
+   "name": "Magic",
+   "spells": [
+    {
+     "level": 1,
+     "name": "Nystul's Magic Aura",
+     "spellId": "spell-magic-aura",
+     "compendiumName": "Magic Aura"
+    },
+    {
+     "level": 2,
+     "name": "Identify",
+     "spellId": "spell-identify"
+    },
+    {
+     "level": 3,
+     "name": "Dispel Magic",
+     "spellId": "spell-dispel-magic"
+    },
+    {
+     "level": 4,
+     "name": "Imbue with Spell Ability",
+     "spellId": "spell-imbue-with-spell-ability"
+    },
+    {
+     "level": 5,
+     "name": "Spell Resistance",
+     "spellId": "spell-spell-resistance"
+    },
+    {
+     "level": 6,
+     "name": "Antimagic Field",
+     "spellId": "spell-antimagic-field"
+    },
+    {
+     "level": 7,
+     "name": "Spell Turning",
+     "spellId": "spell-spell-turning"
+    },
+    {
+     "level": 8,
+     "name": "Protection from Spells",
+     "spellId": "spell-protection-from-spells"
+    },
+    {
+     "level": 9,
+     "name": "Mordenkainen's Disjunction",
+     "spellId": "spell-mages-disjunction",
+     "compendiumName": "Mage’s Disjunction"
+    }
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 188,
+     "printedPage": 188,
+     "section": "Magic Domain · Domain Spells",
+     "extractedPageSha256": "7e8f213fa832a291a5b9aa114bd7c3868f06025f0d011b1d744d6ccd2cb7b5a1",
+     "quote": "Magic Domain Spells 1 Nystul's Magic Aura: Alters object's magic aura. 2 Identify: Determines properties of magic item. 3 Dispel Magic: Cancels magical spells and effects. 4 Imbue with Spell Ability: Transfer spells to subject. 5 Spell Resistance: Subject gains SR 12 + level. 6 Antimagic Field: Negates magic within 10 ft. 7 Spell Turning: Reflect 1d4+6 spell levels back at caster. 8 Protection from Spells M F: Confers +8 resistance bonus. 9 Mordenkainen's Disjunction: Dispels magic, disenchants magic items."
+    }
+   ]
+  },
+  {
+   "domainId": "plant",
+   "name": "Plant",
+   "spells": [
+    {
+     "level": 1,
+     "name": "Entangle",
+     "spellId": "spell-entangle"
+    },
+    {
+     "level": 2,
+     "name": "Barkskin",
+     "spellId": "spell-barkskin"
+    },
+    {
+     "level": 3,
+     "name": "Plant Growth",
+     "spellId": "spell-plant-growth"
+    },
+    {
+     "level": 4,
+     "name": "Command Plants",
+     "spellId": "spell-command-plants"
+    },
+    {
+     "level": 5,
+     "name": "Wall of Thorns",
+     "spellId": "spell-wall-of-thorns"
+    },
+    {
+     "level": 6,
+     "name": "Repel Wood",
+     "spellId": "spell-repel-wood"
+    },
+    {
+     "level": 7,
+     "name": "Animate Plants",
+     "spellId": "spell-animate-plants"
+    },
+    {
+     "level": 8,
+     "name": "Control Plants",
+     "spellId": "spell-control-plants"
+    },
+    {
+     "level": 9,
+     "name": "Shambler",
+     "spellId": "spell-shambler"
+    }
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 188,
+     "printedPage": 188,
+     "section": "Plant Domain · Domain Spells",
+     "extractedPageSha256": "7e8f213fa832a291a5b9aa114bd7c3868f06025f0d011b1d744d6ccd2cb7b5a1",
+     "quote": "Plant Domain Spells 1 Entangle: Plants entangle everyone in 40-ft.-radius. 2 Barkskin: Grants +2 (or higher) enhancement to natural armor. 3 Plant Growth: Grows vegetation, improves crops. 4 Command Plants: Sway the actions of one or more plant crea- tures. 5 Wall of Thorns: Thorns damage anyone who tries to pass. 6 Repel Wood: Pushes away wooden objects. 7 Animate Plants: One or more trees animate and fight for you. 8 Control Plants: Control actions of one or more plant creatures. 9 Shambler: Summons 1d4+2 shambling mounds to fight for you."
+    }
+   ]
+  },
+  {
+   "domainId": "protection",
+   "name": "Protection",
+   "spells": [
+    {
+     "level": 1,
+     "name": "Sanctuary",
+     "spellId": "spell-sanctuary"
+    },
+    {
+     "level": 2,
+     "name": "Shield Other",
+     "spellId": "spell-shield-other"
+    },
+    {
+     "level": 3,
+     "name": "Protection from Energy",
+     "spellId": "spell-protection-from-energy"
+    },
+    {
+     "level": 4,
+     "name": "Spell Immunity",
+     "spellId": "spell-spell-immunity"
+    },
+    {
+     "level": 5,
+     "name": "Spell Resistance",
+     "spellId": "spell-spell-resistance"
+    },
+    {
+     "level": 6,
+     "name": "Antimagic Field",
+     "spellId": "spell-antimagic-field"
+    },
+    {
+     "level": 7,
+     "name": "Repulsion",
+     "spellId": "spell-repulsion"
+    },
+    {
+     "level": 8,
+     "name": "Mind Blank",
+     "spellId": "spell-mind-blank"
+    },
+    {
+     "level": 9,
+     "name": "Prismatic Sphere",
+     "spellId": "spell-prismatic-sphere"
+    }
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 188,
+     "printedPage": 188,
+     "section": "Protection Domain · Domain Spells",
+     "extractedPageSha256": "7e8f213fa832a291a5b9aa114bd7c3868f06025f0d011b1d744d6ccd2cb7b5a1",
+     "quote": "Protection Domain Spells 1 Sanctuary: Opponents can't attack you, and you can't attack. 2 Shield Other F: You take half of subject's damage. 3 Protection from Energy: Absorb 12 points/level of damage from one kind of energy. 4 Spell Immunity: Subject is immune to one spell per four levels. 5 Spell Resistance: Subject gains SR 12 + level. 6 Antimagic Field: Negates magic within 10 ft. 7 Repulsion: Creatures can't approach you. 8 Mind Blank: Subject is immune to mental/emotional magic and scrying. 9 Prismatic Sphere: As prismatic wall, but surrounds on all sides."
+    }
+   ]
+  },
+  {
+   "domainId": "strength",
+   "name": "Strength",
+   "spells": [
+    {
+     "level": 1,
+     "name": "Enlarge Person",
+     "spellId": "spell-enlarge-person"
+    },
+    {
+     "level": 2,
+     "name": "Bull's Strength",
+     "spellId": "spell-bulls-strength"
+    },
+    {
+     "level": 3,
+     "name": "Magic Vestment",
+     "spellId": "spell-magic-vestment"
+    },
+    {
+     "level": 4,
+     "name": "Spell Immunity",
+     "spellId": "spell-spell-immunity"
+    },
+    {
+     "level": 5,
+     "name": "Righteous Might",
+     "spellId": "spell-righteous-might"
+    },
+    {
+     "level": 6,
+     "name": "Stoneskin",
+     "spellId": "spell-stoneskin"
+    },
+    {
+     "level": 7,
+     "name": "Bigby's Grasping Hand",
+     "spellId": "spell-grasping-hand",
+     "compendiumName": "Grasping Hand"
+    },
+    {
+     "level": 8,
+     "name": "Bigby's Clenched Fist",
+     "spellId": "spell-clenched-fist",
+     "compendiumName": "Clenched Fist"
+    },
+    {
+     "level": 9,
+     "name": "Bigby's Crushing Hand",
+     "spellId": "spell-crushing-hand",
+     "compendiumName": "Crushing Hand"
+    }
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 188,
+     "printedPage": 188,
+     "section": "Strength Domain · Domain Spells",
+     "extractedPageSha256": "7e8f213fa832a291a5b9aa114bd7c3868f06025f0d011b1d744d6ccd2cb7b5a1",
+     "quote": "Strength Domain Spells 1 Enlarge Person: Humanoid creature doubles in size. 2 Bull's Strength: Subject gains +4 to Str for 1 min./level. 3 Magic Vestment: Armor or shield gains +1 enhancement per four levels. 4 Spell Immunity: Subject is immune to one spell per four levels. 5 Righteous Might: Your size increases, and you gain combat bonuses. 6 Stoneskin M: Ignore 10 points of damage per attack. 7 Bigby's Grasping Hand: Large hand provides cover, pushes, or grapples. 8 Bigby's Clenched Fist: Large hand provides cover, pushes, or attacks your foes. 9 Bigby's Crushing Hand: Large hand provides cover, pushes, or crushes your foes."
+    }
+   ]
+  },
+  {
+   "domainId": "sun",
+   "name": "Sun",
+   "spells": [
+    {
+     "level": 1,
+     "name": "Endure Elements",
+     "spellId": "spell-endure-elements"
+    },
+    {
+     "level": 2,
+     "name": "Heat Metal",
+     "spellId": "spell-heat-metal"
+    },
+    {
+     "level": 3,
+     "name": "Searing Light",
+     "spellId": "spell-searing-light"
+    },
+    {
+     "level": 4,
+     "name": "Fire Shield",
+     "spellId": "spell-fire-shield"
+    },
+    {
+     "level": 5,
+     "name": "Flame Strike",
+     "spellId": "spell-flame-strike"
+    },
+    {
+     "level": 6,
+     "name": "Fire Seeds",
+     "spellId": "spell-fire-seeds"
+    },
+    {
+     "level": 7,
+     "name": "Sunbeam",
+     "spellId": "spell-sunbeam"
+    },
+    {
+     "level": 8,
+     "name": "Sunburst",
+     "spellId": "spell-sunburst"
+    },
+    {
+     "level": 9,
+     "name": "Prismatic Sphere",
+     "spellId": "spell-prismatic-sphere"
+    }
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 188,
+     "printedPage": 188,
+     "section": "Sun Domain · Domain Spells",
+     "extractedPageSha256": "7e8f213fa832a291a5b9aa114bd7c3868f06025f0d011b1d744d6ccd2cb7b5a1",
+     "quote": "Sun Domain Spells 1 Endure Elements: Exist comfortably in hot or cold environ- ments. 2 Heat Metal: Make metal so hot it damages those who touch it. 3 Searing Light: Ray deals 1d8/two levels, more against undead. 4 Fire Shield: Creatures attacking you take fire damage; you're protected from heat or cold. 5 Flame Strike: Smite foes with divine fire (1d6/level damage). 6 Fire Seeds: Acorns and berries become grenades and bombs. 7 Sunbeam: Beam blinds and deals 4d6 damage. 8 Sunburst: Blinds all within 10 ft., deals 6d6 damage. 9 Prismatic Sphere: As prismatic wall, but surrounds on all sides."
+    }
+   ]
+  },
+  {
+   "domainId": "travel",
+   "name": "Travel",
+   "spells": [
+    {
+     "level": 1,
+     "name": "Longstrider",
+     "spellId": "spell-longstrider"
+    },
+    {
+     "level": 2,
+     "name": "Locate Object",
+     "spellId": "spell-locate-object"
+    },
+    {
+     "level": 3,
+     "name": "Fly",
+     "spellId": "spell-fly"
+    },
+    {
+     "level": 4,
+     "name": "Dimension Door",
+     "spellId": "spell-dimension-door"
+    },
+    {
+     "level": 5,
+     "name": "Teleport",
+     "spellId": "spell-teleport"
+    },
+    {
+     "level": 6,
+     "name": "Find the Path",
+     "spellId": "spell-find-the-path"
+    },
+    {
+     "level": 7,
+     "name": "Teleport, Greater",
+     "spellId": "spell-teleport-greater"
+    },
+    {
+     "level": 8,
+     "name": "Phase Door",
+     "spellId": "spell-phase-door"
+    },
+    {
+     "level": 9,
+     "name": "Astral Projection",
+     "spellId": "spell-astral-projection"
+    }
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 188,
+     "printedPage": 188,
+     "section": "Travel Domain · Domain Spells",
+     "extractedPageSha256": "7e8f213fa832a291a5b9aa114bd7c3868f06025f0d011b1d744d6ccd2cb7b5a1",
+     "quote": "Travel Domain Spells 1 Longstrider: Increases your speed. 2 Locate Object: Senses direction toward object (specific or type). 3 Fly: Subject flies at speed of 60 ft. 4 Dimension Door: Teleports you short distance. 5 Teleport: Instantly transports you as far as 100 miles/level. 6 Find the Path: Shows most direct way to a location. 7 Teleport, Greater: As teleport, but no range limit and no off-target arrival."
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 189,
+     "printedPage": 189,
+     "section": "Travel Domain · Domain Spells",
+     "extractedPageSha256": "a7ef60a964bd9d50599a9da0b4753619e62aa7c0818135db346fe3223ec785f2",
+     "quote": "8 Phase Door: Creates an invisible passage through wood or stone. 9 Astral Projection M: Projects you and companions onto Astral Plane."
+    }
+   ]
+  },
+  {
+   "domainId": "trickery",
+   "name": "Trickery",
+   "spells": [
+    {
+     "level": 1,
+     "name": "Disguise Self",
+     "spellId": "spell-disguise-self"
+    },
+    {
+     "level": 2,
+     "name": "Invisibility",
+     "spellId": "spell-invisibility"
+    },
+    {
+     "level": 3,
+     "name": "Nondetection",
+     "spellId": "spell-nondetection"
+    },
+    {
+     "level": 4,
+     "name": "Confusion",
+     "spellId": "spell-confusion"
+    },
+    {
+     "level": 5,
+     "name": "False Vision",
+     "spellId": "spell-false-vision"
+    },
+    {
+     "level": 6,
+     "name": "Mislead",
+     "spellId": "spell-mislead"
+    },
+    {
+     "level": 7,
+     "name": "Screen",
+     "spellId": "spell-screen"
+    },
+    {
+     "level": 8,
+     "name": "Polymorph Any Object",
+     "spellId": "spell-polymorph-any-object"
+    },
+    {
+     "level": 9,
+     "name": "Time Stop",
+     "spellId": "spell-time-stop"
+    }
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 189,
+     "printedPage": 189,
+     "section": "Trickery Domain · Domain Spells",
+     "extractedPageSha256": "a7ef60a964bd9d50599a9da0b4753619e62aa7c0818135db346fe3223ec785f2",
+     "quote": "Trickery Domain Spells 1 Disguise Self: Disguise own appearance. 2 Invisibility: Subject invisible 1 min./level or until it attacks. 3 Nondetection M: Hides subject from divination, scrying. 4 Confusion: Subjects behave oddly for 1 round/level. 5 False Vision M: Fools scrying with an illusion. 6 Mislead: Turns you invisible and creates illusory double. 7 Screen: Illusion hides area from vision, scrying. 8 Polymorph Any Object: Changes any subject into anything else. 9 Time Stop: You act freely for 1d4+1 rounds."
+    }
+   ]
+  },
+  {
+   "domainId": "war",
+   "name": "War",
+   "spells": [
+    {
+     "level": 1,
+     "name": "Magic Weapon",
+     "spellId": "spell-magic-weapon"
+    },
+    {
+     "level": 2,
+     "name": "Spiritual Weapon",
+     "spellId": "spell-spiritual-weapon"
+    },
+    {
+     "level": 3,
+     "name": "Magic Vestment",
+     "spellId": "spell-magic-vestment"
+    },
+    {
+     "level": 4,
+     "name": "Divine Power",
+     "spellId": "spell-divine-power"
+    },
+    {
+     "level": 5,
+     "name": "Flame Strike",
+     "spellId": "spell-flame-strike"
+    },
+    {
+     "level": 6,
+     "name": "Blade Barrier",
+     "spellId": "spell-blade-barrier"
+    },
+    {
+     "level": 7,
+     "name": "Power Word Blind",
+     "spellId": "spell-power-word-blind"
+    },
+    {
+     "level": 8,
+     "name": "Power Word Stun",
+     "spellId": "spell-power-word-stun"
+    },
+    {
+     "level": 9,
+     "name": "Power Word Kill",
+     "spellId": "spell-power-word-kill"
+    }
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 189,
+     "printedPage": 189,
+     "section": "War Domain · Domain Spells",
+     "extractedPageSha256": "a7ef60a964bd9d50599a9da0b4753619e62aa7c0818135db346fe3223ec785f2",
+     "quote": "War Domain Spells 1 Magic Weapon: Weapon gains +1 bonus. 2 Spiritual Weapon: Magical weapon attacks on its own. 3 Magic Vestment: Armor or shield gains +1 enhancement per four levels. 4 Divine Power: You gain attack bonus, +6 to Str, and 1 hp/level. 5 Flame Strike: Smite foes with divine fire (1d6/level damage). 6 Blade Barrier: Wall of blades deals 1d6/level damage. 7 Power Word Blind: Blinds creature with 200 hp or less. 8 Power Word Stun: Stuns creature with 150 hp or less. 9 Power Word Kill: Kills creature with 100 hp or less."
+    }
+   ]
+  },
+  {
+   "domainId": "water",
+   "name": "Water",
+   "spells": [
+    {
+     "level": 1,
+     "name": "Obscuring Mist",
+     "spellId": "spell-obscuring-mist"
+    },
+    {
+     "level": 2,
+     "name": "Fog Cloud",
+     "spellId": "spell-fog-cloud"
+    },
+    {
+     "level": 3,
+     "name": "Water Breathing",
+     "spellId": "spell-water-breathing"
+    },
+    {
+     "level": 4,
+     "name": "Control Water",
+     "spellId": "spell-control-water"
+    },
+    {
+     "level": 5,
+     "name": "Ice Storm",
+     "spellId": "spell-ice-storm"
+    },
+    {
+     "level": 6,
+     "name": "Cone of Cold",
+     "spellId": "spell-cone-of-cold"
+    },
+    {
+     "level": 7,
+     "name": "Acid Fog",
+     "spellId": "spell-acid-fog"
+    },
+    {
+     "level": 8,
+     "name": "Horrid Wilting",
+     "spellId": "spell-horrid-wilting"
+    },
+    {
+     "level": 9,
+     "name": "Elemental Swarm",
+     "spellId": "spell-elemental-swarm",
+     "note": "Cast as a water spell only."
+    }
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 189,
+     "printedPage": 189,
+     "section": "Water Domain · Domain Spells",
+     "extractedPageSha256": "a7ef60a964bd9d50599a9da0b4753619e62aa7c0818135db346fe3223ec785f2",
+     "quote": "Water Domain Spells 1 Obscuring Mist: Fog surrounds you. 2 Fog Cloud: Fog obscures vision. 3 Water Breathing: Subjects can breathe underwater. 4 Control Water: Raises or lowers bodies of water. 5 Ice Storm: Hail deals 5d6 damage in cylinder 40 ft. across. 6 Cone of Cold: 1d6/level cold damage. 7 Acid Fog: Fog deals acid damage. 8 Horrid Wilting: Deals 1d6/level damage within 30 ft. 9 Elemental Swarm*: Summons multiple elementals. *Cast as a water spell only."
+    }
+   ]
+  }
+ ],
+ "interpretations": [
+  {
+   "id": "DSP-001",
+   "rule": "A domain spell slot of a given level can hold a domain spell of that level or lower from either recorded domain (PHB p. 180). The spell keeps its own domain spell level for its save DC.",
+   "status": "interpretation"
+  },
+  {
+   "id": "DSP-002",
+   "rule": "A domain slot is shown for each spell level from 1st that the cleric can cast with its Wisdom score, matching the regular slots on the sheet. The PHB p. 180 case of a slot kept for lower-level spells when Wisdom is too low is not modelled.",
+   "status": "limitation"
+  },
+  {
+   "id": "DSP-003",
+   "rule": "Only the 22 Player's Handbook domains are recorded (as in DOM-002). Domain spells from supplements and domains granted by prestige classes or feats are not covered.",
+   "status": "limitation"
+  },
+  {
+   "id": "DSP-004",
+   "rule": "Spontaneous cure or inflict casting is not automated on the sheet. The domain slot panel reminds the player that a domain spell cannot be converted (PHB pp. 32, 180).",
+   "status": "limitation"
+  },
+  {
+   "id": "DSP-005",
+   "rule": "PHB names that differ from the SRD names in the compendium are recorded with both names: Nystul's Magic Aura (Magic Aura), Mordenkainen's Disjunction (Mage's Disjunction), Bigby's Grasping Hand, Clenched Fist and Crushing Hand (Grasping Hand, Clenched Fist, Crushing Hand).",
+   "status": "interpretation"
+  }
+ ]
+}
