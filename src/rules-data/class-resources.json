@@ -896,8 +896,8 @@
  "interpretations": [
   {
    "id": "RES-001",
-   "rule": "Turning uses from cleric and paladin levels form one pool of 3 + Charisma modifier (+4 per Extra Turning): the class entries and the Rules Compendium (p. 146) describe a single number of attempts per day, not one per class. A character with a negative pool gets 0.",
-   "status": "interpretation"
+   "rule": "Turning uses from cleric and paladin levels form one pool of 3 + Charisma modifier (+4 per Extra Turning). This is a DM ruling by the owner (25 Dec 2026), not a sourced rule: the class entries (PHB pp. 33, 44), PHB p. 159, the Rules Compendium (p. 146) and the Main 3.5 FAQ (2008) speak of one number of attempts per character but do not settle whether two turning classes share it. A character with a negative pool gets 0.",
+   "status": "decided · owner"
   },
   {
    "id": "RES-002",
