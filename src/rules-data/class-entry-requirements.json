@@ -864,7 +864,15 @@
             "op": "spellSchools",
             "name": "Knowledge of 5th-level or higher spells from at least five schools",
             "minimumLevel": 5,
-            "minimumSchools": 5
+            "minimumSchools": 5,
+            "classListKnowledge": {
+              "basis": "campaign-ruling",
+              "decidedBy": "owner",
+              "decided": "2026-12-25",
+              "issue": "ENTRY-008",
+              "rule": "House ruling for this campaign, archmage entry only: a cleric's or druid's whole class spell list, up to the highest spell level the character can cast in that class, counts as knowledge of those spells. The DMG text does not settle this either way.",
+              "classes": ["cleric", "druid"]
+            }
           }
         ]
       },
