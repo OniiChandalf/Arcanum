@@ -538,3 +538,13 @@ Unsupported (NAT-004 to NAT-006): limb/hand checks, special attacks (rake, pounc
 | Source verification | — | DMG pp. 177, 184, 188, 195, 196 and the PHB/DMG fact pages re-checked against a fresh extraction of the owner's PDFs; DMG errata (no entry for pp. 176–207) and PHB errata (no entry for the pages used) checked |
 
 Not automated (ENTRY-003 to ENTRY-007): archmage, loremaster; Perform category; dragon disciple race and language; supplement metamagic feats and sneak attack sources; the assassin table/text conflict is settled by the errata primary-source rule (text).
+
+## DMG prestige class entry checks, part 4 · 25 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| DMG prestige classes with a structured, quoted entry check | 13 of 15 | 15 of 15 (added archmage, loremaster) |
+| Requirement operations | part 3 set | plus feat type lists, different choices of one feat, any N skills of a group, spell schools of recorded spells, castable spells of a school |
+| Source verification | — | DMG pp. 178, 191 and PHB p. 57 (universal is not a school) against the stored text and a fresh extraction of the owner's PDFs; DMG and PHB errata have no entry for these pages |
+
+Not automated (ENTRY-008): domain spells, scrolls and supplement spells for the loremaster; a Spell Focus "Universal" choice is not rejected.

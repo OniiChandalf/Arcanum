@@ -1060,3 +1060,22 @@ Effect on saved characters: none. Level-up now blocks these five classes until t
 Limitations: ENTRY-003 to ENTRY-007 in `ARCANUM_RULES_ISSUES.md`.
 
 Rules status: requirement quotes and fact quotes match the stored page text and a fresh extraction of the owner's DMG and PHB PDFs. DMG errata (2004-03, from the official 3ECollectedErrata.ZIP, SHA-256 7434bcc9…, matching audit-v13) has no entry for pp. 176–207; PHB errata (2006-02-17) has entries for none of the PHB pages used here (it touches pp. 36, 37, 44, 50, 78, 99, 148, 151, 155, 157, 198, 203, 205, 208, 216, 223, 224, 236, 263, 273, 274, 277, 282, 284, 295; its p. 50 entry is the rogue's sap proficiency). The archive was downloaded on 25 Dec 2026 after the owner allowed media.wizards.com for this environment.
+
+## DMG prestige class entry checks, part 4 · 25 December 2026 (version label assigned at merge)
+
+Follow-up to part 3: the last two DMG prestige classes without an entry check.
+
+What changed:
+
+- `src/rules-data/class-entry-requirements.json`: records for archmage (DMG p. 178, plus PHB p. 57 for universal not being a school) and loremaster (DMG p. 191).
+- `src/engine/prerequisites.js`: `featType` accepts a list of types; new operations `featChoices` (Spell Focus in two schools), `skillAny` (Knowledge (any two) 10 ranks), `spellSchools` (recorded 5th-level or higher spells from five schools; dual-school spells are matched to give the most schools) and `schoolSpells` (seven castable divination spells, one of 3rd level or higher).
+- `src/rules.js`: `spellSchoolsOf(entry)` reads the school line of a catalog spell; `entrySpellFacts` builds recorded and castable spells from the loaded catalog (whole-list access for cleric and druid, SRD spells only); `classEntryReport` takes the catalog as an optional fourth argument. Without a loaded catalog the spell school checks show review.
+- `src/main.jsx`: level-up passes the loaded catalog to the entry report.
+- Tests: `tests/prestige-entry-archmage-loremaster.test.js` (7 engine and record cases, 1 bundled app case).
+
+Effect on saved characters: none. Level-up now blocks archmage and loremaster until the requirements are met or the DM checkbox is ticked.
+
+Limitations: ENTRY-008 in `ARCANUM_RULES_ISSUES.md`.
+
+Rules status: both requirement quotes and the PHB p. 57 quote match the stored page text and a fresh extraction of the owner's PDFs; the DMG errata (2004-03) has no entry for pp. 176–207 and the PHB errata (2006-02-17) none for p. 57.
+

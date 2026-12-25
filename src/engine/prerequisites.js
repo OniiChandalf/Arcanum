@@ -3,13 +3,14 @@
 const abilities=['str','dex','con','int','wis','cha'];
 const normalized=s=>String(s??'').trim().toLowerCase();
 // The nine alignments as stored on characters (src/rules.js ALIGNMENTS).
+const SCHOOLS=['Abjuration','Conjuration','Divination','Enchantment','Evocation','Illusion','Necromancy','Transmutation','Universal'];
 const ALIGNMENT_NAMES=['Lawful good','Neutral good','Chaotic good','Lawful neutral','True neutral','Chaotic neutral','Lawful evil','Neutral evil','Chaotic evil'];
 export function validateRequirement(root){
  const errors=[];let nodes=0;
  function visit(node,depth=0){
   if(++nodes>128||depth>12){errors.push('Requirement tree exceeds supported limits.');return;}
   if(!node||typeof node!=='object'||Array.isArray(node)){errors.push('Requirement must be an object.');return;}
-  const fields={all:['op','children'],any:['op','children'],ability:['op','ability','minimum'],bab:['op','minimum'],feat:['op','name','ids','choice','choiceLabel','reviewChoices'],race:['op','name','ids','reviewNames'],skill:['op','skill','name','minimum'],spellcasting:['op','tradition','minimumLevel'],martialWeapons:['op'],alignment:['op','name','allowed'],special:['op','text'],featType:['op','name','type','minimum'],sneakAttack:['op','minimumDice'],castSpell:['op','name','ids','classLevels'],spontaneousArcane:['op'],skillCategory:['op','skill','category','name','minimum']};
+  const fields={all:['op','children'],any:['op','children'],ability:['op','ability','minimum'],bab:['op','minimum'],feat:['op','name','ids','choice','choiceLabel','reviewChoices'],race:['op','name','ids','reviewNames'],skill:['op','skill','name','minimum'],spellcasting:['op','tradition','minimumLevel'],martialWeapons:['op'],alignment:['op','name','allowed'],special:['op','text'],featType:['op','name','type','types','minimum'],featChoices:['op','name','featName','ids','minimum'],skillAny:['op','name','skills','count','minimum'],spellSchools:['op','name','minimumLevel','schools'],schoolSpells:['op','name','school','count','highLevel'],sneakAttack:['op','minimumDice'],castSpell:['op','name','ids','classLevels'],spontaneousArcane:['op'],skillCategory:['op','skill','category','name','minimum']};
   const keys=Object.hasOwn(fields,node.op)?fields[node.op]:null;
   if(keys&&Object.keys(node).some(k=>!keys.includes(k)))errors.push('Unsupported requirement field.');
   if(['all','any'].includes(node.op)){
@@ -29,7 +30,16 @@ export function validateRequirement(root){
   }else if(node.op==='alignment'){
    if(typeof node.name!=='string'||!node.name.trim()||!Array.isArray(node.allowed)||!node.allowed.length||node.allowed.some(a=>!ALIGNMENT_NAMES.includes(a))||new Set(node.allowed).size!==node.allowed.length)errors.push('Alignment requirement needs a name and known, distinct alignments.');
   }else if(node.op==='featType'){
-   if(!['metamagic','item-creation'].includes(node.type)||typeof node.name!=='string'||!node.name.trim()||!Number.isInteger(node.minimum)||node.minimum<1)errors.push('Feat type requirement needs a known type, a name and a positive minimum.');
+   const types=node.types??[node.type];
+   if((node.type!==undefined)===(node.types!==undefined)||!Array.isArray(types)||!types.length||types.some(t=>!['metamagic','item-creation'].includes(t))||new Set(types).size!==types.length||typeof node.name!=='string'||!node.name.trim()||!Number.isInteger(node.minimum)||node.minimum<1)errors.push('Feat type requirement needs one known type (or a list of types), a name and a positive minimum.');
+  }else if(node.op==='featChoices'){
+   if(typeof node.name!=='string'||!node.name.trim()||typeof node.featName!=='string'||!node.featName.trim()||!Array.isArray(node.ids)||!node.ids.length||node.ids.some(id=>typeof id!=='string'||!id)||!Number.isInteger(node.minimum)||node.minimum<2)errors.push('Feat choice count needs a feat name, IDs and a minimum of at least 2.');
+  }else if(node.op==='skillAny'){
+   if(typeof node.name!=='string'||!node.name.trim()||!Array.isArray(node.skills)||node.skills.length<2||node.skills.some(k=>typeof k!=='string'||!/^[a-z0-9-]+$/.test(k))||!Number.isInteger(node.count)||node.count<1||node.count>node.skills.length||!Number.isInteger(node.minimum)||node.minimum<1)errors.push('Skill group requirement needs skills, a count and a positive minimum.');
+  }else if(node.op==='spellSchools'){
+   if(typeof node.name!=='string'||!node.name.trim()||!Number.isInteger(node.minimumLevel)||node.minimumLevel<0||node.minimumLevel>9||!Number.isInteger(node.schools)||node.schools<1||node.schools>8)errors.push('Spell school requirement needs a spell level and a number of schools.');
+  }else if(node.op==='schoolSpells'){
+   if(typeof node.name!=='string'||!node.name.trim()||!SCHOOLS.includes(node.school)||!Number.isInteger(node.count)||node.count<1||node.highLevel!==undefined&&(!Number.isInteger(node.highLevel)||node.highLevel<0||node.highLevel>9))errors.push('School spell requirement needs a school, a count and an optional spell level.');
   }else if(node.op==='sneakAttack'){
    if(!Number.isInteger(node.minimumDice)||node.minimumDice<1)errors.push('Sneak attack minimum must be a positive integer.');
   }else if(node.op==='castSpell'){
@@ -80,12 +90,12 @@ export function evaluatePrerequisite(requirement,facts={}){
   if(node.op==='featType'){
    // facts.featTypes: {counts: {metamagic: n}, unknown: [feat names]} from
    // reviewed feat type data; an unreviewed feat might be of the type.
-   const label=node.name,f=facts.featTypes;
+   const label=node.name,f=facts.featTypes,types=node.types||[node.type],kind=types.map(t=>t.replace('-',' ')).join(' or ');
    if(!f||typeof f!=='object')return {op:node.op,label,status:'review',reason:'The snapshot has no feat types.'};
-   const actual=Number(f.counts?.[node.type]||0);
-   if(actual>=node.minimum)return {op:node.op,label,required:node.minimum,actual,status:'met',reason:'Reviewed '+node.type.replace('-',' ')+' feats: '+actual+'.'};
+   const actual=types.reduce((n,t)=>n+Number(f.counts?.[t]||0),0);
+   if(actual>=node.minimum)return {op:node.op,label,required:node.minimum,actual,status:'met',reason:'Reviewed '+kind+' feats: '+actual+'.'};
    const unknown=Array.isArray(f.unknown)?f.unknown:[];
-   return {op:node.op,label,required:node.minimum,actual,status:unknown.length?'review':'unmet',reason:'Reviewed '+node.type.replace('-',' ')+' feats: '+actual+'.'+(unknown.length?' Feats whose type is not reviewed yet: '+unknown.join(', ')+'. Your DM decides whether they count.':'')};
+   return {op:node.op,label,required:node.minimum,actual,status:unknown.length?'review':'unmet',reason:'Reviewed '+kind+' feats: '+actual+'.'+(unknown.length?' Feats whose type is not reviewed yet: '+unknown.join(', ')+'. Your DM decides whether they count.':'')};
   }
   if(node.op==='sneakAttack'){
    // facts.sneakAttack: {dice, alternativeDice, unknown}. alternativeDice is
@@ -99,6 +109,24 @@ export function evaluatePrerequisite(requirement,facts={}){
    return {op:node.op,label,required:node.minimumDice,actual:f.dice,status:unknown.length?'review':'unmet',reason:reason+(unknown.length?' Not reviewed yet: sneak attack from '+unknown.join(', ')+'.':'')};
   }
   if(node.op==='castSpell')return evaluateCastSpell(node,facts);
+  if(node.op==='featChoices'){
+   // The same feat taken for different choices (Spell Focus in two schools).
+   const label=node.name;
+   if(!Array.isArray(facts.feats))return {op:node.op,label,status:'review',reason:'The snapshot has no feat list.'};
+   const own=facts.feats.filter(f=>f&&node.ids.includes(f.id)&&normalized(f.name)===normalized(node.featName));
+   const choices=[...new Set(own.map(f=>normalized(f.choice)).filter(Boolean))];
+   if(choices.length>=node.minimum)return {op:node.op,label,required:node.minimum,actual:choices.length,status:'met',reason:'Chosen: '+own.filter(f=>f.choice).map(f=>f.choice).filter((c,i,a)=>a.findIndex(x=>normalized(x)===normalized(c))===i).join(', ')+'.'};
+   const uncertain=own.some(f=>!f.choice)||facts.feats.some(f=>f&&!node.ids.includes(f.id)&&normalized(f.name)===normalized(node.featName));
+   return {op:node.op,label,required:node.minimum,actual:choices.length,status:uncertain?'review':'unmet',reason:'Different choices recorded: '+choices.length+'.'};
+  }
+  if(node.op==='skillAny'){
+   const label=node.name;
+   if(!facts.ranks||typeof facts.ranks!=='object')return {op:node.op,label,status:'review',reason:'The snapshot has no skill ranks.'};
+   const qualifying=node.skills.filter(k=>Number(facts.ranks[k]??0)>=node.minimum);
+   return {op:node.op,label,required:node.count,actual:qualifying.length,status:qualifying.length>=node.count?'met':'unmet',reason:qualifying.length?'Skills with '+node.minimum+' or more ranks: '+qualifying.length+'.':'No skill of the group has '+node.minimum+' ranks.'};
+  }
+  if(node.op==='spellSchools')return evaluateSpellSchools(node,facts);
+  if(node.op==='schoolSpells')return evaluateSchoolSpells(node,facts);
   if(node.op==='spontaneousArcane'){
    // facts.spellcasting entries carry spontaneousArcane: true (reviewed class),
    // false (reviewed or prepared) or null (not reviewed).
@@ -199,6 +227,39 @@ function evaluateCastSpell(node,facts){
  }
  const anyCaster=Object.keys(node.classLevels).find(id=>facts.spellcasting.some(e=>e&&e.classId===id));
  return {op:node.op,label,status:'unmet',reason:anyCaster?node.name+' is not on the spell list of a class that can cast it now.':'No class with '+node.name+' on its spell list.'};
+}
+
+// Spell facts come from the loaded catalog: facts.knownSpells lists the
+// recorded spells [{name, level, schools, castable}]; facts.castableSpells
+// adds whole-list access (clerics, druids). null means no catalog was loaded.
+const ord=n=>n===0?'0-level':n+(n%10===1&&n!==11?'st':n%10===2&&n!==12?'nd':n%10===3&&n!==13?'rd':'th')+'-level';
+function maxSchools(spells){
+ // Each spell counts for one school; dual-school spells take whichever school
+ // gives the most distinct schools (bipartite matching).
+ const owner={};
+ const tryAssign=(i,seen)=>{for(const school of spells[i].schools){if(seen.has(school))continue;seen.add(school);if(owner[school]===undefined||tryAssign(owner[school],seen)){owner[school]=i;return true;}}return false;};
+ spells.forEach((_,i)=>tryAssign(i,new Set()));
+ return Object.keys(owner);
+}
+function evaluateSpellSchools(node,facts){
+ const label=node.name,known=facts.knownSpells;
+ if(!Array.isArray(known))return {op:node.op,label,status:'review',reason:'The spell catalog is not loaded, so spell schools cannot be checked.'};
+ // Universal is "not a school, but a category" (PHB p. 57), so it never counts.
+ const real=s=>(Array.isArray(s.schools)?s.schools:[]).filter(n=>n!=='Universal');
+ const high=known.filter(s=>Number.isInteger(s.level)&&s.level>=node.minimumLevel&&real(s).length).map(s=>({...s,schools:real(s)}));
+ const schools=maxSchools(high);
+ if(schools.length>=node.schools)return {op:node.op,label,required:node.schools,actual:schools.length,status:'met',reason:'Schools of recorded '+ord(node.minimumLevel)+' or higher spells: '+schools.sort().join(', ')+'.'};
+ const unknown=known.filter(s=>Number.isInteger(s.level)&&s.level>=node.minimumLevel&&!(s.schools||[]).length);// Universal-only spells are known and simply do not count.
+ return {op:node.op,label,required:node.schools,actual:schools.length,status:unknown.length?'review':'unmet',reason:'Schools of recorded '+ord(node.minimumLevel)+' or higher spells: '+(schools.length?schools.sort().join(', '):'none')+'.'+(unknown.length?' Spells without a known school: '+unknown.map(s=>s.name).join(', ')+'.':'')};
+}
+function evaluateSchoolSpells(node,facts){
+ const label=node.name,castable=facts.castableSpells;
+ if(!Array.isArray(castable))return {op:node.op,label,status:'review',reason:'The spell catalog is not loaded, so spell schools cannot be checked.'};
+ const names=new Map();
+ for(const s of castable)if((s.schools||[]).includes(node.school)){const k=normalized(s.name);names.set(k,Math.max(names.get(k)??-1,s.level));}
+ const count=names.size,high=node.highLevel===undefined||[...names.values()].some(l=>l>=node.highLevel);
+ const reason='Different '+node.school.toLowerCase()+' spells you can cast: '+count+(node.highLevel!==undefined?'; '+(high?'at least one':'none')+' of '+ord(node.highLevel)+' or higher':'')+'.';
+ return {op:node.op,label,required:node.count,actual:count,status:count>=node.count&&high?'met':'unmet',reason};
 }
 
 export function unmetRequirements(trace){

@@ -804,6 +804,279 @@
         "Bards, sorcerers and assassins cast arcane spells without preparation (PHB pp. 28, 54; DMG p. 181). Other classes are shown for review.",
         "Only the next level-up is checked."
       ]
+    },
+    {
+      "id": "dmg.prestige.archmage.entry",
+      "classId": "archmage",
+      "classReferenceId": "class-archmage",
+      "name": "Archmage",
+      "requirements": {
+        "op": "all",
+        "children": [
+          {
+            "op": "skill",
+            "skill": "knowledge-arcana",
+            "name": "Knowledge (arcana)",
+            "minimum": 15
+          },
+          {
+            "op": "skill",
+            "skill": "spellcraft",
+            "name": "Spellcraft",
+            "minimum": 15
+          },
+          {
+            "op": "feat",
+            "name": "Skill Focus",
+            "ids": [
+              "feat-skill-focus",
+              "player-s-handbook-feat-skill-focus"
+            ],
+            "choice": "spellcraft",
+            "choiceLabel": "Spellcraft"
+          },
+          {
+            "op": "featChoices",
+            "name": "Spell Focus in two schools of magic",
+            "featName": "Spell Focus",
+            "ids": [
+              "feat-spell-focus",
+              "player-s-handbook-feat-spell-focus"
+            ],
+            "minimum": 2
+          },
+          {
+            "op": "spellcasting",
+            "tradition": "arcane",
+            "minimumLevel": 7
+          },
+          {
+            "op": "spellSchools",
+            "name": "Knowledge of 5th-level or higher spells from at least five schools",
+            "minimumLevel": 5,
+            "schools": 5
+          }
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "dungeon-master-s-guide",
+          "pdfPage": 178,
+          "printedPage": 178,
+          "section": "Archmage · Requirements",
+          "extractedPageSha256": "e4ba8ea743fafd39017ad27463375f00f656c7ff1c50d4b4d10db86420cd0cd5",
+          "quote": "To qualify to become an archmage, a character must fulfill all the following criteria. Skills: Knowledge (arcana) 15 ranks, Spellcraft 15 ranks. Feats: Skill Focus (Spellcraft), Spell Focus in two schools of magic. Spells: Ability to cast 7th-level arcane spells, knowledge of 5th- level or higher spells from at least five schools."
+        },
+        {
+          "bookId": "player-s-handbook",
+          "pdfPage": 57,
+          "printedPage": 57,
+          "section": "Wizard · Schools of Magic",
+          "extractedPageSha256": "8a2be8c7a55f1232d4e78d4ef025b5c743e96fc3bdff5c5ddf124b55a029c8b4",
+          "quote": "Universal: Not a school, but a category for spells that all wizards can learn."
+        }
+      ],
+      "srd": {
+        "referenceId": "class-archmage",
+        "agrees": true,
+        "checkedOn": "2026-12-25"
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "srd": "Requirements agree with the bundled Revised 3.5 SRD compendium entry.",
+        "sourcebook": "Book check thread, 2026-12-25: the quote matches the stored page text (fingerprint) and a fresh text extraction of the owner's DMG PDF.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Dungeon Master's Guide v.3.5 Errata 3/10/04, Version 032004 (Wizards of the Coast)",
+          "Player's Handbook v.3.5 Errata 2/17/06 (Wizards of the Coast)"
+        ],
+        "errataResult": "No DMG errata entry touches pages 176-207. The PHB errata entries on pages used by the reviewed feat types (p. 99 Run) do not affect these requirements."
+      },
+      "limitations": [
+        "Spells known are the spells recorded on the character's spell list (spellbook or spells known) with their recorded spell level; a spell with two schools counts for one of them, and universal spells do not count because universal is not a school (PHB p. 57). Without the loaded spell catalog the school check is shown for review.",
+        "Only the next level-up is checked."
+      ]
+    },
+    {
+      "id": "dmg.prestige.loremaster.entry",
+      "classId": "loremaster",
+      "classReferenceId": "class-loremaster",
+      "name": "Loremaster",
+      "requirements": {
+        "op": "all",
+        "children": [
+          {
+            "op": "skillAny",
+            "name": "Knowledge (any two) 10 ranks in each",
+            "skills": [
+              "knowledge-arcana",
+              "knowledge-architecture-and-engineering",
+              "knowledge-dungeoneering",
+              "knowledge-geography",
+              "knowledge-history",
+              "knowledge-local",
+              "knowledge-nature",
+              "knowledge-nobility-and-royalty",
+              "knowledge-religion",
+              "knowledge-the-planes"
+            ],
+            "count": 2,
+            "minimum": 10
+          },
+          {
+            "op": "featType",
+            "name": "Any three metamagic or item creation feats",
+            "types": [
+              "metamagic",
+              "item-creation"
+            ],
+            "minimum": 3
+          },
+          {
+            "op": "any",
+            "children": [
+              {
+                "op": "feat",
+                "name": "Skill Focus",
+                "ids": [
+                  "feat-skill-focus",
+                  "player-s-handbook-feat-skill-focus"
+                ],
+                "choice": "knowledge-arcana",
+                "choiceLabel": "Knowledge (arcana)"
+              },
+              {
+                "op": "feat",
+                "name": "Skill Focus",
+                "ids": [
+                  "feat-skill-focus",
+                  "player-s-handbook-feat-skill-focus"
+                ],
+                "choice": "knowledge-architecture-and-engineering",
+                "choiceLabel": "Knowledge (architecture and engineering)"
+              },
+              {
+                "op": "feat",
+                "name": "Skill Focus",
+                "ids": [
+                  "feat-skill-focus",
+                  "player-s-handbook-feat-skill-focus"
+                ],
+                "choice": "knowledge-dungeoneering",
+                "choiceLabel": "Knowledge (dungeoneering)"
+              },
+              {
+                "op": "feat",
+                "name": "Skill Focus",
+                "ids": [
+                  "feat-skill-focus",
+                  "player-s-handbook-feat-skill-focus"
+                ],
+                "choice": "knowledge-geography",
+                "choiceLabel": "Knowledge (geography)"
+              },
+              {
+                "op": "feat",
+                "name": "Skill Focus",
+                "ids": [
+                  "feat-skill-focus",
+                  "player-s-handbook-feat-skill-focus"
+                ],
+                "choice": "knowledge-history",
+                "choiceLabel": "Knowledge (history)"
+              },
+              {
+                "op": "feat",
+                "name": "Skill Focus",
+                "ids": [
+                  "feat-skill-focus",
+                  "player-s-handbook-feat-skill-focus"
+                ],
+                "choice": "knowledge-local",
+                "choiceLabel": "Knowledge (local)"
+              },
+              {
+                "op": "feat",
+                "name": "Skill Focus",
+                "ids": [
+                  "feat-skill-focus",
+                  "player-s-handbook-feat-skill-focus"
+                ],
+                "choice": "knowledge-nature",
+                "choiceLabel": "Knowledge (nature)"
+              },
+              {
+                "op": "feat",
+                "name": "Skill Focus",
+                "ids": [
+                  "feat-skill-focus",
+                  "player-s-handbook-feat-skill-focus"
+                ],
+                "choice": "knowledge-nobility-and-royalty",
+                "choiceLabel": "Knowledge (nobility and royalty)"
+              },
+              {
+                "op": "feat",
+                "name": "Skill Focus",
+                "ids": [
+                  "feat-skill-focus",
+                  "player-s-handbook-feat-skill-focus"
+                ],
+                "choice": "knowledge-religion",
+                "choiceLabel": "Knowledge (religion)"
+              },
+              {
+                "op": "feat",
+                "name": "Skill Focus",
+                "ids": [
+                  "feat-skill-focus",
+                  "player-s-handbook-feat-skill-focus"
+                ],
+                "choice": "knowledge-the-planes",
+                "choiceLabel": "Knowledge (the planes)"
+              }
+            ]
+          },
+          {
+            "op": "schoolSpells",
+            "name": "Able to cast seven different divination spells, one of 3rd level or higher",
+            "school": "Divination",
+            "count": 7,
+            "highLevel": 3
+          }
+        ]
+      },
+      "sources": [
+        {
+          "bookId": "dungeon-master-s-guide",
+          "pdfPage": 191,
+          "printedPage": 191,
+          "section": "Loremaster · Requirements",
+          "extractedPageSha256": "d98b9c0f3d5bdb9442c3324c76df8bc56612b320c577cb4c71826ff54cb7cec1",
+          "quote": "To qualify to become a loremaster, a character must fulfill all the following criteria. Skills: Knowledge (any two) 10 ranks in each. Feats: Any three metamagic or item creation feats, plus Skill Focus (Knowledge [any individual Knowledge skill]). Spells: Able to cast seven different divination spells, one of which must be 3rd level or higher."
+        }
+      ],
+      "srd": {
+        "referenceId": "class-loremaster",
+        "agrees": true,
+        "checkedOn": "2026-12-25"
+      },
+      "verification": {
+        "status": "VERIFIED",
+        "srd": "Requirements agree with the bundled Revised 3.5 SRD compendium entry.",
+        "sourcebook": "Book check thread, 2026-12-25: the quote matches the stored page text (fingerprint) and a fresh text extraction of the owner's DMG PDF.",
+        "errata": "CHECKED",
+        "errataSources": [
+          "Dungeon Master's Guide v.3.5 Errata 3/10/04, Version 032004 (Wizards of the Coast)",
+          "Player's Handbook v.3.5 Errata 2/17/06 (Wizards of the Coast)"
+        ],
+        "errataResult": "No DMG errata entry touches pages 176-207. The PHB errata entries on pages used by the reviewed feat types (p. 99 Run) do not affect these requirements."
+      },
+      "limitations": [
+        "Divination spells count when they are on the recorded spell list of a class that can cast their level, or on the cleric or druid list (SRD spells) up to the highest level the character can cast. Domain spells, supplement spells on the whole-list classes and scrolls are not counted. Without the loaded spell catalog the check is shown for review.",
+        "Metamagic and item creation feats are recognised from the reviewed PHB list; feats from other books are shown for review (ENTRY-006).",
+        "Only the next level-up is checked."
+      ]
     }
   ]
 }

@@ -440,14 +440,36 @@ export function featPrerequisiteReport(ch,entry,custom=[]){
 // Prestige class entry (DMG p. 176): requirements are checked against the
 // character before the new level, so `ch` must not yet contain that level.
 // Returns null when the class needs no entry check at this point.
-export function classEntryReport(ch,classId,custom=[]){
+// Spell schools from a catalog entry's School line ("Conjuration (Creation)
+// [Acid]" -> Conjuration; "Evocation/Transmutation" -> both).
+const SPELL_SCHOOLS=['Abjuration','Conjuration','Divination','Enchantment','Evocation','Illusion','Necromancy','Transmutation','Universal'];
+export function spellSchoolsOf(entry){
+ const line=String(entry?.meta?.School||entry?.text||'').split(/[([\n]/)[0];
+ return SPELL_SCHOOLS.filter(n=>line.split(/[\/\s,]+/).some(w=>w.toLowerCase()===n.toLowerCase()));
+}
+// Recorded spells and, for classes with whole-list access, every SRD spell of
+// their list up to the highest level they can cast. Needs the loaded catalog.
+export function entrySpellFacts(ch,custom=[],entries=null){
+ // An empty catalog means it has not finished loading: show the check for review.
+ const byId=new Map((Array.isArray(entries)?entries:[]).filter(e=>e?.kind==='spell').map(e=>[e.id,e]));
+ if(!byId.size)return {knownSpells:null,castableSpells:null};
+ const casting=spellcastingFacts(ch,custom),highest=id=>casting.find(e=>e.classId===id)?.highestLevel??-1;
+ const knownSpells=(ch.spells||[]).map(s=>{const e=byId.get(s.id);return {id:s.id,classId:s.classId,name:e?.name||s.id,level:s.level,schools:e?spellSchoolsOf(e):[],castable:Number.isInteger(s.level)&&highest(s.classId)>=s.level};});
+ const castableSpells=knownSpells.filter(s=>s.castable);
+ for(const c of casting){
+  if(spellAccessFor(c.classId,getClass(c.classId,custom))!=='whole-list'||c.highestLevel<0)continue;
+  for(const e of byId.values()){if(e.bookId)continue;const level=spellLevel(e,c.classId);if(Number.isInteger(level)&&level<=c.highestLevel)castableSpells.push({id:e.id,classId:c.classId,name:e.name,level,schools:spellSchoolsOf(e),castable:true});}
+ }
+ return {knownSpells,castableSpells};
+}
+export function classEntryReport(ch,classId,custom=[],entries=null){
  const cls=getClass(classId,custom),before=classLevels(ch)[classId]||0;
  if(!allClasses(custom)[classId]||!needsEntryCheck(cls,before))return null;
  const d=derive(ch,custom),feats=featFacts(ch,classLevels(ch)).all;
  const legacy=legacyVirtualFeats(ch).filter(v=>!feats.some(f=>f.name.toLowerCase()===v.name.toLowerCase()));
  const spellcasting=spellcastingFacts(ch,custom),race=RACES.find(r=>r.id===ch.raceId);
  const martialWeapons=martialWeaponFact(classLevels(ch),id=>getClass(id,custom),feats);
- return {...evaluateClassEntry(classId,cls,{abilities:d.abilities,bab:d.bab,ranks:ranksOf(ch),feats:[...feats,...legacy],spellcasting,martialWeapons,alignment:ch.alignment,featTypes:featTypeFacts([...feats,...legacy]),sneakAttack:sneakAttackFacts(classLevels(ch),id=>getClass(id,custom)),spells:ch.spells||[],spellAccess:Object.fromEntries(Object.keys(classLevels(ch)).map(id=>[id,spellAccessFor(id,getClass(id,custom))]).filter(([,a])=>a)),race:race?{id:race.id,name:race.name,bookId:race.bookId||null}:null}),classId,characterLevel:ch.levels.length};
+ return {...evaluateClassEntry(classId,cls,{abilities:d.abilities,bab:d.bab,ranks:ranksOf(ch),feats:[...feats,...legacy],spellcasting,martialWeapons,alignment:ch.alignment,featTypes:featTypeFacts([...feats,...legacy]),sneakAttack:sneakAttackFacts(classLevels(ch),id=>getClass(id,custom)),spells:ch.spells||[],...entrySpellFacts(ch,custom,entries),spellAccess:Object.fromEntries(Object.keys(classLevels(ch)).map(id=>[id,spellAccessFor(id,getClass(id,custom))]).filter(([,a])=>a)),race:race?{id:race.id,name:race.name,bookId:race.bookId||null}:null}),classId,characterLevel:ch.levels.length};
 }
 // One fact per spellcasting class (including levels added by prestige class
 // spellcasting advancement): the highest spell level it can cast now, from
