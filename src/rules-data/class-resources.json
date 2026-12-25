@@ -901,8 +901,8 @@
   },
   {
    "id": "RES-002",
-   "rule": "Uses are derived from the current Charisma modifier (temporary changes included). Whether a temporary Charisma change during the day changes the uses left is not stated; the sheet shows the current maximum and keeps uses spent.",
-   "status": "open · DM review"
+   "rule": "Uses are derived from the current Charisma modifier (temporary changes included), and uses already spent keep counting. The Main 3.5 FAQ (2008), \"turn attempts\", answers this the same way: the current Charisma sets the daily limit, and uses gained during a temporary boost such as eagle's splendor are lost when it ends (reported by the book check of 25 Dec 2026; the FAQ is not among the stored source texts, so it is not quoted here).",
+   "status": "resolved"
   },
   {
    "id": "RES-003",
