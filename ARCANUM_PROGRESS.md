@@ -1040,3 +1040,19 @@ What changed:
 Not changed: nothing is deleted. The 495 catalog entries in `public/book-options.json`, the 9 classes in `src/book-classes.json`, `public/books/savage-species.json`, the PDF and the registry entries stay. Saved characters that already use a Savage Species class, feat or spell keep it: lookups by ID, derivation, the sheet and the class picker for the current value do not filter hidden books.
 
 Tests: new `tests/hidden-sourcebooks.test.js` (4 cases: the list, no option offered even with a stored enabled list, a saved wizard/sybil character still derives, and a bundled-app check that the library, book search and compendium show nothing from the book while that character's sheet still opens). The app check was confirmed to fail with an empty hidden list.
+
+## Supplement class errata · 25 December 2026 (version label assigned at merge)
+
+Part of the coordinator's follow-up while the owner is away: check rules data against official errata.
+
+What changed:
+
+- `src/rules-data/class-errata.json` and `src/engine/class-errata.js`: official errata (and extraction fixes from the book page) applied on top of `src/book-classes.json` when the classes load. Operations: add a class skill, set one spell table entry, shift spell level columns. Custom classes are never changed; an invalid file applies nothing.
+- `src/rules.js`: loads the corrected catalog; `classSkill` honours class skills added by errata.
+- Build preflight validates the corrections.
+- Tests: `tests/class-errata.test.js` (5 cases).
+
+Effect on saved characters: scouts get Disable Device as a class skill (cheaper ranks from now on; existing purchases are unchanged). A shugenja of level 14-17 loses the 8th- or 9th-level slots the uncorrected table gave; a shugenja 20 gains its 0-level spells.
+
+Rules status: errata quotes copied from the official archive PDFs (SHA-256 recorded per file). The shugenja table on the owner's PDF (Complete Divine p. 11) matches the uncorrected catalog rows 1-19; row 20 comes from a fresh extraction because the stored page text stops in row 19. Limitations: ERRATA-001.
+

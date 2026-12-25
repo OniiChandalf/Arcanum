@@ -14,7 +14,10 @@ import {collectSaveModifiers,evaluateSavingThrows} from './engine/saving-throws.
 import {calculateArmorClass} from './engine/armor-class.js';
 import srdClasses from './srd-classes.json' with { type: 'json' };
 import equipment from './equipment.json' with { type: 'json' };
-import bookClasses from './book-classes.json' with { type: 'json' };
+import bookCatalogClasses from './book-classes.json' with { type: 'json' };
+import {applyClassErrata} from './engine/class-errata.js';
+// Supplement classes with official errata applied (src/rules-data/class-errata.json).
+const bookClasses=applyClassErrata(bookCatalogClasses).classes;
 import spellLists from './book-spell-lists.json' with { type: 'json' };
 import psionicClasses from './psionic-classes.json' with { type: 'json' };
 import additionalRaces from './book-races.json' with { type: 'json' };
@@ -121,6 +124,8 @@ export function classSkill(classId,skillId,custom=[]){
   const cls=getClass(classId,custom),sk=SKILLS.find(s=>s.id===skillId);
   if(!sk)return false;
   if(cls.classSkills)return cls.classSkills.includes(skillId);
+  // Class skills added by official errata to a catalog class (class-errata.json).
+  if(cls.errataClassSkills?.includes(skillId))return true;
   // Quoted list for a supplement class whose catalog entry has none (DATA-005).
   const listed=bookClassSkillRecord(classId,cls);
   if(listed)return listed.skills.includes(skillId);
