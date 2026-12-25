@@ -192,3 +192,157 @@ for(const [id,s] of advancementSources){
  else if(!squash(text).includes(squash(s.quote)))advancementErrors.push('Quoted rule text not found on cited page: '+id);
 }
 if(advancementErrors.length){console.error(advancementErrors.join('\n'));process.exitCode=1;}else console.log('Validated '+prestigeSpellcastingAdvancement.records.length+' prestige spellcasting advancement records and '+advancementSources.length+' quoted source passages.');
+// Class feature uses: schema and every quoted passage on its fingerprinted page.
+import {classResourceRules,validateClassResourceRules,classResourceQuotes} from '../src/engine/class-resources.js';
+const resourceErrors=[...validateClassResourceRules(classResourceRules)];
+const resourceSources=classResourceQuotes(classResourceRules);
+for(const [id,s] of resourceSources){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)resourceErrors.push('Source page changed; review required: '+id);
+ else if(!squash(text).includes(squash(s.quote)))resourceErrors.push('Quoted rule text not found on cited page: '+id);
+}
+if(resourceErrors.length){console.error(resourceErrors.join('\n'));process.exitCode=1;}else console.log('Validated '+classResourceRules.resources.length+' class feature uses and '+resourceSources.length+' quoted source passages.');
+
+// Negative levels: schema and every quoted passage on its fingerprinted page.
+import {negativeLevelRules,validateNegativeLevelRules,negativeLevelQuotes} from '../src/engine/negative-levels.js';
+const negativeErrors=[...validateNegativeLevelRules(negativeLevelRules)];
+const negativeSources=negativeLevelQuotes(negativeLevelRules);
+for(const [id,s] of negativeSources){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)negativeErrors.push('Source page changed; review required: '+id+' p. '+s.pdfPage);
+ else if(!squash(text).includes(squash(s.quote)))negativeErrors.push('Quoted rule text not found on cited page: '+id+' p. '+s.pdfPage);
+}
+if(negativeErrors.length){console.error(negativeErrors.join('\n'));process.exitCode=1;}else console.log('Validated negative level penalties and '+negativeSources.length+' quoted source passages.');
+
+// Spell save DCs: schema and every quoted passage on its fingerprinted page.
+import {spellSaveDcRules,validateSpellSaveDcRules,spellSaveDcQuotes} from '../src/engine/spell-dc.js';
+const spellDcErrors=[...validateSpellSaveDcRules(spellSaveDcRules)];
+const spellDcSources=spellSaveDcQuotes(spellSaveDcRules);
+for(const [id,s] of spellDcSources){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)spellDcErrors.push('Source page changed; review required: '+id+' p. '+s.pdfPage);
+ else if(!squash(text).includes(squash(s.quote)))spellDcErrors.push('Quoted rule text not found on cited page: '+id+' p. '+s.pdfPage);
+}
+if(spellDcErrors.length){console.error(spellDcErrors.join('\n'));process.exitCode=1;}else console.log('Validated spell save DC rules and '+spellDcSources.length+' quoted source passages.');
+
+// Domain spells: schema, compendium links and every quoted passage on its fingerprinted page.
+import {domainSpellRules,validateDomainSpellRules,domainSpellQuotes} from '../src/engine/domain-spells.js';
+import {clericDomainRules as domainSpellClericRules} from '../src/engine/cleric-domains.js';
+const domainCompendium=JSON.parse(await readFile(new URL('../public/compendium.json',import.meta.url),'utf8'));
+const domainSpellErrors=[...validateDomainSpellRules(domainSpellRules,new Set(domainCompendium.filter(e=>e.kind==='spell').map(e=>e.id)))];
+for(const d of domainSpellClericRules.domains)if(!domainSpellRules.domains.some(x=>x.domainId===d.domainId))domainSpellErrors.push('Recorded cleric domain without domain spells: '+d.domainId);
+const domainSpellSources=domainSpellQuotes(domainSpellRules);
+for(const [id,s] of domainSpellSources){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)domainSpellErrors.push('Source page changed; review required: '+id+' p. '+s.pdfPage);
+ else if(!squash(text).includes(squash(s.quote)))domainSpellErrors.push('Quoted rule text not found on cited page: '+id+' p. '+s.pdfPage);
+}
+if(domainSpellErrors.length){console.error(domainSpellErrors.join('\n'));process.exitCode=1;}else console.log('Validated domain spells of '+domainSpellRules.domains.length+' domains and '+domainSpellSources.length+' quoted source passages.');
+
+// Metamagic: schema and every quoted passage on its fingerprinted page.
+import {metamagicRules,validateMetamagicRules,metamagicQuotes} from '../src/engine/metamagic.js';
+const metamagicErrors=[...validateMetamagicRules(metamagicRules)];
+const metamagicSources=metamagicQuotes(metamagicRules);
+for(const [id,s] of metamagicSources){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)metamagicErrors.push('Source page changed; review required: '+id+' p. '+s.pdfPage);
+ else if(!squash(text).includes(squash(s.quote)))metamagicErrors.push('Quoted rule text not found on cited page: '+id+' p. '+s.pdfPage);
+}
+if(metamagicErrors.length){console.error(metamagicErrors.join('\n'));process.exitCode=1;}else console.log('Validated '+metamagicRules.feats.length+' metamagic feats and '+metamagicSources.length+' quoted source passages.');
+
+// Caster level checks: schema and every quoted passage on its fingerprinted page.
+import {casterLevelCheckRules,validateCasterLevelCheckRules,casterLevelCheckQuotes} from '../src/engine/caster-level-checks.js';
+const clcErrors=[...validateCasterLevelCheckRules(casterLevelCheckRules)];
+const clcSources=casterLevelCheckQuotes(casterLevelCheckRules);
+for(const [id,s] of clcSources){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)clcErrors.push('Source page changed; review required: '+id+' p. '+s.pdfPage);
+ else if(!squash(text).includes(squash(s.quote)))clcErrors.push('Quoted rule text not found on cited page: '+id+' p. '+s.pdfPage);
+}
+if(clcErrors.length){console.error(clcErrors.join('\n'));process.exitCode=1;}else console.log('Validated caster level checks and '+clcSources.length+' quoted source passages.');
+
+// Spell durations: schema and every quoted passage on its fingerprinted page.
+import {spellDurationRules,validateSpellDurationRules,spellDurationQuotes} from '../src/engine/spell-durations.js';
+const durationErrors=[...validateSpellDurationRules(spellDurationRules)];
+const durationSources=spellDurationQuotes(spellDurationRules);
+for(const [id,s] of durationSources){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)durationErrors.push('Source page changed; review required: '+id+' p. '+s.pdfPage);
+ else if(!squash(text).includes(squash(s.quote)))durationErrors.push('Quoted rule text not found on cited page: '+id+' p. '+s.pdfPage);
+}
+if(durationErrors.length){console.error(durationErrors.join('\n'));process.exitCode=1;}else console.log('Validated spell duration rules and '+durationSources.length+' quoted source passages.');
+
+// Spell touch attacks: schema and every quoted passage on its fingerprinted page.
+import {spellTouchAttackRules,validateSpellTouchAttackRules,spellTouchAttackQuotes} from '../src/engine/spell-touch-attacks.js';
+const touchErrors=[...validateSpellTouchAttackRules(spellTouchAttackRules)];
+const touchSources=spellTouchAttackQuotes(spellTouchAttackRules);
+for(const [id,s] of touchSources){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)touchErrors.push('Source page changed; review required: '+id+' p. '+s.pdfPage);
+ else if(!squash(text).includes(squash(s.quote)))touchErrors.push('Quoted rule text not found on cited page: '+id+' p. '+s.pdfPage);
+}
+if(touchErrors.length){console.error(touchErrors.join('\n'));process.exitCode=1;}else console.log('Validated spell touch attacks and '+touchSources.length+' quoted source passages.');
+
+// Specialist wizard slots: schema and every quoted passage on its fingerprinted page.
+import {specialistSlotRules,validateSpecialistSlotRules,specialistSlotQuotes} from '../src/engine/specialist-slots.js';
+const specialistErrors=[...validateSpecialistSlotRules(specialistSlotRules)];
+const specialistSources=specialistSlotQuotes(specialistSlotRules);
+for(const [id,s] of specialistSources){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)specialistErrors.push('Source page changed; review required: '+id+' p. '+s.pdfPage);
+ else if(!squash(text).includes(squash(s.quote)))specialistErrors.push('Quoted rule text not found on cited page: '+id+' p. '+s.pdfPage);
+}
+if(specialistErrors.length){console.error(specialistErrors.join('\n'));process.exitCode=1;}else console.log('Validated specialist wizard slots and '+specialistSources.length+' quoted source passages.');
+
+// Spontaneous casting: schema and every quoted passage on its fingerprinted page.
+import {spontaneousCastingRules,validateSpontaneousCastingRules,spontaneousCastingQuotes} from '../src/engine/spontaneous-casting.js';
+const spontaneousErrors=[...validateSpontaneousCastingRules(spontaneousCastingRules)];
+const spontaneousSources=spontaneousCastingQuotes(spontaneousCastingRules);
+for(const [id,s] of spontaneousSources){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)spontaneousErrors.push('Source page changed; review required: '+id+' p. '+s.pdfPage);
+ else if(!squash(text).includes(squash(s.quote)))spontaneousErrors.push('Quoted rule text not found on cited page: '+id+' p. '+s.pdfPage);
+}
+if(spontaneousErrors.length){console.error(spontaneousErrors.join('\n'));process.exitCode=1;}else console.log('Validated spontaneous casting and '+spontaneousSources.length+' quoted source passages.');
+
+// Spell class abbreviations: the PHB Level-line abbreviations on their fingerprinted page.
+const abbreviationRules=JSON.parse(await readFile(new URL('../src/rules-data/spell-class-abbreviations.json',import.meta.url),'utf8'));
+const abbreviationErrors=[];
+if(abbreviationRules.kind!=='spell-class-abbreviations'||abbreviationRules.schemaVersion!==1)abbreviationErrors.push('Unexpected spell class abbreviation schema.');
+for(const [cls,abbr] of Object.entries(abbreviationRules.abbreviations))if(!new RegExp('\\b'+cls+' '+abbr+'\\b','i').test(abbreviationRules.sources[0].quote))abbreviationErrors.push('Abbreviation not in the quoted passage: '+cls+' '+abbr);
+for(const s of abbreviationRules.sources){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)abbreviationErrors.push('Source page changed; review required: spell-class-abbreviations p. '+s.pdfPage);
+ else if(!squash(text).includes(squash(s.quote)))abbreviationErrors.push('Quoted rule text not found on cited page: spell-class-abbreviations p. '+s.pdfPage);
+}
+for(const c of abbreviationRules.levelCorrections||[]){
+ const s=c.source,text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)abbreviationErrors.push('Source page changed; review required: level correction '+c.entryId);
+ else if(!squash(text).includes(squash(s.quote)))abbreviationErrors.push('Quoted Level line not found on cited page: '+c.entryId);
+ if(typeof c.wrongLevelLine!=='string'||!c.wrongLevelLine)abbreviationErrors.push('Level correction without the wrong Level line it replaces: '+c.entryId);
+ const line=s.quote.match(/Level: Sor\/Wiz (\d)$/);
+ if(!line||c.levels.sorcerer!==+line[1]||c.levels.wizard!==+line[1])abbreviationErrors.push('Level correction does not match its quoted Level line: '+c.entryId);
+}
+if(abbreviationErrors.length){console.error(abbreviationErrors.join('\n'));process.exitCode=1;}else console.log('Validated '+Object.keys(abbreviationRules.abbreviations).length+' spell class abbreviations, '+abbreviationRules.levelCorrections.length+' level corrections and '+(abbreviationRules.sources.length+abbreviationRules.levelCorrections.length)+' quoted source passages.');
+
+// Prohibited schools: schema and every quoted passage on its fingerprinted page.
+import {prohibitedSchoolRules,validateProhibitedSchoolRules,prohibitedSchoolQuotes} from '../src/engine/prohibited-schools.js';
+const prohibitedErrors=[...validateProhibitedSchoolRules(prohibitedSchoolRules)];
+const prohibitedSources=prohibitedSchoolQuotes(prohibitedSchoolRules);
+for(const [id,s] of prohibitedSources){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)prohibitedErrors.push('Source page changed; review required: '+id+' p. '+s.pdfPage);
+ else if(!squash(text).includes(squash(s.quote)))prohibitedErrors.push('Quoted rule text not found on cited page: '+id+' p. '+s.pdfPage);
+}
+if(prohibitedErrors.length){console.error(prohibitedErrors.join('\n'));process.exitCode=1;}else console.log('Validated prohibited schools and '+prohibitedSources.length+' quoted source passages.');
+
+// Domain caster level bonuses: schema and every quoted passage on its fingerprinted page.
+import {domainCasterLevelRules,validateDomainCasterLevelRules,domainCasterLevelQuotes} from '../src/engine/domain-caster-level.js';
+const dclErrors=[...validateDomainCasterLevelRules(domainCasterLevelRules)];
+const dclSources=domainCasterLevelQuotes(domainCasterLevelRules);
+for(const [id,s] of dclSources){
+ const text=await pageText(s.bookId,s.pdfPage);
+ if(!text||createHash('sha256').update(text).digest('hex')!==s.extractedPageSha256)dclErrors.push('Source page changed; review required: '+id+' p. '+s.pdfPage);
+ else if(!squash(text).includes(squash(s.quote)))dclErrors.push('Quoted rule text not found on cited page: '+id+' p. '+s.pdfPage);
+}
+if(dclErrors.length){console.error(dclErrors.join('\n'));process.exitCode=1;}else console.log('Validated domain caster level bonuses and '+dclSources.length+' quoted source passages.');

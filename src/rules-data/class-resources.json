@@ -1,0 +1,923 @@
+{
+ "schemaVersion": 1,
+ "kind": "class-resources",
+ "ruleSet": "dnd-3.5",
+ "scope": "Daily and weekly uses of Player's Handbook class features and feats, derived from class levels, ability modifiers and feats. Uses spent are saved per character; a full rest restores daily uses. Prestige classes, supplement classes, domain powers, magic items and feats from other books are not derived yet; the manual resource trackers remain for them.",
+ "resources": [
+  {
+   "id": "barbarian-rage",
+   "name": "Rage",
+   "classId": "barbarian",
+   "unit": "uses",
+   "period": "day",
+   "formula": {
+    "kind": "steps",
+    "classId": "barbarian",
+    "steps": [
+     [
+      1,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      8,
+      3
+     ],
+     [
+      12,
+      4
+     ],
+     [
+      16,
+      5
+     ],
+     [
+      20,
+      6
+     ]
+    ]
+   },
+   "summary": "+4 Str, +4 Con, +2 morale on Will saves, −2 AC; lasts 3 + new Con modifier rounds; fatigued afterwards until 17th level.",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 25,
+     "printedPage": 25,
+     "section": "Barbarian · Rage (Ex)",
+     "extractedPageSha256": "38f9533b5aa221297603b56205d7279c8e5242af60f090eceec289f6dc16853f",
+     "quote": "At 1st level he can use his rage ability once per day. At 4th level and every four levels there- after, he can use it one additional time per day (to a maximum of six times per day at 20th level)."
+    }
+   ]
+  },
+  {
+   "id": "bard-music",
+   "name": "Bardic music",
+   "classId": "bard",
+   "unit": "uses",
+   "period": "day",
+   "formula": {
+    "kind": "classLevel",
+    "classId": "bard",
+    "minLevel": 1
+   },
+   "summary": "Countersong, fascinate, inspire courage and the other songs the bard qualifies for by Perform ranks.",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 29,
+     "printedPage": 29,
+     "section": "Bard · Bardic Music",
+     "extractedPageSha256": "ce794f28da07d625f1323afd4682b312a05062c3590530079d39405107b68e54",
+     "quote": "Bardic Music: Once per day per bard level, a bard can use his song or poetics to produce magical effects on those around him"
+    }
+   ]
+  },
+  {
+   "id": "turn-undead",
+   "name": "Turn or rebuke undead",
+   "classId": null,
+   "unit": "uses",
+   "period": "day",
+   "formula": {
+    "kind": "turning",
+    "classes": [
+     {
+      "classId": "cleric",
+      "minLevel": 1
+     },
+     {
+      "classId": "paladin",
+      "minLevel": 4
+     }
+    ],
+    "base": 3,
+    "ability": "cha",
+    "feat": "Extra Turning",
+    "perFeat": 4
+   },
+   "summary": "Standard action; turning check 1d20 + Cha modifier (+2 for a cleric with 5 or more ranks in Knowledge (religion)); turning damage 2d6 + turning level + Cha modifier.",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 33,
+     "printedPage": 33,
+     "section": "Cleric · Turn or Rebuke Undead (Su)",
+     "extractedPageSha256": "b91203fbf114d92234865b1c04f65f66c8931ab4bab5c28bc7d291cf8c941bb4",
+     "quote": "number of times per day equal to 3 + his Charisma modifier. A cleric with 5 or more ranks in Knowledge (religion) gets a +2 bonus on turning checks against undead."
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 44,
+     "printedPage": 44,
+     "section": "Paladin · Turn Undead (Su)",
+     "extractedPageSha256": "120c1c8f5bfb27af575bd097a0010b540630dc494a014d8fe673f3f97a4fd7a7",
+     "quote": "When a paladin reaches 4th level, she gains the supernatural ability to turn undead. She may use this ability a number of times per day equal to 3 + her Charisma modifier."
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 94,
+     "printedPage": 94,
+     "section": "Extra Turning · Benefit",
+     "extractedPageSha256": "12c8a8034ee7e36499576a0f1b5375f75b30ef493674054a800de3cfd916f63c",
+     "quote": "Each time you take this feat, you can use your ability to turn or rebuke creatures four more times per day than normal."
+    },
+    {
+     "bookId": "rules-compendium",
+     "pdfPage": 147,
+     "printedPage": 146,
+     "section": "Turning · How Turning Works",
+     "extractedPageSha256": "29dfa7debc15e7ea3ac8a1853d2a0533857ccbc79cff349b4fe130074c97b307",
+     "quote": "You can attempt to turn a number of times per day equal to 3 + your Cha modifi er + uses granted by feats or special abilities."
+    }
+   ]
+  },
+  {
+   "id": "wild-shape",
+   "name": "Wild shape",
+   "classId": "druid",
+   "unit": "uses",
+   "period": "day",
+   "formula": {
+    "kind": "steps",
+    "classId": "druid",
+    "steps": [
+     [
+      5,
+      1
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      7,
+      3
+     ],
+     [
+      10,
+      4
+     ],
+     [
+      14,
+      5
+     ],
+     [
+      18,
+      6
+     ]
+    ]
+   },
+   "summary": "Animal forms; lasts 1 hour per druid level; changing form is a standard action.",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 37,
+     "printedPage": 37,
+     "section": "Druid · Wild Shape (Su)",
+     "extractedPageSha256": "f9df1b0284adce95249208257a9aa296e5569a72b433e323d0d0c86627a23732",
+     "quote": "At 5th level, a druid gains the ability to turn herself into any Small or Medium animal and back again once per day."
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 37,
+     "printedPage": 37,
+     "section": "Druid · Wild Shape (Su)",
+     "extractedPageSha256": "f9df1b0284adce95249208257a9aa296e5569a72b433e323d0d0c86627a23732",
+     "quote": "A druid can use this ability more times per day at 6th, 7th, 10th, 14th, and 18th level, as noted on Table 3–8: The Druid."
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 35,
+     "printedPage": 35,
+     "section": "Table 3–8: The Druid",
+     "extractedPageSha256": "dc1db05cc8bc7dab0291a1cd5d94a6abc1c333ae517ed1abef6918fb5869ce4e",
+     "quote": "5th +3 +4 +1 +4 Wild shape (1/day)"
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 35,
+     "printedPage": 35,
+     "section": "Table 3–8: The Druid",
+     "extractedPageSha256": "dc1db05cc8bc7dab0291a1cd5d94a6abc1c333ae517ed1abef6918fb5869ce4e",
+     "quote": "6th +4 +5 +2 +5 Wild shape (2/day),BF"
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 35,
+     "printedPage": 35,
+     "section": "Table 3–8: The Druid",
+     "extractedPageSha256": "dc1db05cc8bc7dab0291a1cd5d94a6abc1c333ae517ed1abef6918fb5869ce4e",
+     "quote": "7th +5 +5 +2 +5 Wild shape (3/day)"
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 35,
+     "printedPage": 35,
+     "section": "Table 3–8: The Druid",
+     "extractedPageSha256": "dc1db05cc8bc7dab0291a1cd5d94a6abc1c333ae517ed1abef6918fb5869ce4e",
+     "quote": "10th +7/+2 +7 +3 +7 Wild shape (4/day)"
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 35,
+     "printedPage": 35,
+     "section": "Table 3–8: The Druid",
+     "extractedPageSha256": "dc1db05cc8bc7dab0291a1cd5d94a6abc1c333ae517ed1abef6918fb5869ce4e",
+     "quote": "14th +10/+5 +9 +4 +9 Wild shape (5/day)"
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 35,
+     "printedPage": 35,
+     "section": "Table 3–8: The Druid",
+     "extractedPageSha256": "dc1db05cc8bc7dab0291a1cd5d94a6abc1c333ae517ed1abef6918fb5869ce4e",
+     "quote": "18th +13/+8/+3 +11 +6 +11 Wild shape (6/day,"
+    }
+   ]
+  },
+  {
+   "id": "elemental-wild-shape",
+   "name": "Wild shape (elemental)",
+   "classId": "druid",
+   "unit": "uses",
+   "period": "day",
+   "formula": {
+    "kind": "steps",
+    "classId": "druid",
+    "steps": [
+     [
+      16,
+      1
+     ],
+     [
+      18,
+      2
+     ],
+     [
+      20,
+      3
+     ]
+    ]
+   },
+   "summary": "Elemental forms, in addition to the normal wild shape uses.",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 37,
+     "printedPage": 37,
+     "section": "Druid · Wild Shape (Su)",
+     "extractedPageSha256": "f9df1b0284adce95249208257a9aa296e5569a72b433e323d0d0c86627a23732",
+     "quote": "At 16th level, a druid becomes able to use wild shape to change into a Small, Medium, or Large elemental (air, earth, fire, or water) once per day. These elemental forms are in addition to her normal wild shape usage."
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 37,
+     "printedPage": 37,
+     "section": "Druid · Wild Shape (Su)",
+     "extractedPageSha256": "f9df1b0284adce95249208257a9aa296e5569a72b433e323d0d0c86627a23732",
+     "quote": "At 18th level, a druid becomes able to assume elemental form twice per day, and at 20th level she can do so three times per day."
+    }
+   ]
+  },
+  {
+   "id": "stunning-fist",
+   "name": "Stunning Fist",
+   "classId": null,
+   "unit": "uses",
+   "period": "day",
+   "formula": {
+    "kind": "stunningFist",
+    "feat": "Stunning Fist",
+    "classId": "monk",
+    "levelsPerUse": 4
+   },
+   "summary": "Declare before the attack roll; Fortitude DC 10 + ½ character level + Wis modifier or stunned for 1 round.",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 101,
+     "printedPage": 101,
+     "section": "Stunning Fist · Benefit",
+     "extractedPageSha256": "f11d6acc8ca68eae18f5b63c5c315a42acd135f7451e8d8669cf21f44d4021ef",
+     "quote": "You may attempt a stunning attack once per day for every four levels you have attained (but see Special), and no more than once per round."
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 101,
+     "printedPage": 101,
+     "section": "Stunning Fist · Special",
+     "extractedPageSha256": "f11d6acc8ca68eae18f5b63c5c315a42acd135f7451e8d8669cf21f44d4021ef",
+     "quote": "A monk who selects this feat may attempt a stunning attack a number of times per day equal to her monk level, plus one more time per day for every four levels she has in classes other than monk."
+    }
+   ]
+  },
+  {
+   "id": "wholeness-of-body",
+   "name": "Wholeness of body",
+   "classId": "monk",
+   "unit": "points",
+   "period": "day",
+   "formula": {
+    "kind": "classLevel",
+    "classId": "monk",
+    "minLevel": 7,
+    "multiplier": 2
+   },
+   "summary": "Heal own hit points; can be split among several uses.",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 42,
+     "printedPage": 42,
+     "section": "Monk · Wholeness of Body (Su)",
+     "extractedPageSha256": "0ef5c96962e0d9d14a16a79ee15712fe0d2d6ae5047e025196f02cad8ec3bcba",
+     "quote": "At 7th level or higher, a monk can heal her own wounds. She can heal a number of hit points of damage equal to twice her current monk level each day, and she can spread this healing out among several uses."
+    }
+   ]
+  },
+  {
+   "id": "abundant-step",
+   "name": "Abundant step",
+   "classId": "monk",
+   "unit": "uses",
+   "period": "day",
+   "formula": {
+    "kind": "steps",
+    "classId": "monk",
+    "steps": [
+     [
+      12,
+      1
+     ]
+    ]
+   },
+   "summary": "As dimension door; caster level ½ monk level.",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 42,
+     "printedPage": 42,
+     "section": "Monk · Abundant Step (Su)",
+     "extractedPageSha256": "0ef5c96962e0d9d14a16a79ee15712fe0d2d6ae5047e025196f02cad8ec3bcba",
+     "quote": "At 12th level or higher, a monk can slip magically between spaces, as if using the spell dimension door, once per day."
+    }
+   ]
+  },
+  {
+   "id": "quivering-palm",
+   "name": "Quivering palm",
+   "classId": "monk",
+   "unit": "uses",
+   "period": "week",
+   "formula": {
+    "kind": "steps",
+    "classId": "monk",
+    "steps": [
+     [
+      15,
+      1
+     ]
+    ]
+   },
+   "summary": "Announce before the attack roll; Fortitude DC 10 + ½ monk level + Wis modifier or die.",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 42,
+     "printedPage": 42,
+     "section": "Monk · Quivering Palm (Su)",
+     "extractedPageSha256": "0ef5c96962e0d9d14a16a79ee15712fe0d2d6ae5047e025196f02cad8ec3bcba",
+     "quote": "She can use this quivering palm attack once a week, and she must announce her intent before making her attack roll."
+    }
+   ]
+  },
+  {
+   "id": "empty-body",
+   "name": "Empty body",
+   "classId": "monk",
+   "unit": "rounds",
+   "period": "day",
+   "formula": {
+    "kind": "classLevel",
+    "classId": "monk",
+    "minLevel": 19
+   },
+   "summary": "Ethereal, as etherealness; rounds can be split.",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 42,
+     "printedPage": 42,
+     "section": "Monk · Empty Body (Su)",
+     "extractedPageSha256": "0ef5c96962e0d9d14a16a79ee15712fe0d2d6ae5047e025196f02cad8ec3bcba",
+     "quote": "She may go ethereal on a number of different occasions during any single day, as long as the total number of rounds spent in an ethereal state does not exceed her monk level."
+    }
+   ]
+  },
+  {
+   "id": "smite-evil",
+   "name": "Smite evil",
+   "classId": "paladin",
+   "unit": "uses",
+   "period": "day",
+   "formula": {
+    "kind": "steps",
+    "classId": "paladin",
+    "steps": [
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      10,
+      3
+     ],
+     [
+      15,
+      4
+     ],
+     [
+      20,
+      5
+     ]
+    ]
+   },
+   "summary": "+Cha bonus on the attack roll, +1 damage per paladin level; used up even if the target is not evil.",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 44,
+     "printedPage": 44,
+     "section": "Paladin · Smite Evil (Su)",
+     "extractedPageSha256": "120c1c8f5bfb27af575bd097a0010b540630dc494a014d8fe673f3f97a4fd7a7",
+     "quote": "Smite Evil (Su): Once per day, a paladin may attempt to smite evil with one normal melee attack. She adds her Charisma bonus (if any) to her attack roll and deals 1 extra point of damage per paladin level."
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 44,
+     "printedPage": 44,
+     "section": "Paladin · Smite Evil (Su)",
+     "extractedPageSha256": "120c1c8f5bfb27af575bd097a0010b540630dc494a014d8fe673f3f97a4fd7a7",
+     "quote": "At 5th level, and at every five levels thereafter, the paladin may smite evil one additional time per day, as indicated on Table 3–12: The Paladin, to a maximum of five times per day at 20th level."
+    }
+   ]
+  },
+  {
+   "id": "lay-on-hands",
+   "name": "Lay on hands",
+   "classId": "paladin",
+   "unit": "points",
+   "period": "day",
+   "formula": {
+    "kind": "classLevelTimesAbility",
+    "classId": "paladin",
+    "minLevel": 2,
+    "ability": "cha",
+    "minScore": 12
+   },
+   "summary": "Standard action; heal or damage undead (melee touch attack).",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 44,
+     "printedPage": 44,
+     "section": "Paladin · Lay on Hands (Su)",
+     "extractedPageSha256": "120c1c8f5bfb27af575bd097a0010b540630dc494a014d8fe673f3f97a4fd7a7",
+     "quote": "Beginning at 2nd level, a paladin with a Charisma score of 12 or higher can heal wounds (her own or those of others) by touch. Each day she can heal a total number of hit points of damage equal to her paladin level × her Charisma bonus."
+    }
+   ]
+  },
+  {
+   "id": "remove-disease",
+   "name": "Remove disease",
+   "classId": "paladin",
+   "unit": "uses",
+   "period": "week",
+   "formula": {
+    "kind": "steps",
+    "classId": "paladin",
+    "steps": [
+     [
+      6,
+      1
+     ],
+     [
+      9,
+      2
+     ],
+     [
+      12,
+      3
+     ],
+     [
+      15,
+      4
+     ],
+     [
+      18,
+      5
+     ]
+    ]
+   },
+   "summary": "As the spell remove disease.",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 44,
+     "printedPage": 44,
+     "section": "Paladin · Remove Disease (Sp)",
+     "extractedPageSha256": "120c1c8f5bfb27af575bd097a0010b540630dc494a014d8fe673f3f97a4fd7a7",
+     "quote": "At 6th level, a paladin can produce a remove disease effect, as the spell, once per week. She can use this ability one additional time per week for every three levels after 6th (twice per week at 9th, three times at 12th, and so forth)."
+    }
+   ]
+  },
+  {
+   "id": "domain-air",
+   "name": "Turn earth or rebuke air creatures (Air domain)",
+   "classId": "cleric",
+   "unit": "uses",
+   "period": "day",
+   "formula": {
+    "kind": "domain",
+    "domainId": "air",
+    "base": 3,
+    "ability": "cha",
+    "feat": "Extra Turning",
+    "perFeat": 4
+   },
+   "summary": "Turn or destroy earth creatures as a good cleric turns undead; rebuke, command or bolster air creatures as an evil cleric rebukes undead. Own pool of uses. Supernatural.",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 185,
+     "printedPage": 185,
+     "section": "Air Domain · Granted Power",
+     "extractedPageSha256": "6bf1558ff057015b7c77f0370ca928aefde981705f04c661e9610c4c611a0c63",
+     "quote": "AIR DOMAIN Deity: Obad-Hai. Granted Powers: Turn or destroy earth creatures as a good cleric turns undead. Rebuke, command, or bolster air creatures as an evil cleric rebukes undead. Use these abilities a total number of times per day equal to 3 + your Charisma modifier. This granted power is a supernatural ability."
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 94,
+     "printedPage": 94,
+     "section": "Extra Turning · Benefit",
+     "extractedPageSha256": "12c8a8034ee7e36499576a0f1b5375f75b30ef493674054a800de3cfd916f63c",
+     "quote": "If you have the ability to turn or rebuke more than one kind of creature (such as a good-aligned cleric with access to the Fire domain, who can turn undead and water creatures and can also rebuke fire creatures), each of your turning or rebuking abilities gains four additional uses per day."
+    }
+   ]
+  },
+  {
+   "id": "domain-earth",
+   "name": "Turn air or rebuke earth creatures (Earth domain)",
+   "classId": "cleric",
+   "unit": "uses",
+   "period": "day",
+   "formula": {
+    "kind": "domain",
+    "domainId": "earth",
+    "base": 3,
+    "ability": "cha",
+    "feat": "Extra Turning",
+    "perFeat": 4
+   },
+   "summary": "Turn or destroy air creatures as a good cleric turns undead; rebuke, command or bolster earth creatures as an evil cleric rebukes undead. Own pool of uses. Supernatural.",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 186,
+     "printedPage": 186,
+     "section": "Earth Domain · Granted Power",
+     "extractedPageSha256": "36375628cd49d8a15650751abe15f890da8b26fad6167784e75d0bb505888a27",
+     "quote": "EARTH DOMAIN Deities: Moradin, Obad-Hai. Granted Power: Turn or destroy air creatures as a good cleric turns undead. Rebuke, command, or bolster earth creatures as an evil cleric rebukes undead. Use these abilities a total number of times per day equal to 3 + your Charisma modifier. This granted power is a supernatural ability."
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 94,
+     "printedPage": 94,
+     "section": "Extra Turning · Benefit",
+     "extractedPageSha256": "12c8a8034ee7e36499576a0f1b5375f75b30ef493674054a800de3cfd916f63c",
+     "quote": "If you have the ability to turn or rebuke more than one kind of creature (such as a good-aligned cleric with access to the Fire domain, who can turn undead and water creatures and can also rebuke fire creatures), each of your turning or rebuking abilities gains four additional uses per day."
+    }
+   ]
+  },
+  {
+   "id": "domain-fire",
+   "name": "Turn water or rebuke fire creatures (Fire domain)",
+   "classId": "cleric",
+   "unit": "uses",
+   "period": "day",
+   "formula": {
+    "kind": "domain",
+    "domainId": "fire",
+    "base": 3,
+    "ability": "cha",
+    "feat": "Extra Turning",
+    "perFeat": 4
+   },
+   "summary": "Turn or destroy water creatures as a good cleric turns undead; rebuke, command or bolster fire creatures as an evil cleric rebukes undead. Own pool of uses. Supernatural.",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 187,
+     "printedPage": 187,
+     "section": "Fire Domain · Granted Power",
+     "extractedPageSha256": "c79be278e25c9d5e14a7b7e5ff5ae99f7a395c20673c8c3b6f69f366332984cd",
+     "quote": "FIRE DOMAIN Deity: Obad-Hai. Granted Power: Turn or destroy water creatures as a good cleric turns undead. Rebuke, command, or bolster fire creatures as an evil cleric rebukes undead. Use these abilities a total number of times per day equal to 3 + your Charisma modifier. This granted power is a supernatural ability."
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 94,
+     "printedPage": 94,
+     "section": "Extra Turning · Benefit",
+     "extractedPageSha256": "12c8a8034ee7e36499576a0f1b5375f75b30ef493674054a800de3cfd916f63c",
+     "quote": "If you have the ability to turn or rebuke more than one kind of creature (such as a good-aligned cleric with access to the Fire domain, who can turn undead and water creatures and can also rebuke fire creatures), each of your turning or rebuking abilities gains four additional uses per day."
+    }
+   ]
+  },
+  {
+   "id": "domain-water",
+   "name": "Turn fire or rebuke water creatures (Water domain)",
+   "classId": "cleric",
+   "unit": "uses",
+   "period": "day",
+   "formula": {
+    "kind": "domain",
+    "domainId": "water",
+    "base": 3,
+    "ability": "cha",
+    "feat": "Extra Turning",
+    "perFeat": 4
+   },
+   "summary": "Turn or destroy fire creatures as a good cleric turns undead; rebuke, command or bolster water creatures as an evil cleric rebukes undead. Own pool of uses. Supernatural.",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 189,
+     "printedPage": 189,
+     "section": "Water Domain · Granted Power",
+     "extractedPageSha256": "a7ef60a964bd9d50599a9da0b4753619e62aa7c0818135db346fe3223ec785f2",
+     "quote": "WATER DOMAIN Deity: Obad-Hai. Granted Power: Turn or destroy fire creatures as a good cleric turns undead. Rebuke, command, or bolster water creatures as an evil cleric rebukes undead. Use these abilities a total number of times per day equal to 3 + your Charisma modifier. This granted power is a supernatural ability."
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 94,
+     "printedPage": 94,
+     "section": "Extra Turning · Benefit",
+     "extractedPageSha256": "12c8a8034ee7e36499576a0f1b5375f75b30ef493674054a800de3cfd916f63c",
+     "quote": "If you have the ability to turn or rebuke more than one kind of creature (such as a good-aligned cleric with access to the Fire domain, who can turn undead and water creatures and can also rebuke fire creatures), each of your turning or rebuking abilities gains four additional uses per day."
+    }
+   ]
+  },
+  {
+   "id": "domain-plant",
+   "name": "Rebuke plant creatures (Plant domain)",
+   "classId": "cleric",
+   "unit": "uses",
+   "period": "day",
+   "formula": {
+    "kind": "domain",
+    "domainId": "plant",
+    "base": 3,
+    "ability": "cha",
+    "feat": "Extra Turning",
+    "perFeat": 4
+   },
+   "summary": "Rebuke or command plant creatures as an evil cleric rebukes or commands undead. Own pool of uses. Supernatural.",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 188,
+     "printedPage": 188,
+     "section": "Plant Domain · Granted Power",
+     "extractedPageSha256": "7e8f213fa832a291a5b9aa114bd7c3868f06025f0d011b1d744d6ccd2cb7b5a1",
+     "quote": "PLANT DOMAIN Deities: Ehlonna, Obad-Hai. Granted Powers: Rebuke or command plant creatures as an evil cleric rebukes or commands undead. Use this ability a total number of times per day equal to 3 + your Charisma modifier. This granted power is a supernatural ability. Add Knowledge (nature) to your list of cleric class skills."
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 94,
+     "printedPage": 94,
+     "section": "Extra Turning · Benefit",
+     "extractedPageSha256": "12c8a8034ee7e36499576a0f1b5375f75b30ef493674054a800de3cfd916f63c",
+     "quote": "If you have the ability to turn or rebuke more than one kind of creature (such as a good-aligned cleric with access to the Fire domain, who can turn undead and water creatures and can also rebuke fire creatures), each of your turning or rebuking abilities gains four additional uses per day."
+    }
+   ]
+  },
+  {
+   "id": "domain-animal",
+   "name": "Speak with animals (Animal domain)",
+   "classId": "cleric",
+   "unit": "uses",
+   "period": "day",
+   "formula": {
+    "kind": "domain",
+    "domainId": "animal",
+    "base": 1
+   },
+   "summary": "Speak with animals as a spell-like ability.",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 186,
+     "printedPage": 186,
+     "section": "Animal Domain · Granted Power",
+     "extractedPageSha256": "36375628cd49d8a15650751abe15f890da8b26fad6167784e75d0bb505888a27",
+     "quote": "ANIMAL DOMAIN Deities: Ehlonna, Obad-Hai. Granted Powers: You can use speak with animals once per day as a spell-like ability. Add Knowledge (nature) to your list of cleric class skills."
+    }
+   ]
+  },
+  {
+   "id": "domain-death",
+   "name": "Death touch (Death domain)",
+   "classId": "cleric",
+   "unit": "uses",
+   "period": "day",
+   "formula": {
+    "kind": "domain",
+    "domainId": "death",
+    "base": 1
+   },
+   "summary": "Melee touch attack against a living creature; roll 1d6 per cleric level, and if the total at least equals its current hit points, it dies (no save). Supernatural death effect.",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 186,
+     "printedPage": 186,
+     "section": "Death Domain · Granted Power",
+     "extractedPageSha256": "36375628cd49d8a15650751abe15f890da8b26fad6167784e75d0bb505888a27",
+     "quote": "DEATH DOMAIN Deities: Nerull, Wee Jas. Granted Power: You may use a death touch once per day. Your death touch is a supernatural ability that produces a death effect. You must succeed on a melee touch attack against a living creature (using the rules for touch spells). When you touch, roll 1d6 per cleric level you possess. If the total at least equals the creature’s current hit points, it dies (no save)."
+    }
+   ]
+  },
+  {
+   "id": "domain-destruction",
+   "name": "Smite (Destruction domain)",
+   "classId": "cleric",
+   "unit": "uses",
+   "period": "day",
+   "formula": {
+    "kind": "domain",
+    "domainId": "destruction",
+    "base": 1
+   },
+   "summary": "One melee attack with +4 on the attack roll and a bonus on damage equal to cleric level if it hits; declare it before attacking. Supernatural.",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 186,
+     "printedPage": 186,
+     "section": "Destruction Domain · Granted Power",
+     "extractedPageSha256": "36375628cd49d8a15650751abe15f890da8b26fad6167784e75d0bb505888a27",
+     "quote": "DESTRUCTION DOMAIN Deities: St. Cuthbert, Hextor. Granted Power: You gain the smite power, the supernatural ability to make a single melee attack with a +4 bonus on attack rolls and a bonus on damage rolls equal to your cleric level (if you hit). You must declare the smite before making the attack. This ability is usable once per day."
+    }
+   ]
+  },
+  {
+   "id": "domain-luck",
+   "name": "Good fortune (Luck domain)",
+   "classId": "cleric",
+   "unit": "uses",
+   "period": "day",
+   "formula": {
+    "kind": "domain",
+    "domainId": "luck",
+    "base": 1
+   },
+   "summary": "Reroll one roll you have just made, before the DM declares the result; the reroll stands even if worse. Extraordinary.",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 187,
+     "printedPage": 187,
+     "section": "Luck Domain · Granted Power",
+     "extractedPageSha256": "c79be278e25c9d5e14a7b7e5ff5ae99f7a395c20673c8c3b6f69f366332984cd",
+     "quote": "LUCK DOMAIN Deities: Fharlanghn, Kord, Olidammara. Granted Power: You gain the power of good fortune, which is usable once per day. This extraordinary ability allows you to reroll one roll that you have just made before the DM declares whether the roll results in success or failure. You must take the result of the reroll, even if it’s worse than the original roll."
+    }
+   ]
+  },
+  {
+   "id": "domain-protection",
+   "name": "Protective ward (Protection domain)",
+   "classId": "cleric",
+   "unit": "uses",
+   "period": "day",
+   "formula": {
+    "kind": "domain",
+    "domainId": "protection",
+    "base": 1
+   },
+   "summary": "A touched creature gains a resistance bonus equal to your cleric level on its next saving throw; standard action, lasts 1 hour. Supernatural abjuration.",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 188,
+     "printedPage": 188,
+     "section": "Protection Domain · Granted Power",
+     "extractedPageSha256": "7e8f213fa832a291a5b9aa114bd7c3868f06025f0d011b1d744d6ccd2cb7b5a1",
+     "quote": "PROTECTION DOMAIN Deities: Corellon Larethian, St. Cuthbert, Fharlanghn, Garl Glittergold, Moradin, Yondalla. Granted Power: You can generate a protective ward as a super- natural ability. Grant someone you touch a resistance bonus equal to your cleric level on his or her next saving throw. Activating this power is a standard action. The protective ward is an abjuration effect with a duration of 1 hour that is usable once per day."
+    }
+   ]
+  },
+  {
+   "id": "domain-strength",
+   "name": "Feat of strength (Strength domain)",
+   "classId": "cleric",
+   "unit": "uses",
+   "period": "day",
+   "formula": {
+    "kind": "domain",
+    "domainId": "strength",
+    "base": 1
+   },
+   "summary": "Enhancement bonus to Strength equal to your cleric level for 1 round; free action. Supernatural.",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 188,
+     "printedPage": 188,
+     "section": "Strength Domain · Granted Power",
+     "extractedPageSha256": "7e8f213fa832a291a5b9aa114bd7c3868f06025f0d011b1d744d6ccd2cb7b5a1",
+     "quote": "STRENGTH DOMAIN Deities: St. Cuthbert, Gruumsh, Kord, Pelor. Granted Power: You can perform a feat of strength as a super- natural ability. You gain an enhancement bonus to Strength equal to your cleric level. Activating the power is a free action, the power lasts 1 round, and it is usable once per day."
+    }
+   ]
+  },
+  {
+   "id": "domain-sun",
+   "name": "Greater turning (Sun domain)",
+   "classId": "cleric",
+   "unit": "uses",
+   "period": "day",
+   "formula": {
+    "kind": "domain",
+    "domainId": "sun",
+    "base": 1
+   },
+   "summary": "In place of a regular turning, undead that would be turned are destroyed instead. It takes one of your turn undead attempts.",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 188,
+     "printedPage": 188,
+     "section": "Sun Domain · Granted Power",
+     "extractedPageSha256": "7e8f213fa832a291a5b9aa114bd7c3868f06025f0d011b1d744d6ccd2cb7b5a1",
+     "quote": "SUN DOMAIN Deities: Ehlonna, Pelor. Granted Power: Once per day, you can perform a greater turning against undead in place of a regular turning. The greater turning is like a normal turning except that the undead creatures that would be turned are destroyed instead."
+    }
+   ]
+  },
+  {
+   "id": "domain-travel",
+   "name": "Freedom of movement (Travel domain)",
+   "classId": "cleric",
+   "unit": "rounds",
+   "period": "day",
+   "formula": {
+    "kind": "domain",
+    "domainId": "travel",
+    "perClassLevel": "cleric"
+   },
+   "summary": "Act normally regardless of magical effects that impede movement, as if under freedom of movement. Starts automatically when needed and can run several times a day up to the total.",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 188,
+     "printedPage": 188,
+     "section": "Travel Domain · Granted Power",
+     "extractedPageSha256": "7e8f213fa832a291a5b9aa114bd7c3868f06025f0d011b1d744d6ccd2cb7b5a1",
+     "quote": "TRAVEL DOMAIN Deity: Fharlanghn. Granted Powers: For a total time per day of 1 round per cleric level you possess, you can act normally regardless of magical effects that impede movement as if you were affected by the spell freedom of movement. This effect occurs automatically as soon as it applies, lasts until it runs out or is no longer needed, and can operate multiple times per day (up to the total daily limit of rounds). This granted power is a supernatural ability. Add Survival to your list of cleric class skills."
+    }
+   ]
+  }
+ ],
+ "interpretations": [
+  {
+   "id": "RES-001",
+   "rule": "Turning uses from cleric and paladin levels form one pool of 3 + Charisma modifier (+4 per Extra Turning): the class entries and the Rules Compendium (p. 146) describe a single number of attempts per day, not one per class. A character with a negative pool gets 0.",
+   "status": "interpretation"
+  },
+  {
+   "id": "RES-002",
+   "rule": "Uses are derived from the current Charisma modifier (temporary changes included). Whether a temporary Charisma change during the day changes the uses left is not stated; the sheet shows the current maximum and keeps uses spent.",
+   "status": "open · DM review"
+  },
+  {
+   "id": "RES-003",
+   "rule": "Stunning Fist: a monk who has the feat uses the monk formula (monk level + 1 per 4 levels in other classes); anyone else uses 1 per 4 character levels. A monk is assumed to have selected the feat if it is on the sheet.",
+   "status": "interpretation"
+  },
+  {
+   "id": "RES-004",
+   "rule": "Ex-paladins and ex-barbarians (PHB pp. 26, 45) lose these abilities; alignment-based loss is not checked automatically.",
+   "status": "limitation"
+  },
+  {
+   "id": "RES-005",
+   "rule": "Domain granted powers with daily uses are derived for the recorded cleric domains (PHB pp. 185-189). The elemental and plant turning powers each have their own pool of 3 + Charisma modifier, and each Extra Turning adds 4 to every pool (PHB p. 94). Whether a cleric turns or rebukes follows the domain text, not the cleric's choice for undead. The Sun domain's greater turning replaces one turn undead attempt; the player also marks that turning attempt as used.",
+   "status": "interpretation"
+  }
+ ]
+}

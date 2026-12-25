@@ -1,0 +1,45 @@
+{
+ "schemaVersion": 1,
+ "kind": "specialist-slots",
+ "ruleSet": "dnd-3.5",
+ "classId": "wizard",
+ "scope": "The specialist wizard's additional spell of the specialty school at each spell level: which known spells fit it, preparing, casting and restoring it. Prohibited schools are not checked.",
+ "sources": [
+  {
+   "bookId": "player-s-handbook",
+   "pdfPage": 57,
+   "printedPage": 57,
+   "section": "Wizard · School Specialization",
+   "extractedPageSha256": "8a2be8c7a55f1232d4e78d4ef025b5c743e96fc3bdff5c5ddf124b55a029c8b4",
+   "quote": "A specialist wizard can prepare one additional spell of her specialty school per spell level each day."
+  },
+  {
+   "bookId": "player-s-handbook",
+   "pdfPage": 180,
+   "printedPage": 180,
+   "section": "Preparing Divine Spells · Spell Slots",
+   "extractedPageSha256": "94105d4a5bc7a4d0b376be9c278a9434b55c0dee7259f24716a5d43263aa8856",
+   "quote": "A spellcaster always has the option to fill a higher-level spell slot with a lower-level spell."
+  },
+  {
+   "bookId": "rules-compendium",
+   "pdfPage": 124,
+   "printedPage": 123,
+   "section": "Spell Schools · Dual-School Spells",
+   "extractedPageSha256": "89b624c4e34dcc03a5249ae59d32894e66195db620e28124d04f1d3b8484eb02",
+   "quote": "In all cases, treat these spells as if they belonged to both schools."
+  }
+ ],
+ "interpretations": [
+  {
+   "id": "SPC-001",
+   "rule": "The specialist slot of a level can hold a known wizard spell of the specialty school of that level or lower (PHB p. 180), including a dual-school spell with the specialty as one of its schools (RC p. 123). The 0-level slot counts as a spell level.",
+   "status": "interpretation"
+  },
+  {
+   "id": "SPC-002",
+   "rule": "Prohibited schools are not recorded, so spells of a prohibited school are not refused anywhere on the sheet. Metamagic preparations in the specialist slot are not supported; prepare a metamagic spell in a regular slot.",
+   "status": "limitation"
+  }
+ ]
+}
