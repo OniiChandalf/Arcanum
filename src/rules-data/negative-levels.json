@@ -1,0 +1,81 @@
+{
+ "schemaVersion": 1,
+ "kind": "negative-levels",
+ "ruleSet": "dnd-3.5",
+ "scope": "Penalties of negative levels (energy drain) on the character sheet. The player enters the number of negative levels; removal saves after 24 hours and level loss are resolved by the DM and recorded by levelling down.",
+ "perLevel": {
+  "attacks": -1,
+  "saves": -1,
+  "skills": -1,
+  "abilityChecks": -1,
+  "hitPoints": -5,
+  "effectiveLevel": -1
+ },
+ "sources": [
+  {
+   "bookId": "rules-compendium",
+   "pdfPage": 50,
+   "printedPage": 49,
+   "section": "Energy Drain",
+   "extractedPageSha256": "2ff749113fc228a13f26d22e660cbb918238b31063cc13df4670457ef0d0708e",
+   "quote": "The victim takes the following penal- ties for each negative level it gains. • –1 penalty on skill checks and ability checks. • –1 penalty on at- tack rolls and sav- ing throws. • A loss of 5 hit points. • –1 effective level: Whenever the victim’s level is used in a roll or calculation, reduce it by one for each negative level."
+  },
+  {
+   "bookId": "rules-compendium",
+   "pdfPage": 50,
+   "printedPage": 49,
+   "section": "Energy Drain",
+   "extractedPageSha256": "2ff749113fc228a13f26d22e660cbb918238b31063cc13df4670457ef0d0708e",
+   "quote": "Spellcasters lose access to one spell as if they had cast their highest-level, currently available spell."
+  },
+  {
+   "bookId": "rules-compendium",
+   "pdfPage": 50,
+   "printedPage": 49,
+   "section": "Energy Drain · Death Due to Energy Drain",
+   "extractedPageSha256": "2ff749113fc228a13f26d22e660cbb918238b31063cc13df4670457ef0d0708e",
+   "quote": "A creature that has negative levels equal to its current level or Hit Dice is instantly slain."
+  },
+  {
+   "bookId": "rules-compendium",
+   "pdfPage": 50,
+   "printedPage": 49,
+   "section": "Recovering from Energy Drain",
+   "extractedPageSha256": "2ff749113fc228a13f26d22e660cbb918238b31063cc13df4670457ef0d0708e",
+   "quote": "Negative levels remain for 24 hours or until removed with magic."
+  },
+  {
+   "bookId": "player-s-handbook",
+   "pdfPage": 136,
+   "printedPage": 136,
+   "section": "Initiative · Initiative Checks",
+   "extractedPageSha256": "837a8cc89e94aad64b9c592c6fbeea963e7c0958491996623da8b067198a1ac3",
+   "quote": "An initiative check is a Dexterity check."
+  },
+  {
+   "bookId": "dungeon-master-s-guide",
+   "pdfPage": 293,
+   "printedPage": 293,
+   "section": "Energy Drain and Negative Levels",
+   "extractedPageSha256": "881251edc21a4fd6e0b0b86dc166d5869b93f153c4a7f49bdc7238eb5f9c7579",
+   "quote": "A creature takes the following penal- ties for each negative level it has gained. –1 on all skill checks and ability checks. –1 on attack rolls and saving throws. –5 hit points. –1 effective level"
+  }
+ ],
+ "interpretations": [
+  {
+   "id": "NEG-001",
+   "rule": "The loss of 5 hit points per negative level lowers the maximum hit points shown on the sheet; current hit points above the new maximum are shown as they are and the player adjusts them.",
+   "status": "interpretation"
+  },
+  {
+   "id": "NEG-002",
+   "rule": "The −1 effective level is applied to the caster level shown on the Spells tab. Other level-based numbers (class feature uses, turning level, save DCs that use level) are not reduced automatically; the sheet shows a reminder. The lost spell and the missing highest-level slot are shown as a notice, not removed from the slots.",
+   "status": "limitation"
+  },
+  {
+   "id": "NEG-003",
+   "rule": "Initiative is a Dexterity check (PHB p. 136), so the ability check penalty applies to it.",
+   "status": "interpretation"
+  }
+ ]
+}

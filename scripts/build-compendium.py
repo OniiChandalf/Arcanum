@@ -115,7 +115,7 @@ for p in sorted(SRC.rglob('*.html')):
                 for row in table.find_all('tr'):
                     cells=[clean_text(x) for x in row.select('td,th')]
                     if cells and re.fullmatch(r'\d+(st|nd|rd|th)',cells[0]) and len(cells)>=6:
-                        rows.append({'level':num(cells[0]),'bab':num(cells[1]),'fort':num(cells[2]),'ref':num(cells[3]),'will':num(cells[4]),'special':cells[5],'slots':[num(x) for x in cells[6:]],'advance':bool(re.search(r'\+1 level of existing', ' '.join(cells[5:]))),'dualAdvance':'+1 level of existing arcane' in ' '.join(cells[5:]) and '+1 level of existing divine' in ' '.join(cells[5:])})
+                        rows.append({'level':num(cells[0]),'bab':num(cells[1]),'fort':num(cells[2]),'ref':num(cells[3]),'will':num(cells[4]),'special':cells[5],'slots':[num(x) for x in cells[6:]],'advance':bool(re.search(r'\+1\s*level of existing', ' '.join(cells[5:]))),'dualAdvance':'+1 level of existing arcane' in ' '.join(cells[5:]) and '+1 level of existing divine' in ' '.join(cells[5:])})
             if rows:
                 text=clean_text(f)
                 hd=re.search(r'Hit Die: d(\d+)',text)

@@ -97,7 +97,7 @@ test('able to cast counts bonus, domain and specialist slots and needs the abili
  assert.equal(highestCastableLevel([]),-1);assert.equal(highestCastableLevel(undefined),-1);
  // Bard 4: Table 3-4 gives 0 second-level spells; Cha 14 grants a bonus 2nd-level spell, Cha 12 does not (PHB pp. 8, 23, 28).
  const bard=cha=>({...R.defaultCharacter(),baseAbilities:{str:10,dex:10,con:10,int:10,wis:10,cha},levels:levels('bard',4,{},6)});
- assert.deepEqual(R.spellcastingFacts(bard(14)),[{classId:'bard',name:'Bard',tradition:'arcane',highestLevel:2,verified:true}]);
+ assert.deepEqual(R.spellcastingFacts(bard(14)),[{classId:'bard',name:'Bard',tradition:'arcane',highestLevel:2,verified:true,spontaneousArcane:true}]);
  assert.equal(R.spellcastingFacts(bard(12))[0].highestLevel,1);
  // Wizard 3 with Int 11 cannot cast 2nd-level spells (PHB p. 56).
  assert.equal(R.spellcastingFacts({...theurge({int:11}),levels:levels('wizard',3)})[0].highestLevel,1);
