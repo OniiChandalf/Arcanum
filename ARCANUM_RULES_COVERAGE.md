@@ -537,4 +537,40 @@ Unsupported (NAT-004 to NAT-006): limb/hand checks, special attacks (rake, pounc
 | Reviewed entry facts | — | 17 PHB metamagic/item creation feats, sneak attack for rogue, assassin, blackguard, spontaneous arcane casting for bard, sorcerer, assassin, whole-list access for cleric and druid, wizard cantrips (32 quoted passages) |
 | Source verification | — | DMG pp. 177, 184, 188, 195, 196 and the PHB/DMG fact pages re-checked against a fresh extraction of the owner's PDFs; DMG errata (no entry for pp. 176–207) and PHB errata (no entry for the pages used) checked |
 
-Not automated (ENTRY-003 to ENTRY-007): archmage, loremaster; Perform category; dragon disciple race and language; supplement metamagic feats and sneak attack sources; the assassin table/text conflict is settled by the errata primary-source rule (text).
+Not automated (ENTRY-004 to ENTRY-007): Perform category; dragon disciple race and language; supplement metamagic feats and sneak attack sources (archmage and loremaster are automated since part 4; the assassin table/text conflict is settled by the errata primary-source rule: text).
+
+## DMG prestige class entry checks, part 4 · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| DMG prestige classes with a structured, quoted entry check | 13 of 15 | 15 of 15 (added archmage, loremaster) |
+| Requirement operations | … plus feat type, sneak attack, named spell, spontaneous arcane, skill category | plus skill count, feat choice count, spell schools known, spells of a school able to cast; feat type lists, feat with several allowed choices |
+| Spell school data used for entry checks | — | 605 SRD spells; PHB entries credited where they agree with the SRD (601 of 602) |
+| Source verification | — | DMG pp. 178, 191 and PHB pp. 32, 172 against the stored page text (fingerprints); no fresh PDF extraction (owner's computer not connected); DMG errata result carried over from part 3 |
+
+Not automated (ENTRY-008, ENTRY-009, DATA-006): whether a cleric's or druid's class list counts as "knowledge" for the archmage; supplement spell schools; supplement spells on cleric and druid lists; Knowledge (psionics); wrong levels of four PHB spell entries.
+
+## PHB and DMG class tables against the stored book text · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Class tables checked by a test against the stored book page text | 0 (built from the SRD only) | 26: 11 PHB base classes (hit die, base attack, Fort/Ref/Will for all 20 levels, spells per day of the 7 casters) and 15 DMG prestige classes (hit die, base attack, saves, spells per day of assassin and blackguard, spellcasting advancement per level) |
+| PHB base class skill lists and skill points checked against the class descriptions | not by test | 11 of 11 (Speak Language is not an Arcanum skill) |
+| Errors found | — | 1: archmage 3rd level did not advance arcane spellcasting (DATA-007, fixed) |
+| Supplement prestige classes with "+1 level of existing class" rows not offered at level-up | not tracked | 27 (DATA-008, open, needs a book check per table) |
+| Source verification | — | stored page text of the PHB and DMG; no fresh PDF extraction (owner's computer not connected); errata not re-read for the class tables |
+
+Also re-read against the stored page text in this step, without finding errors: skills.json (synergies Table 4–5, feat and racial bonuses), the saving throw, save immunity, initiative, skill task, armor class and attack data, the bonus spell formula (Table 1–1), monk AC and speed, the encumbrance tables and the spellcasting traditions. The adept (DMG NPC class) table was not included.
+
+## Supplement prestige class spellcasting advancement (DATA-008) · 24 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Supplement prestige classes whose "+1 level of existing class" levels advance spellcasting at level-up | 0 of 27 found | 25 (BoED 10, Complete Divine 4, Draconomicon 8, ECS 2, Races of the Dragon 1) |
+| Quoted, fingerprinted passages | 0 | 50 (class table heading and spellcasting paragraph per class) |
+| Classes limited to named classes | — | 4 (stalker of Kharash, swanmay, exorcist of the Silver Flame, dragon devotee) |
+| Not changed | — | uncanny trickster (class features, not spellcasting), yuan-ti cultist (Savage Species, hidden) |
+| Open | — | seeker of the Misty Isle 5th and 10th level (table and paragraph disagree) |
+| Source verification | — | stored page text only (owner's computer not connected); supplement errata not checked |
+
+For the PDF check: seeker of the Misty Isle (Complete Divine pp. 61-62) table versus paragraph at 5th and 10th level; and, as a spot check, the 50 quoted passages, since all come from the stored extraction.

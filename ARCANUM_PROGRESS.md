@@ -1060,3 +1060,62 @@ Effect on saved characters: none. Level-up now blocks these five classes until t
 Limitations: ENTRY-003 to ENTRY-007 in `ARCANUM_RULES_ISSUES.md`.
 
 Rules status: requirement quotes and fact quotes match the stored page text and a fresh extraction of the owner's DMG and PHB PDFs. DMG errata (2004-03, from the official 3ECollectedErrata.ZIP, SHA-256 7434bcc9…, matching audit-v13) has no entry for pp. 176–207; PHB errata (2006-02-17) has entries for none of the PHB pages used here (it touches pp. 36, 37, 44, 50, 78, 99, 148, 151, 155, 157, 198, 203, 205, 208, 216, 223, 224, 236, 263, 273, 274, 277, 282, 284, 295; its p. 50 entry is the rogue's sap proficiency). The archive was downloaded on 25 Dec 2026 after the owner allowed media.wizards.com for this environment.
+
+## DMG prestige class entry checks, part 4: archmage and loremaster · 24 December 2026 (version label assigned at merge)
+
+Requested by the coordinator while the owner is away, as the follow-up of part 3 (built on its branch). With these two records all 15 DMG prestige classes of the SRD catalog check their entry requirements at level-up.
+
+What changed:
+
+- `src/rules-data/class-entry-requirements.json`: archmage (DMG p. 178) and loremaster (DMG p. 191), each with the quoted requirement paragraph; PHB p. 172 (universal spells belong to no school) and PHB p. 32 (domain spells) as supporting sources.
+- `src/engine/prerequisites.js`: new operations `skillCount` (Knowledge (any two) 10 ranks in each), `featChoices` (Spell Focus in two schools), `spellSchools` (knowledge of 5th-level or higher spells from five schools) and `schoolSpells` (seven different divination spells, one of 3rd level or higher). `featType` accepts a list of types (metamagic or item creation feats count together); `feat` accepts `choices` (Skill Focus in any individual Knowledge skill).
+- New `src/engine/spell-knowledge.js`: schools and levels of the recorded spells and of the spells a character can cast from whole class lists and recorded cleric domains, from the loaded catalog. A school is credited only from the SRD entry or a PHB entry that agrees with it (ENTRY-009).
+- `src/rules.js` / `src/main.jsx`: the entry report takes the loaded catalog as an optional argument; level-up passes it. Without it the two spell requirements show review.
+- Tests: new `tests/prestige-entry-archmage-loremaster.test.js` (9 engine and record cases, 1 bundled app case).
+
+Source check: both requirement quotes match the stored page text of the owner's DMG PDF (fingerprints; both pages are marked verified) and agree with the bundled SRD class entries. No fresh PDF extraction in this thread, because the owner's computer was not connected. Errata: the earlier book check thread found no DMG errata entry for pp. 176–207 (covers pp. 178 and 191); not re-read here. Spell school data: 601 of the 605 SRD spells have a PHB entry (574 by name, 27 more through the PHB wizard names such as "Melf's acid arrow"), and every one of them agrees on the school. Unmatched: phantom trap (PHB: Leomund's trap) and aid, fly and web, which have no PHB entry at all (DATA-006).
+
+Found and not fixed (DATA-006): the PHB spell extraction in `public/book-options.json` has no entry for aid, fly and web, and their level lines ended up in the neighbouring entries, so acid splash, flesh to stone and waves of fatigue carry a wrong level; cure minor wounds has an extra level key.
+
+Effect on saved characters: none. Level-up now blocks archmage and loremaster until the requirements are met or the DM checkbox is ticked; before, they showed a non-blocking review notice.
+
+Limitations: ENTRY-001, ENTRY-006, ENTRY-008, ENTRY-009 in `ARCANUM_RULES_ISSUES.md`.
+
+## DATA-006 repair: missing Player's Handbook spells · 24 December 2026 (version label assigned at merge)
+
+Requested by the coordinator while the owner is away. The PHB spell catalog had no entries for aid, fly and web; their statistics had been merged into acid splash, flesh to stone and waves of fatigue (wrong level, components, range, duration, save and spell resistance), and cure minor wounds carried an extra level key.
+
+What changed:
+
+- New `scripts/repair-phb-spells.py`: cuts the six spells from the stored PHB page text and runs them through the `tidy`, `metadata` and `record` functions of `scripts/build-books.py`, so the entries have the same shape as the rest of the catalog. It inserts the three missing entries after their predecessors, rewrites only `meta` and `text` of the three merged entries, sets the printed Level line of cure minor wounds, and leaves every other entry byte-identical (the JSON round trip of the file is exact). Running it again changes nothing.
+- `public/book-options.json`: 15,017 → 15,020 entries; PHB spells 602 → 605. `scripts/build/reference-inputs.json`: size and SHA-256 updated (reviewed reference change). `src/book-manifest.json`: PHB spell count 605.
+- Tests: new `tests/phb-spell-catalog.test.js` (4 cases: IDs unique and the new entries present; every SRD spell has a PHB entry except phantom trap/Leomund's trap; all PHB/SRD pairs agree on school and every class and domain level; the repaired entries match the statistics printed after their heading). All four fail on the previous catalog.
+
+Effect on saved characters: none; no ID changed. The catalog now has aid, fly and web as PHB entries and the printed levels for acid splash, flesh to stone and waves of fatigue. (On main the class spell lists do not show PHB entries yet, because `spellLevel` does not map the PHB class abbreviations; PR 23 fixes that, SLV-001.)
+
+Deployment note: `book-options.json` is a reference file served from R2; after merging, the reference upload step is needed (see `ARCANUM_DEPLOYMENT_CLOUDFLARE.md`).
+
+Open: the PDF pages themselves were not opened (owner's computer not connected). The full entry text in `public/books/player-s-handbook.json` was not changed (see DATA-006).
+
+## PHB and DMG class tables against the book text · 24 December 2026 (version label assigned at merge)
+
+Changed:
+- `src/srd-classes.json`: archmage 3rd level now advances arcane spellcasting (DATA-007, DMG Table 6–3, p. 179).
+- `scripts/build-compendium.py`: the advancement regex accepts the SRD's "+1level" typo, so a rebuild keeps the fix.
+- `tests/core-class-tables-source.test.js` (new, 6 tests): hit die, base attack, saves and spells per day of the 11 PHB base and 15 DMG prestige classes against the stored page text; prestige spellcasting advancement per level; PHB class skill lists and skill points; caster level of a wizard 7 / archmage 3.
+- `ARCANUM_RULES_ISSUES.md`: DATA-007 (fixed), DATA-008 (open: 27 supplement prestige classes whose "+1 level of existing class" rows are not offered at level-up).
+
+Verified: the new test fails on the old catalog (archmage 3rd level) and passes now. Not verified: fresh PDF extraction and errata for the class tables; supplement class tables (DATA-008).
+
+## DATA-008: supplement prestige class spellcasting advancement · 24 December 2026 (version label assigned at merge)
+
+Changed:
+- `src/rules-data/prestige-spellcasting-advancement.json` (new): 25 reviewed records with levels, tradition, named classes and two quoted sources each.
+- `src/engine/spellcasting-advancement.js` (new): validation and the overlay applied to `src/book-classes.json` in `src/rules.js`; the import file itself is unchanged.
+- `src/rules.js`: `advancementChoices` honors named classes; new `advancementLabel`.
+- `src/main.jsx`: level-up shows the tradition in the label and no longer blocks when there is no class to advance (it says so instead).
+- `scripts/validate-rules-data.mjs`: preflight checks the 50 quotes and fingerprints.
+- `tests/prestige-spellcasting-advancement.test.js` (new, 8 tests, 2 of them bundled app tests).
+
+Verified against the stored page text: table rows and paragraph agree for 24 classes; seeker of the Misty Isle disagrees at 5th and 10th level, which stay unchanged. Not verified: printed books and supplement errata.
+
