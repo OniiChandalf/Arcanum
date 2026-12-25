@@ -527,3 +527,16 @@ Unsupported (CND-002, CND-005): paralyzed Strength/Dexterity 0 outside AC, blind
 | Source verification | — | RC, PHB and Draconomicon quotes re-checked against a fresh extraction of the owner's PDFs; Monster Manual quotes only against the stored book text (no MM PDF in the staged folder) |
 
 Unsupported (NAT-004 to NAT-006): limb/hand checks, special attacks (rake, pounce, rend, improved grab, constrict), Weapon Focus and Improved Natural Attack for natural weapons, size-scaled damage dice, monster entries as data.
+
+## Errata check of older core rules data · 25 December 2026
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Core rules-data files with a recorded errata review | ability effects, ability floors, initiative, skills, skill tasks, skill advancement and the 22A-22J records | plus armor class, attack rolls, modifier stacking, save immunities, saving throws; spellcasting traditions moved from pending to `CHECKED` |
+| Spellcasting traditions verification | `SOURCEBOOK_VERIFIED_PENDING_ERRATA` (Complete Arcane errata missing; two quotes compared with stored text only) | `VERIFIED`, errata `CHECKED` (Complete Arcane errata has no p. 72 entry; PHB pp. 31 and 57 quotes match a fresh extraction) |
+| Open rule conflicts | PRO-001 | none in this area: PRO-001 resolved by the official D&D FAQ v.3.5 (p. 10) in favour of the rule Arcanum already applies |
+
+Method: every PHB and DMG page cited by a rules-data file was compared with the page list of the PHB errata (2006-02-17) and DMG errata (2004-03). The overlapping entries were read: PHB p. 37 (wild shape, a thousand faces), p. 44 (special mount spell level), p. 151 (soft cover vs ranged attacks), p. 155 and p. 157 (no overrun on a charge), p. 203 (baleful polymorph), p. 208 (chaos hammer), p. 78 (Listen DC modifiers, already recorded in `skills.json`) and DMG p. 290 (supernatural abilities cannot be dispelled). None changes a modeled rule: cover and overrun are not modeled, and the spell and class feature entries concern other text on the same pages. The Main 3.5 FAQ was searched for the modeled topics; it agrees with Divine Grace using the current Charisma modifier, uncanny dodge covering only flat-footed and invisible attackers, and Weapon Finesse applying to every qualifying weapon.
+
+Not checked here: supplement errata other than Complete Arcane, the 3.0-era PHB corrections in the archive (not applicable to 3.5), and the files reviewed in their own milestones (combat options, conditions, encumbrance, natural attacks).
+

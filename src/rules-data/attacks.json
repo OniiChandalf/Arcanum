@@ -41,6 +41,14 @@
       }
     ]
   },
+  "errata": {
+    "archiveURL": "https://media.wizards.com/2014/downloads/dnd/3ECollectedErrata.ZIP",
+    "archiveSha256": "7434bcc9fdad6989f8d76c1c3617e26a4144ff03047d3ccf819b938cc55d97bd",
+    "member": "PHBErrata02172006.pdf",
+    "sha256": "ec2e9cd645226f74547b3c83017c22b1a567ff0766c76ac8edce56dd067c1d82",
+    "checkedOn": "2026-12-25",
+    "review": "No correction to attack bonus, Weapon Finesse, masterwork, iterative attacks, attacks of opportunity, natural 1/20 or the halfling thrown-weapon bonus in the official 2006 PHB errata. Its p. 151 entry (soft cover) concerns cover, which is listed as a limitation here. The Main 3.5 FAQ (2008-03-14) confirms Weapon Finesse applies to every qualifying weapon wielded."
+  },
   "rules": [
     "Melee BAB + STR + size; ranged BAB + DEX + size + range penalty",
     "Weapon Finesse substitutes DEX with eligible weapons; shield ACP applies",

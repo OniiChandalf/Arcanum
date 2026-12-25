@@ -34,7 +34,8 @@ test('tradition data and the mystic theurge record are valid, quoted and carry t
  assert.deepEqual(validateSpellcastingTraditions(spellcastingTraditions),[]);
  assert.deepEqual(validateClassEntryRequirements(classEntryRequirements),[]);
  assert.deepEqual(spellcastingTraditions.classes.map(c=>[c.classId,c.tradition]),[['bard','arcane'],['sorcerer','arcane'],['wizard','arcane'],['cleric','divine'],['druid','divine'],['paladin','divine'],['ranger','divine'],['assassin','arcane'],['blackguard','divine']]);
- assert.equal(spellcastingTraditions.verification.errata,'PENDING_OWNER_CHECK','Complete Arcane errata were not available');
+ assert.equal(spellcastingTraditions.verification.errata,'CHECKED');assert.equal(spellcastingTraditions.verification.status,'VERIFIED');
+ assert.match(spellcastingTraditions.verification.errataResult,/Complete Arcane errata/);
  const theurge=classEntryRequirements.records.find(r=>r.classId==='mystic-theurge');
  assert.equal(theurge.verification.errata,'CHECKED');assert.equal(theurge.verification.status,'VERIFIED');
  const quotes=[...spellcastingTraditions.ableToCast.sources,...spellcastingTraditions.classes.flatMap(c=>c.sources),...theurge.sources];

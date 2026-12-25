@@ -55,6 +55,14 @@
       }
     ]
   },
+  "errata": {
+    "archiveURL": "https://media.wizards.com/2014/downloads/dnd/3ECollectedErrata.ZIP",
+    "archiveSha256": "7434bcc9fdad6989f8d76c1c3617e26a4144ff03047d3ccf819b938cc55d97bd",
+    "member": "PHBErrata02172006.pdf",
+    "sha256": "ec2e9cd645226f74547b3c83017c22b1a567ff0766c76ac8edce56dd067c1d82",
+    "checkedOn": "2026-12-25",
+    "review": "The 2006 PHB errata entries for p. 37 (wild shape, a thousand faces) and p. 44 (special mount spell level) do not touch Venom Immunity, Diamond Body or Aura of Courage. No entry for pp. 42, 136 or 177."
+  },
   "limitations": [
     "Feature availability (including ex-class restrictions) must be confirmed.",
     "Immunity bypass, spell resistance, harmless saves, evasion, alternate creature/race immunities and other categories are not adjudicated.",

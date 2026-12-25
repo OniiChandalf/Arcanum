@@ -1040,3 +1040,19 @@ What changed:
 Not changed: nothing is deleted. The 495 catalog entries in `public/book-options.json`, the 9 classes in `src/book-classes.json`, `public/books/savage-species.json`, the PDF and the registry entries stay. Saved characters that already use a Savage Species class, feat or spell keep it: lookups by ID, derivation, the sheet and the class picker for the current value do not filter hidden books.
 
 Tests: new `tests/hidden-sourcebooks.test.js` (4 cases: the list, no option offered even with a stored enabled list, a saved wizard/sybil character still derives, and a bundled-app check that the library, book search and compendium show nothing from the book while that character's sheet still opens). The app check was confirmed to fail with an empty hidden list.
+
+## Errata check of older core rules data · 25 December 2026 (version label assigned at merge)
+
+Part of the coordinator's follow-up while the owner is away: check rules data that the coverage report lists as not errata-checked, core books first.
+
+What changed:
+
+- `src/rules-data/armor-class-rules.json`, `attacks.json`, `modifier-stacking.json`, `save-immunities.json`, `saving-throws.json`: an `errata` block naming the official PHB errata file (SHA-256) and the result of the review. `saving-throws.json` replaced the old note that no PHB errata file was available.
+- `src/rules-data/spellcasting-traditions.json`: verification `VERIFIED`, errata `CHECKED`; the Complete Arcane errata (2005-03-16) has no entry for p. 72, and the PHB pp. 31 and 57 quotes match a fresh extraction of the owner's PDF.
+- `src/rules-data/class-feat-grants.json`: PRO-001 (bard and Armor Proficiency (medium)) now records the official FAQ answer; the decision is unchanged (not granted), only its status changed from pending DM review to resolved.
+- Tests: `tests/spellcasting-entry.test.js` and `tests/feat-facts.test.js` expect the new statuses.
+
+Effect on characters and play: none. No calculation changed.
+
+Rules status: see the coverage section "Errata check of older core rules data". The errata archive was downloaded on 25 Dec 2026 after the owner allowed media.wizards.com for this environment; it is used read-only and is not stored in the repository.
+
