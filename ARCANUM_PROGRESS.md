@@ -1053,7 +1053,7 @@ Fixed on the way: SAVE-001. Damaged or unknown-version browser saves are copied 
 
 Verification: full regression on unchanged `main` 665/665; on the branch 676/676 (665 + 11 new), one serialized run each with a 1200 s per-file limit; production build passed. No browser check beyond the jsdom app tests: the only UI change is a notice shown for unreadable saves.
 
-Next (owner decision): which of PDF-only, indexed reference or structured monster data the import should deliver; then the remaining P0 items in the review (per-book append-only build, registry entries).
+Owner decision (25 Dec 2026): the Monster Manual II–V import is to deliver structured monster data (option C of the review). Next, as its own milestone: the remaining P0 items (per-book append-only build, registry entries with MM II as 3.0), then the creature schema with consistency checks and a Monster Manual I pilot against the SRD (review items 10–13). No book is imported before that.
 
 Follow-up the same day, chosen by the coordinator from the review's P0 list:
 

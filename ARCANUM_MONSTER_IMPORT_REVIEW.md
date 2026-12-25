@@ -12,6 +12,8 @@ Review date: 24 December 2026. Reviewed commit: `main` at `10907e7` (after PR #2
 
 The owner should first decide which of A, B and C an "import" of Monster Manual II–V is meant to deliver (see the recommendations). A can be done any time. B needs the P0 and P1 items below. C additionally needs the P2 items and should get its own independent review once a creature schema is drafted.
 
+**Owner decision (25 Dec 2026): C, structured monster data.** The import is to deliver stat blocks as data. Per this review that needs, in order: the remaining P0 items (2 per-book append-only build, 4 registration with MM II marked 3.0), the creature schema and checks (10, 11), the Monster Manual I pilot against the SRD (12) and the verification-path decision (13), before any of MM II–V is imported. P1 items 6 and 7 (format-specific recognizers, MM IV OCR handling) are prerequisites for extracting MM II–V stat blocks. Not started here: the coordinator plans this as its own milestone.
+
 ## What was examined
 
 - The project documents: master plan, progress, rules coverage, issues, source and rulebook registries, D&D Beyond gap analysis, the earlier import audits (Version 21, 21D, 21H, 21K readiness) and the build packaging contract.
@@ -84,7 +86,7 @@ Misclassification also goes the other way in the shipped Monster Manual data: Ab
 
 ### P0 · Before any indexed import (B or C)
 
-1. **Owner decision on the goal** (A, B or C). A is independent of everything below.
+1. **Owner decision on the goal** (A, B or C). A is independent of everything below. *Decided 25 Dec 2026: C.*
 2. **Per-book, append-only import.** Extract and build a single new book without touching the page files, entries or class data of existing books. Pin the extraction toolchain (Python packages, PyMuPDF and Tesseract versions) and record the versions and the source PDF hash with each generated book file.
 3. **Catalog ID stability gate in the build.** Compare the new catalog with the previous one: no existing ID may disappear or change kind or book without a reviewed mapping; report every collapsed duplicate (F3) instead of discarding it. *Done in this pull request, see below.*
 4. **Register the four books** in `src/rules-data/sourcebook-registry.json` with their hashes, page counts and edition evidence: MM II as 3.0, MM III–V as 3.5 pending review. Retrieve and register the official MM II 3.5 update file and any MM III–V errata before mechanics from these books are used.
