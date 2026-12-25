@@ -1,0 +1,95 @@
+{
+ "schemaVersion": 1,
+ "kind": "spell-touch-attacks",
+ "ruleSet": "dnd-3.5",
+ "scope": "Melee touch and ranged touch attack bonuses for spells on the Spells tab: base attack bonus, Strength or Dexterity, size, and the modifiers that apply to every attack roll (effects, conditions, negative levels).",
+ "attacks": {
+  "melee": {
+   "ability": "str",
+   "label": "Melee touch",
+   "sources": [
+    {
+     "bookId": "rules-compendium",
+     "pdfPage": 17,
+     "printedPage": 16,
+     "section": "Attack Bonus",
+     "extractedPageSha256": "67af235e503c04ab8a43d7f1b28572940e7857519b3a53ba9cb6c386323b70a4",
+     "quote": "Melee attack bonus = base attack bonus + Str modifier + size modifier + enhancement bonus + other modifiers"
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 141,
+     "printedPage": 141,
+     "section": "Casting Spells · Touch Spells in Combat",
+     "extractedPageSha256": "1cb1237830bbcaf5f0be671f6498c9cb66b2d78ea5fd1cfc4612570f0f6a5c7b",
+     "quote": "Touch attacks come in two types: melee touch attacks (for touches made with, say, your hand) and ranged touch attacks (for touches made with magic rays, for example)."
+    }
+   ]
+  },
+  "ranged": {
+   "ability": "dex",
+   "label": "Ranged touch",
+   "sources": [
+    {
+     "bookId": "rules-compendium",
+     "pdfPage": 17,
+     "printedPage": 16,
+     "section": "Attack Bonus",
+     "extractedPageSha256": "67af235e503c04ab8a43d7f1b28572940e7857519b3a53ba9cb6c386323b70a4",
+     "quote": "Ranged attack bonus = base attack bonus + Dex modifier + size modifier + enhancement bonus + range penalty + other modifiers"
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 175,
+     "printedPage": 175,
+     "section": "Aiming a Spell · Ray",
+     "extractedPageSha256": "dd8cb07578d2685e8ccd5e9b06ebf3d0853fd4324ba5032f498ec364d065c9f9",
+     "quote": "You aim a ray as if using a ranged weapon, though typically you make a ranged touch attack rather than a normal ranged attack."
+    }
+   ]
+  }
+ },
+ "sources": [
+  {
+   "bookId": "rules-compendium",
+   "pdfPage": 17,
+   "printedPage": 16,
+   "section": "Touch Attacks",
+   "extractedPageSha256": "67af235e503c04ab8a43d7f1b28572940e7857519b3a53ba9cb6c386323b70a4",
+   "quote": "To hit your target, you make a touch attack roll—ranged or melee—and all other rules that affect attack rolls still apply."
+  },
+  {
+   "bookId": "rules-compendium",
+   "pdfPage": 127,
+   "printedPage": 126,
+   "section": "Casting Spells · Touch Attacks",
+   "extractedPageSha256": "aefba95f1a269bbd7704fe0c3985dc7dff3cfd1adefafd9389453212a1a00202",
+   "quote": "Touch attacks to deliver touch spells fol- low all normal rules for touch attacks—see Touch Attacks, page 16."
+  },
+  {
+   "bookId": "player-s-handbook",
+   "pdfPage": 102,
+   "printedPage": 102,
+   "section": "Weapon Focus · Benefit",
+   "extractedPageSha256": "7fb1159fcdd1c6ae58d4df8ff80662f49ed2f6c2ca92798dcd691994b931288d",
+   "quote": "You can also choose unarmed strike or grapple (or ray, if you are a spellcaster) as your weapon for purposes of this feat."
+  }
+ ],
+ "interpretations": [
+  {
+   "id": "TCH-001",
+   "rule": "Weapon Finesse, Weapon Focus and other weapon feats, enhancement bonuses and the combat options (fighting defensively, Power Attack, Combat Expertise) are not added to spell touch attacks. Weapon Focus (ray) is a PHB rule (PHB p. 102: +1 on attack rolls with rays) that is not added yet; the player adds it. Whether Weapon Finesse applies to a touch spell needs a DM ruling.",
+   "status": "interpretation"
+  },
+  {
+   "id": "TCH-002",
+   "rule": "Range penalties for rays, the penalty for shooting into melee and Precise Shot are not applied; the player adds them for the situation.",
+   "status": "limitation"
+  },
+  {
+   "id": "TCH-003",
+   "rule": "While grappling or under a condition that limits actions, the touch attack bonuses are shown with a notice; casting in a grapple follows its own rules and is resolved with the DM.",
+   "status": "limitation"
+  }
+ ]
+}

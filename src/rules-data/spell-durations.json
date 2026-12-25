@@ -1,0 +1,57 @@
+{
+ "schemaVersion": 1,
+ "kind": "spell-durations",
+ "ruleSet": "dnd-3.5",
+ "scope": "Spell durations on the Spells tab worked out for the caster level of the active class: per-level parts of a spell's Duration line are multiplied out, and Extend Spell doubles timed durations. The rest of the line is shown as written.",
+ "sources": [
+  {
+   "bookId": "player-s-handbook",
+   "pdfPage": 171,
+   "printedPage": 171,
+   "section": "Caster Level",
+   "extractedPageSha256": "d68378efe36cae51517b9ca777c2cbe288ad31d1aee6c71e62e493d057399c66",
+   "quote": "A spell's power often depends on its caster level, which for most spellcasting characters is equal to your class level in the class you're using to cast the spell."
+  },
+  {
+   "bookId": "player-s-handbook",
+   "pdfPage": 176,
+   "printedPage": 176,
+   "section": "Duration",
+   "extractedPageSha256": "a84315d57a5ca2f09671b77236c867b3c3b6d799a8e27bb68045b7f32182dbd9",
+   "quote": "Timed Durations: Many durations are measured in rounds, minutes, hours, or some other increment. When the time is up, the magic goes away and the spell ends."
+  },
+  {
+   "bookId": "player-s-handbook",
+   "pdfPage": 176,
+   "printedPage": 176,
+   "section": "Duration",
+   "extractedPageSha256": "a84315d57a5ca2f09671b77236c867b3c3b6d799a8e27bb68045b7f32182dbd9",
+   "quote": "(D) Dismissible: If the Duration line ends with “(D),” you can dismiss the spell at will."
+  },
+  {
+   "bookId": "player-s-handbook",
+   "pdfPage": 94,
+   "printedPage": 94,
+   "section": "Extend Spell",
+   "extractedPageSha256": "12c8a8034ee7e36499576a0f1b5375f75b30ef493674054a800de3cfd916f63c",
+   "quote": "Benefit: An extended spell lasts twice as long as normal. A spell with a duration of concentration, instantaneous, or permanent is not affected by this feat."
+  }
+ ],
+ "interpretations": [
+  {
+   "id": "DUR-001",
+   "rule": "Only per-level parts of a Duration line (for example \"1 min./level\", \"One day/level\", \"1 round per three levels\") are worked out; anything else, including dice and \"see text\", is shown as written.",
+   "status": "interpretation"
+  },
+  {
+   "id": "DUR-002",
+   "rule": "Extend Spell doubles a duration only when the whole line is timed. A rolled duration (for example 1d4+1 rounds) is timed: it is shown as the roll times 2. Lines with concentration, instantaneous, permanent, \"until discharged\", \"see text\" or several parts are shown with a note instead of a doubled value.",
+   "status": "interpretation"
+  },
+  {
+   "id": "DUR-003",
+   "rule": "The caster level is the one shown on the Spells tab for the active class (CLC-001). A lower caster level chosen by the caster (PHB p. 171) and caster level boosts for particular spells are applied by the player.",
+   "status": "limitation"
+  }
+ ]
+}

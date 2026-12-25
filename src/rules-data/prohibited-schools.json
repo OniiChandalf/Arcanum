@@ -1,0 +1,82 @@
+{
+ "schemaVersion": 1,
+ "kind": "prohibited-schools",
+ "ruleSet": "dnd-3.5",
+ "scope": "Prohibited schools of a specialist wizard: how many, which may be chosen, and which wizard spells they rule out.",
+ "schools": [
+  "Abjuration",
+  "Conjuration",
+  "Divination",
+  "Enchantment",
+  "Evocation",
+  "Illusion",
+  "Necromancy",
+  "Transmutation"
+ ],
+ "count": {
+  "default": 2,
+  "Divination": 1
+ },
+ "neverProhibited": [
+  "Divination"
+ ],
+ "sources": [
+  {
+   "bookId": "player-s-handbook",
+   "pdfPage": 57,
+   "printedPage": 57,
+   "section": "Wizard · School Specialization",
+   "extractedPageSha256": "8a2be8c7a55f1232d4e78d4ef025b5c743e96fc3bdff5c5ddf124b55a029c8b4",
+   "quote": "At this time, she must also give up two other schools of magic (unless she chooses to specialize in divination; see below), which become her prohibited schools."
+  },
+  {
+   "bookId": "player-s-handbook",
+   "pdfPage": 57,
+   "printedPage": 57,
+   "section": "Wizard · School Specialization",
+   "extractedPageSha256": "8a2be8c7a55f1232d4e78d4ef025b5c743e96fc3bdff5c5ddf124b55a029c8b4",
+   "quote": "A wizard can never give up divination to fulfill this requirement. Spells of the prohibited school or schools are not available to the wizard, and she can't even cast such spells from scrolls or fire them from wands."
+  },
+  {
+   "bookId": "player-s-handbook",
+   "pdfPage": 57,
+   "printedPage": 57,
+   "section": "Wizard · School Specialization · Divination",
+   "extractedPageSha256": "8a2be8c7a55f1232d4e78d4ef025b5c743e96fc3bdff5c5ddf124b55a029c8b4",
+   "quote": "Unlike the other specialists, a diviner must give up only one other school."
+  },
+  {
+   "bookId": "player-s-handbook",
+   "pdfPage": 57,
+   "printedPage": 57,
+   "section": "Wizard · School Specialization · Universal",
+   "extractedPageSha256": "8a2be8c7a55f1232d4e78d4ef025b5c743e96fc3bdff5c5ddf124b55a029c8b4",
+   "quote": "A wizard cannot select universal as a specialty school or as a prohibited school."
+  },
+  {
+   "bookId": "rules-compendium",
+   "pdfPage": 124,
+   "printedPage": 123,
+   "section": "Spells · Dual-School Spells",
+   "extractedPageSha256": "89b624c4e34dcc03a5249ae59d32894e66195db620e28124d04f1d3b8484eb02",
+   "quote": "Specialist wizards can't learn a dual- school spell if either of the spell's schools is one of their prohibited schools."
+  }
+ ],
+ "interpretations": [
+  {
+   "id": "PRH-001",
+   "rule": "A specialist wizard records the prohibited schools on Edit character. Until they are recorded, nothing is refused and the Spells tab shows a notice. Known spells of a prohibited school stay in the list, marked, and cannot be prepared, cast or used with metamagic or the specialist slot; the player removes them.",
+   "status": "interpretation"
+  },
+  {
+   "id": "PRH-002",
+   "rule": "Scrolls and wands are not tracked as spell sources on the sheet, so the rule that a specialist cannot cast prohibited spells from scrolls or fire them from wands (PHB p. 57) is not enforced.",
+   "status": "limitation"
+  },
+  {
+   "id": "PRH-003",
+   "rule": "PHB p. 57 says the prohibited schools cannot be changed later. Edit character still allows changes so that a wrong entry can be corrected; changing them in play is a DM decision.",
+   "status": "interpretation"
+  }
+ ]
+}

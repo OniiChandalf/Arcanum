@@ -12,7 +12,7 @@ export function PrerequisiteReport({report,level}){
 }
 // Prestige class entry check (DMG p. 176): evaluated on the character as it
 // stands before the new level.
-const BOOK_TITLES={'dungeon-master-s-guide':'Dungeon Master’s Guide'};
+const BOOK_TITLES={'dungeon-master-s-guide':'Dungeon Master’s Guide','player-s-handbook':'Player’s Handbook'};
 export function ClassEntryReport({report,className}){
  if(!report.rule)return <p className="notice warning class-entry-review">Review {className}’s entry requirements with your DM before taking its first level. This class has no verified automatic entry check yet.</p>;
  const sources=report.rule.sources;

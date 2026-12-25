@@ -1,0 +1,891 @@
+{
+ "schemaVersion": 1,
+ "kind": "prestige-spellcasting-advancement",
+ "ruleSet": "dnd-3.5",
+ "scope": "Supplement prestige class levels that add a level of spellcasting to a class the character already has (\"+1 level of existing class\" in a Spells per Day or Spellcasting column). The catalog import did not recognize this wording (DATA-008). Each record lists the levels from the class table and quotes the table and the class's spellcasting paragraph. tradition and classes are what the paragraph allows: classes restricts the offered classes, tradition is shown to the player but not enforced, because supplement casters have no reviewed tradition yet.",
+ "verification": {
+  "status": "STORED_TEXT_VERIFIED",
+  "sourcebook": "Table rows and paragraph checked against the stored page text (public/books, fingerprints) on 24 Dec 2026. No fresh PDF extraction: the owner's computer was not connected.",
+  "errata": "NOT_CHECKED"
+ },
+ "excluded": [
+  {
+   "classId": "uncanny-trickster",
+   "reason": "Complete Scoundrel p. 67: the column is Class Features (\"+1 level of existing class features\"), not spellcasting. Not represented."
+  },
+  {
+   "classId": "yuan-ti-cultist",
+   "reason": "Savage Species is hidden by owner decision."
+  },
+  {
+   "classId": "arcane-trickster",
+   "reason": "Supplement duplicate of the DMG class; the SRD entry with correct advancement takes precedence."
+  },
+  {
+   "classId": "loremaster",
+   "reason": "Supplement duplicate of the DMG class; the SRD entry with correct advancement takes precedence."
+  }
+ ],
+ "records": [
+  {
+   "classId": "celestial-mystic",
+   "name": "Celestial Mystic",
+   "bookId": "book-of-exalted-deeds",
+   "levels": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tradition": "any",
+   "sources": [
+    {
+     "bookId": "book-of-exalted-deeds",
+     "pdfPage": 55,
+     "printedPage": 55,
+     "section": "Celestial Mystic · class table",
+     "extractedPageSha256": "7d7ef48a6ea4a03a4d862db43ca0174a75dd33736c3c52dbdaf01d1073420f6f",
+     "quote": "Table 5–4: The Celestial Mystic Base Fort Ref Will Level Attack Bonus Save Save Save Special Spells per Day"
+    },
+    {
+     "bookId": "book-of-exalted-deeds",
+     "pdfPage": 56,
+     "printedPage": 56,
+     "section": "Celestial Mystic · Spells per Day/Spells Known",
+     "extractedPageSha256": "16f86bbabc21ed596d1df9ec6e289c716153c32f2b59d1de454cd02d9be7b7ea",
+     "quote": "Spells per Day/Spells Known: At 2nd level, and each level thereafter, a celestial mystic gains new spells per day (and spells known, if applicable) as if he had also gained a level in a spellcasting class he belonged to before adding the prestige class."
+    }
+   ]
+  },
+  {
+   "classId": "exalted-arcanist",
+   "name": "Exalted Arcanist",
+   "bookId": "book-of-exalted-deeds",
+   "levels": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "tradition": "arcane",
+   "sources": [
+    {
+     "bookId": "book-of-exalted-deeds",
+     "pdfPage": 62,
+     "printedPage": 62,
+     "section": "Exalted Arcanist · class table",
+     "extractedPageSha256": "7ca5625022c1bf1aa57727348d05d7ef14684dcd7d8c1e4eeaffc68fcee9e8b0",
+     "quote": "Table 5–9: The Exalted Arcanist Base Fort Ref Will Level Attack Bonus Save Save Save Special Spells per Day"
+    },
+    {
+     "bookId": "book-of-exalted-deeds",
+     "pdfPage": 62,
+     "printedPage": 62,
+     "section": "Exalted Arcanist · Spells per Day/Spells Known",
+     "extractedPageSha256": "7ca5625022c1bf1aa57727348d05d7ef14684dcd7d8c1e4eeaffc68fcee9e8b0",
+     "quote": "Spells per Day/Spells Known: At each exalted arcanist level after the first, the character gains new spells per day and spells known as if she had also gained a level in an arcane spellcasting class to which she belonged before adding the prestige class level."
+    }
+   ]
+  },
+  {
+   "classId": "fist-of-raziel",
+   "name": "Fist of Raziel",
+   "bookId": "book-of-exalted-deeds",
+   "levels": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tradition": "divine",
+   "sources": [
+    {
+     "bookId": "book-of-exalted-deeds",
+     "pdfPage": 63,
+     "printedPage": 63,
+     "section": "Fist of Raziel · class table",
+     "extractedPageSha256": "4c7d341bd1a7fa823b9b23afdc5a43972753b3aa2903e368065259fac41dce69",
+     "quote": "Table 5–10: The Fist of Raziel Base Fort Ref Will Level Attack Bonus Save Save Save Special Spells per Day"
+    },
+    {
+     "bookId": "book-of-exalted-deeds",
+     "pdfPage": 63,
+     "printedPage": 63,
+     "section": "Fist of Raziel · Spells per Day",
+     "extractedPageSha256": "4c7d341bd1a7fa823b9b23afdc5a43972753b3aa2903e368065259fac41dce69",
+     "quote": "Spells per Day:Starting at 2nd level, and at each level thereafter, a fist of Raziel gains new spells per day as if she had also gained a level in a divine spellcasting class to which she belonged before adding the prestige class level."
+    }
+   ]
+  },
+  {
+   "classId": "lion-of-talisid",
+   "name": "Lion of Talisid",
+   "bookId": "book-of-exalted-deeds",
+   "levels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tradition": "divine",
+   "sources": [
+    {
+     "bookId": "book-of-exalted-deeds",
+     "pdfPage": 65,
+     "printedPage": 65,
+     "section": "Lion of Talisid · class table",
+     "extractedPageSha256": "3b3ea011ea2e45b75a078ab271a22f2bdb7beefdb891645d23f6754887fae427",
+     "quote": "Table 5–12: The Lion of Talisid Base Fort Ref Will Level Attack Bonus Save Save Save Special Spells per Day"
+    },
+    {
+     "bookId": "book-of-exalted-deeds",
+     "pdfPage": 66,
+     "printedPage": 66,
+     "section": "Lion of Talisid · Spells per Day",
+     "extractedPageSha256": "815be6cc6f88fb7b7bb39b7c90e75a406ce54e668cc37c82e68f3c143e68280f",
+     "quote": "Spells per Day: At each level, a lion of Talisid gains new spells per day as if he had also gained a level in a divine spell- casting class to which he belonged before adding the prestige class level."
+    }
+   ]
+  },
+  {
+   "classId": "prophet-of-erathaol",
+   "name": "Prophet of Erathaol",
+   "bookId": "book-of-exalted-deeds",
+   "levels": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tradition": "any",
+   "sources": [
+    {
+     "bookId": "book-of-exalted-deeds",
+     "pdfPage": 67,
+     "printedPage": 67,
+     "section": "Prophet of Erathaol · class table",
+     "extractedPageSha256": "b323c000ba2793b666931fd5c3ef8019346597fd0732721587288b660b22b016",
+     "quote": "Table 5–13: The Prophet of Erathaol Base Fort Ref Will Level Attack Bonus Save Save Save Special Spells per Day"
+    },
+    {
+     "bookId": "book-of-exalted-deeds",
+     "pdfPage": 67,
+     "printedPage": 67,
+     "section": "Prophet of Erathaol · Spells per Day/Spells Known",
+     "extractedPageSha256": "b323c000ba2793b666931fd5c3ef8019346597fd0732721587288b660b22b016",
+     "quote": "Spells per Day/Spells Known: At 2nd level, and at each level thereafter, a prophet of Erathaol gains new spells per day (and spells known, if applicable) as if she had also gained a level in a spellcasting class she belonged to before adding the pres- tige class."
+    }
+   ]
+  },
+  {
+   "classId": "sentinel-of-bharrai",
+   "name": "Sentinel of Bharrai",
+   "bookId": "book-of-exalted-deeds",
+   "levels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tradition": "any",
+   "sources": [
+    {
+     "bookId": "book-of-exalted-deeds",
+     "pdfPage": 70,
+     "printedPage": 70,
+     "section": "Sentinel of Bharrai · class table",
+     "extractedPageSha256": "221d3f547d01258be7856d840a1d2d6661c66a0a297539aa0acd2538dbebe03b",
+     "quote": "Table 5–15: The Sentinel of Bharrai Base Fort Ref Will Level Attack Bonus Save Save Save Special Spells per Day"
+    },
+    {
+     "bookId": "book-of-exalted-deeds",
+     "pdfPage": 70,
+     "printedPage": 70,
+     "section": "Sentinel of Bharrai · Spells per Day/Spells Known",
+     "extractedPageSha256": "221d3f547d01258be7856d840a1d2d6661c66a0a297539aa0acd2538dbebe03b",
+     "quote": "Spells per Day/Spells Known: At each level, a sentinel of Bharrai gains new spells per day (and spells known, if applica- ble) as if she had also gained a level in a spellcasting class she belonged to before adding the prestige class."
+    }
+   ]
+  },
+  {
+   "classId": "skylord",
+   "name": "Skylord",
+   "bookId": "book-of-exalted-deeds",
+   "levels": [
+    2,
+    4,
+    6,
+    8,
+    10
+   ],
+   "tradition": "any",
+   "sources": [
+    {
+     "bookId": "book-of-exalted-deeds",
+     "pdfPage": 71,
+     "printedPage": 71,
+     "section": "Skylord · class table",
+     "extractedPageSha256": "f02c2329f818eebce6899569ec6da9ba7051c34053b4d5df224900f7b4070c88",
+     "quote": "Table 5–16: The Skylord Base Fort Ref Will Level Attack Bonus Save Save Save Special Spellcasting"
+    },
+    {
+     "bookId": "book-of-exalted-deeds",
+     "pdfPage": 71,
+     "printedPage": 71,
+     "section": "Skylord · Spells per Day/Spells Known",
+     "extractedPageSha256": "f02c2329f818eebce6899569ec6da9ba7051c34053b4d5df224900f7b4070c88",
+     "quote": "Spells per Day/Spells Known: At every second level, a skylord gains new spells per day (and spells known, if applicable) as if he had also gained a level in a spell- casting class he belonged to before adding the prestige class."
+    }
+   ]
+  },
+  {
+   "classId": "stalker-of-kharash",
+   "name": "Stalker of Kharash",
+   "bookId": "book-of-exalted-deeds",
+   "levels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tradition": "divine",
+   "classes": [
+    "ranger"
+   ],
+   "sources": [
+    {
+     "bookId": "book-of-exalted-deeds",
+     "pdfPage": 75,
+     "printedPage": 75,
+     "section": "Stalker of Kharash · class table",
+     "extractedPageSha256": "cce0594db5b2672624bbd0a9ac9173ae4a5e849f54c412507436081aeb5ad980",
+     "quote": "Table 5–18: The Stalker of Kharash Base Fort Ref Will Level Attack Bonus Save Save Save Special Spells per Day"
+    },
+    {
+     "bookId": "book-of-exalted-deeds",
+     "pdfPage": 75,
+     "printedPage": 75,
+     "section": "Stalker of Kharash · Spells per Day",
+     "extractedPageSha256": "cce0594db5b2672624bbd0a9ac9173ae4a5e849f54c412507436081aeb5ad980",
+     "quote": "Spells per Day: Starting at 1st level, and at each stalker of Kharash level thereafter, the character gains new spells per day as if she had also gained a level in the ranger class."
+    }
+   ],
+   "note": "A character without ranger levels gains no spellcasting from these levels (the cited paragraph), so level-up offers nothing to advance."
+  },
+  {
+   "classId": "swanmay",
+   "name": "Swanmay",
+   "bookId": "book-of-exalted-deeds",
+   "levels": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tradition": "divine",
+   "classes": [
+    "druid",
+    "ranger"
+   ],
+   "sources": [
+    {
+     "bookId": "book-of-exalted-deeds",
+     "pdfPage": 76,
+     "printedPage": 76,
+     "section": "Swanmay · class table",
+     "extractedPageSha256": "bc329955a60c1ea216f4658e3989d9ace9efafbdb3ccb1537c6a59f0062fd0c7",
+     "quote": "Table 5–19: The Swanmay Base Fort Ref Will Level Attack Bonus Save Save Save Special Spells per Day"
+    },
+    {
+     "bookId": "book-of-exalted-deeds",
+     "pdfPage": 77,
+     "printedPage": 77,
+     "section": "Swanmay · Spells per Day",
+     "extractedPageSha256": "aea207dcf0026ddec59d6d3a3ad028c867ef653dc1c49ffd73f93973609fe16b",
+     "quote": "Spells per Day: Starting at 2nd level, and at each swanmay level thereafter, the character gains new spells per day as if she had also gained a level in either druid or ranger, whichever class she belonged to before adding the prestige class level."
+    }
+   ]
+  },
+  {
+   "classId": "troubadour-of-stars",
+   "name": "Troubadour of Stars",
+   "bookId": "book-of-exalted-deeds",
+   "levels": [
+    2,
+    4,
+    6,
+    8,
+    10
+   ],
+   "tradition": "arcane-spontaneous",
+   "sources": [
+    {
+     "bookId": "book-of-exalted-deeds",
+     "pdfPage": 79,
+     "printedPage": 79,
+     "section": "Troubadour of Stars · class table",
+     "extractedPageSha256": "7490b9ecd11b075c990560c910a3e73a1d540339ad4083559d19ee59442f06f7",
+     "quote": "Table 5–21: The Troubadour of Stars Base Fort Ref Will Level Attack Bonus Save Save Save Special Spells per Day"
+    },
+    {
+     "bookId": "book-of-exalted-deeds",
+     "pdfPage": 79,
+     "printedPage": 79,
+     "section": "Troubadour of Stars · Spells per Day/Spells Known",
+     "extractedPageSha256": "7490b9ecd11b075c990560c910a3e73a1d540339ad4083559d19ee59442f06f7",
+     "quote": "Spells per Day/Spells Known: At each even- numbered troubadour of stars level, the char- acter gains new spells per day and spells known as if she had also gained a level in an arcane spell- casting class to which she belonged before adding the prestige class level."
+    }
+   ],
+   "note": "The advanced class must cast arcane spells spontaneously (cited paragraph). Level-up names this requirement but does not filter the offered classes."
+  },
+  {
+   "classId": "divine-oracle",
+   "name": "Divine Oracle",
+   "bookId": "complete-divine",
+   "levels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tradition": "any",
+   "sources": [
+    {
+     "bookId": "complete-divine",
+     "pdfPage": 35,
+     "printedPage": 35,
+     "section": "Divine Oracle · class table",
+     "extractedPageSha256": "a504866eb831f9d824f6cd3ff8ea92f6420b7ccaf95c83fe3967eac0ebc8638f",
+     "quote": "Table 2–8: The Divine Oracle Class Base Fort Ref Will Level Attack Bonus Save Save Save Special Spells per Day"
+    },
+    {
+     "bookId": "complete-divine",
+     "pdfPage": 35,
+     "printedPage": 35,
+     "section": "Divine Oracle · Spells per Day/Spells Known",
+     "extractedPageSha256": "a504866eb831f9d824f6cd3ff8ea92f6420b7ccaf95c83fe3967eac0ebc8638f",
+     "quote": "Spells per Day/Spells Known: A divine oracle continues advancing in spellcasting ability as well as gaining the abilities of her new class. Thus, when a new divine oracle level is gained, the character gains new spells per day (and spells known, if applicable) as if she had also gained a level in whatever spellcasting class she belonged to before she added the prestige class."
+    }
+   ]
+  },
+  {
+   "classId": "geomancer",
+   "name": "Geomancer",
+   "bookId": "complete-divine",
+   "levels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tradition": "any",
+   "sources": [
+    {
+     "bookId": "complete-divine",
+     "pdfPage": 42,
+     "printedPage": 42,
+     "section": "Geomancer · class table",
+     "extractedPageSha256": "171ad31f17e5992c609098aeae6488c2b669cb7258058542c7e92160ac4c3c7b",
+     "quote": "Table 2–11: The Geomancer Class Base Fort Ref Will Level Attack Bonus Save Save Save Special Spells per Day/Spells Known"
+    },
+    {
+     "bookId": "complete-divine",
+     "pdfPage": 42,
+     "printedPage": 42,
+     "section": "Geomancer · Spells per Day/Spells Known",
+     "extractedPageSha256": "171ad31f17e5992c609098aeae6488c2b669cb7258058542c7e92160ac4c3c7b",
+     "quote": "Spells per Day/Spells Known: At each geomancer level, the charac- ter gains new spells per day (and spells known, if applicable) as if he had also gained a level in a spellcasting class to which he belonged before adding the prestige class."
+    }
+   ]
+  },
+  {
+   "classId": "seeker-of-the-misty-isle",
+   "name": "Seeker of the Misty Isle",
+   "bookId": "complete-divine",
+   "levels": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9
+   ],
+   "tradition": "divine",
+   "sources": [
+    {
+     "bookId": "complete-divine",
+     "pdfPage": 61,
+     "printedPage": 61,
+     "section": "Seeker of the Misty Isle · class table",
+     "extractedPageSha256": "dfd6c2b31f18c4e46f90fbe3d44bc0a1142f5e5691ffcc7472375485fc99298f",
+     "quote": "Table 2–19: The Seeker of the Misty Isle Class Base Fort Ref Will Level Attack Bonus Save Save Save Special Spells per Day"
+    },
+    {
+     "bookId": "complete-divine",
+     "pdfPage": 62,
+     "printedPage": 62,
+     "section": "Seeker of the Misty Isle · Spells per Day/Spells Known",
+     "extractedPageSha256": "41968c63fc0587bc2fe33a7a9471201e6b1eda75b360a751a0d371a5d37bd727",
+     "quote": "Spells per Day/Spells Known: When a new seeker of the Misty Isle level is gained, the character gains new spells per day (and spells known, if applicable) as if she had also gained a level in what- ever spellcasting class in which she could cast 2nd-level divine spells before she added the prestige class."
+    }
+   ],
+   "reviewLevels": [
+    5,
+    10
+   ],
+   "note": "The paragraph says every new level advances spellcasting, the table shows no advancement at 5th and 10th level. Only the levels both agree on are applied; 5th and 10th level wait for a check of the printed book (DATA-008)."
+  },
+  {
+   "classId": "void-disciple",
+   "name": "Void Disciple",
+   "bookId": "complete-divine",
+   "levels": [
+    2,
+    4,
+    5,
+    6,
+    8,
+    10,
+    11,
+    12
+   ],
+   "tradition": "any",
+   "sources": [
+    {
+     "bookId": "complete-divine",
+     "pdfPage": 72,
+     "printedPage": 72,
+     "section": "Void Disciple · class table",
+     "extractedPageSha256": "217b76cbdc224ea75cf6ef12dbbb5170b14b178c11a05fad42b2f933627377fc",
+     "quote": "Table 2–24: The Void Disciple Class Base Fort Ref Will Level Attack Bonus Save Save Save Special Spells per Day"
+    },
+    {
+     "bookId": "complete-divine",
+     "pdfPage": 72,
+     "printedPage": 72,
+     "section": "Void Disciple · Spells per Day/Spells Known",
+     "extractedPageSha256": "217b76cbdc224ea75cf6ef12dbbb5170b14b178c11a05fad42b2f933627377fc",
+     "quote": "Spells per Day/Spells Known: A void disciple con- tinues her magical training while mastering the powers of void. At 2nd, 4th, 5th, 6th, 8th, 10th, 11th, and 12th level, the character gains new spells per day (and spells known, if applicable) as if she had also gained one level in a previous spellcasting class."
+    }
+   ],
+   "note": "The advanced class must be one that could cast 3rd-level spells (cited paragraph). Level-up does not check this."
+  },
+  {
+   "classId": "exorcist-of-the-silver-flame",
+   "name": "Exorcist Of The Silver Flame",
+   "bookId": "eberron-campaign-setting",
+   "levels": [
+    2,
+    3,
+    5,
+    6,
+    8,
+    9
+   ],
+   "tradition": "divine",
+   "classes": [
+    "cleric",
+    "paladin"
+   ],
+   "sources": [
+    {
+     "bookId": "eberron-campaign-setting",
+     "pdfPage": 80,
+     "printedPage": 77,
+     "section": "Exorcist Of The Silver Flame · class table",
+     "extractedPageSha256": "3b0f03f1cf9944b5567c86890877e0fe8f953139ea2d509679820913173d9def",
+     "quote": "THE EXORCIST OF THE SILVER FLAME Base Attack Fort Ref Will Level Bonus Save Save Save Special Spells per Day"
+    },
+    {
+     "bookId": "eberron-campaign-setting",
+     "pdfPage": 80,
+     "printedPage": 77,
+     "section": "Exorcist Of The Silver Flame · Spells per Day",
+     "extractedPageSha256": "3b0f03f1cf9944b5567c86890877e0fe8f953139ea2d509679820913173d9def",
+     "quote": "Spells per Day: At 2nd level and at the higher levels indicated on the table, when a new exorcist of the Silver Flame level is gained, the character gains new spells per day as if she had also gained a cleric or paladin level."
+    }
+   ]
+  },
+  {
+   "classId": "heir-of-siberys",
+   "name": "Heir Of Siberys",
+   "bookId": "eberron-campaign-setting",
+   "levels": [
+    2,
+    3
+   ],
+   "tradition": "any",
+   "sources": [
+    {
+     "bookId": "eberron-campaign-setting",
+     "pdfPage": 84,
+     "printedPage": 81,
+     "section": "Heir Of Siberys · class table",
+     "extractedPageSha256": "35fc58a23ba000ea420c6f73ab333b62a1f7b6b648551b0a1f7401c913c5483e",
+     "quote": "THE HEIR OF SIBERYS Base Attack Fort Ref Will Level Bonus Save Save Save Special Spells per Day"
+    },
+    {
+     "bookId": "eberron-campaign-setting",
+     "pdfPage": 84,
+     "printedPage": 81,
+     "section": "Heir Of Siberys · Spells per Day",
+     "extractedPageSha256": "35fc58a23ba000ea420c6f73ab333b62a1f7b6b648551b0a1f7401c913c5483e",
+     "quote": "Spells per Day: At 2nd and 3rd level, an heir of Siberys who previously had levels in a spellcasting class gains new spells per day as if he had also gained a level in that class."
+    }
+   ],
+   "note": "A character with no spellcasting class gains a bonus feat instead (cited paragraph). Arcanum offers no advancement then; the bonus feat is chosen by hand."
+  },
+  {
+   "classId": "dragon-devotee",
+   "name": "Dragon Devotee",
+   "bookId": "races-of-the-dragon",
+   "levels": [
+    3,
+    5
+   ],
+   "tradition": "arcane",
+   "classes": [
+    "sorcerer"
+   ],
+   "sources": [
+    {
+     "bookId": "races-of-the-dragon",
+     "pdfPage": 85,
+     "printedPage": 85,
+     "section": "Dragon Devotee · class table",
+     "extractedPageSha256": "dc9f5f93a5b925323be0ec2ec2aeb7f8fb5e75c4898bc889b59528a3c044d065",
+     "quote": "Table 5–4: The Dragon Devotee Hit Die: d6 Base Attack Fort Ref Will Level Bonus Save Save Save Special Spellcasting"
+    },
+    {
+     "bookId": "races-of-the-dragon",
+     "pdfPage": 85,
+     "printedPage": 85,
+     "section": "Dragon Devotee · Spellcasting",
+     "extractedPageSha256": "dc9f5f93a5b925323be0ec2ec2aeb7f8fb5e75c4898bc889b59528a3c044d065",
+     "quote": "Spellcasting: At 3rd level and 5th level, you gain spells per day, spells known, and an increase in caster level as if you had also gained a level in sorcerer."
+    }
+   ],
+   "note": "A character without sorcerer levels gains spellcasting as a 1st-level sorcerer by the cited paragraph. Arcanum cannot start sorcerer casting without a sorcerer level; the DM records it by hand."
+  },
+  {
+   "classId": "dispassionate-watcher-of-chronepsis",
+   "name": "Dispassionate Watcher of Chronepsis",
+   "bookId": "draconomicon",
+   "levels": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "tradition": "divine",
+   "sources": [
+    {
+     "bookId": "draconomicon",
+     "pdfPage": 90,
+     "printedPage": 90,
+     "section": "Dispassionate Watcher of Chronepsis · class table",
+     "extractedPageSha256": "6b4d8e7a4f0a9d8baaa9c3e7a7d84aac955d2f3ed9d14745f7552286ce482f78",
+     "quote": "Table 2–6: The Dispassionate Watcher of Chronepsis Class Base Fort Ref Will Level Attack Bonus Save Save Save Special Spellcasting"
+    },
+    {
+     "bookId": "draconomicon",
+     "pdfPage": 90,
+     "printedPage": 90,
+     "section": "Dispassionate Watcher of Chronepsis · Spellcasting",
+     "extractedPageSha256": "6b4d8e7a4f0a9d8baaa9c3e7a7d84aac955d2f3ed9d14745f7552286ce482f78",
+     "quote": "Spellcasting: From 2nd level on, when a new dispas- sionate watcher level is gained, the dragon gains new spells per day as if it had also gained a level in a divine spellcast- ing class it belonged to before it added the prestige class."
+    }
+   ]
+  },
+  {
+   "classId": "sacred-warder-of-bahamut",
+   "name": "Sacred Warder of Bahamut",
+   "bookId": "draconomicon",
+   "levels": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "tradition": "divine",
+   "sources": [
+    {
+     "bookId": "draconomicon",
+     "pdfPage": 96,
+     "printedPage": 96,
+     "section": "Sacred Warder of Bahamut · class table",
+     "extractedPageSha256": "e47e46a4db40f4d81f1b029896b6ea08eda1b00fafb48d7d39b5dcda266f22da",
+     "quote": "Table 2–10: The Sacred Warder of Bahamut Class Base Fort Ref Will Level Attack Bonus Save Save Save Special Spellcasting"
+    },
+    {
+     "bookId": "draconomicon",
+     "pdfPage": 97,
+     "printedPage": 97,
+     "section": "Sacred Warder of Bahamut · Spellcasting",
+     "extractedPageSha256": "ee17c08b7d707de5b9e7738140e716e3124d8af3665ca26ace5d5c32dbefeeec",
+     "quote": "Spellcasting: From 2nd level on, when a new sacred warder level is gained, the dragon gains new spells per day as if it had also gained a level in a divine spellcasting class it belonged to before it added the prestige class."
+    }
+   ]
+  },
+  {
+   "classId": "unholy-ravager-of-tiamat",
+   "name": "Unholy Ravager of Tiamat",
+   "bookId": "draconomicon",
+   "levels": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "tradition": "divine",
+   "sources": [
+    {
+     "bookId": "draconomicon",
+     "pdfPage": 99,
+     "printedPage": 99,
+     "section": "Unholy Ravager of Tiamat · class table",
+     "extractedPageSha256": "fdae0afb1918b2533ea25ee6da491e6c73b4962e1aaac98c4d3d8c1313b36105",
+     "quote": "Table 2–11: The Unholy Ravager of Tiamat Class Base Fort Ref Will Level Attack Bonus Save Save Save Special Spellcasting"
+    },
+    {
+     "bookId": "draconomicon",
+     "pdfPage": 98,
+     "printedPage": 98,
+     "section": "Unholy Ravager of Tiamat · Spellcasting",
+     "extractedPageSha256": "6efa41769beed42127aad99833ea31321839018794fb053490b3a04a3029d185",
+     "quote": "Spellcasting: From 2nd level on, when a new unholy ravager level is gained, the dragon gains new spells per day as if it had also gained a level in a divine spellcasting class it belonged to before it added the prestige class."
+    }
+   ]
+  },
+  {
+   "classId": "dracolyte",
+   "name": "Dracolyte",
+   "bookId": "draconomicon",
+   "levels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "tradition": "divine",
+   "sources": [
+    {
+     "bookId": "draconomicon",
+     "pdfPage": 122,
+     "printedPage": 122,
+     "section": "Dracolyte · class table",
+     "extractedPageSha256": "be33a28f344dd610b8ef5373c7974276f753f8de532737fce23b4364cb50b911",
+     "quote": "Table 3–3: The Dracolyte Class Base Fort Ref Will Level Attack Bonus Save Save Save Special Spellcasting"
+    },
+    {
+     "bookId": "draconomicon",
+     "pdfPage": 122,
+     "printedPage": 122,
+     "section": "Dracolyte · Spellcasting",
+     "extractedPageSha256": "be33a28f344dd610b8ef5373c7974276f753f8de532737fce23b4364cb50b911",
+     "quote": "Spellcasting: When a new dracolyte level is gained, the character gains new spells per day as if he had also gained a level in a divine spellcasting class he belonged to before he added the prestige class."
+    }
+   ]
+  },
+  {
+   "classId": "dragonslayer",
+   "name": "Dragonslayer",
+   "bookId": "draconomicon",
+   "levels": [
+    1,
+    3,
+    5,
+    7,
+    9
+   ],
+   "tradition": "any",
+   "sources": [
+    {
+     "bookId": "draconomicon",
+     "pdfPage": 126,
+     "printedPage": 126,
+     "section": "Dragonslayer · class table",
+     "extractedPageSha256": "578c548d5f359447c3b0c6809d3d0793f6355d9024c625ab37e300996e955660",
+     "quote": "Table 3–6 The Dragonslayer Class Base Fort Ref Will Level Attack Bonus Save Save Save Special Spellcasting"
+    },
+    {
+     "bookId": "draconomicon",
+     "pdfPage": 126,
+     "printedPage": 126,
+     "section": "Dragonslayer · Spellcasting",
+     "extractedPageSha256": "578c548d5f359447c3b0c6809d3d0793f6355d9024c625ab37e300996e955660",
+     "quote": "Spellcasting: Each time a character attains an odd- numbered dragonslayer level, the character gains new spells per day and spells known as if he had also gained a level in a spellcasting class he belonged to before he added the prestige class."
+    }
+   ]
+  },
+  {
+   "classId": "dragonsong-lyrist",
+   "name": "Dragonsong Lyrist",
+   "bookId": "draconomicon",
+   "levels": [
+    2,
+    4
+   ],
+   "tradition": "any",
+   "sources": [
+    {
+     "bookId": "draconomicon",
+     "pdfPage": 128,
+     "printedPage": 128,
+     "section": "Dragonsong Lyrist · class table",
+     "extractedPageSha256": "29cbc0d3918e04f5fecb7383aecb156fd89e2640f80df6613c0d9ec9876828fb",
+     "quote": "Table 3–7: The Dragonsong Lyrist Class Base Fort Ref Will Level Attack Bonus Save Save Save Special Spellcasting"
+    },
+    {
+     "bookId": "draconomicon",
+     "pdfPage": 128,
+     "printedPage": 128,
+     "section": "Dragonsong Lyrist · Spellcasting",
+     "extractedPageSha256": "29cbc0d3918e04f5fecb7383aecb156fd89e2640f80df6613c0d9ec9876828fb",
+     "quote": "Spellcasting: Each time an even-numbered dragonsong lyrist level is gained, the character gains new spells per day and spells known as if she had also gained a level in a spell- casting class she belonged to before she added the prestige class."
+    }
+   ]
+  },
+  {
+   "classId": "platinum-knight",
+   "name": "Platinum Knight",
+   "bookId": "draconomicon",
+   "levels": [
+    2,
+    4,
+    6,
+    8,
+    10
+   ],
+   "tradition": "any",
+   "sources": [
+    {
+     "bookId": "draconomicon",
+     "pdfPage": 134,
+     "printedPage": 134,
+     "section": "Platinum Knight · class table",
+     "extractedPageSha256": "85ebdb997c35bc414fd74d25d2f916195012d77f93627f2c9e9a069d0dca6e32",
+     "quote": "Table 3–11: The Platinum Knight Class Base Fort Ref Will Level Attack Bonus Save Save Save Special Spellcasting"
+    },
+    {
+     "bookId": "draconomicon",
+     "pdfPage": 134,
+     "printedPage": 134,
+     "section": "Platinum Knight · Spellcasting",
+     "extractedPageSha256": "85ebdb997c35bc414fd74d25d2f916195012d77f93627f2c9e9a069d0dca6e32",
+     "quote": "Spellcasting: When an even-numbered platinum knight level is gained, the character gains new spells per day as if he had also gained a level in a spellcasting class he belonged to before he added the prestige class."
+    }
+   ]
+  },
+  {
+   "classId": "talon-of-tiamat",
+   "name": "Talon of Tiamat",
+   "bookId": "draconomicon",
+   "levels": [
+    2,
+    4,
+    6,
+    8,
+    10
+   ],
+   "tradition": "any",
+   "sources": [
+    {
+     "bookId": "draconomicon",
+     "pdfPage": 135,
+     "printedPage": 135,
+     "section": "Talon of Tiamat · class table",
+     "extractedPageSha256": "c36bee575b082dbf411e213dbfc231d38ee526374dd23b95ff3b0f4efa3b17e7",
+     "quote": "Table 3–12: The Talon of Tiamat Class Base Fort Ref Will Level Attack Bonus Save Save Save Special Spellcasting"
+    },
+    {
+     "bookId": "draconomicon",
+     "pdfPage": 135,
+     "printedPage": 135,
+     "section": "Talon of Tiamat · Spellcasting",
+     "extractedPageSha256": "c36bee575b082dbf411e213dbfc231d38ee526374dd23b95ff3b0f4efa3b17e7",
+     "quote": "Spellcasting: When an even-numbered talon of Tiamat level is gained, the character gains new spells per day as if he had also gained a level in a spell- casting class he belonged to before he added the prestige class."
+    }
+   ]
+  }
+ ]
+}
