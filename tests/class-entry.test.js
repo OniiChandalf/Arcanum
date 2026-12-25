@@ -101,8 +101,8 @@ test('base, NPC, custom and already-held classes need no entry check; unrecorded
  const ch=rogue();
  for(const id of ['fighter','rogue','adept','warlock'])assert.equal(R.classEntryReport(ch,id),null,id);
  assert.equal(R.classEntryReport(ch,'no-such-class'),null);
- const shadowdancer=R.classEntryReport(ch,'shadowdancer');
- assert.equal(shadowdancer.status,'review');assert.equal(shadowdancer.rule,null);
+ const unrecorded=R.classEntryReport(ch,'red-wizard');
+ assert.equal(unrecorded.status,'review');assert.equal(unrecorded.rule,null);
  const lookalike={id:'duelist',name:'Duelist',core:false,custom:true,referenceId:'class-duelist'};
  assert.equal(entryRuleForClass('duelist',lookalike),null);
  assert.equal(evaluateClassEntry('duelist',{...R.getClass('duelist'),referenceId:'class-other'},{}).rule,null,'a different reference entry gets no automatic result');
@@ -113,7 +113,7 @@ test('base, NPC, custom and already-held classes need no entry check; unrecorded
 
 test('checking entry never changes the character',()=>{
  const ch=rogue(),before=structuredClone(ch);
- R.classEntryReport(ch,'duelist');R.classEntryReport(ch,'shadowdancer');
+ R.classEntryReport(ch,'duelist');R.classEntryReport(ch,'shadowdancer');R.classEntryReport(ch,'arcane-trickster');
  assert.deepEqual(ch,before);
 });
 
@@ -168,7 +168,7 @@ test('a qualified candidate can continue; an unrecorded prestige class keeps the
  assert.match(report.textContent,/requirements met/);
  assert.equal(button(ctx.document,'Continue').disabled,false);
  assert.equal(ctx.document.querySelector('[aria-label="My DM allows this class"]'),null);
- ctx.choose('shadowdancer');
+ ctx.choose('dervish');
  const notice=await until(()=>ctx.document.querySelector('.class-entry-review'),'review notice');
  assert.match(notice.textContent,/no verified automatic entry check/);
  assert.equal(button(ctx.document,'Continue').disabled,false,'unrecorded classes keep the previous non-blocking behaviour');

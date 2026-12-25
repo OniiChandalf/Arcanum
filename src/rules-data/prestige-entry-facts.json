@@ -1,0 +1,520 @@
+{
+ "schemaVersion": 1,
+ "kind": "prestige-entry-facts",
+ "ruleSet": "dnd-3.5",
+ "scope": "Reviewed facts that prestige class entry requirements need beyond abilities, skills and feats: which feats are metamagic or item creation feats, sneak attack dice by class, which classes cast arcane spells without preparation, and which spells a caster has access to without recording them. Only the classes and feats listed here are credited automatically; anything else that may count is shown for DM review.",
+ "featTypes": [
+  {
+   "type": "metamagic",
+   "name": "Empower Spell",
+   "ids": [
+    "feat-empower-spell",
+    "player-s-handbook-feat-empower-spell"
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 93,
+     "printedPage": 93,
+     "section": "Empower Spell · heading",
+     "extractedPageSha256": "8c4375e0667ab3888614bf832908daf0cbdd0fbbfba7d2e194d686a09822fc6a",
+     "quote": "EMPOWER SPELL [METAMAGIC]"
+    }
+   ]
+  },
+  {
+   "type": "metamagic",
+   "name": "Enlarge Spell",
+   "ids": [
+    "feat-enlarge-spell",
+    "player-s-handbook-feat-enlarge-spell"
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 94,
+     "printedPage": 94,
+     "section": "Enlarge Spell · heading",
+     "extractedPageSha256": "12c8a8034ee7e36499576a0f1b5375f75b30ef493674054a800de3cfd916f63c",
+     "quote": "ENLARGE SPELL [METAMAGIC]"
+    }
+   ]
+  },
+  {
+   "type": "metamagic",
+   "name": "Extend Spell",
+   "ids": [
+    "feat-extend-spell",
+    "player-s-handbook-feat-extend-spell"
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 94,
+     "printedPage": 94,
+     "section": "Extend Spell · heading",
+     "extractedPageSha256": "12c8a8034ee7e36499576a0f1b5375f75b30ef493674054a800de3cfd916f63c",
+     "quote": "EXTEND SPELL [METAMAGIC]"
+    }
+   ]
+  },
+  {
+   "type": "metamagic",
+   "name": "Heighten Spell",
+   "ids": [
+    "feat-heighten-spell",
+    "player-s-handbook-feat-heighten-spell"
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 95,
+     "printedPage": 95,
+     "section": "Heighten Spell · heading",
+     "extractedPageSha256": "a658659aaad70a843d8a2b0cca2f24f21ee78e587268c4487a1480c9ba5dca7b",
+     "quote": "HEIGHTEN SPELL [METAMAGIC]"
+    }
+   ]
+  },
+  {
+   "type": "metamagic",
+   "name": "Maximize Spell",
+   "ids": [
+    "feat-maximize-spell",
+    "player-s-handbook-feat-maximize-spell"
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 97,
+     "printedPage": 97,
+     "section": "Maximize Spell · heading",
+     "extractedPageSha256": "eef5198cf5406417e0b8e7a361f8f3159a4d968f4cbcb2df35ce04b15264b168",
+     "quote": "MAXIMIZE SPELL [METAMAGIC]"
+    }
+   ]
+  },
+  {
+   "type": "metamagic",
+   "name": "Quicken Spell",
+   "ids": [
+    "feat-quicken-spell",
+    "player-s-handbook-feat-quicken-spell"
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 98,
+     "printedPage": 98,
+     "section": "Quicken Spell · heading",
+     "extractedPageSha256": "a1453ccbe59bc489ee72beab11fadb26efbacda13be6c79bb3c096648d34a310",
+     "quote": "QUICKEN SPELL [METAMAGIC]"
+    }
+   ]
+  },
+  {
+   "type": "metamagic",
+   "name": "Silent Spell",
+   "ids": [
+    "feat-silent-spell",
+    "player-s-handbook-feat-silent-spell"
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 100,
+     "printedPage": 100,
+     "section": "Silent Spell · heading",
+     "extractedPageSha256": "bda6b0d8eb05cea3831de4e1ba142a567acd928b01de8e433caebfaa85479e60",
+     "quote": "SILENT SPELL [METAMAGIC]"
+    }
+   ]
+  },
+  {
+   "type": "metamagic",
+   "name": "Still Spell",
+   "ids": [
+    "feat-still-spell",
+    "player-s-handbook-feat-still-spell"
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 101,
+     "printedPage": 101,
+     "section": "Still Spell · heading",
+     "extractedPageSha256": "f11d6acc8ca68eae18f5b63c5c315a42acd135f7451e8d8669cf21f44d4021ef",
+     "quote": "STILL SPELL [METAMAGIC]"
+    }
+   ]
+  },
+  {
+   "type": "metamagic",
+   "name": "Widen Spell",
+   "ids": [
+    "feat-widen-spell",
+    "player-s-handbook-feat-widen-spell"
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 102,
+     "printedPage": 102,
+     "section": "Widen Spell · heading",
+     "extractedPageSha256": "7fb1159fcdd1c6ae58d4df8ff80662f49ed2f6c2ca92798dcd691994b931288d",
+     "quote": "WIDEN SPELL [METAMAGIC]"
+    }
+   ]
+  },
+  {
+   "type": "item-creation",
+   "name": "Brew Potion",
+   "ids": [
+    "feat-brew-potion",
+    "player-s-handbook-feat-brew-potion"
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 89,
+     "printedPage": 89,
+     "section": "Brew Potion · heading",
+     "extractedPageSha256": "ab8e62dd42215efc050bb4eb356e71f93785408fb275e85a17a6c7d01a607cab",
+     "quote": "BREW POTION [ITEM CREATION]"
+    }
+   ]
+  },
+  {
+   "type": "item-creation",
+   "name": "Craft Magic Arms and Armor",
+   "ids": [
+    "feat-craft-magic-arms-and-armor",
+    "player-s-handbook-feat-craft-magic-arms-and-armor"
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 92,
+     "printedPage": 92,
+     "section": "Craft Magic Arms and Armor · heading",
+     "extractedPageSha256": "c5487f0ca7be775c00e3c6a1234558f48857cfecd1dd9f2163994659beeff819",
+     "quote": "CRAFT MAGIC ARMS AND ARMOR [ITEM CREATION]"
+    }
+   ]
+  },
+  {
+   "type": "item-creation",
+   "name": "Craft Rod",
+   "ids": [
+    "feat-craft-rod",
+    "player-s-handbook-feat-craft-rod"
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 92,
+     "printedPage": 92,
+     "section": "Craft Rod · heading",
+     "extractedPageSha256": "c5487f0ca7be775c00e3c6a1234558f48857cfecd1dd9f2163994659beeff819",
+     "quote": "CRAFT ROD [ITEM CREATION]"
+    }
+   ]
+  },
+  {
+   "type": "item-creation",
+   "name": "Craft Staff",
+   "ids": [
+    "feat-craft-staff",
+    "player-s-handbook-feat-craft-staff"
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 92,
+     "printedPage": 92,
+     "section": "Craft Staff · heading",
+     "extractedPageSha256": "c5487f0ca7be775c00e3c6a1234558f48857cfecd1dd9f2163994659beeff819",
+     "quote": "CRAFT STAFF [ITEM CREATION]"
+    }
+   ]
+  },
+  {
+   "type": "item-creation",
+   "name": "Craft Wand",
+   "ids": [
+    "feat-craft-wand",
+    "player-s-handbook-feat-craft-wand"
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 92,
+     "printedPage": 92,
+     "section": "Craft Wand · heading",
+     "extractedPageSha256": "c5487f0ca7be775c00e3c6a1234558f48857cfecd1dd9f2163994659beeff819",
+     "quote": "CRAFT WAND [ITEM CREATION]"
+    }
+   ]
+  },
+  {
+   "type": "item-creation",
+   "name": "Craft Wondrous Item",
+   "ids": [
+    "feat-craft-wondrous-item",
+    "player-s-handbook-feat-craft-wondrous-item"
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 92,
+     "printedPage": 92,
+     "section": "Craft Wondrous Item · heading",
+     "extractedPageSha256": "c5487f0ca7be775c00e3c6a1234558f48857cfecd1dd9f2163994659beeff819",
+     "quote": "CRAFT WONDROUS ITEM [ITEM CREATION]"
+    }
+   ]
+  },
+  {
+   "type": "item-creation",
+   "name": "Forge Ring",
+   "ids": [
+    "feat-forge-ring",
+    "player-s-handbook-feat-forge-ring"
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 94,
+     "printedPage": 94,
+     "section": "Forge Ring · heading",
+     "extractedPageSha256": "12c8a8034ee7e36499576a0f1b5375f75b30ef493674054a800de3cfd916f63c",
+     "quote": "FORGE RING [ITEM CREATION]"
+    }
+   ]
+  },
+  {
+   "type": "item-creation",
+   "name": "Scribe Scroll",
+   "ids": [
+    "feat-scribe-scroll",
+    "player-s-handbook-feat-scribe-scroll"
+   ],
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 99,
+     "printedPage": 99,
+     "section": "Scribe Scroll · heading",
+     "extractedPageSha256": "a4411d0b0e591cc30c2ba133d725af0516b00b23f4801176ec9bc8f868fe59cf",
+     "quote": "SCRIBE SCROLL [ITEM CREATION]"
+    }
+   ]
+  }
+ ],
+ "sneakAttack": {
+  "stacking": [
+   {
+    "bookId": "dungeon-master-s-guide",
+    "pdfPage": 180,
+    "printedPage": 180,
+    "section": "Assassin · Sneak Attack",
+    "extractedPageSha256": "ee197c223f6e339ca9f85ae8c12074b0ed04dc5ee079b6d73daff7b92279eadd",
+    "quote": "If an assassin gets a sneak attack bonus from another source (such as rogue levels), the bonuses on damage stack."
+   },
+   {
+    "bookId": "dungeon-master-s-guide",
+    "pdfPage": 182,
+    "printedPage": 182,
+    "section": "Blackguard · Sneak Attack",
+    "extractedPageSha256": "9653faaaff8a06780f38cc596b2cd3bc618e529ea9e8e6917cf6f418f690b51b",
+    "quote": "If a blackguard gets a sneak attack bonus from another source (such as rogue levels), the bonuses on damage stack."
+   }
+  ],
+  "classes": [
+   {
+    "classId": "rogue",
+    "classReferenceId": "class-rogue",
+    "firstLevel": 1,
+    "every": 2,
+    "sources": [
+     {
+      "bookId": "player-s-handbook",
+      "pdfPage": 50,
+      "printedPage": 50,
+      "section": "Rogue · Sneak Attack",
+      "extractedPageSha256": "3b2640fafbe4fecbca1b8e7be0acbc3abffcf359916682e749db9e659e70aa2c",
+      "quote": "This extra damage is 1d6 at 1st level, and it increases by 1d6 every two rogue levels thereafter."
+     }
+    ]
+   },
+   {
+    "classId": "assassin",
+    "classReferenceId": "class-assassin",
+    "firstLevel": 1,
+    "every": 2,
+    "sources": [
+     {
+      "bookId": "dungeon-master-s-guide",
+      "pdfPage": 180,
+      "printedPage": 180,
+      "section": "Assassin · Table 6–4",
+      "extractedPageSha256": "ee197c223f6e339ca9f85ae8c12074b0ed04dc5ee079b6d73daff7b92279eadd",
+      "quote": "Table 6–4: The Assassin"
+     },
+     {
+      "bookId": "dungeon-master-s-guide",
+      "pdfPage": 180,
+      "printedPage": 180,
+      "section": "Assassin · Table 6–4, 1st level",
+      "extractedPageSha256": "ee197c223f6e339ca9f85ae8c12074b0ed04dc5ee079b6d73daff7b92279eadd",
+      "quote": "1st +0 +0 +2 +0 Sneak attack +1d6, death attack, poison use, spells"
+     },
+     {
+      "bookId": "dungeon-master-s-guide",
+      "pdfPage": 180,
+      "printedPage": 180,
+      "section": "Assassin · Table 6–4, 3rd level",
+      "extractedPageSha256": "ee197c223f6e339ca9f85ae8c12074b0ed04dc5ee079b6d73daff7b92279eadd",
+      "quote": "3rd +2 +1 +3 +1 Sneak attack +2d6"
+     },
+     {
+      "bookId": "dungeon-master-s-guide",
+      "pdfPage": 180,
+      "printedPage": 180,
+      "section": "Assassin · Sneak Attack",
+      "extractedPageSha256": "ee197c223f6e339ca9f85ae8c12074b0ed04dc5ee079b6d73daff7b92279eadd",
+      "quote": "The extra damage dealt increases by +1d6 every other level (2nd, 4th, 6th, 8th, and 10th)."
+     }
+    ],
+    "offset": 1,
+    "secondary": {
+     "firstLevel": 1,
+     "every": 2,
+     "offset": 0,
+     "reading": "Table 6–4: +1d6 at 1st level and one more die at 3rd, 5th, 7th and 9th"
+    },
+    "precedence": {
+     "rule": "The text is primary over a table entry: \"One example of a primary/secondary source is text taking precedence over a table entry.\"",
+     "source": "Player's Handbook v.3.5 Errata 2/17/06 (Wizards of the Coast), Errata Rule: Primary Sources",
+     "reading": "text: +1d6 at 1st level, then one more die at 2nd, 4th, 6th, 8th and 10th"
+    }
+   },
+   {
+    "classId": "blackguard",
+    "classReferenceId": "class-blackguard",
+    "firstLevel": 4,
+    "every": 3,
+    "sources": [
+     {
+      "bookId": "dungeon-master-s-guide",
+      "pdfPage": 182,
+      "printedPage": 182,
+      "section": "Blackguard · Sneak Attack",
+      "extractedPageSha256": "9653faaaff8a06780f38cc596b2cd3bc618e529ea9e8e6917cf6f418f690b51b",
+      "quote": "This ability, gained at 4th level, is like the rogue ability of the same name. The extra damage increases by +1d6 every third level beyond 4th (7th and 10th)."
+     }
+    ]
+   }
+  ]
+ },
+ "spontaneousArcane": [
+  {
+   "classId": "bard",
+   "classReferenceId": "class-bard",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 28,
+     "printedPage": 28,
+     "section": "Bard · Spells",
+     "extractedPageSha256": "8b72752af19eab26afe5d851d3f556bedbb1f427481309851316143ee8400944",
+     "quote": "He can cast any spell he knows without preparing it ahead of time, the way a wizard or cleric must (see below)."
+    }
+   ]
+  },
+  {
+   "classId": "sorcerer",
+   "classReferenceId": "class-sorcerer",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 54,
+     "printedPage": 54,
+     "section": "Sorcerer · Spells",
+     "extractedPageSha256": "011865b500154c8aba0e21fc2dc6ecf98eb64d2a10ba0ee0cd3bf7a36e2cf105",
+     "quote": "He can cast any spell he knows without preparing it ahead of time, the way a wizard or a cleric must (see below)."
+    }
+   ]
+  },
+  {
+   "classId": "assassin",
+   "classReferenceId": "class-assassin",
+   "sources": [
+    {
+     "bookId": "dungeon-master-s-guide",
+     "pdfPage": 181,
+     "printedPage": 181,
+     "section": "Assassin · Spells",
+     "extractedPageSha256": "280e5b41c7411e9f08c1dfbff848c666c79e6ef389f88adf8f296e263d342488",
+     "quote": "Beginning at 1st level, an assassin gains the ability to cast a number of arcane spells."
+    },
+    {
+     "bookId": "dungeon-master-s-guide",
+     "pdfPage": 181,
+     "printedPage": 181,
+     "section": "Assassin · Spells",
+     "extractedPageSha256": "280e5b41c7411e9f08c1dfbff848c666c79e6ef389f88adf8f296e263d342488",
+     "quote": "An assassin casts spells just as a bard does."
+    }
+   ]
+  }
+ ],
+ "spellAccess": [
+  {
+   "classId": "cleric",
+   "classReferenceId": "class-cleric",
+   "access": "whole-list",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 32,
+     "printedPage": 32,
+     "section": "Cleric · Spells",
+     "extractedPageSha256": "f4d70e34dfc68c81fe5cf6308b5c65cafd95556edd093b08b1867a08d7251760",
+     "quote": "A cleric may prepare and cast any spell on the cleric spell list (page 183), provided that he can cast spells of that level"
+    }
+   ]
+  },
+  {
+   "classId": "druid",
+   "classReferenceId": "class-druid",
+   "access": "whole-list",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 35,
+     "printedPage": 35,
+     "section": "Druid · Spells",
+     "extractedPageSha256": "dc1db05cc8bc7dab0291a1cd5d94a6abc1c333ae517ed1abef6918fb5869ce4e",
+     "quote": "A druid may prepare and cast any spell on the druid spell list (page 189), provided that she can cast spells of that level"
+    }
+   ]
+  },
+  {
+   "classId": "wizard",
+   "classReferenceId": "class-wizard",
+   "access": "cantrips-unless-prohibited",
+   "sources": [
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 57,
+     "printedPage": 57,
+     "section": "Wizard · Spellbooks",
+     "extractedPageSha256": "8a2be8c7a55f1232d4e78d4ef025b5c743e96fc3bdff5c5ddf124b55a029c8b4",
+     "quote": "A wizard begins play with a spellbook containing all 0-level wizard spells (except those from her prohibited school or schools, if any; see School Specialization, page 57)"
+    }
+   ]
+  }
+ ],
+ "interpretations": []
+}

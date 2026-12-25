@@ -1,0 +1,78 @@
+{
+ "schemaVersion": 1,
+ "kind": "spell-class-abbreviations",
+ "ruleSet": "dnd-3.5",
+ "scope": "Class abbreviations in the Level line of book spell entries (for example \"Sor/Wiz 3\"), so that a spell from an enabled book is offered to the class it names.",
+ "abbreviations": {
+  "bard": "brd",
+  "cleric": "clr",
+  "druid": "drd",
+  "paladin": "pal",
+  "ranger": "rgr",
+  "sorcerer": "sor",
+  "wizard": "wiz"
+ },
+ "sources": [
+  {
+   "bookId": "player-s-handbook",
+   "pdfPage": 174,
+   "printedPage": 174,
+   "section": "Spell Descriptions · Level",
+   "extractedPageSha256": "2fcb527ad5d8682ee2815e578e6e75b1a23b483ecb72c2e0f40ad25e469b0932",
+   "quote": "Names of spellcasting classes are abbreviated as follows: bard Brd; cleric Clr; druid Drd; paladin Pal; ranger Rgr; sorcerer Sor; wizard Wiz."
+  }
+ ],
+ "levelCorrections": [
+  {
+   "entryId": "player-s-handbook-spell-acid-splash",
+   "levels": {
+    "sorcerer": 0,
+    "wizard": 0
+   },
+   "reason": "The extracted Level line belongs to the neighbouring spell (aid, fly or web has no extracted entry); the cited page gives this Level line. Applies only while the entry still carries wrongLevelLine, so a repaired catalog entry (DATA-006 in the PR 23 source review) is used as it is.",
+   "source": {
+    "bookId": "player-s-handbook",
+    "pdfPage": 196,
+    "printedPage": 196,
+    "section": "Spell Descriptions",
+    "extractedPageSha256": "c2460418ef128171cdc20aa04e2503798f4d4eacbd960d277dab17f902628b56",
+    "quote": "Acid Splash Conjuration (Creation) [Acid] Level: Sor/Wiz 0"
+   },
+   "wrongLevelLine": "Clr 2, Good 2, Luck 2"
+  },
+  {
+   "entryId": "player-s-handbook-spell-flesh-to-stone",
+   "levels": {
+    "sorcerer": 6,
+    "wizard": 6
+   },
+   "reason": "The extracted Level line belongs to the neighbouring spell (aid, fly or web has no extracted entry); the cited page gives this Level line. Applies only while the entry still carries wrongLevelLine, so a repaired catalog entry (DATA-006 in the PR 23 source review) is used as it is.",
+   "source": {
+    "bookId": "player-s-handbook",
+    "pdfPage": 232,
+    "printedPage": 232,
+    "section": "Spell Descriptions",
+    "extractedPageSha256": "8005d9d7e7ee264dbe8d64d14672fe968b3ca963d5d0519ecb70efa20e61f6d3",
+    "quote": "Flesh to Stone Transmutation Level: Sor/Wiz 6"
+   },
+   "wrongLevelLine": "Sor/Wiz 3, Travel 3"
+  },
+  {
+   "entryId": "player-s-handbook-spell-waves-of-fatigue",
+   "levels": {
+    "sorcerer": 5,
+    "wizard": 5
+   },
+   "reason": "The extracted Level line belongs to the neighbouring spell (aid, fly or web has no extracted entry); the cited page gives this Level line. Applies only while the entry still carries wrongLevelLine, so a repaired catalog entry (DATA-006 in the PR 23 source review) is used as it is.",
+   "source": {
+    "bookId": "player-s-handbook",
+    "pdfPage": 301,
+    "printedPage": 301,
+    "section": "Spell Descriptions",
+    "extractedPageSha256": "86ca807e1c93abee86c415cd750db447d42e757f4be365b6ad57691112db5137",
+    "quote": "Waves of Fatigue Necromancy Level: Sor/Wiz 5"
+   },
+   "wrongLevelLine": "Sor/Wiz 2"
+  }
+ ]
+}

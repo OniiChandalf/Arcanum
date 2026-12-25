@@ -1056,3 +1056,242 @@ Effect on characters and play: none. No calculation changed.
 
 Rules status: see the coverage section "Errata check of older core rules data". The errata archive was downloaded on 25 Dec 2026 after the owner allowed media.wizards.com for this environment; it is used read-only and is not stored in the repository.
 
+## DMG prestige class entry checks, part 3 · 24 December 2026 (version label assigned at merge)
+
+Requested by the coordinator while the owner is away (about 36 hours from 24 Dec 2026): the DMG prestige classes that did not check their entry yet. This part covers five of the remaining seven; archmage and loremaster follow separately.
+
+What changed:
+
+- `src/rules-data/class-entry-requirements.json`: records for hierophant (DMG p. 188), shadowdancer (p. 195), thaumaturgist (p. 196), arcane trickster (p. 177) and dragon disciple (p. 184), each with the quoted requirement paragraph; spell level sources for mage hand (PHB p. 249) and lesser planar ally (PHB p. 261).
+- `src/rules-data/prestige-entry-facts.json` and `src/engine/prestige-entry-facts.js`: reviewed metamagic and item creation feats (PHB headings), sneak attack dice for rogue (PHB p. 50), assassin (DMG p. 180, text over table per the PHB errata primary-source rule) and blackguard (DMG p. 182), stacking (DMG pp. 180, 182), spontaneous arcane casters (PHB pp. 28, 54; DMG p. 181), whole-list spell access for cleric and druid (PHB pp. 32, 35) and wizard cantrips (PHB p. 57).
+- `src/engine/prerequisites.js`: operations `featType`, `sneakAttack`, `castSpell`, `spontaneousArcane`, `skillCategory`, each with validation and a review result when the snapshot lacks the facts.
+- `src/rules.js`: the entry report passes feat types, sneak attack dice, recorded spells and spell access; spellcasting facts carry `spontaneousArcane`.
+- `src/prerequisite-report.jsx`: PHB sources show the book title.
+- Build preflight: the 32 fact quotes on their fingerprinted pages (record quotes were already checked).
+- Tests: `tests/prestige-entry-dmg-spells.test.js` (10 engine and record cases, 1 bundled app case). `tests/class-entry.test.js` uses a supplement class (Dervish, Red Wizard) as the unrecorded example, because shadowdancer now has a record.
+
+Effect on saved characters: none. Level-up now blocks these five classes until the requirements are met or the DM checkbox is ticked; before, they showed a non-blocking review notice.
+
+Limitations: ENTRY-003 to ENTRY-007 in `ARCANUM_RULES_ISSUES.md`.
+
+Rules status: requirement quotes and fact quotes match the stored page text and a fresh extraction of the owner's DMG and PHB PDFs. DMG errata (2004-03, from the official 3ECollectedErrata.ZIP, SHA-256 7434bcc9…, matching audit-v13) has no entry for pp. 176–207; PHB errata (2006-02-17) has entries for none of the PHB pages used here (it touches pp. 36, 37, 44, 50, 78, 99, 148, 151, 155, 157, 198, 203, 205, 208, 216, 223, 224, 236, 263, 273, 274, 277, 282, 284, 295; its p. 50 entry is the rogue's sap proficiency). The archive was downloaded on 25 Dec 2026 after the owner allowed media.wizards.com for this environment.
+
+## DMG prestige class entry checks, part 4: archmage and loremaster · 24 December 2026 (version label assigned at merge)
+
+Requested by the coordinator while the owner is away, as the follow-up of part 3 (built on its branch). With these two records all 15 DMG prestige classes of the SRD catalog check their entry requirements at level-up.
+
+What changed:
+
+- `src/rules-data/class-entry-requirements.json`: archmage (DMG p. 178) and loremaster (DMG p. 191), each with the quoted requirement paragraph; PHB p. 172 (universal spells belong to no school) and PHB p. 32 (domain spells) as supporting sources.
+- `src/engine/prerequisites.js`: new operations `skillCount` (Knowledge (any two) 10 ranks in each), `featChoices` (Spell Focus in two schools), `spellSchools` (knowledge of 5th-level or higher spells from five schools) and `schoolSpells` (seven different divination spells, one of 3rd level or higher). `featType` accepts a list of types (metamagic or item creation feats count together); `feat` accepts `choices` (Skill Focus in any individual Knowledge skill).
+- New `src/engine/spell-knowledge.js`: schools and levels of the recorded spells and of the spells a character can cast from whole class lists and recorded cleric domains, from the loaded catalog. A school is credited only from the SRD entry or a PHB entry that agrees with it (ENTRY-009).
+- `src/rules.js` / `src/main.jsx`: the entry report takes the loaded catalog as an optional argument; level-up passes it. Without it the two spell requirements show review.
+- Tests: new `tests/prestige-entry-archmage-loremaster.test.js` (9 engine and record cases, 1 bundled app case).
+
+Source check: both requirement quotes match the stored page text of the owner's DMG PDF (fingerprints; both pages are marked verified) and agree with the bundled SRD class entries. No fresh PDF extraction in this thread, because the owner's computer was not connected. Errata: the earlier book check thread found no DMG errata entry for pp. 176–207 (covers pp. 178 and 191); not re-read here. Spell school data: 601 of the 605 SRD spells have a PHB entry (574 by name, 27 more through the PHB wizard names such as "Melf's acid arrow"), and every one of them agrees on the school. Unmatched: phantom trap (PHB: Leomund's trap) and aid, fly and web, which have no PHB entry at all (DATA-006).
+
+Found and not fixed (DATA-006): the PHB spell extraction in `public/book-options.json` has no entry for aid, fly and web, and their level lines ended up in the neighbouring entries, so acid splash, flesh to stone and waves of fatigue carry a wrong level; cure minor wounds has an extra level key.
+
+Effect on saved characters: none. Level-up now blocks archmage and loremaster until the requirements are met or the DM checkbox is ticked; before, they showed a non-blocking review notice.
+
+Limitations: ENTRY-001, ENTRY-006, ENTRY-008, ENTRY-009 in `ARCANUM_RULES_ISSUES.md`.
+
+## DATA-006 repair: missing Player's Handbook spells · 24 December 2026 (version label assigned at merge)
+
+Requested by the coordinator while the owner is away. The PHB spell catalog had no entries for aid, fly and web; their statistics had been merged into acid splash, flesh to stone and waves of fatigue (wrong level, components, range, duration, save and spell resistance), and cure minor wounds carried an extra level key.
+
+What changed:
+
+- New `scripts/repair-phb-spells.py`: cuts the six spells from the stored PHB page text and runs them through the `tidy`, `metadata` and `record` functions of `scripts/build-books.py`, so the entries have the same shape as the rest of the catalog. It inserts the three missing entries after their predecessors, rewrites only `meta` and `text` of the three merged entries, sets the printed Level line of cure minor wounds, and leaves every other entry byte-identical (the JSON round trip of the file is exact). Running it again changes nothing.
+- `public/book-options.json`: 15,017 → 15,020 entries; PHB spells 602 → 605. `scripts/build/reference-inputs.json`: size and SHA-256 updated (reviewed reference change). `src/book-manifest.json`: PHB spell count 605.
+- Tests: new `tests/phb-spell-catalog.test.js` (4 cases: IDs unique and the new entries present; every SRD spell has a PHB entry except phantom trap/Leomund's trap; all PHB/SRD pairs agree on school and every class and domain level; the repaired entries match the statistics printed after their heading). All four fail on the previous catalog.
+
+Effect on saved characters: none; no ID changed. The catalog now has aid, fly and web as PHB entries and the printed levels for acid splash, flesh to stone and waves of fatigue. (On main the class spell lists do not show PHB entries yet, because `spellLevel` does not map the PHB class abbreviations; PR 23 fixes that, SLV-001.)
+
+Deployment note: `book-options.json` is a reference file served from R2; after merging, the reference upload step is needed (see `ARCANUM_DEPLOYMENT_CLOUDFLARE.md`).
+
+Open: the PDF pages themselves were not opened (owner's computer not connected). The full entry text in `public/books/player-s-handbook.json` was not changed (see DATA-006).
+
+## PHB and DMG class tables against the book text · 24 December 2026 (version label assigned at merge)
+
+Changed:
+- `src/srd-classes.json`: archmage 3rd level now advances arcane spellcasting (DATA-007, DMG Table 6–3, p. 179).
+- `scripts/build-compendium.py`: the advancement regex accepts the SRD's "+1level" typo, so a rebuild keeps the fix.
+- `tests/core-class-tables-source.test.js` (new, 6 tests): hit die, base attack, saves and spells per day of the 11 PHB base and 15 DMG prestige classes against the stored page text; prestige spellcasting advancement per level; PHB class skill lists and skill points; caster level of a wizard 7 / archmage 3.
+- `ARCANUM_RULES_ISSUES.md`: DATA-007 (fixed), DATA-008 (open: 27 supplement prestige classes whose "+1 level of existing class" rows are not offered at level-up).
+
+Verified: the new test fails on the old catalog (archmage 3rd level) and passes now. Not verified: fresh PDF extraction and errata for the class tables; supplement class tables (DATA-008).
+
+## DATA-008: supplement prestige class spellcasting advancement · 24 December 2026 (version label assigned at merge)
+
+Changed:
+- `src/rules-data/prestige-spellcasting-advancement.json` (new): 25 reviewed records with levels, tradition, named classes and two quoted sources each.
+- `src/engine/spellcasting-advancement.js` (new): validation and the overlay applied to `src/book-classes.json` in `src/rules.js`; the import file itself is unchanged.
+- `src/rules.js`: `advancementChoices` honors named classes; new `advancementLabel`.
+- `src/main.jsx`: level-up shows the tradition in the label and no longer blocks when there is no class to advance (it says so instead).
+- `scripts/validate-rules-data.mjs`: preflight checks the 50 quotes and fingerprints.
+- `tests/prestige-spellcasting-advancement.test.js` (new, 8 tests, 2 of them bundled app tests).
+
+Verified against the stored page text: table rows and paragraph agree for 24 classes; seeker of the Misty Isle disagrees at 5th and 10th level, which stay unchanged. Not verified: printed books and supplement errata.
+
+## Architecture review before the Monster Manual II–V imports · 24 December 2026
+
+Independent review requested through the coordinator before large monster-book imports. Full findings and priorities: `ARCANUM_MONSTER_IMPORT_REVIEW.md`. No book was imported; nothing was merged or deployed.
+
+Verdict: adding Monster Manual II–V as PDF-only sourcebooks is ready after registration. Indexed reference import with the current pipeline is NOT READY (IMP-001 to IMP-004: the monster recognizer misses the newer stat block of MM IV/V, MM IV is image-only, a build rebuilds all books non-reproducibly). Structured monster data is NOT READY (CRE-001: no creature model; the signed pipeline has only a feat schema). Monster Manual II is a D&D 3.0 book (SRC-007).
+
+Evidence: the owner's MM I–V PDFs, read-only; a dry run of the repository's own extraction code (reproduces the 321 shipped Monster Manual monster entries exactly) on MM II, III and V, and the repository OCR routine on 20 MM IV pages. No book content committed.
+
+Fixed on the way: SAVE-001. Damaged or unknown-version browser saves are copied to a backup key before the session may save; saves from a newer version are left untouched and the session does not save; the recovery export contains the stored data. New `src/storage.js` and `tests/storage.test.js` (11 cases). Current saves behave as before; no migration.
+
+Verification: full regression on unchanged `main` 665/665; on the branch 676/676 (665 + 11 new), one serialized run each with a 1200 s per-file limit; production build passed. No browser check beyond the jsdom app tests: the only UI change is a notice shown for unreadable saves.
+
+Owner decision (25 Dec 2026): the Monster Manual II–V import is to deliver structured monster data (option C of the review). Next, as its own milestone: the remaining P0 items (per-book append-only build, registry entries with MM II as 3.0), then the creature schema with consistency checks and a Monster Manual I pilot against the SRD (review items 10–13). No book is imported before that.
+
+Follow-up the same day, chosen by the coordinator from the review's P0 list:
+
+- DATA-001 (recommendation 5): a class ID missing from the catalog now resolves to an explicit "Unknown class (id)" placeholder instead of a silent Fighter; the build review lists the affected levels. The placeholder keeps the Fighter base attack, saves and hit die, so saved characters compute as before. `tests/unknown-class.test.js` (8 cases). Open for the DM/owner: whether an unknown class should contribute nothing instead.
+- Catalog ID gate (recommendation 3, IMP-005; IMP-003 in part): `npm run build` runs `scripts/check-catalog-ids.mjs` against the 17,156 IDs recorded in `scripts/build/catalog-ids.json`; removed or re-typed IDs need a reviewed `retired` record, new IDs must be recorded, duplicates fail. `build-books.py` now reports dropped same-ID entries in `src/book-manifest.json` (`collapsedDuplicates`), which the gate requires to be acknowledged. No catalog was rebuilt. `tests/catalog-ids.test.js` (9 cases).
+
+Verification of the follow-up: full regression 693/693 (676 + 8 + 9 new), one serialized run with a 1200 s per-file limit; `npm run build` passed with the new gate. A scratch copy with one compendium spell removed made the gate and `--record` both fail. Not run: `build-books.py` end to end, since that regenerates the catalog.
+## Class feature uses per day and week · 24 December 2026 (version label assigned at merge)
+
+Gap A3 of `ARCANUM_DDB_GAP_ANALYSIS.md`. Chosen by the coordinator on Claude's recommendation while the owner was away; the owner has not confirmed the choice yet. Built on `main` at `10907e7` (after PRs 17–20).
+
+Starting state: the Resources panel had only manual trackers (name and maximum typed in by the player), reset by a full rest. No use count was derived from class levels, abilities or feats.
+
+What changed:
+
+- `src/rules-data/class-resources.json`: 13 PHB features with their formulas and 26 quoted passages pinned to page fingerprints: rage (PHB p. 25), bardic music (p. 29), turn or rebuke undead for clerics (p. 33) and paladins from 4th level (p. 44) with Extra Turning (p. 94) and the Rules Compendium pool rule (p. 146), wild shape and elemental wild shape (pp. 35, 37; Table 3–8 rows), Stunning Fist (p. 101, with the monk rule), wholeness of body, abundant step, quivering palm, empty body (p. 42), smite evil, lay on hands, remove disease (p. 44). Interpretations RES-001 to RES-004.
+- `src/engine/class-resources.js`: `evaluateClassResources` (plain data: id, name, unit, period, maximum, how it was derived, sources), `normalizeResourceUses`, `resourceUseImportErrors`, `restoreResources(uses, period)`, schema validation and quote listing.
+- `src/rules.js`: `derive` returns `d.resources`; import validation accepts the optional `resourceUses` field (`{resourceId: spent}`) and rejects malformed values.
+- UI (`src/class-resources-panel.jsx`): derived features appear at the top of the Resources panel on the Combat tab with how the maximum was derived and the source; uses as dots, points and rounds with −1/+1 and a number field; weekly features show "per week" and a new-week reset. The rest dialog restores daily uses and keeps weekly ones. Manual trackers are unchanged and still listed below.
+- Build preflight: schema and all 26 quotes on their fingerprinted pages.
+- Tests: `tests/class-resources.test.js` (8 cases: rage steps, smite/lay on hands incl. the PHB p. 44 example/remove disease, turning incl. Extra Turning, the shared cleric/paladin pool and negative Charisma, bardic music, wild shape and elemental steps, monk pools and Stunning Fist with and without monk levels, rest and import, no resources for other classes, quotes) and `tests/class-resources-ui.test.js` (bundled app: paladin 7 with Charisma 16, spend smite and lay on hands, rest restores daily uses and keeps the weekly one, manual tracker restored, new-week reset).
+
+Effect on saved characters: no stored data changes. Characters of these classes now see their derived uses in addition to any manual trackers they created (for example a manual "Rage" tracker stays; the player can remove it).
+
+Rules status: quotes checked against the extracted page text by the build preflight; not yet checked against the PDFs or errata by the book-check thread.
+
+Limitations: RES-001 to RES-004 in `ARCANUM_RULES_ISSUES.md`.
+
+## Negative levels (energy drain) · 24 December 2026 (same pull request as class feature uses)
+
+The rest of gap A2: energy drain was listed in the condition summary but not modelled.
+
+What changed: `src/rules-data/negative-levels.json` (per-level penalties, 6 quotes: Rules Compendium p. 49, DMG p. 293, PHB p. 136; NEG-001 to NEG-003), `src/engine/negative-levels.js` (plain rows for attacks, saves, skills and initiative, ability check, hit point and effective level totals, slain flag, reminders), `src/rules.js` (rows applied in `derive` and `weaponStats`; maximum hit points lowered; optional `negativeLevels` validated on import), UI (number field "Negative levels" in the Conditions panel with a summary and a slain warning; caster level on the Spells tab shows the reduction), build preflight block. Tests: `tests/negative-levels.test.js` (4 cases) and a bundled-app case in `tests/class-resources-ui.test.js`.
+
+Effect on saved characters: none without negative levels.
+
+Limitations: NEG-001 to NEG-003.
+
+Verification of both blocks (24 Dec 2026, cloud container). Class feature uses: new tests 9/9; full `npm test` 633 passed / 0 failed with `import-lifecycle` and `import-transactions` cancelled at the 300 s limit, both passed alone with a longer timeout (41/41). Negative levels: new tests 5/5; afterwards every test file except the two slow import files (which do not use the derived sheet) passed again: 638/638. Total **679 passed / 0 failed**. `npm run build` with the rules-data preflight (13 class feature uses, 26 quotes; negative levels, 6 quotes) passed. Browser check with Chromium via Vite (desktop 1400×1000, mobile 390×844): paladin 7 / cleric 2 with Charisma 16 shows turning 6/6, smite 1/2, lay on hands 15/21 points, remove disease per week next to a manual tracker; negative levels 2 show the summary in the Conditions panel; no page errors, no horizontal overflow on mobile. Nothing merged or deployed.
+
+## Spell save DCs per spell · 24 December 2026 (same pull request as class feature uses)
+
+First block of gap A4 (spellcasting depth). The spell list showed a DC from the slot level plus one for every Spell Focus or Greater Spell Focus entry whose school matched, so a duplicate entry for the same school added a second +1, and racial DC traits were missing.
+
+What changed: `src/rules-data/spell-save-dc.json` (formula, school feats and the gnome illusion trait; 5 quotes: Rules Compendium p. 113, PHB pp. 17, 94, 100, 177; SDC-001 to SDC-004), `src/engine/spell-dc.js` (pure `evaluateSpellSaveDc` with rows and sources, `spellDcExplanation`), Spells tab rows (DC from the engine, bonus summary after the DC, full explanation as the row's title and accessible label), build preflight block. Tests: `tests/spell-dc.test.js` (5 cases), `tests/spell-dc-ui.test.js` (2 bundled-app cases).
+
+Effect on saved characters: none stored. A character with two Spell Focus entries for the same school now shows one +1 instead of two.
+
+A spell whose Saving Throw line is exactly "None" now shows "No save" instead of a DC (SDC-005). Dual-school spells from supplements ("Conjuration/Evocation [Fire]") count as both schools for school feats, once only (Rules Compendium p. 123; 2 more quotes, 7 in total).
+
+Limitations: SDC-001 to SDC-005. The per-slot DC in the slot summary stays 10 + slot level + ability modifier (no school feats).
+
+## Domain spells and domain slots · 24 December 2026 (same pull request as class feature uses)
+
+Second block of gap A4 and part of DOM-002: the cleric's +1 domain slot per spell level had to be tracked with a custom resource tracker.
+
+What changed: `src/rules-data/domain-spells.json` (the 22 PHB domain spell lists, each quoted from PHB pp. 185–189 with its compendium spell id and footnotes such as "Cast as a good spell only."; 4 slot rule quotes from PHB pp. 32 and 180; DSP-001 to DSP-005), `src/engine/domain-spells.js` (options of the slot level or lower, slot rows from the regular cleric slots, prepare, spend, refresh, import validation), `src/domain-slots-panel.jsx` (Domain spell slots panel on the Spells tab: choose, school and save DC, cast, "Used"), `src/main.jsx` (panel for prepared clerics, Refresh spells and full rest restore the slots, footnote and messages updated, spellcasting conditions block domain casting too), `src/rules.js` (optional `domainSlots` validated on import), build preflight block (quotes, page fingerprints, compendium links, every recorded cleric domain has spells). Tests: `tests/domain-spells.test.js` (5 cases, including a cross-check of all 198 PHB domain spell levels against the compendium's domain levels), `tests/domain-spells-ui.test.js` (2 bundled-app cases).
+
+Effect on saved characters: none until a domain spell is chosen; the choices are stored in the optional `domainSlots` object.
+
+Limitations: DSP-002 to DSP-004; domain granted powers other than class skills stay manual (DOM-002).
+
+## Metamagic · 24 December 2026 (same pull request as class feature uses)
+
+Third block of gap A4: metamagic was manual ("Metamagic ... require manual tracking").
+
+What changed: `src/rules-data/metamagic.json` (the nine PHB metamagic feats with their slot adjustment and restrictions, 15 quotes from Rules Compendium pp. 125, 129, 136, 139 and PHB pp. 93–102; MM-001 to MM-005), `src/engine/metamagic.js` (pure `evaluateMetamagic`: slot level, effective level, casting time, problems; storage helpers for prepared metamagic spells), `src/metamagic-panel.jsx` (metamagic dialog and the "Prepared with metamagic" list), `src/main.jsx` (metamagic button on each known spell for characters with a PHB metamagic feat; prepared metamagic spells count against their slot level and show in the slot summary; spontaneous casters spend the higher slot; Refresh spells and full rest restore them), `src/rules.js` (optional `metamagicPrepared` validated on import), build preflight block. Tests: `tests/metamagic.test.js` (7 cases), `tests/metamagic-ui.test.js` (2 bundled-app cases).
+
+Effect on saved characters: none until a metamagic spell is prepared; preparations are stored in the optional `metamagicPrepared` list.
+
+Limitations: MM-001 to MM-005.
+
+## Caster level checks and spell durations · 24 December 2026 (same pull request as class feature uses)
+
+Last two items of gap A4.
+
+What changed: `src/rules-data/caster-level-checks.json` and `src/engine/caster-level-checks.js` (d20 + caster level; Spell Penetration and Greater Spell Penetration against spell resistance; 6 quotes; CLC-001, CLC-002), `src/rules-data/spell-durations.json` and `src/engine/spell-durations.js` (per-level parts of a Duration line multiplied out, Extend Spell doubling timed durations; 4 quotes; DUR-001 to DUR-003), Spells tab (two roll buttons next to the caster level with the bonus explanation as tooltip; worked-out durations on spell rows, domain slots, the metamagic dialog and metamagic preparations), build preflight blocks. Tests: `tests/caster-level-checks.test.js` (3 cases), `tests/spell-durations.test.js` (4 cases, including every distinct Duration line in the compendium), bundled-app checks in `tests/spell-dc-ui.test.js`.
+
+Effect on saved characters: none (nothing stored).
+
+Limitations: CLC-001, CLC-002, DUR-001 to DUR-003.
+
+## Spell touch attacks · 24 December 2026 (same pull request as class feature uses)
+
+D&D Beyond shows a spell attack bonus; the sheet had none for touch spells and rays.
+
+What changed: `src/rules-data/spell-touch-attacks.json` (6 quotes: Rules Compendium pp. 16, 126; PHB pp. 141, 175; TCH-001 to TCH-003), `src/engine/spell-touch-attacks.js` (pure attack evaluation for melee touch with Strength and ranged touch with Dexterity), `src/rules.js` (`spellTouchAttacks`: values from `derive`, totals from the shared `evaluateAttack`), Spells tab (two roll buttons next to the caster level checks; tooltip with every applied modifier; notice while grappling or when a condition limits actions), build preflight block. Tests: `tests/spell-touch-attacks.test.js` and a bundled-app case in `tests/spell-dc-ui.test.js`.
+
+Effect on saved characters: none (nothing stored).
+
+Limitations: TCH-001 to TCH-003.
+
+Verification of the spellcasting blocks (24 Dec 2026, cloud container). Full `npm test` after the save DC, domain and metamagic blocks: 662 passed / 0 failed with `import-lifecycle` and `import-transactions` cancelled at the 300 s limit; both passed alone with a longer timeout (41/41). After the caster level check, duration and touch attack blocks, every other test file passed again on `b1211eb`: **674 passed / 0 failed**; the two slow import files do not use the sheet or the spell code. `npm run build` with the rules-data preflight (5, 27, 15, 6, 4 and 6 new quotes) passed. Browser check with Chromium via Vite (desktop 1400×1000, mobile 390×844): gnome wizard DCs, cleric domain slots, metamagic dialog and preparations, caster level and touch attack buttons, worked-out durations; no page errors, no horizontal overflow. Nothing merged or deployed.
+
+## Specialist wizard slots · 24 December 2026 (separate commit group on the same pull request)
+
+Started after PR 23 was described; it builds on the spellcasting blocks and can be split off from commit `3cd82a6` on.
+
+What changed: dual-school spells count as both schools for Spell Focus, Greater Spell Focus and the gnome trait, once only (`3cd82a6`; Rules Compendium p. 123). `src/rules-data/specialist-slots.json` (3 quotes: PHB pp. 57, 180; Rules Compendium p. 123; SPC-001, SPC-002), `src/engine/specialist-slots.js` (options of the specialty school at the slot level or lower from the known wizard spells, prepare, spend, refresh, import validation), `src/specialist-slots-panel.jsx` (Specialist slots panel on the Spells tab with school, save DC and duration), `src/main.jsx` (panel for specialist wizards, Refresh spells and full rest restore it, footnote and messages updated), `src/rules.js` (optional `specialistSlots` validated on import), build preflight block. Tests: `tests/specialist-slots.test.js` (3 cases), `tests/specialist-slots-ui.test.js` (2 bundled-app cases).
+
+Effect on saved characters: none until a specialist spell is chosen; choices are stored in the optional `specialistSlots` object.
+
+Limitations: SPC-001, SPC-002.
+
+## Spontaneous casting and class spell lists · 24 December 2026 (same commit group as the specialist slots)
+
+What changed: `src/rules.js` maps the PHB class abbreviations of book spell entries (PHB p. 174) and corrects three misplaced Level lines from their own pages (SLV-001; `src/rules-data/spell-class-abbreviations.json`, 4 quotes). Before, class spell lists missed every PHB core spell while the PHB was enabled. `src/rules-data/spontaneous-casting.json` (3 quotes: PHB pp. 32, 33, 35; SPN-001 to SPN-004), `src/engine/spontaneous-casting.js` (cure, inflict or summon nature's ally kind from class and alignment, conversion options of the same level or lower, import validation), `src/spontaneous-panel.jsx` (conversion dialog), `src/main.jsx` ("Convert" button on prepared cleric and druid spells, energy choice for neutral clerics, the lost spell is used and the new spell is rolled), `src/rules.js` (optional `spontaneousEnergy` validated on import), build preflight blocks. Tests: `tests/spell-class-abbreviations.test.js` (3 cases), `tests/spontaneous-casting.test.js` (3 cases), `tests/spontaneous-casting-ui.test.js` (3 bundled-app cases).
+
+Effect on saved characters: none until a neutral cleric records a choice in the optional `spontaneousEnergy` field. Characters that already hold PHB spell entries now see those spells at their class level.
+
+Limitations: SPN-002, SPN-003; the PHB entries for aid, fly and web are still missing from the book data (DATA-006 in the PR 23 source review).
+
+## Fixes from the PR 23 rules source review · 24 December 2026
+
+The independent source review (`/mnt/project-files/reviews/PR23_RULES_SOURCE_REVIEW.md`, thread "Archmage und Loremaster prüfen") found all 95 quotes verbatim on their pages and reported five findings.
+
+- F1 (MM-002): Quicken Spell with a casting time of exactly 1 round is no longer refused; the metamagic dialog shows a DM review note quoting PHB p. 174 and Rules Compendium p. 139 (2 new quotes). 1 minute and 2 rounds stay refused.
+- F2 (SDC-001): already fixed in `3cd82a6` (both schools count for dual-school spells, Rules Compendium p. 123).
+- F3 (TCH-001): names Weapon Focus (ray) as a PHB p. 102 rule that is not added yet (1 new quote).
+- F4: the turn undead summary adds the +2 on turning checks for a cleric with 5 or more ranks in Knowledge (religion) (PHB p. 33; quote extended).
+- F5 (DATA-006): the three misplaced PHB Level lines are corrected in `spellLevel` (SLV-001); the missing aid, fly and web entries need a data fix.
+
+Tests: `tests/metamagic.test.js`, `tests/spell-touch-attacks.test.js`, `tests/class-resources.test.js` updated; metamagic and class resource UI tests pass.
+
+## Prohibited schools · 24 December 2026 (same commit group as the specialist slots)
+
+What changed: `src/rules-data/prohibited-schools.json` (5 quotes: PHB p. 57; Rules Compendium p. 123; PRH-001 to PRH-003), `src/engine/prohibited-schools.js` (count and choices per specialty, problems with a recorded choice, the prohibited schools of a spell including dual-school spells, import validation), `src/rules.js` (`spellProhibited`, optional `prohibitedSchools` validated on import), `src/main.jsx` (prohibited school checkboxes on Edit character; the spell library refuses prohibited spells; known prohibited spells are marked and cannot be prepared, cast or used with metamagic; notice while the choice is missing), `src/specialist-slots-panel.jsx` (the specialist slot skips prohibited spells), build preflight block. Tests: `tests/prohibited-schools.test.js` (3 cases), `tests/prohibited-schools-ui.test.js` (2 bundled-app cases).
+
+Effect on saved characters: none until prohibited schools are recorded in the optional `prohibitedSchools` field; existing specialists see a notice asking for them.
+
+Limitations: PRH-002 (scrolls and wands), PRH-003 (changes stay possible).
+
+## Cleric domain powers with daily uses · 24 December 2026 (same commit group as the specialist slots)
+
+What changed: `src/rules-data/class-resources.json` (13 domain resources with the PHB pp. 185-189 granted power quotes and PHB p. 94 for Extra Turning; RES-005), `src/engine/class-resources.js` (formula kind `domain`: own turning pool, once per day, or rounds per cleric level), `src/rules.js` (passes the recorded domains). The class feature uses list on the sheet shows them and a full rest restores them, as for the other daily uses. Tests: `tests/class-resources.test.js` (1 new case).
+
+Effect on saved characters: clerics with recorded domains see the new rows; stored uses keep working.
+
+Limitations: RES-004 (domain powers that are not daily uses).
+
+## Domain caster level bonuses · 24 December 2026 (same commit group as the specialist slots)
+
+What changed: `src/rules-data/domain-caster-level.json` (8 quotes: PHB pp. 173, 174, 186, 187; DCL-001 to DCL-003), `src/engine/domain-caster-level.js` (descriptor, subschool and school matching of the School line, +1 per matching recorded domain, explanation), `src/main.jsx` (a "CL n" tag with the explanation on matching spell rows; durations use that caster level), the domain, specialist, metamagic and conversion panels (durations use it too), build preflight block. Tests: `tests/domain-caster-level.test.js` (2 cases), `tests/domain-caster-level-ui.test.js` (2 bundled-app cases).
+
+Effect on saved characters: none; nothing is stored.
+
+Limitations: DCL-002 (two matching domains), DCL-003 (caster level check buttons).
+
