@@ -1325,7 +1325,8 @@ Verification:
 
 - New `tests/add-book.test.js` (10 cases on an invented five-page PDF with one image-only page read by OCR) and `tests/book-append.test.js` (6): 16 passed / 0 failed. They skip with a reason where the pinned toolchain or python3 is missing.
 - End-to-end in a scratch worktree with the invented book registered: `add-book.py` added it; the catalog ID gate then failed as intended (6 unrecorded IDs, 1 unacknowledged collapsed duplicate) until the IDs were recorded and the collision acknowledged; with the two allowlist rows from the report, `npm run build` passed (all quoted passages valid, 38 reference files). In the dev server the book card, the Compendium monster entry and its page text showed correctly, with no console errors. The scratch worktree was deleted; nothing from it is committed.
-- Full regression and production build on this branch: see below.
+- Full regression on this branch, `node --test --test-concurrency=1 --test-timeout=1200000 tests/*.test.js`: **828 passed / 0 failed / 0 skipped**, 30.2 min (includes the 16 new tests).
+- `npm run build` on this branch: passed (all quoted passages valid, "Catalog IDs stable: 17159 recorded IDs present", Worker built with 37 reference files).
 
 Not verified: `add-book.py` has not run on a real book (the owner's PDFs are not in this environment); the legacy all-books path was refactored but not run end to end, since that regenerates the catalog; the Monster Manual III and Monster Manual errata were only read in part; the D&D v.3.5 Accessory Update for Monster Manual II was not retrieved (its download page survives only in the Internet Archive, which this environment cannot reach; SRC-007).
 
