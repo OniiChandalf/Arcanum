@@ -93,7 +93,7 @@ export function evaluatePrerequisite(requirement,facts={}){
    const label='Sneak attack +'+node.minimumDice+'d6',f=facts.sneakAttack;
    if(!f||!Number.isInteger(f.dice))return {op:node.op,label,status:'review',reason:'The snapshot has no sneak attack information.'};
    const alt=Number.isInteger(f.alternativeDice)?f.alternativeDice:f.dice,low=Math.min(f.dice,alt),high=Math.max(f.dice,alt),unknown=Array.isArray(f.unknown)?f.unknown:[];
-   const reason='Sneak attack +'+f.dice+'d6'+(alt!==f.dice?' (+'+alt+'d6 by the other reading of the source)':'')+'.';
+   const reason='Sneak attack +'+f.dice+'d6'+(alt!==f.dice?' (+'+alt+'d6 by the other reading of the source)':'')+(Number.isInteger(f.secondaryDice)&&f.secondaryDice!==f.dice?' (a class table gives +'+f.secondaryDice+'d6; its text takes precedence)':'')+'.';
    if(low>=node.minimumDice)return {op:node.op,label,required:node.minimumDice,actual:f.dice,status:'met',reason};
    if(high>=node.minimumDice)return {op:node.op,label,required:node.minimumDice,actual:f.dice,status:'review',reason:reason+' The two readings of the source disagree here; your DM decides.'};
    return {op:node.op,label,required:node.minimumDice,actual:f.dice,status:unknown.length?'review':'unmet',reason:reason+(unknown.length?' Not reviewed yet: sneak attack from '+unknown.join(', ')+'.':'')};

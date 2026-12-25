@@ -473,7 +473,7 @@
           "Dungeon Master's Guide v.3.5 Errata 3/10/04, Version 032004 (Wizards of the Coast)",
           "Player's Handbook v.3.5 Errata 2/17/06 (Wizards of the Coast)"
         ],
-        "errataResult": "No DMG errata entry touches pages 176-207; the PHB errata entries cited by page do not include the PHB pages used here."
+        "errataResult": "No DMG errata entry touches pages 176-207. The PHB errata entries on pages used by the reviewed facts (p. 50 rogue sap proficiency, p. 99 Run) do not affect these requirements; the PHB errata primary-source rule (text over table) settles the assassin sneak attack reading."
       },
       "limitations": [
         "Metamagic feats are recognised from the reviewed PHB list (src/rules-data/prestige-entry-facts.json). A metamagic feat from another book is shown for review.",
@@ -557,7 +557,7 @@
           "Dungeon Master's Guide v.3.5 Errata 3/10/04, Version 032004 (Wizards of the Coast)",
           "Player's Handbook v.3.5 Errata 2/17/06 (Wizards of the Coast)"
         ],
-        "errataResult": "No DMG errata entry touches pages 176-207; the PHB errata entries cited by page do not include the PHB pages used here."
+        "errataResult": "No DMG errata entry touches pages 176-207. The PHB errata entries on pages used by the reviewed facts (p. 50 rogue sap proficiency, p. 99 Run) do not affect these requirements; the PHB errata primary-source rule (text over table) settles the assassin sneak attack reading."
       },
       "limitations": [
         "The sheet records Perform ranks without the kind of performance. Five or more Perform ranks are shown for review, so taking the first level needs the DM checkbox.",
@@ -627,7 +627,7 @@
           "Dungeon Master's Guide v.3.5 Errata 3/10/04, Version 032004 (Wizards of the Coast)",
           "Player's Handbook v.3.5 Errata 2/17/06 (Wizards of the Coast)"
         ],
-        "errataResult": "No DMG errata entry touches pages 176-207; the PHB errata entries cited by page do not include the PHB pages used here."
+        "errataResult": "No DMG errata entry touches pages 176-207. The PHB errata entries on pages used by the reviewed facts (p. 50 rogue sap proficiency, p. 99 Run) do not affect these requirements; the PHB errata primary-source rule (text over table) settles the assassin sneak attack reading."
       },
       "limitations": [
         "Lesser planar ally is a 4th-level cleric spell (PHB p. 261). A cleric who can cast 4th-level spells qualifies because clerics may prepare any cleric spell (PHB p. 32). Another class qualifies only when the spell is on its recorded spell list; domain spell slots are not checked.",
@@ -734,11 +734,11 @@
           "Dungeon Master's Guide v.3.5 Errata 3/10/04, Version 032004 (Wizards of the Coast)",
           "Player's Handbook v.3.5 Errata 2/17/06 (Wizards of the Coast)"
         ],
-        "errataResult": "No DMG errata entry touches pages 176-207; the PHB errata entries cited by page do not include the PHB pages used here."
+        "errataResult": "No DMG errata entry touches pages 176-207. The PHB errata entries on pages used by the reviewed facts (p. 50 rogue sap proficiency, p. 99 Run) do not affect these requirements; the PHB errata primary-source rule (text over table) settles the assassin sneak attack reading."
       },
       "limitations": [
         "Mage hand counts when it is on the spell list of a bard, sorcerer or wizard who can cast 0-level spells. A wizard without it on the list is shown for review: the starting spellbook holds every 0-level spell except prohibited schools (PHB p. 57).",
-        "Sneak attack dice come from rogue, assassin and blackguard levels (prestige-entry-facts.json). The assassin table and text disagree (ENTRY-004); where the readings give different results the check asks the DM. Sneak attack from other classes is shown for review.",
+        "Sneak attack dice come from rogue, assassin and blackguard levels (prestige-entry-facts.json). The assassin table and text disagree; the text is primary under the PHB errata primary-source rule (ENTRY-004). Sneak attack from other classes is shown for review.",
         "Only the next level-up is checked."
       ]
     },
@@ -797,7 +797,7 @@
           "Dungeon Master's Guide v.3.5 Errata 3/10/04, Version 032004 (Wizards of the Coast)",
           "Player's Handbook v.3.5 Errata 2/17/06 (Wizards of the Coast)"
         ],
-        "errataResult": "No DMG errata entry touches pages 176-207; the PHB errata entries cited by page do not include the PHB pages used here."
+        "errataResult": "No DMG errata entry touches pages 176-207. The PHB errata entries on pages used by the reviewed facts (p. 50 rogue sap proficiency, p. 99 Run) do not affect these requirements; the PHB errata primary-source rule (text over table) settles the assassin sneak attack reading."
       },
       "limitations": [
         "The sheet records neither creature type nor languages, and the dragon variety needs the DM's approval, so a qualifying character is always shown for review and taking the first level needs the DM checkbox.",

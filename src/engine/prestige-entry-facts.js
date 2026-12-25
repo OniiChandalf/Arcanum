@@ -28,19 +28,20 @@ export function featTypeFacts(feats,records=data.featTypes){
 const dice=(level,{firstLevel,every,offset=0})=>level>=firstLevel?1+Math.floor((level-firstLevel+offset)/every):0;
 // Sneak attack dice from reviewed classes (they stack, DMG pp. 180, 182).
 // `alternative` is the total under a second reading where a source's text and
-// table disagree. Classes outside the reviewed list whose level table mentions
+// table disagree and no precedence rule settles it (review); `secondary` is a
+// reading that a precedence rule set aside (shown for information only). Classes outside the reviewed list whose level table mentions
 // sneak attack are listed as unknown.
 export function sneakAttackFacts(classLevels,classData){
- let total=0,alternative=0;const unknown=[],detail=[];
+ let total=0,alternative=0,secondary=0;const unknown=[],detail=[];
  for(const [classId,level] of Object.entries(classLevels||{})){
   if(!(level>0))continue;
   const cls=classData(classId),record=data.sneakAttack.classes.find(r=>r.classId===classId);
   if(record&&cls&&!cls.custom&&cls.referenceId===record.classReferenceId){
-   const d=dice(level,record),alt=record.alternative?dice(level,record.alternative):d;
-   total+=d;alternative+=alt;if(d||alt)detail.push({classId,name:cls.name,level,dice:d,alternativeDice:alt});
+   const d=dice(level,record),alt=record.alternative?dice(level,record.alternative):d,sec=record.secondary?dice(level,record.secondary):d;
+   total+=d;alternative+=alt;secondary+=sec;if(d||alt||sec)detail.push({classId,name:cls.name,level,dice:d,alternativeDice:alt,secondaryDice:sec});
   }else if((cls?.rows||[]).slice(0,level).some(r=>/sneak attack/i.test(r?.special||'')))unknown.push(cls.name||classId);
  }
- return {dice:total,alternativeDice:alternative,detail,unknown};
+ return {dice:total,alternativeDice:alternative,secondaryDice:secondary,detail,unknown};
 }
 
 export const spontaneousArcaneClass=(classId,cls)=>data.spontaneousArcane.some(r=>r.classId===classId&&cls&&!cls.custom&&cls.referenceId===r.classReferenceId);

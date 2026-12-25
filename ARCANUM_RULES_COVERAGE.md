@@ -537,4 +537,4 @@ Unsupported (NAT-004 to NAT-006): limb/hand checks, special attacks (rake, pounc
 | Reviewed entry facts | — | 17 PHB metamagic/item creation feats, sneak attack for rogue, assassin, blackguard, spontaneous arcane casting for bard, sorcerer, assassin, whole-list access for cleric and druid, wizard cantrips (32 quoted passages) |
 | Source verification | — | DMG pp. 177, 184, 188, 195, 196 and the PHB/DMG fact pages re-checked against a fresh extraction of the owner's PDFs; DMG errata (no entry for pp. 176–207) and PHB errata (no entry for the pages used) checked |
 
-Not automated (ENTRY-003 to ENTRY-007): archmage, loremaster; Perform category; dragon disciple race and language; supplement metamagic feats and sneak attack sources; the assassin table/text conflict.
+Not automated (ENTRY-003 to ENTRY-007): archmage, loremaster; Perform category; dragon disciple race and language; supplement metamagic feats and sneak attack sources; the assassin table/text conflict is settled by the errata primary-source rule (text).

@@ -352,12 +352,6 @@
     "classReferenceId": "class-assassin",
     "firstLevel": 1,
     "every": 2,
-    "alternative": {
-     "firstLevel": 1,
-     "every": 2,
-     "offset": 1,
-     "reading": "text: +1d6 at 1st, then at 2nd, 4th, 6th, 8th and 10th"
-    },
     "sources": [
      {
       "bookId": "dungeon-master-s-guide",
@@ -391,7 +385,19 @@
       "extractedPageSha256": "ee197c223f6e339ca9f85ae8c12074b0ed04dc5ee079b6d73daff7b92279eadd",
       "quote": "The extra damage dealt increases by +1d6 every other level (2nd, 4th, 6th, 8th, and 10th)."
      }
-    ]
+    ],
+    "offset": 1,
+    "secondary": {
+     "firstLevel": 1,
+     "every": 2,
+     "offset": 0,
+     "reading": "Table 6–4: +1d6 at 1st level and one more die at 3rd, 5th, 7th and 9th"
+    },
+    "precedence": {
+     "rule": "The text is primary over a table entry: \"One example of a primary/secondary source is text taking precedence over a table entry.\"",
+     "source": "Player's Handbook v.3.5 Errata 2/17/06 (Wizards of the Coast), Errata Rule: Primary Sources",
+     "reading": "text: +1d6 at 1st level, then one more die at 2nd, 4th, 6th, 8th and 10th"
+    }
    },
    {
     "classId": "blackguard",

@@ -1048,7 +1048,7 @@ Requested by the coordinator while the owner is away (about 36 hours from 24 Dec
 What changed:
 
 - `src/rules-data/class-entry-requirements.json`: records for hierophant (DMG p. 188), shadowdancer (p. 195), thaumaturgist (p. 196), arcane trickster (p. 177) and dragon disciple (p. 184), each with the quoted requirement paragraph; spell level sources for mage hand (PHB p. 249) and lesser planar ally (PHB p. 261).
-- `src/rules-data/prestige-entry-facts.json` and `src/engine/prestige-entry-facts.js`: reviewed metamagic and item creation feats (PHB headings), sneak attack dice for rogue (PHB p. 50), assassin (DMG p. 180, both readings) and blackguard (DMG p. 182), stacking (DMG pp. 180, 182), spontaneous arcane casters (PHB pp. 28, 54; DMG p. 181), whole-list spell access for cleric and druid (PHB pp. 32, 35) and wizard cantrips (PHB p. 57).
+- `src/rules-data/prestige-entry-facts.json` and `src/engine/prestige-entry-facts.js`: reviewed metamagic and item creation feats (PHB headings), sneak attack dice for rogue (PHB p. 50), assassin (DMG p. 180, text over table per the PHB errata primary-source rule) and blackguard (DMG p. 182), stacking (DMG pp. 180, 182), spontaneous arcane casters (PHB pp. 28, 54; DMG p. 181), whole-list spell access for cleric and druid (PHB pp. 32, 35) and wizard cantrips (PHB p. 57).
 - `src/engine/prerequisites.js`: operations `featType`, `sneakAttack`, `castSpell`, `spontaneousArcane`, `skillCategory`, each with validation and a review result when the snapshot lacks the facts.
 - `src/rules.js`: the entry report passes feat types, sneak attack dice, recorded spells and spell access; spellcasting facts carry `spontaneousArcane`.
 - `src/prerequisite-report.jsx`: PHB sources show the book title.
@@ -1059,4 +1059,4 @@ Effect on saved characters: none. Level-up now blocks these five classes until t
 
 Limitations: ENTRY-003 to ENTRY-007 in `ARCANUM_RULES_ISSUES.md`.
 
-Rules status: requirement quotes and fact quotes match the stored page text and a fresh extraction of the owner's DMG and PHB PDFs. DMG errata (2004-03) has no entry for pp. 176–207; PHB errata (2006-02-17) has entries for none of the PHB pages used (its p. 50 entry is the rogue's sap proficiency).
+Rules status: requirement quotes and fact quotes match the stored page text and a fresh extraction of the owner's DMG and PHB PDFs. DMG errata (2004-03, from the official 3ECollectedErrata.ZIP, SHA-256 7434bcc9…, matching audit-v13) has no entry for pp. 176–207; PHB errata (2006-02-17) has entries for none of the PHB pages used here (it touches pp. 36, 37, 44, 50, 78, 99, 148, 151, 155, 157, 198, 203, 205, 208, 216, 223, 224, 236, 263, 273, 274, 277, 282, 284, 295; its p. 50 entry is the rogue's sap proficiency). The archive was downloaded on 25 Dec 2026 after the owner allowed media.wizards.com for this environment.

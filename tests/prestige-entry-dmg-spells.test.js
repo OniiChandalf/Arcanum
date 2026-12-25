@@ -57,18 +57,21 @@ test('feat types: reviewed PHB feats count, unknown supplement feats need review
  assert.deepEqual(featTypeFacts([{id:'custom-empower',name:'Empower Spell'}]).unknown,['Empower Spell']);
 });
 
-test('sneak attack dice stack across rogue, assassin and blackguard; the assassin table and text disagree',()=>{
+test('sneak attack dice stack across rogue, assassin and blackguard; the assassin text is primary over its table',()=>{
  const cls=id=>R.getClass(id);
  assert.equal(sneakAttackFacts({rogue:3},cls).dice,2);
  assert.equal(sneakAttackFacts({rogue:2},cls).dice,1);
  assert.equal(sneakAttackFacts({rogue:1,blackguard:4},cls).dice,2);
- // Assassin 2: table +1d6, text +2d6 (ENTRY-004).
+ // Assassin 2: text +2d6, table +1d6; the text is primary (PHB errata, ENTRY-004).
  const a=sneakAttackFacts({assassin:2},cls);
- assert.deepEqual([a.dice,a.alternativeDice],[1,2]);
- assert.equal(evaluatePrerequisite({op:'sneakAttack',minimumDice:2},{sneakAttack:a}).status,'review');
- const a3=sneakAttackFacts({assassin:3},cls);
- assert.deepEqual([a3.dice,a3.alternativeDice],[2,2]);
- assert.equal(evaluatePrerequisite({op:'sneakAttack',minimumDice:2},{sneakAttack:a3}).status,'met');
+ assert.deepEqual([a.dice,a.alternativeDice,a.secondaryDice],[2,2,1]);
+ const at=evaluatePrerequisite({op:'sneakAttack',minimumDice:2},{sneakAttack:a});
+ assert.equal(at.status,'met');
+ assert.match(at.reason,/a class table gives \+1d6; its text takes precedence/);
+ assert.deepEqual([sneakAttackFacts({assassin:10},cls).dice,sneakAttackFacts({assassin:10},cls).secondaryDice],[6,5]);
+ assert.equal(sneakAttackFacts({assassin:1},cls).dice,1);
+ // An unresolved second reading still asks the DM.
+ assert.equal(evaluatePrerequisite({op:'sneakAttack',minimumDice:2},{sneakAttack:{dice:1,alternativeDice:2,unknown:[]}}).status,'review');
  assert.equal(evaluatePrerequisite({op:'sneakAttack',minimumDice:2},{sneakAttack:{dice:1,alternativeDice:1,unknown:[]}}).status,'unmet');
  assert.equal(evaluatePrerequisite({op:'sneakAttack',minimumDice:2},{sneakAttack:{dice:1,alternativeDice:1,unknown:['Spellthief']}}).status,'review');
 });
