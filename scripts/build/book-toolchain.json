@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Pinned extraction toolchain for books added with scripts/add-book.py (IMP-004). The script refuses to run when the installed versions differ. Changing a pin is a reviewed change: it changes the page text a new book build produces.",
+  "python": "3.13",
+  "pymupdf": "2.3",
+  "mupdf": "1.28.7",
+  "tesseract": "5.3.4",
+  "tesseractData": {
+    "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+  },
+  "install": "pip install -r scripts/requirements-books.txt; Ubuntu 24.04: apt-get install tesseract-ocr tesseract-ocr-eng (packages 5.3.4-1build5 and 1:4.1.0-2)",
+  "legacyBooks": "The 34 books built by scripts/build-books.py before 25 Dec 2026 were extracted with an unrecorded toolchain and are never rebuilt by add-book.py. The 24 Dec 2026 review dry run, which reported MuPDF 1.28.7 (the MuPDF version bundled with PyMuPDF 2.3), reproduced 322 of 332 Monster Manual text pages byte-identically; 10 differed in whitespace."
+}

@@ -22,7 +22,6 @@ collapse_duplicates=_dedupe.collapse_duplicates
 
 CACHE=Path('.qa/books-v2')
 OUT=Path('public/books')
-OUT.mkdir(parents=True,exist_ok=True)
 FEAT_TYPES='General|Fighter|Metamagic|Item Creation|Divine|Wild|Tactical|Reserve|Heritage|Exalted|Epic|Psionic|Metapsionic|Draconic|Racial|Domain|Luck|Ambush|Ceremony|Combat Form|Bardic Music|Initiate|Monster|Vile'
 SCHOOLS='Abjuration|Conjuration|Divination|Enchantment|Evocation|Illusion|Necromancy|Transmutation|Universal'
 FIELDS=['Level','Components','Casting Time','Range','Target','Targets','Effect','Area','Duration','Saving Throw','Spell Resistance','Power Resistance','Power Points','Manifesting Time','Display','Price (Item Level)','Price','Body Slot','Caster Level','Aura','Activation','Weight','Prerequisite','Prerequisites','Benefit','Normal','Special','Hit Dice','Armor Class','Challenge Rating','Speed','Base Attack/Grapple']
@@ -258,13 +257,57 @@ def magic_item(entry,equipment):
  if slug(name)=='belt-of-battle':item.update(chargesMax=3,chargesUsed=0,dailyCharges=True)
  entry['itemData']=item
 
+PAGE_KEYS=('pdfPage','printedPage','pageVerified','text','ocr')
+
+def assemble_book(book,equipment,include_classes=True,optional_page_keys=()):
+ """Build one book's reader file, option entries and manifest record from its extracted pages.
+
+ Shared by the legacy all-books build (main) and the per-book append-only build
+ (scripts/add-book.py). Returns a dict with bookfile, options, manifest, classes
+ and collapsed; nothing is written here. With include_classes=False, class tables
+ are detected and returned but their reference entries are left out of the options.
+ optional_page_keys are copied into the reader pages where a page has them.
+ """
+ extracted=extract_options(book);classes,classentries=extract_classes(book)
+ if include_classes:extracted.extend(classentries)
+ # Same-ID entries: keep the longest as before, but report every dropped one.
+ unique,collapsed=collapse_duplicates(extracted)
+ extracted=list(unique.values())
+ for c in collapsed:print(book['title'],'collapsed duplicate ID',c['id'],'kept PDF p.',c['kept']['pdfPage'],'dropped',[(d['name'],d['pdfPage']) for d in c['dropped']],flush=True)
+ # Bookmark references provide navigable coverage of chapters lacking named headings.
+ for t in book['toc']:
+  if t['depth']>3 or len(t['name'])<3 or re.match(r'^(?:Map:|Table |Front Cover|Back Cover|If |THX|support|the ppl|buy it|our support|---)',t['name'],re.I):continue
+  p=book['pages'][t['pdfPage']-1];rid=book['id']+'-rules-'+slug(t['name'])
+  if rid not in unique:
+   e=record(book,t['name'],'rules',p['text'],p['pdfPage'],p['printedPage']);e['id']=rid;extracted.append(e);unique[rid]=e
+ for e in extracted:
+  if e['kind']=='magic item':magic_item(e,equipment)
+ bookdetails={e['id']:e['text'] for e in extracted}
+ pages=[{**{k:p[k] for k in PAGE_KEYS},**{k:p[k] for k in optional_page_keys if k in p}} for p in book['pages']]
+ options=[]
+ for e in extracted:
+  e['text']=e['text'][:850];options.append(e)
+ counts=dict(Counter(e['kind'] for e in extracted))
+ manifest={k:v for k,v in book.items() if k not in ['pages','file']}
+ manifest.update(counts=counts,ocrPages=sum(p['ocr'] for p in pages),automation={'classes':len(classes),'spells':counts.get('spell',0),'feats':counts.get('feat',0),'items':counts.get('magic item',0)})
+ if collapsed:manifest['collapsedDuplicates']=collapsed
+ return {'bookfile':{'id':book['id'],'pages':pages,'entries':bookdetails},'options':options,'manifest':manifest,'classes':classes,'collapsed':collapsed}
+
 def main():
+ # Rebuilding every book rewrites all reader files, the option catalog, the
+ # manifest and src/book-classes.json from text. That trips the page
+ # fingerprints of verified rules data and undoes hand corrections (IMP-004,
+ # DATA-004), so it needs an explicit flag. New books use scripts/add-book.py.
+ if '--all-books' not in sys.argv:
+  raise SystemExit('build-books.py rebuilds all books and rewrites public/books, public/book-options.json, src/book-manifest.json and src/book-classes.json.\n'
+                   'Add a new book with scripts/add-book.py instead. Pass --all-books only for a reviewed full regeneration.')
+ OUT.mkdir(parents=True,exist_ok=True)
  books=[];options=[];classmap={};details={};equipment=json.loads(Path('src/equipment.json').read_text())
  for filename,title,code,edition in BOOKS:
   path=CACHE/(slug(title)+'.json')
   if not path.exists():
    if '--partial' not in sys.argv:raise RuntimeError('Extraction not complete: '+title)
-   import fitz
+   fitz=_extractor.fitz
    with fitz.open(Path('upload')/filename) as d:
     pages=[]
     for i in range(len(d)):
@@ -278,34 +321,14 @@ def main():
    for p in pages:p.update(printedPage=p['pdfPage']+offset if p['pdfPage']+offset>0 else None,pageVerified=False)
    book=dict(id=slug(title),title=title,code=code,edition=edition,pages=pages,pdfPages=len(pages),toc=toc,pageOffset=offset,duplicates=['Races of Stone.pdf'] if code=='RoS' else [])
   else:book=json.loads(path.read_text())
-  extracted=extract_options(book);classes,classentries=extract_classes(book)
-  extracted.extend(classentries)
-  # Same-ID entries: keep the longest as before, but report every dropped one.
-  unique,collapsed=collapse_duplicates(extracted)
-  extracted=list(unique.values())
-  for c in collapsed:print(title,'collapsed duplicate ID',c['id'],'kept PDF p.',c['kept']['pdfPage'],'dropped',[(d['name'],d['pdfPage']) for d in c['dropped']],flush=True)
-  # Bookmark references provide navigable coverage of chapters lacking named headings.
-  for t in book['toc']:
-   if t['depth']>3 or len(t['name'])<3 or re.match(r'^(?:Map:|Table |Front Cover|Back Cover|If |THX|support|the ppl|buy it|our support|---)',t['name'],re.I):continue
-   p=book['pages'][t['pdfPage']-1];rid=book['id']+'-rules-'+slug(t['name'])
-   if rid not in unique:
-    e=record(book,t['name'],'rules',p['text'],p['pdfPage'],p['printedPage']);e['id']=rid;extracted.append(e);unique[rid]=e
-  for c in classes:
+  built=assemble_book(book,equipment)
+  for c in built['classes']:
    # Revised books take precedence over the 3.0 predecessor, never over core SRD.
    if c['id'] not in classmap or c['edition']=='3.5':classmap[c['id']]=c
-  for e in extracted:
-   if e['kind']=='magic item':magic_item(e,equipment)
-  bookdetails={e['id']:e['text'] for e in extracted}
-  pages=[{k:p[k] for k in ['pdfPage','printedPage','pageVerified','text','ocr'] } for p in book['pages']]
-  (OUT/(book['id']+'.json')).write_text(json.dumps({'id':book['id'],'pages':pages,'entries':bookdetails},ensure_ascii=False,separators=(',',':')))
-  for e in extracted:
-   e['text']=e['text'][:850];options.append(e)
-  counts=dict(Counter(e['kind'] for e in extracted))
-  manifest={k:v for k,v in book.items() if k not in ['pages','file']}
-  manifest.update(counts=counts,ocrPages=sum(p['ocr'] for p in pages),automation={'classes':len(classes),'spells':counts.get('spell',0),'feats':counts.get('feat',0),'items':counts.get('magic item',0)})
-  if collapsed:manifest['collapsedDuplicates']=collapsed
-  books.append(manifest)
-  print(title,counts,'classes',len(classes),flush=True)
+  (OUT/(book['id']+'.json')).write_text(json.dumps(built['bookfile'],ensure_ascii=False,separators=(',',':')))
+  options.extend(built['options'])
+  books.append(built['manifest'])
+  print(title,built['manifest']['counts'],'classes',len(built['classes']),flush=True)
  Path('public/book-options.json').write_text(json.dumps(options,ensure_ascii=False,separators=(',',':')))
  Path('src/book-manifest.json').write_text(json.dumps(books,ensure_ascii=False,separators=(',',':')))
  Path('src/book-classes.json').write_text(json.dumps(classmap,ensure_ascii=False,separators=(',',':')))
