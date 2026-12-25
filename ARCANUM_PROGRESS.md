@@ -1310,3 +1310,23 @@ Effect on saved characters: none; nothing is stored.
 
 Limitations: DCL-002 (two matching domains), DCL-003 (caster level check buttons).
 
+
+## Monster import foundations: Monster Manual II–V registration and per-book builds · 25 December 2026 (version label assigned at merge)
+
+Owner request (25 Dec 2026): after the owner chose structured monster data (review option C), build the remaining foundations before the creature schema and the Monster Manual pilot. This covers the open P0 items of `ARCANUM_MONSTER_IMPORT_REVIEW.md`: 2 (per-book, append-only build with a pinned toolchain) and 4 (registration of Monster Manual II–V and their errata). Items 3 and 5 were already done with the review. No book was imported and nothing was deployed.
+
+Registration (item 4): `src/rules-data/sourcebook-registry.json` has four new records with the SHA-256, byte size and page count measured on the owner's PDFs in the review. Monster Manual II is recorded as D&D 3.0 (VERIFIED: © 2002 and the 3.0 stat block); III–V as 3.5 DECLARED pending edition review. Official errata were taken from the collected errata archive (`3ECollectedErrata.ZIP`, SHA-256 `7434bcc9…`, the same archive as the PHB and DMG errata) and registered by member hash: Monster Manual v.3.5 (02/17/2006, added to the existing Monster Manual record), Monster Manual II (02/06/2006) and Monster Manual III (07/12/2006). The archive has no Monster Manual IV or V errata and a web search found none. None of them is applied to data yet. The feat runtime view was regenerated because it binds the registry digest. The books are not in `src/book-pdfs.json`, not uploaded and not indexed, so the app does not change.
+
+Per-book build (item 2, IMP-004): new `scripts/add-book.py`, `scripts/book_append.py`, `scripts/build/book-toolchain.json` and `scripts/requirements-books.txt`. A registered book is extracted alone and appended to `public/book-options.json` and `src/book-manifest.json`; the earlier bytes of both are checked to stay unchanged. Its new `public/books/<id>.json` carries a `build` block (source hash, size and pages; Python, PyMuPDF, MuPDF, Tesseract and English data hashes; hashes of the five scripts), and OCR pages keep their Tesseract confidence. It refuses a PDF that does not match the registry, a toolchain that differs from the pin, a book the legacy builder made (a dry run compares a fresh extraction with the shipped file instead), and different content for a book it already added; a re-run is a no-op. It never writes `src/book-classes.json`: class tables are listed in its report. `extract-books.py` and `build-books.py` were refactored into shared per-book functions (`extract_pages`, `run_ocr`, `paginate`, `assemble_book`) without changing what the legacy build produces; `build-books.py` now needs `--all-books` for a full regeneration.
+
+Found on the way: the Monster Manual and Monster Manual II errata say the stat block supersedes the descriptive text, while the Monster Manual III errata say the rules text is primary and the stat block secondary (CRE-002, open). The consistency checks of the next milestone must not resolve this silently.
+
+Verification:
+
+- New `tests/add-book.test.js` (10 cases on an invented five-page PDF with one image-only page read by OCR) and `tests/book-append.test.js` (6): 16 passed / 0 failed. They skip with a reason where the pinned toolchain or python3 is missing.
+- End-to-end in a scratch worktree with the invented book registered: `add-book.py` added it; the catalog ID gate then failed as intended (6 unrecorded IDs, 1 unacknowledged collapsed duplicate) until the IDs were recorded and the collision acknowledged; with the two allowlist rows from the report, `npm run build` passed (all quoted passages valid, 38 reference files). In the dev server the book card, the Compendium monster entry and its page text showed correctly, with no console errors. The scratch worktree was deleted; nothing from it is committed.
+- Full regression and production build on this branch: see below.
+
+Not verified: `add-book.py` has not run on a real book (the owner's PDFs are not in this environment); the legacy all-books path was refactored but not run end to end, since that regenerates the catalog; the Monster Manual III and Monster Manual errata were only read in part; the D&D v.3.5 Accessory Update for Monster Manual II was not retrieved (its download page survives only in the Internet Archive, which this environment cannot reach; SRC-007).
+
+Next, as its own milestone: the creature schema with per-field source citations and deterministic consistency checks, the Monster Manual I pilot against the SRD with the Monster Manual errata applied, and the verification-path decision (review items 10–13).

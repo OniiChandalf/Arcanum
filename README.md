@@ -42,11 +42,23 @@ npm run build
 
 React and Vite provide the interface. `src/rules.js` holds sheet calculations, `src/book-mechanics.js` contains curated additions, and `src/book-panels.jsx` and `src/books.jsx` provide sourcebook workflows. The mathematical, import, HTTP, access-control, and source-integrity tests run with Node's test runner. The current DOM form checks cover multiclass creation, historical Intelligence, whole-build allocation, class hit dice, editing an existing character, level-up, all 37 PDF download links, PDF/text switching, and page navigation. Browser visual testing was unavailable for this update.
 
-The import pipeline uses the provided PDFs in `upload/`, PyMuPDF, Tesseract OCR, and Beautiful Soup for the SRD transcription. Regenerate uploaded content with:
+The import pipeline uses the provided PDFs in `upload/`, PyMuPDF, Tesseract OCR, and Beautiful Soup for the SRD transcription.
+
+Add a new, registered book without touching the others (IMP-004):
+
+```sh
+pip install -r scripts/requirements-books.txt   # plus tesseract-ocr 5.3.4 with English data
+python scripts/add-book.py --book monster-manual-iii --code MM3 --pdf "upload/<file>.pdf" --dry-run
+python scripts/add-book.py --book monster-manual-iii --code MM3 --pdf "upload/<file>.pdf"
+```
+
+It refuses PDFs that do not match their `src/rules-data/sourcebook-registry.json` record and toolchains that differ from `scripts/build/book-toolchain.json`, appends to `public/book-options.json` and `src/book-manifest.json` without changing earlier bytes, writes `public/books/<id>.json`, and never writes `src/book-classes.json` or rebuilds a legacy book. Afterwards review `.qa/book-build/<id>/report.json`, record the new IDs (`node scripts/check-catalog-ids.mjs --record`), acknowledge any collapsed duplicates, declare the new and changed files in `scripts/build/reference-inputs.json` with the sizes and hashes from the report, update the registry record, and run `npm run build`. It does not run `enrich-books.py`, so race definitions are not derived for an added book.
+
+A full regeneration of all legacy books rewrites every reader file and trips the page fingerprints of verified rules data. It needs the original caches (SRC-005) and an explicit flag:
 
 ```sh
 python scripts/extract-books.py
-python scripts/build-books.py
+python scripts/build-books.py --all-books
 python scripts/enrich-books.py
 ```
 
