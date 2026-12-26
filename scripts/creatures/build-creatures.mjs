@@ -19,9 +19,11 @@ import {runCreatureChecks,checkSummary,checkModeFor,creatureCheckRules} from '..
 import {DIFFERENCE_KINDS,CORRECTING_KINDS,IMPLEMENTED_PRECEDENCE,CREATURE_SCHEMA_VERSION} from '../../src/engine/creatures.js';
 import {formatLabels} from '../../src/engine/creature-formats.js';
 import {roundTripMismatches} from '../../src/engine/creature-roundtrip.js';
+import {compareReading,validateSecondReading} from '../../src/engine/second-reading.js';
 
 export const CREATURE_DIR='src/rules-data/creatures/';
 export const importPath=bookId=>CREATURE_DIR+bookId+'-import.json';
+export const secondReadingPath=bookId=>'src/rules-data/second-readings/'+bookId+'.json';
 export const outputPath=bookId=>CREATURE_DIR+bookId+'.json';
 // One stat block reader per verified format (src/engine/creature-formats.js).
 export const EXTRACTORS={'classic-3.5':extractClassicStatBlocks};
@@ -191,7 +193,35 @@ function applyErratum(stats,e,errataBlocks,book){
  throw Error('Unknown errata operation: '+e.op);
 }
 
-export function buildCreatureFile({book,compendium,config}){
+// The second reading (review item A1): OCR of the page image, per page
+// line, from src/rules-data/second-readings/<bookId>.json. Returns, for a
+// block, the comparison of each of its page lines (type line and fields,
+// not the removed lines), or null when a page of the block was not read.
+function secondReadingLines(book,config,file){
+ if(!file)return ()=>null;
+ const errors=validateSecondReading(file,book);
+ if(file.bookId!==config.bookId)errors.push('second reading of another book: '+file.bookId);
+ if(errors.length)throw Error('Second reading: '+errors.join('; '));
+ const pages=new Map(file.pages.map(p=>[p.pdfPage,p]));
+ for(const p of file.pages)if(p.extractedPageSha256!==sha(book.pages[p.pdfPage-1].text))throw Error('Second reading of PDF page '+p.pdfPage+' was made from another page text; run scripts/second-reading.py again.');
+ const texts=new Map();
+ const textLines=n=>{if(!texts.has(n))texts.set(n,book.pages[n-1].text.split('\n').map(l=>l.trim()).filter(Boolean));return texts.get(n);};
+ return block=>{
+  const groups=[['Size and Type',block.typeLine.refs],...block.order.map(l=>[l,block.fields[l].refs])];
+  if(groups.some(([,refs])=>refs.some(r=>!pages.has(r.pdfPage))))return null;
+  let lines=0,notRead=0;const differs=[];
+  for(const [label,refs] of groups)for(const r of refs)for(const at of r.at){
+   const text=textLines(r.pdfPage)[at],got=pages.get(r.pdfPage).lines[at];
+   lines++;
+   const c=compareReading(text,got?got.ocr:null);
+   if(c.result==='not-read')notRead++;
+   else if(c.result==='differs')differs.push({line:label,pdfPage:r.pdfPage,text,read:got.ocr,kind:c.kind});
+  }
+  return {lines,...(notRead?{notRead}:{}),...(differs.length?{differs}:{})};
+ };
+}
+
+export function buildCreatureFile({book,compendium,config,secondReading=null}){
  if(config?.kind!=='creature-import'||config.schemaVersion!==1)throw Error('Unsupported creature import file.');
  // A book whose errata make the rules text win (Monster Manual III) needs the
  // precedence workflow first; it is not silently read like the Monster Manual.
@@ -214,6 +244,7 @@ export function buildCreatureFile({book,compendium,config}){
  const errataBlocks=config.errataPages?extract(book,config.errataPages).blocks:[];
  const {blocks:srd,problems:srdProblems}=second?srdStatBlockTables(compendium):{blocks:[],problems:[]};
  checkErrataHeadings(book,config);
+ const reading=secondReadingLines(book,config,secondReading);
  const aliases=new Map((config.nameAliases||[]).map(a=>[a.name,a.srdName]));
  const creatures=[],excluded=[],ids=new Set(),usedReviewed=new Set(),usedRulings=new Set();
  for(const s of skipped)excluded.push({name:null,pdfPage:s.pdfPage,reason:s.reason,context:s.context});
@@ -244,6 +275,7 @@ export function buildCreatureFile({book,compendium,config}){
   }
   const classLevels=CLASS_LEVELS.test(name);
   const unexplained=differences.filter(d=>!d.classification);
+  const read=reading(block);
   // Statistics, errata, checks and review reasons, from the texts the
   // statistics are read from. Run again when a DM ruling corrects a line.
   const evaluate=(statTexts,statTypeLine)=>{
@@ -288,6 +320,9 @@ export function buildCreatureFile({book,compendium,config}){
     reasons.add('no second source');
     // Without a second source, text cut after a caption is not covered.
     if(block.removed.some(r=>r.reason==='after a caption inside a field'))reasons.add('lines removed after a caption');
+    // Where OCR of the page image read a line differently, the text layer
+    // is in doubt.
+    for(const d of read?.differs||[])reasons.add(`second reading differs (${d.line})`);
    }
    for(const u of unparsed)reasons.add(`unparsed text (${unparsedLine(u)})`);
    for(const f of checkRecord.flags)reasons.add(`check flag (${f.id})`);
@@ -336,8 +371,9 @@ export function buildCreatureFile({book,compendium,config}){
    lines,
    // Completeness accounting (review item A1): the lines the block spans
    // and every removed line with its reason.
-   extraction:{lines:block.lines,...(block.removed.length?{removed:block.removed}:{})}
+   extraction:{lines:block.lines,...(block.removed.length?{removed:block.removed.map(({text,pdfPage,reason})=>({text,pdfPage,reason}))}:{})}
   };
+  if(read)record.secondReading=read;
   const extraPages=[...new Set(Object.values(lines).map(l=>l.pdfPage).filter(Boolean))];
   if(extraPages.length)record.source.continuedOn=extraPages.map(p=>({pdfPage:p,printedPage:book.pages[p-1].printedPage,extractedPageSha256:sha(book.pages[p-1].text)}));
   if(classLevels)record.classLevels=true;
@@ -358,15 +394,14 @@ export function buildCreatureFile({book,compendium,config}){
   record.status=open.length?'review':rulings.length?'ruled':'consistent';
   if(open.length)record.reviewReasons=open.sort();
   // Verification facets (review item A1): what each kind of evidence says,
-  // beside the single status. Second reading (OCR of the page image) and
-  // page review do not exist yet.
+  // beside the single status. Page review does not exist yet.
   record.verification={
    extraction:block.removed.some(r=>r.reason==='after a caption inside a field')?'lines-removed-after-caption':'complete',
    parse:unparsed.length?'unparsed':'complete',
    roundTrip:unparsed.some(u=>u.startsWith('round-trip: '))?'fail':'pass',
    checks:ev.checks.flags.length?'flag':ev.checks.hints?'hints':'pass',
    secondSource:s?record.secondSource.agreement:'none',
-   secondReading:'none',
+   secondReading:!read?'none':read.differs?'differs':read.notRead?'partial':'agree',
    pageReview:'none',
    rulings:!rulings.length?'none':open.length?'some':'all'
   };
@@ -426,7 +461,9 @@ export async function loadCreatureInputs(bookId,root=new URL('../../',import.met
  const read=async p=>JSON.parse(await readFile(new URL(p,root),'utf8'));
  const config=await read(importPath(bookId));
  if(config.bookId!==bookId)throw Error(`Import file ${importPath(bookId)} names book ${config.bookId}.`);
- return {config,book:await read('public/books/'+bookId+'.json'),compendium:config.secondSource?await read('public/compendium.json'):null};
+ // The second reading is optional: a book without one gets facet none.
+ const secondReading=await read(secondReadingPath(bookId)).catch(e=>{if(e.code==='ENOENT')return null;throw e;});
+ return {config,book:await read('public/books/'+bookId+'.json'),compendium:config.secondSource?await read('public/compendium.json'):null,secondReading};
 }
 export const serializeCreatureFile=data=>JSON.stringify(data,null,1)+'\n';
 

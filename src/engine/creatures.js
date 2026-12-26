@@ -29,7 +29,7 @@ export const VERIFICATION_FACETS={
  roundTrip:['pass','fail'],
  checks:['pass','flag','hints'],
  secondSource:['match','explained','differs','none'],
- secondReading:['none'],
+ secondReading:['none','agree','partial','differs'],
  pageReview:['none'],
  rulings:['none','some','all']
 };
@@ -226,7 +226,7 @@ export function validateCreatureRecord(r,bookId,format='classic-3.5'){
  const LINE_LABELS=formatLabels(format)||[];
  const where=r?.id||'creature';
  if(!isObj(r))return ['creature: not an object'];
- only(r,['id','name','heading','source','lines','extraction','classLevels','secondSource','errata','textErrata','statistics','unparsed','checks','rulings','status','reviewReasons','verification'],where,errors);
+ only(r,['id','name','heading','source','lines','extraction','secondReading','classLevels','secondSource','errata','textErrata','statistics','unparsed','checks','rulings','status','reviewReasons','verification'],where,errors);
  if(!isStr(r.id)||!r.id.startsWith(bookId+'.')||!SLUG.test(r.id.slice(bookId.length+1)))errors.push(where+': id must be <bookId>.<slug>');
  if(!nonEmpty(r.name)||!nonEmpty(r.heading))errors.push(where+': name/heading');
  validatePageCitation(r.source,where+' source',errors);
@@ -284,12 +284,15 @@ export function validateCreatureRecord(r,bookId,format='classic-3.5'){
   if(!Array.isArray(r.rulings)||!r.rulings.length)errors.push(where+': rulings');
   else for(const x of r.rulings)validateRuling(x,where+' ruling '+(x?.id||''),errors,{record:true,format});
  }
+ // Second reading (review item A1): page lines compared with OCR of the page.
+ const sr=r.secondReading;
+ if(sr!==undefined&&!(isObj(sr)&&isInt(sr.lines)&&sr.lines>0&&(sr.notRead===undefined||isInt(sr.notRead)&&sr.notRead>0&&sr.notRead<=sr.lines)&&(sr.differs===undefined||Array.isArray(sr.differs)&&sr.differs.length&&sr.differs.length<=sr.lines&&sr.differs.every(d=>isObj(d)&&r.lines?.[d.line]!==undefined&&isInt(d.pdfPage)&&nonEmpty(d.text)&&typeof d.read==='string'&&['text','numbers'].includes(d.kind)))))errors.push(where+': secondReading');
  const v=r.verification;
  if(!isObj(v)||Object.keys(v).length!==Object.keys(VERIFICATION_FACETS).length||!Object.entries(VERIFICATION_FACETS).every(([k,vals])=>vals.includes(v[k])))errors.push(where+': verification facets');
  else{
   // Each facet must say what the record shows.
   const cut=(ex?.removed||[]).some(x=>x.reason==='after a caption inside a field');
-  const expected={extraction:cut?'lines-removed-after-caption':'complete',parse:r.unparsed?'unparsed':'complete',roundTrip:(r.unparsed||[]).some(u=>u.startsWith('round-trip: '))?'fail':'pass',checks:r.checks?.flags?.length?'flag':r.checks?.hints?'hints':'pass',secondSource:srd?.agreement??'none',rulings:!r.rulings?'none':r.status==='ruled'?'all':'some'};
+  const expected={extraction:cut?'lines-removed-after-caption':'complete',parse:r.unparsed?'unparsed':'complete',roundTrip:(r.unparsed||[]).some(u=>u.startsWith('round-trip: '))?'fail':'pass',checks:r.checks?.flags?.length?'flag':r.checks?.hints?'hints':'pass',secondSource:srd?.agreement??'none',secondReading:!r.secondReading?'none':r.secondReading.differs?'differs':r.secondReading.notRead?'partial':'agree',rulings:!r.rulings?'none':r.status==='ruled'?'all':'some'};
   for(const [k,want] of Object.entries(expected))if(v[k]!==want)errors.push(where+': verification facet '+k+' says '+v[k]+', the record shows '+want);
  }
  if(r.status==='ruled'&&(reasons!==undefined||r.rulings===undefined))errors.push(where+': ruled needs rulings and no open review reasons');
