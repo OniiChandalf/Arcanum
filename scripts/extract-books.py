@@ -15,7 +15,10 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 import multiprocessing
 from pathlib import Path
 
-import fitz
+try:
+    import pymupdf as fitz
+except ImportError:  # PyMuPDF before 1.24.3 only offers the fitz name
+    import fitz
 
 BOOKS = [
     ('Book of Exalted Deeds.pdf', 'Book of Exalted Deeds', 'BoED', '3.5'),
@@ -61,7 +64,6 @@ def clean(s):
     return s.translate(str.maketrans({'\ufb00': 'ff', '\ufb01': 'fi', '\ufb02': 'fl', '\ufb03': 'ffi', '\ufb04': 'ffl', '\u00ad': ''}))
 
 CACHE = Path('.qa/books-v2')
-CACHE.mkdir(parents=True, exist_ok=True)
 
 def extract_text(file, idx):
     with fitz.open(file) as d:
@@ -115,7 +117,67 @@ def ocr_page(file, idx, destination):
     temporary.replace(destination)
     return result
 
+def extract_pages(file, folder, pending):
+    """Read every page of one PDF from the page cache in folder, or extract its text layer.
+
+    Pages with almost no text are queued in pending for OCR; their slot in the returned
+    list is replaced once run_ocr has finished. Returns (toc, page count, pages).
+    """
+    with fitz.open(file) as d:
+        toc = [{'depth': a, 'name': clean(b), 'pdfPage': c} for a,b,c in d.get_toc() if c > 0]
+        count = len(d)
+    pages = []
+    for idx in range(count):
+        dest = folder/f'{idx+1}.json'
+        try:
+            page = json.loads(dest.read_text())
+        except (FileNotFoundError,json.JSONDecodeError):
+            page = extract_text(file, idx)
+            if len(re.sub(r'\s', '', page['text'])) < 150:
+                pending.append((file, idx, dest, pages))
+            else:
+                dest.write_text(json.dumps(page, ensure_ascii=False), encoding='utf-8')
+        pages.append(page)
+    return toc, count, pages
+
+def run_ocr(pending, workers=8, task=None):
+    """OCR the queued pages and put each result into its book's page list.
+
+    task replaces ocr_page for callers that load this module by path: the spawned
+    workers must be able to import the function they run.
+    """
+    print(f'OCR queue: {len(pending)} pages', flush=True)
+    if not pending:
+        return
+    # PyMuPDF must run in separate processes, never concurrently in threads.
+    with ProcessPoolExecutor(max_workers=workers, mp_context=multiprocessing.get_context('spawn')) as pool:
+        futures = {pool.submit(task or ocr_page, file, idx, dest): (idx, pages) for file,idx,dest,pages in pending}
+        for done, future in enumerate(as_completed(futures), 1):
+            idx, pages = futures[future]
+            pages[idx] = future.result()
+            if done % 25 == 0 or done == len(futures):
+                print(f'OCR {done}/{len(futures)}', flush=True)
+
+def paginate(book):
+    """Detect the printed page offset from page footers and mark each page's printed number."""
+    offsets = []
+    for page in book['pages']:
+        candidates = [int(l['text']) for l in page['lines'] if re.fullmatch(r'\d{1,3}',l['text'])
+                      and l['bbox'][1] > page['height']*.86]
+        candidates = [n for n in candidates if -40 <= n-page['pdfPage'] <= 5 and n>0]
+        page['footerCandidates'] = candidates
+        offsets.extend(n-page['pdfPage'] for n in candidates)
+    offset = Counter(offsets).most_common(1)[0][0] if offsets else 0
+    book['pageOffset'] = offset
+    for page in book['pages']:
+        expected = page['pdfPage']+offset
+        page['printedPage'] = expected if expected>0 else None
+        # A printed footer is trusted when consistent with the dominant pagination.
+        page['pageVerified'] = expected in page.pop('footerCandidates')
+    return book
+
 def main():
+    CACHE.mkdir(parents=True, exist_ok=True)
     pending = []
     books = []
     for filename, title, code, edition in BOOKS:
@@ -123,49 +185,14 @@ def main():
         bid = slug(title)
         folder = CACHE/bid
         folder.mkdir(exist_ok=True)
-        with fitz.open(file) as d:
-            toc = [{'depth': a, 'name': clean(b), 'pdfPage': c} for a,b,c in d.get_toc() if c > 0]
-            count = len(d)
-        pages = []
-        for idx in range(count):
-            dest = folder/f'{idx+1}.json'
-            try:
-                page = json.loads(dest.read_text())
-            except (FileNotFoundError,json.JSONDecodeError):
-                page = extract_text(file, idx)
-                if len(re.sub(r'\s', '', page['text'])) < 150:
-                    pending.append((file, idx, dest, pages))
-                else:
-                    dest.write_text(json.dumps(page, ensure_ascii=False), encoding='utf-8')
-            pages.append(page)
+        toc, count, pages = extract_pages(file, folder, pending)
         books.append({'id': bid, 'title': title, 'file': filename, 'code': code, 'edition': edition,
                       'toc': toc, 'pages': pages, 'pdfPages': count,
                       'duplicates': ['Races of Stone.pdf'] if code=='RoS' else []})
         print(f'{title}: {count} pages, extracted', flush=True)
-    print(f'OCR queue: {len(pending)} pages', flush=True)
-    # PyMuPDF must run in separate processes, never concurrently in threads.
-    with ProcessPoolExecutor(max_workers=8, mp_context=multiprocessing.get_context('spawn')) as pool:
-        futures = {pool.submit(ocr_page, file, idx, dest): (idx, pages) for file,idx,dest,pages in pending}
-        for done, future in enumerate(as_completed(futures), 1):
-            idx, pages = futures[future]
-            pages[idx] = future.result()
-            if done % 25 == 0 or done == len(futures):
-                print(f'OCR {done}/{len(futures)}', flush=True)
+    run_ocr(pending)
     for book in books:
-        offsets = []
-        for page in book['pages']:
-            candidates = [int(l['text']) for l in page['lines'] if re.fullmatch(r'\d{1,3}',l['text'])
-                          and l['bbox'][1] > page['height']*.86]
-            candidates = [n for n in candidates if -40 <= n-page['pdfPage'] <= 5 and n>0]
-            page['footerCandidates'] = candidates
-            offsets.extend(n-page['pdfPage'] for n in candidates)
-        offset = Counter(offsets).most_common(1)[0][0] if offsets else 0
-        book['pageOffset'] = offset
-        for page in book['pages']:
-            expected = page['pdfPage']+offset
-            page['printedPage'] = expected if expected>0 else None
-            # A printed footer is trusted when consistent with the dominant pagination.
-            page['pageVerified'] = expected in page.pop('footerCandidates')
+        paginate(book)
         (CACHE/f'{book["id"]}.json').write_text(json.dumps(book, ensure_ascii=False), encoding='utf-8')
     (CACHE/'manifest.json').write_text(json.dumps([{k:v for k,v in b.items() if k!='pages'} for b in books],ensure_ascii=False,indent=2))
     print('Extraction complete', flush=True)

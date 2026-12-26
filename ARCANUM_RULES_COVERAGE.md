@@ -718,3 +718,16 @@ Unsupported (RES-004): domain powers that are not daily uses (+1 caster level, M
 
 Unsupported (DCL-003): the +1 in the caster level check buttons.
 
+
+## Monster import foundations: registration and per-book builds · 25 December 2026
+
+| Tracking | Before | After |
+| --- | --- | --- |
+| Rulebook ingestion (registry) | Monster Manual II–V unregistered | registered with file hash, size and page count; not uploaded, not indexed, no catalog entries |
+| Edition | — | Monster Manual II 3.0 VERIFIED; Monster Manual III–V 3.5 DECLARED pending review |
+| Errata inputs | none for any Monster Manual | Monster Manual v.3.5 (02/17/2006), Monster Manual II (02/06/2006) and Monster Manual III (07/12/2006) registered by hash; none applied to data; no MM IV/V errata found; MM II v.3.5 Accessory Update not retrieved (SRC-007) |
+| Indexed book builds | all 34 books rebuilt together with an unrecorded toolchain | one new book at a time, append-only, pinned toolchain, provenance in each new book file (IMP-004); legacy books unchanged and never rebuilt by it |
+| Structured creature data / deterministic support | none (CRE-001) | none yet: schema, checks and the Monster Manual pilot are the next milestone |
+| Automated evidence | — | `tests/add-book.test.js` (10, on an invented PDF with one OCR page), `tests/book-append.test.js` (6) |
+
+Conflicts: stat block versus descriptive text precedence differs between the Monster Manual / Monster Manual II errata and the Monster Manual III errata (CRE-002).

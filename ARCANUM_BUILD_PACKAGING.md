@@ -16,7 +16,7 @@ The ordinary builder no longer creates a Vite public intermediate containing all
 
 ## Maintained input changes
 
-Review reference changes explicitly. Verify the source and rights applicable to the private application, run import/source approval where applicable, update the exact allowlist row's size/hash/MIME and review the resulting diff. New books need an explicit declaration. Never derive this list by globbing all JSON, PDFs or files in public. Existing rule catalogs and the three pilot definitions are preserved.
+Review reference changes explicitly. Verify the source and rights applicable to the private application, run import/source approval where applicable, update the exact allowlist row's size/hash/MIME and review the resulting diff. New books need an explicit declaration. Never derive this list by globbing all JSON, PDFs or files in public. A book added with `scripts/add-book.py` (IMP-004) needs a new row for `books/<id>.json` and an updated `book-options.json` row; its report (`.qa/book-build/<id>/report.json`) lists the exact sizes and SHA-256 values to review and enter by hand. Existing rule catalogs and the three pilot definitions are preserved.
 
 Trusted source code, dependency lockfiles and this allowlist are part of the build authority. Deliberately embedding a secret into reviewed source or authorizing its bytes is outside the temporary-file threat model. Keep signing keys, original PDFs, import evidence, test fixtures and staging files outside approved source graphs and delivery roots. The loader rejects unlisted filesystem material, and the module boundaries reject accidental imports from those protected directories. Runtime Worker secrets are supplied at runtime.
 

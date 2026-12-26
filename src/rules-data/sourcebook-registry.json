@@ -1359,7 +1359,17 @@
         "automaticallyTested": "structural references; selected engine cases only",
         "integrated": "PDF and indexed reference reader"
       },
-      "errata": [],
+      "errata": [
+        {
+          "id": "mm-2006-errata",
+          "title": "Monster Manual v.3.5 official errata, 2006-02-17",
+          "sha256": "ad0182470b2706542bf3faa9ab75bc225dd3abd93b7d6794a473d19629f4aa0f",
+          "archiveURL": "https://media.wizards.com/2014/downloads/dnd/3ECollectedErrata.ZIP",
+          "archiveSha256": "7434bcc9fdad6989f8d76c1c3617e26a4144ff03047d3ccf819b938cc55d97bd",
+          "member": "MM_Errata02172006.pdf",
+          "review": "Six pages, read in part 25 Dec 2026: general changes (damage reduction as Ex or Su, Improved Natural Attack, rend, Weapon Finesse as a bonus feat, alternate form) and corrections by creature. Not applied to any data yet; the Monster Manual pilot must apply it before creature values are accepted."
+        }
+      ],
       "conflicts": [],
       "rights": "User-supplied source; not newly designated Open Game Content",
       "printing": null,
@@ -1378,6 +1388,242 @@
         "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
       },
       "editionStatus": "DECLARED"
+    },
+    {
+      "id": "monster-manual-ii",
+      "title": "Monster Manual II",
+      "system": "Dungeons & Dragons",
+      "edition": "3.0",
+      "editionVerification": "D&D 3.0 book: copyright 2002 and the 3.0 stat block (Size/Type, Attacks, Damage, Face/Reach, no Grapple or Full Attack line) in the owner's PDF, recorded by the 24 Dec 2026 review. No 3.5 reprint was published. Its 3.0 content is not converted: the official 2006 errata and the D&D v.3.5 Accessory Update change individual entries only.",
+      "sourceKind": "rulebook-or-supplement",
+      "pdfs": [
+        {
+          "id": "monster-manual-ii",
+          "bookId": "monster-manual-ii",
+          "title": "Monster Manual II",
+          "size": 9481810,
+          "pages": 238,
+          "sha256": "2f8a21d506bd783908cb015282e843f6b565e3047affc66b9ce955fe0b275c4e",
+          "uploaded": false
+        }
+      ],
+      "indexed": false,
+      "pages": 238,
+      "ocrPages": null,
+      "counts": {},
+      "processing": {
+        "extracted": false,
+        "structurallyValidated": false,
+        "sourceVerified": "not established",
+        "mechanicallyImplemented": "none; registered ahead of the structured monster data milestone",
+        "automaticallyTested": "registry record only",
+        "integrated": "not integrated: no PDF upload, no index, no catalog entries"
+      },
+      "errata": [
+        {
+          "id": "mm2-2006-errata",
+          "title": "Monster Manual II official errata, 2006-02-06",
+          "sha256": "e1461b6ac54ce6005b2c2e5343ca26ae67d8cfec732c6ee73b4588cafc33834f",
+          "archiveURL": "https://media.wizards.com/2014/downloads/dnd/3ECollectedErrata.ZIP",
+          "archiveSha256": "7434bcc9fdad6989f8d76c1c3617e26a4144ff03047d3ccf819b938cc55d97bd",
+          "member": "MM2_Errata02062006.pdf",
+          "review": "Two pages, read 25 Dec 2026. 18 entries: 17 replace polymorph, polymorph self, alter self or shapechange abilities with the v.3.5 forms (alternate form, change shape, disguise self) or remove polymorph any object from construction requirements; the teratomorph entry replaces the 'Transformation' result of its entropic touch. Two entries say they reproduce the D&D v.3.5 Accessory Update. Its page references read 'Monster Manual, page N' but name Monster Manual II creatures. Not applied to any data yet."
+        }
+      ],
+      "errataSearch": "25 Dec 2026: the official collected errata archive (3ECollectedErrata.ZIP, SHA-256 7434bcc9..., 53 files) contains Monster Manual errata only for the Monster Manual (3.0 and v.3.5), Monster Manual II and Monster Manual III. A web search found no official errata for Monster Manual IV or V. This is not proof that none exists.",
+      "conflicts": [],
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "monster-manual-ii",
+          "first": 1,
+          "last": 238,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "VERIFIED",
+      "registeredOn": "2026-12-25",
+      "fileEvidence": "SHA-256, byte size and PDF page count were measured on the owner's PDF in the architecture review of 24 Dec 2026 (ARCANUM_MONSTER_IMPORT_REVIEW.md, 'Source facts'). The file is not in the repository and has not been uploaded to the private PDF store.",
+      "notes": "Text layer on all but 2 pages (review dry run). The D&D v.3.5 Accessory Update Booklet (Wizards of the Coast, 18 July 2003), which updates Monster Manual II among other 3.0 books, has not been retrieved: its original download page is cited by Wikipedia as https://web.archive.org/web/20030811174402/http://www.wizards.com/default.asp?x=dnd/dnd/20030718a and is not on media.wizards.com under the names tried. Register it as an errata input before any Monster Manual II mechanics are used (SRC-007)."
+    },
+    {
+      "id": "monster-manual-iii",
+      "title": "Monster Manual III",
+      "system": "Dungeons & Dragons",
+      "edition": "3.5",
+      "editionVerification": "Credits page: 'This product uses updated material from the v.3.5 revision.'; classic 3.5 stat block (as the Monster Manual). Both recorded by the 24 Dec 2026 review from the owner's PDF. Kept DECLARED until the independent edition review the architecture review asks for.",
+      "sourceKind": "rulebook-or-supplement",
+      "pdfs": [
+        {
+          "id": "monster-manual-iii",
+          "bookId": "monster-manual-iii",
+          "title": "Monster Manual III",
+          "size": 6760232,
+          "pages": 242,
+          "sha256": "efd547058947c635a2d14efa212985778490ebc9a75d8de32e35782c01a16148",
+          "uploaded": false
+        }
+      ],
+      "indexed": false,
+      "pages": 242,
+      "ocrPages": null,
+      "counts": {},
+      "processing": {
+        "extracted": false,
+        "structurallyValidated": false,
+        "sourceVerified": "not established",
+        "mechanicallyImplemented": "none; registered ahead of the structured monster data milestone",
+        "automaticallyTested": "registry record only",
+        "integrated": "not integrated: no PDF upload, no index, no catalog entries"
+      },
+      "errata": [
+        {
+          "id": "mm3-2006-errata",
+          "title": "Monster Manual III official errata, 2006-07-12",
+          "sha256": "2f26cfc83470781eb9d3ba0785d3f64ffdee30324c491b265b028ebcbe5d814e",
+          "archiveURL": "https://media.wizards.com/2014/downloads/dnd/3ECollectedErrata.ZIP",
+          "archiveSha256": "7434bcc9fdad6989f8d76c1c3617e26a4144ff03047d3ccf819b938cc55d97bd",
+          "member": "MM3_Errata07122006.pdf",
+          "review": "Seven pages, read in part 25 Dec 2026: stat block corrections by page (attacks, grapple, saves, skills, AC, hit dice, subtypes). Its precedence statement differs from the Monster Manual and Monster Manual II errata (CRE-002). Not applied to any data yet."
+        }
+      ],
+      "errataSearch": "25 Dec 2026: the official collected errata archive (3ECollectedErrata.ZIP, SHA-256 7434bcc9..., 53 files) contains Monster Manual errata only for the Monster Manual (3.0 and v.3.5), Monster Manual II and Monster Manual III. A web search found no official errata for Monster Manual IV or V. This is not proof that none exists.",
+      "conflicts": [],
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "monster-manual-iii",
+          "first": 1,
+          "last": 242,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED",
+      "registeredOn": "2026-12-25",
+      "fileEvidence": "SHA-256, byte size and PDF page count were measured on the owner's PDF in the architecture review of 24 Dec 2026 (ARCANUM_MONSTER_IMPORT_REVIEW.md, 'Source facts'). The file is not in the repository and has not been uploaded to the private PDF store.",
+      "notes": "Text layer on all but 3 pages (review dry run)."
+    },
+    {
+      "id": "monster-manual-iv",
+      "title": "Monster Manual IV",
+      "system": "Dungeons & Dragons",
+      "edition": "3.5",
+      "editionVerification": "3.5 by stat block format only: the newer 3.5 format (CR on the name line, hp (n HD), Fort/Ref/Will, Melee, Base Atk/Grp) seen in an OCR sample of PDF pages 20-39 by the 24 Dec 2026 review. No edition statement was checked.",
+      "sourceKind": "rulebook-or-supplement",
+      "pdfs": [
+        {
+          "id": "monster-manual-iv",
+          "bookId": "monster-manual-iv",
+          "title": "Monster Manual IV",
+          "size": 77079422,
+          "pages": 226,
+          "sha256": "644186c9c651da3deaea55e40cc149c855281228f84d580ed8c323462d15c881",
+          "uploaded": false
+        }
+      ],
+      "indexed": false,
+      "pages": 226,
+      "ocrPages": null,
+      "counts": {},
+      "processing": {
+        "extracted": false,
+        "structurallyValidated": false,
+        "sourceVerified": "not established",
+        "mechanicallyImplemented": "none; registered ahead of the structured monster data milestone",
+        "automaticallyTested": "registry record only",
+        "integrated": "not integrated: no PDF upload, no index, no catalog entries"
+      },
+      "errata": [],
+      "errataSearch": "25 Dec 2026: the official collected errata archive (3ECollectedErrata.ZIP, SHA-256 7434bcc9..., 53 files) contains Monster Manual errata only for the Monster Manual (3.0 and v.3.5), Monster Manual II and Monster Manual III. A web search found no official errata for Monster Manual IV or V. This is not proof that none exists.",
+      "conflicts": [],
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "monster-manual-iv",
+          "first": 1,
+          "last": 226,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED",
+      "registeredOn": "2026-12-25",
+      "fileEvidence": "SHA-256, byte size and PDF page count were measured on the owner's PDF in the architecture review of 24 Dec 2026 (ARCANUM_MONSTER_IMPORT_REVIEW.md, 'Source facts'). The file is not in the repository and has not been uploaded to the private PDF store.",
+      "notes": "No text layer on 225 of 226 pages ('Paper Capture'); numeric OCR fields need normalization and review (SRC-008)."
+    },
+    {
+      "id": "monster-manual-v",
+      "title": "Monster Manual V",
+      "system": "Dungeons & Dragons",
+      "edition": "3.5",
+      "editionVerification": "3.5 by stat block format only: the newer 3.5 format (CR, hp (n HD), Base Atk; Grp, Melee, Senses, Atk Options) found by the 24 Dec 2026 review dry run. No edition statement was checked.",
+      "sourceKind": "rulebook-or-supplement",
+      "pdfs": [
+        {
+          "id": "monster-manual-v",
+          "bookId": "monster-manual-v",
+          "title": "Monster Manual V",
+          "size": 27545162,
+          "pages": 226,
+          "sha256": "93245965670f442f17c507b5720b811ab41b44846c3fba5ab0da4a6a96e0c72e",
+          "uploaded": false
+        }
+      ],
+      "indexed": false,
+      "pages": 226,
+      "ocrPages": null,
+      "counts": {},
+      "processing": {
+        "extracted": false,
+        "structurallyValidated": false,
+        "sourceVerified": "not established",
+        "mechanicallyImplemented": "none; registered ahead of the structured monster data milestone",
+        "automaticallyTested": "registry record only",
+        "integrated": "not integrated: no PDF upload, no index, no catalog entries"
+      },
+      "errata": [],
+      "errataSearch": "25 Dec 2026: the official collected errata archive (3ECollectedErrata.ZIP, SHA-256 7434bcc9..., 53 files) contains Monster Manual errata only for the Monster Manual (3.0 and v.3.5), Monster Manual II and Monster Manual III. A web search found no official errata for Monster Manual IV or V. This is not proof that none exists.",
+      "conflicts": [],
+      "rights": "User-supplied source; not newly designated Open Game Content",
+      "printing": null,
+      "chapters": [],
+      "pageRanges": [
+        {
+          "fileId": "monster-manual-v",
+          "first": 1,
+          "last": 226,
+          "numbering": "PDF pages; not assumed printed page numbers"
+        }
+      ],
+      "licensing": {
+        "status": "unknown",
+        "publication": "hold",
+        "note": "User-supplied source. No new redistribution authorization; uploaded files are private. Individual OGC designations require review."
+      },
+      "editionStatus": "DECLARED",
+      "registeredOn": "2026-12-25",
+      "fileEvidence": "SHA-256, byte size and PDF page count were measured on the owner's PDF in the architecture review of 24 Dec 2026 (ARCANUM_MONSTER_IMPORT_REVIEW.md, 'Source facts'). The file is not in the repository and has not been uploaded to the private PDF store.",
+      "notes": "Text layer on all but 8 pages; printed page = PDF page - 1 (review dry run)."
     },
     {
       "id": "player-s-guide-to-faer-n",
