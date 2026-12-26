@@ -1491,7 +1491,7 @@
           "archiveURL": "https://media.wizards.com/2014/downloads/dnd/3ECollectedErrata.ZIP",
           "archiveSha256": "7434bcc9fdad6989f8d76c1c3617e26a4144ff03047d3ccf819b938cc55d97bd",
           "member": "MM3_Errata07122006.pdf",
-          "review": "Seven pages, read in part 25 Dec 2026: stat block corrections by page (attacks, grapple, saves, skills, AC, hit dice, subtypes). Its precedence statement differs from the Monster Manual and Monster Manual II errata (CRE-002). Not applied to any data yet."
+          "review": "Seven pages, read in full 26 Dec 2026: stat block corrections by page (attacks, grapple, saves, skills, AC, hit dice, subtypes). Its precedence statement differs from the Monster Manual and Monster Manual II errata (CRE-002). Page text in public/books/mm3-2006-errata.json (scripts/add-errata.py, not deployed); applied to the Monster Manual III creature data (src/rules-data/creatures/monster-manual-iii-import.json, errataDocument). The owner's Monster Manual III PDF carries an older version (02/06/2006) on PDF pages 226-232, which is not used."
         }
       ],
       "errataSearch": "25 Dec 2026: the official collected errata archive (3ECollectedErrata.ZIP, SHA-256 7434bcc9..., 53 files) contains Monster Manual errata only for the Monster Manual (3.0 and v.3.5), Monster Manual II and Monster Manual III. A web search found no official errata for Monster Manual IV or V. This is not proof that none exists.",
