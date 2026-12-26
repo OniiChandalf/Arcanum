@@ -1342,3 +1342,16 @@ Verification:
 Not verified: `add-book.py` has not run on a real book (the owner's PDFs are not in this environment); the legacy all-books path was refactored but not run end to end, since that regenerates the catalog; the Monster Manual III and Monster Manual errata were only read in part; the D&D v.3.5 Accessory Update for Monster Manual II was not retrieved (its download page survives only in the Internet Archive, which this environment cannot reach; SRC-007).
 
 Next, as its own milestone: the creature schema with per-field source citations and deterministic consistency checks, the Monster Manual I pilot against the SRD with the Monster Manual errata applied, and the verification-path decision (review items 10–13).
+
+## Unknown classes contribute nothing (DATA-001) · 25 December 2026
+
+Owner decision of 25 Dec 2026 (answer to the coordinator's question 5): a class that is no longer in the class catalog contributes nothing to a character's values. Until now the "Unknown class (id)" placeholder kept the Fighter numbers.
+
+What changed:
+
+- `src/rules.js`: `unknownClass` carries no class data (no hit die, skill points, rows or class skills; not a core class) and `classRow` returns a zero row for it, so these levels add no base attack, base saves, bonus feat slots or class features. New `knownClassLevels`: only levels of a known class add hit points (stored roll plus Constitution) and spellcasting, invoking or manifesting advancement. `derive` reports `unknownClassLevels`. The multiclass XP penalty treats the class as unknown. `featSlots` takes the custom content, so custom classes are looked up with their definitions. New `levelUpClass` picks the latest known class. The build review warning now says what these levels no longer add.
+- `src/main.jsx`: the class select shows a saved unknown class as itself (disabled option) instead of silently showing the first class; Edit character shows its stored hit die roll read-only with "unknown class, not counted"; the Features panel says "Not in the class catalog; adds nothing until restored" instead of a rules link; Level up starts with the latest known class.
+
+Effect on saved characters: only characters with a level of a deleted custom class or of a class missing from the catalog change. Their base attack, saves and maximum hit points drop by what those levels used to give as Fighter; current hit points, the stored levels, hit die rolls and DM overrides are unchanged, and restoring the class restores every value. Custom classes that are still defined no longer receive Fighter bonus feat slots.
+
+Tests: `tests/unknown-class.test.js` rewritten for the decision (13 cases, one through the bundled app: sheet, Features, Edit character save and Level up). Full regression 817/817 on the branch, and 839/839 after merging main with PR 31, 33 and 34 (one serialized run each, 1200 s per-file limit); `npm run build` passed both times. No browser check beyond the jsdom app test.

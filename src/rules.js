@@ -131,12 +131,13 @@ export function classListAdditions(ch,entries,classId,enabled,custom=[]){
  return preferredOptions(entries,'spell',enabled).filter(e=>available.has(spellLevel(e,classId))&&!existing.has(slug(e.name))).map(e=>({id:e.id,classId,level:spellLevel(e,classId),prepared:0,spent:0}));
 }
 // DATA-001: a class ID that is not in the class catalog (a deleted custom
-// class, or an entry a catalog change removed) is never presented as a real
-// Fighter. Its levels keep the Fighter base attack, saves and hit die they
-// have always had (skill points were already 'review'), so no saved character
-// changes, but the class is named as unknown, opens no Fighter rules and
-// `validation` reports the affected levels.
-export function unknownClass(id){return {...srdClasses.fighter,id:String(id),name:`Unknown class (${id})`,referenceId:null,unknown:true,placeholderFor:'fighter'};}
+// class, or an entry a catalog change removed) is named as unknown and, by the
+// owner's decision of 25 Dec 2026, contributes nothing: no base attack, base
+// saves, hit points, skill points, class skills, bonus feats, class features
+// or spellcasting/manifesting advancement. The saved levels, hit die rolls and
+// skill records stay unchanged, so restoring the class restores every value.
+// The levels still count as character levels. `validation` names them.
+export function unknownClass(id){return {id:String(id),name:`Unknown class (${id})`,referenceId:null,unknown:true,hitDie:null,skillPoints:null,rows:[],classSkills:[],core:false};}
 export function getClass(id,custom=[]){const classes=allClasses(custom);return Object.hasOwn(classes,id)?classes[id]:unknownClass(id);}
 export function unknownClassLevels(ch,custom=[]){
  const classes=allClasses(custom),found=new Map();
@@ -145,11 +146,18 @@ export function unknownClassLevels(ch,custom=[]){
 }
 export function classRow(id,level,custom=[]){
   const c=getClass(id,custom);
+  if(c.unknown)return {level,bab:0,fort:0,ref:0,will:0,special:'',slots:[],advance:false,dualAdvance:false};
   if(c.rows?.[level-1])return c.rows[level-1];
   const good=c.goodSaves||[];
   return {level,bab:Math.floor(level*(c.babRate??0.75)),fort:good.includes('fort')?2+Math.floor(level/2):Math.floor(level/3),ref:good.includes('ref')?2+Math.floor(level/2):Math.floor(level/3),will:good.includes('will')?2+Math.floor(level/2):Math.floor(level/3),special:'',slots:[],advance:!!c.castingAdvance};
 }
 export function classLevels(ch){return (ch.levels||[]).reduce((a,l)=>({...a,[l.classId]:(a[l.classId]||0)+1}),{});}
+// Levels whose class is in the catalog. Only these add hit points and
+// spellcasting or manifesting advancement (DATA-001).
+export function knownClassLevels(ch,custom=[]){const classes=allClasses(custom);return (ch.levels||[]).filter(l=>Object.hasOwn(classes,l.classId));}
+// Class offered first when a character gains a level: the latest class in the
+// history that is still in the catalog, never an unknown class.
+export function levelUpClass(ch,custom=[]){return knownClassLevels(ch,custom).at(-1)?.classId||CORE_CLASSES[0];}
 export function classLabel(ch,custom=[]){return Object.entries(classLevels(ch)).map(([k,v])=>`${getClass(k,custom).name} ${v}`).join(' / ');}
 export function raceOf(ch){return RACES.find(r=>r.id===ch.raceId)||RACES[0];}
 export function classSkill(classId,skillId,custom=[]){
@@ -252,7 +260,7 @@ export function effectiveCharacterLevel(ch){return (ch.levels||[]).length+(raceO
 export function experienceReport(ch,custom=[]){
  const ecl=effectiveCharacterLevel(ch),status=experienceStatus(isTracked(ch)?ch.experience:null,ecl);
  if(!status.tracked)return status;
- const levels=classLevels(ch),kinds=Object.fromEntries(Object.keys(levels).map(id=>[id,penaltyClassKind({...getClass(id,custom),id,custom:custom.some(e=>e.kind==='class'&&e.id===id)})]));
+ const levels=classLevels(ch),kinds=Object.fromEntries(Object.keys(levels).map(id=>{const c=getClass(id,custom);return [id,penaltyClassKind(c.unknown?null:{...c,id,custom:custom.some(e=>e.kind==='class'&&e.id===id)})];}));
  return {...status,penalty:multiclassXpPenalty(levels,kinds,raceOf(ch).id),classKinds:kinds};
 }
 export function classLevelLimit(id,custom=[]){const c=getClass(id,custom);return CORE_CLASSES.includes(id)?50:c.maxLevel||c.rows?.length||20;}
@@ -263,9 +271,9 @@ export function featNames(ch){return (ch.feats||[]).map(f=>f.name.toLowerCase())
 const LEGACY_VIRTUAL_FEATS=[['Weapon Finesse',['swashbuckler']],['Wild Talent',['divine-mind','soulknife']],['Dragontouched',['dragonfire-adept']]];
 export function legacyVirtualFeats(ch){const cls=classLevels(ch);return LEGACY_VIRTUAL_FEATS.filter(([,classes])=>classes.some(k=>cls[k]>0)).map(([name,classes])=>({id:'legacy-virtual:'+slug(name),name,choice:'',origin:'legacy-virtual',classIds:classes.filter(k=>cls[k]>0)}));}
 export const hasFeat=(ch,name)=>featNames(ch).includes(name.toLowerCase())||hasGrantedFeat(classLevels(ch),name)||legacyVirtualFeats(ch).some(f=>f.name===name);
-export function featSlots(ch){
+export function featSlots(ch,custom=[]){
  const lv=ch.levels.length,cls=classLevels(ch),f=cls.fighter||0,w=cls.wizard||0,m=cls.monk||0;
- const classChoices=Object.entries(cls).filter(([k])=>!CORE_CLASSES.includes(k)&&k!=='scout').reduce((n,[k,v])=>n+(getClass(k).rows||[]).slice(0,v).filter(r=>/bonus (?:metamagic |psionic )?feat/i.test(r.special)).length,0);
+ const classChoices=Object.entries(cls).filter(([k])=>!CORE_CLASSES.includes(k)&&k!=='scout').reduce((n,[k,v])=>n+(getClass(k,custom).rows||[]).slice(0,v).filter(r=>/bonus (?:metamagic |psionic )?feat/i.test(r.special)).length,0);
  return {general:1+Math.floor(lv/3)+(ch.raceId==='human'?1:0),fighter:(f?1:0)+Math.floor(f/2),wizard:Math.floor(w/5),monk:(m>=1?1:0)+(m>=2?1:0)+(m>=6?1:0),scout:Math.floor((cls.scout||0)/4),...(Object.entries(cls).some(([k,v])=>!CORE_CLASSES.includes(k)&&k!=='scout')?{class:classChoices}:{} )};
 }
 export const equipCatalog=equipment;
@@ -333,7 +341,7 @@ export function derive(ch,custom=[]){
  }
  const saveEvaluation={immunities:immunityCandidates(cls),intrinsic,modifiers:collectSaveModifiers(ch),conditions:[...cond]};
  const saveTrace=evaluateSavingThrows(saveEvaluation),saves=Object.fromEntries(Object.entries(saveTrace).map(([k,t])=>[k,t.total]));
- const hpMax=ch.levels.reduce((n,l)=>n+Math.max(1,(Number(l.hpRoll)||1)+mods.con),0)+(ch.feats||[]).filter(f=>f.name.toLowerCase()==='toughness').length*3+(hasFeat(ch,'Improved Toughness')?level:0)+bonus(ch,'hp')+negativeLevels.hitPoints;
+ const counted=knownClassLevels(ch,custom),hpMax=counted.reduce((n,l)=>n+Math.max(1,(Number(l.hpRoll)||1)+mods.con),0)+(ch.feats||[]).filter(f=>f.name.toLowerCase()==='toughness').length*3+(hasFeat(ch,'Improved Toughness')?level:0)+bonus(ch,'hp')+negativeLevels.hitPoints;
  let speed=race.speed+bonus(ch,'speed')+(cls.barbarian&&restricted!=='heavy'?10:0)+(monk&&restricted==='none'?Math.floor(monk/3)*10:0);
  const speedExempt=speedExemptRace(race.id),slowedBy=[['medium','heavy'].includes(armorCategory)&&'armor',encumbrance.reducesSpeed&&'load'].filter(Boolean),speedReduced=slowedBy.length>0&&!speedExempt,speedBase=speed;
  let speedReview='';
@@ -352,8 +360,8 @@ export function derive(ch,custom=[]){
   skills[skill.id]={...trace,ranks:ranks[skill.id]||0,ability:mods[skill.ability],misc:trace.total-Math.floor(ranks[skill.id]||0)-mods[skill.ability]-trace.armor};
  }
  const casterLevels={};for(const k of Object.keys(cls))if(CASTER[k])casterLevels[k]=cls[k];
- for(const l of ch.levels)for(const target of (Array.isArray(l.advance)?l.advance:l.advance?[l.advance]:[]))if(CASTER[target])casterLevels[target]=(casterLevels[target]||0)+1;
- return {level,ecl:level+(race.levelAdjustment||0),epicAttack,epicSave,cls,race,abilities,mods,abilityEvaluation,bab,ac,touch,flat,acTrace,acEvaluation,saves,saveTrace,saveEvaluation,hpMax,speed,acp,asf:(armor?.asf||0)+(shield?.asf||0),initiative:initiativeTrace.total,initiativeTrace,initiativeEvaluation,skills,skillEvaluation,ranks,attackPenalty:penalty+(cond.has('entangled')?-2:0),conditionEffects,resources:evaluateClassResources({classLevels:cls,level,mods,abilities,domains:Array.isArray(ch.clericDomains)?ch.clericDomains:[],featCount:name=>Math.max((ch.feats||[]).filter(f=>String(f.name).toLowerCase()===name.toLowerCase()).length,hasFeat(ch,name)?1:0)}),damagePenalty:sick?-2:0,checkPenalty:penalty+negativeLevels.abilityCheck,negativeLevels,size,casterLevels,combat,weight:encumbrance.weight,encumbrance:{...encumbrance,armorCategory,restricted,speedReduced,slowedBy,speedExempt,speedBase,speedReview,run,runSpeed:run?speed*run:null,armorDexCap,dexCap,loadLimitsDex:dexCap<armorDexCap}};
+ for(const l of counted)for(const target of (Array.isArray(l.advance)?l.advance:l.advance?[l.advance]:[]))if(CASTER[target])casterLevels[target]=(casterLevels[target]||0)+1;
+ return {unknownClassLevels:unknownClassLevels(ch,custom).flatMap(u=>u.levels).sort((a,b)=>a-b),level,ecl:level+(race.levelAdjustment||0),epicAttack,epicSave,cls,race,abilities,mods,abilityEvaluation,bab,ac,touch,flat,acTrace,acEvaluation,saves,saveTrace,saveEvaluation,hpMax,speed,acp,asf:(armor?.asf||0)+(shield?.asf||0),initiative:initiativeTrace.total,initiativeTrace,initiativeEvaluation,skills,skillEvaluation,ranks,attackPenalty:penalty+(cond.has('entangled')?-2:0),conditionEffects,resources:evaluateClassResources({classLevels:cls,level,mods,abilities,domains:Array.isArray(ch.clericDomains)?ch.clericDomains:[],featCount:name=>Math.max((ch.feats||[]).filter(f=>String(f.name).toLowerCase()===name.toLowerCase()).length,hasFeat(ch,name)?1:0)}),damagePenalty:sick?-2:0,checkPenalty:penalty+negativeLevels.abilityCheck,negativeLevels,size,casterLevels,combat,weight:encumbrance.weight,encumbrance:{...encumbrance,armorCategory,restricted,speedReduced,slowedBy,speedExempt,speedBase,speedReview,run,runSpeed:run?speed*run:null,armorDexCap,dexCap,loadLimitsDex:dexCap<armorDexCap}};
 }
 export function spellSlots(ch,classId,custom=[]){
  const d=derive(ch,custom),caster=CASTER[classId],lv=d.casterLevels[classId]||0;
@@ -364,13 +372,13 @@ export function spellSlots(ch,classId,custom=[]){
 export function casterLevel(ch,classId,custom=[]){const d=derive(ch,custom),lv=d.casterLevels[classId]||0,base=['paladin','ranger'].includes(classId)||CASTER[classId]?.half?(lv>=4?Math.floor(lv/2):0):lv;return lv&&ch.feats.some(f=>f.name==='Practiced Spellcaster'&&f.choice===classId)?Math.min(d.level,base+4):base;}
 export function invokerStats(ch,classId='warlock',custom=[]){
  const d=derive(ch,custom);let level=d.cls[classId]||0;
- for(const l of ch.levels)if((l.advance||[]).includes(classId))level++;
+ for(const l of knownClassLevels(ch,custom))if((l.advance||[]).includes(classId))level++;
  const i=Math.min(20,level)-1,adept=classId==='dragonfire-adept';
  return {level,known:level?(adept?ADEPT_KNOWN:WARLOCK_KNOWN)[i]||0:0,grade:level>=16?'Dark':level>=11?'Greater':level>=6?'Lesser':'Least',damage:(WARLOCK_BLAST[i]||0)+'d6',attack:d.bab+d.epicAttack+d.mods.dex+d.size+d.attackPenalty+bonus(ch,'attacks'),breathDC:10+Math.floor(level/2)+d.mods.con,ability:d.mods.cha};
 }
 export function psionicStats(ch,classId,custom=[]){
  const d=derive(ch,custom),c=getClass(classId,custom);let level=d.cls[classId]||0;
- for(const l of ch.levels)if((l.advance||[]).includes(classId))level++;
+ for(const l of knownClassLevels(ch,custom))if((l.advance||[]).includes(classId))level++;
  const baseML=classId==='divine-mind'?Math.max(0,level-4):level,ml=baseML&&ch.feats.some(f=>f.name==='Practiced Manifester'&&f.choice===classId)?Math.min(d.level,baseML+4):baseML,ability=c.psionic?.ability||'wis';
  const base=c.rows?.[Math.min(20,level)-1]?.powerPoints??(classId==='divine-mind'?PP_TABLES.divineMind:PP_TABLES[classId])?.[Math.min(20,level)-1]??0;
  const permanentMod=mod(ch.baseAbilities[ability]+(raceOf(ch).adjust[ability]||0));
@@ -533,11 +541,11 @@ export function featProblems(ch,entry,custom=[]){
 }
 export function validation(ch,custom=[]){
  const warnings=[];
- for(const u of unknownClassLevels(ch,custom))warnings.push(`Character level${u.levels.length===1?'':'s'} ${u.levels.join(', ')}: class "${u.classId}" is not in the class catalog (a deleted custom class or a changed sourcebook catalog). ${u.levels.length===1?'It uses':'They use'} the Fighter base attack, saves and hit die as a placeholder; restore the class or have the DM correct the class history.`);
+ for(const u of unknownClassLevels(ch,custom))warnings.push(`Character level${u.levels.length===1?'':'s'} ${u.levels.join(', ')}: class "${u.classId}" is not in the class catalog (a deleted custom class or a changed sourcebook catalog). ${u.levels.length===1?'It adds':'They add'} no base attack, saves, hit points, skill points, class skills, bonus feats or class features until the class is restored or the DM corrects the class history; the saved levels and hit die rolls are kept.`);
  const exceeded=new Set();
  for(let i=0;i<ch.levels.length;i++){const free=skillBudget(ch,i,custom)-skillSpent(ch,i,custom);if(free>0)warnings.push(`Level ${i+1}: ${free} unspent skill points.`);if(free<0)warnings.push(`Level ${i+1}: ${-free} skill points over budget.`);for(const [s,n] of Object.entries(ranksOf({...ch,levels:ch.levels.slice(0,i+1)})))if(n>maxRankAtLevel(ch,s,i,custom)&&!exceeded.has(s)){warnings.push(`Level ${i+1}: ${SKILLS.find(x=>x.id===s)?.name||s} ranks exceed maximum.`);exceeded.add(s);}}
  for(const i of skillAdvancementReport(ch,custom).issues)if(!warnings.includes(i.message))warnings.push(i.message+(i.detail?' '+i.detail:''));
- const slots=featSlots(ch);for(const [type,count] of Object.entries(slots)){const have=ch.feats.filter(f=>(f.bonusFrom||'general')===type).length;if(have<count)warnings.push(`${count-have} ${type} feat choice${count-have===1?'':'s'} remaining.`);if(have>count)warnings.push(`${have-count} additional ${type} feat${have-count===1?'':'s'}; confirm with your DM.`);}
+ const slots=featSlots(ch,custom);for(const [type,count] of Object.entries(slots)){const have=ch.feats.filter(f=>(f.bonusFrom||'general')===type).length;if(have<count)warnings.push(`${count-have} ${type} feat choice${count-have===1?'':'s'} remaining.`);if(have>count)warnings.push(`${have-count} additional ${type} feat${have-count===1?'':'s'}; confirm with your DM.`);}
  const al=ch.alignment.toLowerCase(),cl=classLevels(ch);
  for(const [id,count] of Object.entries(cl))if(count>classLevelLimit(id,custom))warnings.push(`${getClass(id,custom).name} exceeds its available class progression.`);
  for(let i=0;i<ch.levels.length;i++){
