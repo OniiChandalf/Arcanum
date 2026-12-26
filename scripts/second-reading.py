@@ -6,9 +6,11 @@ The text layer of a PDF can be wrong in ways that every parser downstream
 inherits: a dropped minus sign, a digit from a neighbouring column, a line
 from an illustration. This script reads the same pages a second way: it
 renders each page to an image and runs OCR on it, then assigns every OCR word
-to the text layer line whose box it falls in. The result lists, for every
-non-empty line of the reader file's page text, what OCR read in the same
-place. The comparison itself is done by the creature build
+to the text layer line whose box it falls in. Each page is read in several
+passes, rendered at each resolution of DPIS; OCR errs on different lines at
+different resolutions (calibration on the Monster Manual, 26 Dec 2026). The
+result lists, for every non-empty line of the reader file's page text, what
+each pass read in the same place. The comparison itself is done by the creature build
 (src/engine/second-reading.js), so that the committed file is the only input
 and the build stays deterministic.
 
@@ -37,7 +39,7 @@ from difflib import SequenceMatcher
 from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parent
-DPI = 300
+DPIS = (300, 400)
 PSM = '3'
 
 
@@ -123,7 +125,7 @@ def assign(words, layer):
 
 
 def read_page(pdf, pdf_page, reader_text):
-    """The second reading of one page: OCR text per reader line, or a reason."""
+    """The second reading of one page: per reader line, what each pass read."""
     try:
         import pymupdf as fitz
     except ImportError:
@@ -131,22 +133,21 @@ def read_page(pdf, pdf_page, reader_text):
     with fitz.open(pdf) as document:
         page = document[pdf_page - 1]
         layer = layer_lines(page)
-        pix = page.get_pixmap(dpi=DPI, colorspace=fitz.csGRAY, alpha=False)
-        png = pix.tobytes('png')
-        scale = page.rect.width / pix.width
+        renders = []
+        for dpi in DPIS:
+            pix = page.get_pixmap(dpi=dpi, colorspace=fitz.csGRAY, alpha=False)
+            renders.append((pix.tobytes('png'), page.rect.width / pix.width))
     reader = reader_lines(reader_text)
     found = align(reader, layer)
     unmatched = sum(1 for f in found if f is None)
-    words = ocr_words(png, scale)
-    assigned = assign(words, layer)
+    passes = [assign(ocr_words(png, scale), layer) for png, scale in renders]
     lines = []
     for f in found:
         if f is None:
             lines.append(None)
             continue
-        ws = assigned[f]
-        lines.append({'ocr': ' '.join(w['text'] for w in ws),
-                      'conf': round(min((w['conf'] for w in ws), default=0), 1)})
+        lines.append({'read': [' '.join(w['text'] for w in assigned[f]) for assigned in passes],
+                      'conf': [round(min((w['conf'] for w in assigned[f]), default=0), 1) for assigned in passes]})
     out = {'pdfPage': pdf_page, 'extractedPageSha256': hashlib.sha256(reader_text.encode('utf-8')).hexdigest(),
            'lines': lines}
     if unmatched:
@@ -191,11 +192,11 @@ def main():
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         results = list(pool.map(read_page, [args.pdf] * len(pages), pages, [texts[p] for p in pages]))
     out = {
-        'schemaVersion': 1,
+        'schemaVersion': 2,
         'kind': 'second-reading',
         'bookId': args.book,
         'generatedBy': 'scripts/second-reading.py',
-        'method': {'renderer': f'PyMuPDF {toolchain["pymupdf"]} (MuPDF {toolchain["mupdf"]})', 'dpi': DPI,
+        'method': {'renderer': f'PyMuPDF {toolchain["pymupdf"]} (MuPDF {toolchain["mupdf"]})', 'dpi': list(DPIS),
                    'colour': 'gray', 'ocr': f'Tesseract {toolchain["tesseract"]}', 'language': 'eng',
                    'languageDataSha256': toolchain['tesseractData']['eng'], 'pageSegmentation': PSM,
                    'assignment': 'word centre inside the text layer line box, widened by a quarter of the line height'},

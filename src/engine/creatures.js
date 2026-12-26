@@ -290,7 +290,7 @@ export function validateCreatureRecord(r,bookId,format='classic-3.5'){
  }
  // Second reading (review item A1): page lines compared with OCR of the page.
  const sr=r.secondReading;
- if(sr!==undefined&&!(isObj(sr)&&isInt(sr.lines)&&sr.lines>0&&(sr.notRead===undefined||isInt(sr.notRead)&&sr.notRead>0&&sr.notRead<=sr.lines)&&(sr.differs===undefined||Array.isArray(sr.differs)&&sr.differs.length&&sr.differs.length<=sr.lines&&sr.differs.every(d=>isObj(d)&&r.lines?.[d.line]!==undefined&&isInt(d.pdfPage)&&nonEmpty(d.text)&&typeof d.read==='string'&&['text','numbers'].includes(d.kind)))))errors.push(where+': secondReading');
+ if(sr!==undefined&&!(isObj(sr)&&isInt(sr.lines)&&sr.lines>0&&(sr.notRead===undefined||isInt(sr.notRead)&&sr.notRead>0&&sr.notRead<=sr.lines)&&(sr.differs===undefined||Array.isArray(sr.differs)&&sr.differs.length&&sr.differs.length<=sr.lines&&sr.differs.every(d=>isObj(d)&&r.lines?.[d.line]!==undefined&&isInt(d.pdfPage)&&nonEmpty(d.text)&&Array.isArray(d.read)&&d.read.length&&d.read.every(t=>typeof t==='string')&&['text','numbers'].includes(d.kind)))))errors.push(where+': secondReading');
  const v=r.verification;
  if(!isObj(v)||Object.keys(v).length!==Object.keys(VERIFICATION_FACETS).length||!Object.entries(VERIFICATION_FACETS).every(([k,vals])=>vals.includes(v[k])))errors.push(where+': verification facets');
  else{
@@ -303,9 +303,9 @@ export function validateCreatureRecord(r,bookId,format='classic-3.5'){
  if(r.status==='consistent'){
   if(reasons!==undefined||r.rulings!==undefined)errors.push(where+': consistent with review reasons or rulings');
   if(r.checks?.flags?.length||r.unparsed||srd?.agreement==='differs')errors.push(where+': consistent despite a flag, unparsed text or an unexplained second source difference');
-  // Until a book has another verification path (review item A1), text
-  // fidelity is shown only by the second source.
-  if(srd===undefined)errors.push(where+': consistent without a second source');
+  // Text fidelity is shown by the second source, or by a second reading that
+  // read every line of the block and agreed (review item A1).
+  if(srd===undefined&&r.verification?.secondReading!=='agree')errors.push(where+': consistent without a second source or an agreeing second reading');
  }
  return errors;
 }

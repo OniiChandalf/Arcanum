@@ -213,9 +213,9 @@ function secondReadingLines(book,config,file){
   for(const [label,refs] of groups)for(const r of refs)for(const at of r.at){
    const text=textLines(r.pdfPage)[at],got=pages.get(r.pdfPage).lines[at];
    lines++;
-   const c=compareReading(text,got?got.ocr:null);
+   const c=compareReading(text,got?got.read:null);
    if(c.result==='not-read')notRead++;
-   else if(c.result==='differs')differs.push({line:label,pdfPage:r.pdfPage,text,read:got.ocr,kind:c.kind});
+   else if(c.result==='differs')differs.push({line:label,pdfPage:r.pdfPage,text,read:got.read,kind:c.kind});
   }
   return {lines,...(notRead?{notRead}:{}),...(differs.length?{differs}:{})};
  };
@@ -317,9 +317,12 @@ export function buildCreatureFile({book,compendium,config,secondReading=null}){
    const adjusted=checks.filter(c=>c.adjustments).flatMap(c=>c.adjustments.map(a=>({check:c.id,adjustment:a.id,value:a.value})));
    if(adjusted.length)checkRecord.adjusted=adjusted;
    for(const d of unexplained)reasons.add(`SRD difference (${d.line})`);
-   // Without a second source the printed text is not yet verified (A1).
+   // Without a second source the printed text is verified by the second
+   // reading, where it read every line of the block (A1; calibrated on
+   // Monster Manual I, ARCANUM_CREATURE_DATA.md, Second reading). A line
+   // that reads differently is a review reason of its own.
    if(!s){
-    reasons.add('no second source');
+    if(!read||read.notRead)reasons.add('no second source');
     // Without a second source, text cut after a caption is not covered.
     if(block.removed.some(r=>r.reason==='after a caption inside a field'))reasons.add('lines removed after a caption');
     // Where OCR of the page image read a line differently, the text layer
