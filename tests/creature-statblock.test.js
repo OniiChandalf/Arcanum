@@ -134,3 +134,29 @@ test('round trip: parsed values render back to their lines; a dropped value is f
  split.specialQualities=['Darkvision 60 ft.','immunity to acid'];
  assert.deepEqual(roundTripMismatches(split,texts).map(m=>m.label),['Special Qualities']);
 });
+
+test('attack damage is read into parts that render back exactly; anything else stays text and is reported', async()=>{
+ const {parseDamage,renderDamage}=await import('../src/engine/creature-statblock.js');
+ const p=t=>parseDamage(t);
+ assert.deepEqual(p('2d6+4'),[{components:[{dice:{count:2,die:6},bonus:4}]}]);
+ assert.deepEqual(p('1d4–1')[0].components[0].bonus,-1);
+ assert.deepEqual(p('3d6+13/19–20')[0].critical,{threat:19});
+ assert.deepEqual(p('4d8+17/ 18–20/×3')[0].critical,{threat:18,multiplier:3});
+ assert.deepEqual(p('1d8+1/×3 plus 1 fire')[0].components,[{dice:{count:1,die:8},bonus:1},{fixed:1,type:'fire',join:'plus'}]);
+ assert.deepEqual(p('1d4 Wisdom drain')[0].components[0].type,'Wisdom drain');
+ assert.deepEqual(p('1d3 and 1d4 fire')[0].components[1],{dice:{count:1,die:4},bonus:0,type:'fire',join:'and'});
+ assert.deepEqual(p('2d6+12 plus 3d6 sonic or 3d6 electricity')[0].components[1].alternatives.map(a=>a.type),['sonic','electricity']);
+ assert.deepEqual(p('1d4+4 plus 1d6 fire plus entangle')[0].components[2],{effect:'entangle',join:'plus'});
+ assert.deepEqual(p('positive energy'),[{components:[{effect:'positive energy'}]}]);
+ assert.equal(p('1d6+2/19–20, 1d6+1/19–20').length,2);
+ assert.deepEqual(p('1d4+2*')[0].components[0].footnote,true);
+ for(const t of ['2d6+7 plus 1d4 acid','1','1d6/19–20 plus poison','2d6+9/×3 plus slow'])assert.equal(renderDamage(p(t)),t);
+ // Unknown damage types and stray numbers are not guessed.
+ assert.equal(p('2d6 bogus'),null);
+ assert.equal(p('1d6+2 plus 3 negative levels'),null);
+ const unparsed=[];
+ const [[attack]]=parseAttackLine('Claw +5 melee (1d6+2 plus 2d4 holy)','Attack',unparsed);
+ assert.equal(attack.damage,'1d6+2 plus 2d4 holy');
+ assert.equal(attack.damageParts,undefined);
+ assert.deepEqual(unparsed,['Attack: damage 1d6+2 plus 2d4 holy']);
+});

@@ -1424,3 +1424,11 @@ Data effect: none except the review reason wording (37 review, 0 ruled). Not don
 - Build: reads only the verified `classic-3.5` format; writes schema version 2. Preflight: format validation and the format's quote.
 - Tests: `tests/creature-pilot.test.js` (formats, provisional formats refused, optional second source, consistency without second source refused, lines checked against the format).
 - Data effect: the Monster Manual file is rewritten in schema version 2 (field names only; 232 consistent, 37 review).
+
+## Structured attack damage (CRE-007 item A3, part 2) · 26 December 2026 (version label assigned at merge)
+
+- `src/engine/creature-statblock.js`: `parseDamage`, `renderDamage`, `ENERGY_TYPES`. Each attack with damage gets `damageParts`: one part per weapon, components joined by plus or and (dice with bonus and optional type, fixed amounts, alternatives, effects named in words), and a critical threat range and multiplier. A text whose parts do not render back exactly is not structured: the attack keeps its damage text and the line is reported as unparsed (unknown damage types are never guessed).
+- Round trip: attacks are rendered from `damageParts`, so the structured damage is covered by the round-trip invariant in every build and preflight.
+- Schema: `damageParts` validation (component kinds, joins, critical).
+- Result: all 808 damage texts of the Monster Manual pilot are structured; no new unparsed line; checks and statuses unchanged.
+- Tests: `tests/creature-statblock.test.js` (dice, critical, fixed, typed, alternatives, effects, several weapons, unknown types refused), `tests/creature-pilot.test.js` (every pilot damage structured, malformed parts rejected).

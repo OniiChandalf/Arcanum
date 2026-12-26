@@ -240,3 +240,15 @@ test('schema version 2: stat block formats, an optional typed second source', as
  const otherLine=structuredClone(gorgon);otherLine.lines['Face/Reach']={text:'5 ft. by 5 ft./5 ft.'};
  assert.ok(validateCreatureRecord(otherLine,'monster-manual').some(e=>/unknown line Face\/Reach/.test(e)));
 });
+
+test('every printed attack damage in the pilot is structured and validated', ()=>{
+ let damage=0;
+ for(const c of committed.creatures)for(const k of ['attack','fullAttack'])for(const o of c.statistics[k])for(const a of o)if(a.damage!=null){damage++;assert.ok(a.damageParts,c.name+': '+a.damage);}
+ assert.ok(damage>800);
+ const bad=structuredClone(get(committed,'Balor'));
+ bad.statistics.fullAttack[1][0].damageParts[0].components[0].bonus='7';
+ assert.ok(validateCreatureRecord(bad,'monster-manual').some(e=>/dice/.test(e)));
+ const join=structuredClone(get(committed,'Balor'));
+ delete join.statistics.fullAttack[0][1].damageParts[0].components[1].join;
+ assert.ok(validateCreatureRecord(join,'monster-manual').some(e=>/join/.test(e)));
+});

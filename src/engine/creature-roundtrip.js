@@ -5,6 +5,8 @@
 // part of a value. The build reports such a line as unparsed, which sends
 // the creature to review. Suggested by the independent review of PR 35 (R5).
 
+import {renderDamage} from './creature-statblock.js';
+
 const signed=n=>n>=0?'+'+n:String(n);
 const fraction=n=>n===0.5?'1/2':n===0.25?'1/4':n===0.125?'1/8':String(n);
 const crText=v=>v>0&&v<1?'1/'+Math.round(1/v):String(v);
@@ -22,7 +24,9 @@ function speedText(sp){
  return t;
 }
 function attackText(options){
- return options.map(o=>o.map(a=>a.raw??(a.kind==='swarm'?`Swarm (${a.damage})`:`${a.count>1?a.count+' ':''}${a.weapon} ${a.bonuses.map(signed).join('/')} ${a.kind}${a.damage!==null?` (${a.damage})`:''}`)).join(' and ')).join(' or ');
+ // Structured damage is rendered from its parts, so the round trip covers it.
+ const dmg=a=>a.damageParts?renderDamage(a.damageParts):a.damage;
+ return options.map(o=>o.map(a=>a.raw??(a.kind==='swarm'?`Swarm (${dmg(a)})`:`${a.count>1?a.count+' ':''}${a.weapon} ${a.bonuses.map(signed).join('/')} ${a.kind}${a.damage!==null?` (${dmg(a)})`:''}`)).join(' and ')).join(' or ');
 }
 
 // Renders the parsed fields that have a printed line. Returns {label: text}.

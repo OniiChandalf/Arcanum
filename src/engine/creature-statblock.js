@@ -190,6 +190,90 @@ export function parseBaseAttackGrapple(text,unparsed=[]){
  return out;
 }
 
+// Attack damage (schema version 2, review item A3). A damage text is one
+// entry per weapon ("1d6+2/19–20, 1d6+1/19–20"); an entry is components
+// joined by "plus" or "and": dice with an optional bonus and damage type,
+// a fixed amount ("1", "1 fire"), alternatives ("3d6 sonic or 3d6
+// electricity") or an effect named in words ("poison", "infernal wound").
+// The first component may carry a critical threat range and multiplier
+// ("/19–20", "/×3"). A text that does not render back exactly is not
+// structured (null), so the parts never lose or change a value.
+export const ENERGY_TYPES=['acid','cold','electricity','fire','sonic'];
+const ABILITY_NAMES='Str|Dex|Con|Int|Wis|Cha|Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma';
+const DAMAGE_TYPE=new RegExp(`^(?:${ENERGY_TYPES.join('|')}|(?:${ABILITY_NAMES}) (?:damage|drain))$`);
+const DAMAGE_DICE=/^(\d+)d(\d+)(?:\s*([+–−-])\s*(\d+))?(\*)?(?: (.+))?$/;
+const DAMAGE_FIXED=/^(\d+)(\*)?(?: (.+))?$/;
+const EFFECT=/^[a-z][a-z' -]*$/i;
+const dash=n=>n<0?'–'+Math.abs(n):'+'+n;
+function damageComponent(text){
+ const t=text.trim();
+ if(/ or /.test(t)){
+  const options=t.split(' or ').map(damageComponent);
+  return options.every(o=>o&&!o.alternatives)?{alternatives:options}:null;
+ }
+ let m=DAMAGE_DICE.exec(t);
+ if(m){
+  if(m[6]!==undefined&&!DAMAGE_TYPE.test(m[6]))return null;
+  const c={dice:{count:Number(m[1]),die:Number(m[2])},bonus:m[3]?(m[3]==='+'?1:-1)*Number(m[4]):0};
+  if(m[6]!==undefined)c.type=m[6];
+  if(m[5])c.footnote=true;
+  return c;
+ }
+ m=DAMAGE_FIXED.exec(t);
+ if(m){
+  if(m[3]!==undefined&&!DAMAGE_TYPE.test(m[3]))return null;
+  const c={fixed:Number(m[1])};
+  if(m[3]!==undefined)c.type=m[3];
+  if(m[2])c.footnote=true;
+  return c;
+ }
+ return EFFECT.test(t)&&!DAMAGE_TYPE.test(t)?{effect:t}:null;
+}
+export function renderDamageComponent(c){
+ if(c.alternatives)return c.alternatives.map(renderDamageComponent).join(' or ');
+ if(c.effect)return c.effect;
+ const amount=c.dice?`${c.dice.count}d${c.dice.die}${c.bonus?dash(c.bonus):''}`:String(c.fixed);
+ return amount+(c.footnote?'*':'')+(c.type?' '+c.type:'');
+}
+export function renderDamage(parts){
+ return parts.map(p=>p.components.map((c,i)=>{
+  let t=(i?` ${c.join} `:'')+renderDamageComponent(c);
+  if(i===0&&p.critical)t=t.replace(/(\*)?((?: \S.*)?)$/,(all,star,rest)=>`${p.critical.threat?'/'+p.critical.threat+'–20':''}${p.critical.multiplier?'/×'+p.critical.multiplier:''}${star||''}${rest}`);
+  return t;
+ }).join('')).join(', ');
+}
+const damageKey=s=>String(s).replace(/\s+/g,'').replace(/[–−]/g,'-').replace(/[x\uf0d7]/g,'×');
+export function parseDamage(text){
+ if(text===null||text===undefined)return null;
+ const parts=[];
+ for(const entry of splitTop(String(text).trim(),',')){
+  const pieces=entry.trim().split(/ (plus|and) /);
+  const components=[];let critical=null;
+  for(let i=0;i<pieces.length;i+=2){
+   let t=pieces[i];
+   if(i===0){
+    const m=/^(\S+?)((?:\/\s*(?:\d+[–−-]20|[×x]\d+))+)(.*)$/.exec(t);
+    if(m){
+     critical={};
+     for(const seg of m[2].split('/').map(x=>x.trim()).filter(Boolean)){
+      const r=/^(\d+)[–−-]20$/.exec(seg),x=/^[×x](\d+)$/.exec(seg);
+      if(r&&critical.threat===undefined)critical.threat=Number(r[1]);
+      else if(x&&critical.multiplier===undefined)critical.multiplier=Number(x[1]);
+      else return null;
+     }
+     t=m[1]+m[3];
+    }
+   }
+   const c=damageComponent(t);
+   if(!c)return null;
+   if(i)c.join=pieces[i-1];
+   components.push(c);
+  }
+  parts.push({components,...(critical?{critical}:{})});
+ }
+ return damageKey(renderDamage(parts))===damageKey(text)?parts:null;
+}
+
 const ATTACK=/^(?:(\d+)\s+)?(.+?)\s+((?:[+–−-]\s?\d+)(?:\/[+–−-]\d+)*)\s+(melee|ranged)(\s+touch)?(\*)?(?:\s*\((.+)\))?$/;
 const SWARM=/^(Swarm)\s*\((.+)\)$/i;
 export function parseAttackItem(text){
@@ -199,10 +283,11 @@ export function parseAttackItem(text){
   const a={count:m[1]?Number(m[1]):1,weapon:m[2],bonuses:m[3].replace(/\s/g,'').split('/').map(num),kind:m[4]+(m[5]?' touch':''),damage:m[7]??null};
   // A footnote asterisk on the bonus or in the damage ("(1d6+1*)").
   if(m[6]||/\*/.test(m[7]||''))a.footnote=true;
+  if(a.damage!==null){const parts=parseDamage(a.damage);if(parts)a.damageParts=parts;}
   return a;
  }
  const s=SWARM.exec(t);
- if(s)return {count:1,weapon:'swarm',bonuses:[],kind:'swarm',damage:s[2]};
+ if(s){const a={count:1,weapon:'swarm',bonuses:[],kind:'swarm',damage:s[2]};const parts=parseDamage(s[2]);if(parts)a.damageParts=parts;return a;}
  return {raw:t};
 }
 // Attack and Full Attack: alternatives separated by "or" ("; or" in longer
@@ -222,6 +307,8 @@ export function parseAttackLine(text,label,unparsed=[]){
    return parts.length>1&&parsed.every(i=>!i.raw)?parsed:[parseAttackItem(p.replace(/,$/,''))];
   });
   for(const i of items)if(i.raw)unparsed.push(label+': '+i.raw);
+  // Damage that is not read into parts stays text and is reported.
+  for(const i of items)if(!i.raw&&i.damage!==null&&!i.damageParts)unparsed.push(label+': damage '+i.damage);
   return items;
  });
 }

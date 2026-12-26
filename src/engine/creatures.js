@@ -83,6 +83,32 @@ function validateSources(list,where,errors){
  list.forEach((q,i)=>validateQuote(q,`${where} source ${i+1}`,errors));
 }
 
+// Structured attack damage (schema version 2): parts per weapon, each a list
+// of components joined by plus or and, the first with an optional critical.
+function validateDamageComponent(c,w,errors,first){
+ if(!isObj(c)){errors.push(w+': component');return;}
+ if(first!==(c.join===undefined)||(c.join!==undefined&&!['plus','and'].includes(c.join)))errors.push(w+': join');
+ const kinds=['dice','fixed','effect','alternatives'].filter(k=>c[k]!==undefined);
+ if(kinds.length!==1)errors.push(w+': exactly one of dice, fixed, effect, alternatives');
+ if(c.dice!==undefined&&!(isObj(c.dice)&&isInt(c.dice.count)&&c.dice.count>0&&isInt(c.dice.die)&&c.dice.die>0&&isInt(c.bonus)))errors.push(w+': dice');
+ if(c.fixed!==undefined&&!(isInt(c.fixed)&&c.fixed>=0))errors.push(w+': fixed');
+ if(c.effect!==undefined&&!nonEmpty(c.effect))errors.push(w+': effect');
+ if(c.type!==undefined&&!nonEmpty(c.type))errors.push(w+': type');
+ if(c.alternatives!==undefined){
+  if(!Array.isArray(c.alternatives)||c.alternatives.length<2)errors.push(w+': alternatives');
+  else for(const x of c.alternatives){if(x?.alternatives||x?.join)errors.push(w+': alternative');else validateDamageComponent({...x,join:'plus'},w,errors,false);}
+ }
+ only(c,['dice','bonus','fixed','effect','alternatives','type','footnote','join'],w,errors);
+}
+function validateDamageParts(parts,w,errors){
+ if(!Array.isArray(parts)||!parts.length){errors.push(w+': damageParts');return;}
+ for(const p of parts){
+  if(!isObj(p)||!Array.isArray(p.components)||!p.components.length){errors.push(w+': damage part');continue;}
+  only(p,['components','critical'],w+' damage part',errors);
+  p.components.forEach((c,i)=>validateDamageComponent(c,w+' damage',errors,i===0));
+  if(p.critical!==undefined&&!(isObj(p.critical)&&(p.critical.threat===undefined||(isInt(p.critical.threat)&&p.critical.threat>=2&&p.critical.threat<20))&&(p.critical.multiplier===undefined||(isInt(p.critical.multiplier)&&p.critical.multiplier>=2))&&(p.critical.threat!==undefined||p.critical.multiplier!==undefined)))errors.push(w+': critical');
+ }
+}
 function validateAttackOptions(options,where,errors){
  if(!Array.isArray(options)){errors.push(where+': not a list');return;}
  options.forEach((option,i)=>{
@@ -91,7 +117,8 @@ function validateAttackOptions(options,where,errors){
    const w=`${where} option ${i+1} attack ${j+1}`;
    if(!isObj(a)){errors.push(w+': not an object');return;}
    if('raw' in a){if(!nonEmpty(a.raw)||Object.keys(a).length!==1)errors.push(w+': raw');return;}
-   only(a,['count','weapon','bonuses','kind','damage','footnote'],w,errors);
+   only(a,['count','weapon','bonuses','kind','damage','damageParts','footnote'],w,errors);
+   if(a.damageParts!==undefined)validateDamageParts(a.damageParts,w,errors);
    if(!isInt(a.count)||a.count<1)errors.push(w+': count');
    if(!nonEmpty(a.weapon))errors.push(w+': weapon');
    if(!Array.isArray(a.bonuses)||!a.bonuses.every(isInt))errors.push(w+': bonuses');
