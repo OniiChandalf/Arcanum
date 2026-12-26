@@ -23,7 +23,8 @@ function catalogs(){
   'src/srd-classes.json':{fighter:{id:'fighter'}},
   'src/psionic-classes.json':{psion:{id:'psion'}},
   'src/book-races.json':[{id:'races-of-stone-race-goliath',bookId:'races-of-stone'}],
-  'src/rules-data/creatures/monster-manual.json':{kind:'creature-data',bookId:'monster-manual',creatures:[{id:'monster-manual.gorgon'},{id:'monster-manual.iron-golem'}]}
+  'src/rules-data/creatures/monster-manual.json':{kind:'creature-data',bookId:'monster-manual',creatures:[{id:'monster-manual.gorgon'},{id:'monster-manual.iron-golem'}]},
+  'src/rules-data/creatures/monster-manual-iii.json':{kind:'creature-data',bookId:'monster-manual-iii',creatures:[{id:'monster-manual-iii.boneclaw'}]}
  };
 }
 const recorded=current=>updatedRecord(current,null).record;
@@ -154,6 +155,7 @@ test('creature records are part of the catalog ID gate: a lost or renamed creatu
  const current=catalogs();
  const record=recorded(current);
  assert.deepEqual(record.catalogs['src/rules-data/creatures/monster-manual.json'],{'creature|monster-manual':['monster-manual.gorgon','monster-manual.iron-golem']});
+ assert.deepEqual(record.catalogs['src/rules-data/creatures/monster-manual-iii.json'],{'creature|monster-manual-iii':['monster-manual-iii.boneclaw']});
  const renamed=clone(current);
  renamed['src/rules-data/creatures/monster-manual.json'].creatures[1].id='monster-manual.golem-iron';
  const result=checkCatalogIds(renamed,record);
