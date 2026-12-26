@@ -42,7 +42,7 @@ An import journal entry distinguishes EXISTING_PRESERVED from newly IMPORTED. Th
 
 ## Input formats and common record
 
-Supported manifests/proposals/receipts are UTF-8 JSON. Extraction supports `html` heading sections and `page-json` with `{pages:[{text:...}]}` plus a 1-based `pdfPage`. PDF/RTF/OCR execution is not newly added; reuse `scripts/extract-books.py` and review the resulting artifact first. Never run the whole legacy extraction/import scripts blindly or reinterpret extracted text during gameplay.
+Supported manifests/proposals/receipts are UTF-8 JSON. Extraction supports `html` heading sections and `page-json` with `{pages:[{text:...}]}` plus a 1-based `pdfPage`. PDF/RTF/OCR execution is not newly added; reuse `scripts/extract-books.py` and review the resulting artifact first. A whole new sourcebook is added to the reference index with `scripts/add-book.py` (append-only, pinned toolchain; IMP-004), which is separate from this signed pipeline. Never run the whole legacy extraction/import scripts blindly or reinterpret extracted text during gameplay.
 
 A common proposal has:
 

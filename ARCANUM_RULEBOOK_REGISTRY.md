@@ -28,6 +28,10 @@ Machine-readable catalog: `src/rules-data/sourcebook-registry.json`. Edition val
 | Magic Item Compendium | 3.5 | 1 | 297 | yes / 7 | not established |
 | Miniatures Handbook | 3.5 | 1 | 193 | PDF only | not established |
 | Monster Manual | 3.5 | 1 | 334 | yes / 2 | not established |
+| Monster Manual II | 3.0 (verified) | 1 | 238 | registered only (25 Dec 2026) | edition only |
+| Monster Manual III | 3.5 (declared) | 1 | 242 | registered only (25 Dec 2026) | not established |
+| Monster Manual IV | 3.5 (declared) | 1 | 226 | registered only (25 Dec 2026) | not established |
+| Monster Manual V | 3.5 (declared) | 1 | 226 | registered only (25 Dec 2026) | not established |
 | Player's Guide to Faerûn | 3.5 | 1 | 204 | yes / 194 | not established |
 | Player's Handbook | 3.5 | 1 | 330 | yes / 3 | eight prerequisite definitions only |
 | Player's Handbook II | 3.5 | 1 | 222 | yes / 4 | not established |
@@ -42,6 +46,8 @@ Machine-readable catalog: `src/rules-data/sourcebook-registry.json`. Edition val
 | Stormwrack | 3.5 | 1 | 222 | yes / 5 | not established |
 | Draconomicon | 3.5 | 1 | 305 | yes / 13 | not established |
 | Epic Level Handbook | 3.0 | 1 | 320 | yes / 320 | not established |
+
+**25 Dec 2026, Monster Manual II–V.** Registered for the structured monster data milestone (owner decision C of `ARCANUM_MONSTER_IMPORT_REVIEW.md`) with the SHA-256, byte size and page count measured on the owner's PDFs in that review. They are not uploaded to the private PDF store, not in `src/book-pdfs.json`, not indexed and contribute no catalog entries yet. Monster Manual II is recorded as D&D 3.0 (`editionStatus` VERIFIED: © 2002 and the 3.0 stat block); III–V as 3.5 DECLARED pending edition review (III states it uses the v.3.5 revision; IV and V only by their stat block format). Official errata from the collected errata archive (`3ECollectedErrata.ZIP`, SHA-256 `7434bcc9…`) are registered by member name and hash for the Monster Manual (v.3.5, 02/17/2006, added to its existing record), Monster Manual II (02/06/2006) and Monster Manual III (07/12/2006); none is applied to data yet. The archive has no Monster Manual IV or V errata and a web search found none. The D&D v.3.5 Accessory Update Booklet (2003), which updates Monster Manual II, has not been retrieved (SRC-007). The two errata families disagree on whether the stat block or the text wins (CRE-002). Books are added to the index one at a time with `scripts/add-book.py` (IMP-004).
 
 The duplicate Races of Stone files remain separate assets linked to one source. Miniatures Handbook and Kobold Quarterly 1 are PDF-only. Index entries do not provide all referenced books. Original source rights remain unchanged; existing SRD material has its separately stored OGL.
 

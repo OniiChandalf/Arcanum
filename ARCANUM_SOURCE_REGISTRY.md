@@ -15,6 +15,8 @@ Existing IDs, titles, edition declarations, PDF IDs/checksums, access-audit flag
 
 PHB's available official errata is now registered with its exact archive URL, member name and SHA-256, inherited from earlier verified milestones. This is a scoped review, not comprehensive errata integration.
 
+25 Dec 2026: four records added (Monster Manual II–V, now 41 source records) and errata records for the Monster Manual, Monster Manual II and Monster Manual III, each with archive URL, archive SHA-256, member name and member SHA-256. New records also carry `registeredOn`, `fileEvidence` (where the file facts were measured), `errataSearch` (what was searched and not found), `notes`, and `uploaded: false` on the PDF record instead of an `accessAudit`. See `ARCANUM_RULEBOOK_REGISTRY.md`. Registry changes rebind the feat runtime view (`node scripts/import-rules.mjs bindings`).
+
 ## Pilot source
 
 | Property | Recorded evidence |
