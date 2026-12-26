@@ -1439,3 +1439,21 @@ Data effect: none except the review reason wording (37 review, 0 ruled). Full re
 - Schema: validation of `senses`, `telepathy`, `defenses`.
 - Result: 261 creatures with senses, 68 with damage reduction, 49 with spell resistance, 76 with immunities, 36 with energy resistances. Three printing problems surface and go to DM review: Derro and Ghaele (a missing comma merges spell resistance with the next entry), Rust Monster ("Darkvision" without a range). Status: 229 consistent, 40 review.
 - Tests: `tests/creature-statblock.test.js` (every form, misfits reported), `tests/creature-pilot.test.js` (pilot values, errata, the three review cases).
+
+Verification of items A6, A4 and A3 (merged as PR 37): full regression on `a873a8f`, `node --test --test-concurrency=1 --test-timeout=1200000 tests/*.test.js`: 875 passed / 0 failed / 10 skipped (`add-book`, no pinned toolchain), 26.9 min; `npm run build` passed (catalog IDs stable: 17,428 recorded IDs present; Worker built with 37 reference files).
+
+## Creature build and preflight for several books (CRE-007 item A5) · 26 December 2026 (version label assigned at merge)
+
+- `scripts/creatures/build-monster-pilot.mjs` → `scripts/creatures/build-creatures.mjs`: builds every book with an import file (`src/rules-data/creatures/<bookId>-import.json` → `<bookId>.json`), or one with `--book`; `--check` compares. `EXTRACTORS` maps each verified format to its stat block reader (`classic-3.5` only). The second source is optional: the import file declares `secondSource: {kind: srd, required}`; without it, creatures are kept without `secondSource` and go to review ("no second source"). Errata printed in the book are optional; the heading pattern of the errata index moves into the import file (`errataHeadingPattern`).
+- Import validation: `secondSource`, `srdComparison` only with an SRD second source, errata headings only with errata pages and a valid pattern.
+- Preflight: loops over every book; every creature data file needs an import file and must be a gated catalog in `scripts/build/catalog-ids.mjs`.
+- Monster Manual: import file gains `secondSource: {kind: srd, required: true}` and `errataHeadingPattern`; the creature file changes only in `generatedBy`.
+- Tests: `tests/creature-pilot.test.js` (book list, paths, a minimal import file without second source or errata builds valid records that stay in review, import validation).
+
+## Block completeness accounting and verification facets (CRE-007 item A1, part 1) · 26 December 2026 (version label assigned at merge)
+
+- `scripts/creatures/extract-classic.mjs`: every line a stat block spans is counted; the field lines plus the removed lines (page numbers, running feet and heads, captions inside a field and the lines after them, each with its reason) must equal the lines walked, or the reader fails. Before, `stripCaptions` and `stripFooter` dropped such lines silently.
+- Records: `extraction` (`lines`, `removed`) and `verification` facets (extraction, parse, round trip, checks, second source, second reading, page review, rulings); the file summary counts the facets. Validation checks every facet against the record; the preflight checks that removed lines are on the cited pages. Without a second source, lines removed after a caption send a creature to review.
+- Monster Manual result: all 290 blocks account for their lines; the 269 records list 91 removed lines (17 page numbers, 34 running feet or captions before a page number, 33 running heads on the next page, 3 captions inside a field and 4 lines after them: two illustration credits and the caption "Winter" / "wolf"); facets: round trip 269 pass, parse 260 complete, checks 245 pass, second source 212 match and 57 explained, second reading and page review none.
+- Tests: `tests/creature-pilot.test.js` (accounting, removed-line reasons, facets and their validation).
+- Not done (needs the owner's PDFs): the OCR second reading, its calibration on Monster Manual I, the page review record.
