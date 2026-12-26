@@ -736,12 +736,13 @@ Conflicts: stat block versus descriptive text precedence differs between the Mon
 
 | Tracking | Before | After |
 | --- | --- | --- |
-| Structured creature data | none (CRE-001) | schema version 1 (`src/engine/creatures.js`); 266 Monster Manual creatures in `src/rules-data/creatures/monster-manual.json`, every printed line cited to its fingerprinted page |
+| Structured creature data | none (CRE-001) | schema version 1 (`src/engine/creatures.js`); 269 Monster Manual creatures in `src/rules-data/creatures/monster-manual.json`, every printed line cited to its fingerprinted page |
 | Rulebook ingestion (stat blocks) | — | Monster Manual pp. 8–289: 290 of 376 stat blocks read (single-column); 71 multi-column, 9 interleaved, 6 template or rules blocks not read; true dragons not found (CRE-004) |
-| Errata applied | none | Monster Manual v.3.5 errata (02/17/2006) on 21 creatures (Weapon Finesse bonus feats, 3 replaced stat blocks, swarm immunity and maneuverability); text errata noted for 18; the owner's PDF pages 329–334 are the same errata (identical text) |
-| Source verification | — | second source: every line compared with the bundled Revised 3.5 SRD; 212 identical, 54 with classified differences only; 61 quoted rule passages (MM Tables 4–1 and 7–1, PHB Table 3–1, Rules Compendium p. 101 and others) and 72 quoted errata and adjustment passages checked by the build preflight |
-| Deterministic support | — | consistency checks for hit points, hit die, base attack, grapple, armor class, initiative, saves, feat count, natural attacks, space and reach: 4,772 pass, 39 flag, 167 skipped; 227 creatures consistent, 39 for DM review (CRE-003) |
-| Automated evidence | — | `tests/creature-statblock.test.js` (10), `tests/creature-checks.test.js` (10), `tests/creature-pilot.test.js` (9); preflight regenerates the creature file and fails on any difference |
+| Errata applied | none | Monster Manual v.3.5 errata (02/17/2006) on 32 creatures (Weapon Finesse bonus feats, 2 replaced stat blocks, swarm immunity and maneuverability, Change Shape for 10 creatures, gibbering mouther); remaining text errata noted for 21; all 38 errata headings indexed, out-of-scope ones with a reason; the owner's PDF pages 329–334 are the same errata (identical text) |
+| Source verification | — | second source: every line compared with the bundled Revised 3.5 SRD; 212 identical, 57 with classified differences only; 61 quoted rule passages (MM Tables 4–1 and 7–1, PHB Table 3–1, Rules Compendium p. 101 and others) and 118 quoted errata, heading and adjustment passages checked by the build preflight; round-trip invariant on every parsed line |
+| Deterministic support | — | consistency checks for hit points, hit die, base attack, grapple, armor class, initiative, saves, feat count, natural attacks, space and reach: 4,829 pass, 31 flag, 173 skipped; 232 creatures consistent, 37 for DM review (CRE-003) |
+| Independent review | — | done 26 Dec 2026: approach sound; findings B1–B5 and R1–R6 fixed; A1–A6 open before Monster Manual II–V (CRE-007) |
+| Automated evidence | — | `tests/creature-statblock.test.js` (14), `tests/creature-checks.test.js` (10), `tests/creature-pilot.test.js` (11); preflight regenerates the creature file and fails on any difference |
 | App | — | unchanged: no creature data is shipped or shown yet |
 
-Unsupported (CRE-004, CRE-006): multi-column and interleaved blocks, creatures without an SRD stat block, templates, true dragons, damage dice structure, skill, CR and level adjustment checks, special attack and quality mechanics, Monster Manual II–V.
+Unsupported (CRE-004, CRE-006, CRE-007): multi-column and interleaved blocks, creatures without an SRD stat block, templates, true dragons, damage dice structure, skill, CR and level adjustment checks, special attack and quality mechanics, DM rulings, Monster Manual II–V.

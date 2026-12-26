@@ -1374,4 +1374,19 @@ Tests: `tests/creature-statblock.test.js` (10), `tests/creature-checks.test.js` 
 
 Not verified or not covered: text-layer corrections were taken from the SRD line, not compared with page images; 71 multi-column and 9 interleaved blocks, true dragons and 24 creatures without an SRD stat block are not read (CRE-004); damage dice, skills, CR and level adjustment are not checked (CRE-006); interpretations are listed as CRE-005. The master plan is unchanged (it holds the owner's directive, not a milestone list).
 
-Next: an independent review of the schema and verification path (recommended by the review for item 13) before Monster Manual II–V; then the multi-column reader and a read-only monster view (review item 14).
+### Fixes from the independent review (same pull request)
+
+The independent review of 26 Dec 2026 (report `reviews/PR35_CREATURE_DATA_REVIEW.md` in the project files) found the approach sound and asked for five fixes before merge; all five and the recommendations R1–R6 are done:
+
+- B1: the astral deva, planetar and solar text errata pointed at wrong ids and were silently skipped; now applied. An errata target that is neither a pilot creature nor listed in `outOfScope` with a reason fails the build. New `errataHeadings` lists all 38 errata headings with their handling, and the build counts the headings per errata page; this also brought in the previously unlisted beholder, dragon, stone golem, lycanthrope, mind flayer, vampire, yuan-ti and zombie errata (out of scope, with reasons) and the monstrous deities section (general errata).
+- B2: errata printed as text that change a stat block line are applied: Change Shape as a special quality for 10 creatures, and the gibbering mouther's engulf replaced (swallow whole added; improved grab and blood drain were already listed).
+- B3: advancement reads "33+ HD" (open-ended, `max` null), ranges without "HD" and comma-separated segments; any other segment is unparsed.
+- B4: immunity, resistance and vulnerability enumerations stay one special quality (18 records were split before).
+- B5: armored speeds keep their condition and base speeds (storm giant, zelekhut, janni, fire giant, titan); a repeated movement mode is unparsed.
+- R1–R4: adjustments for the phasm (resilient, p. 208) and night hag (heartstone, p. 194); the nightshade grapple +2 is an interpretation for DM review (PHB p. 156); the SRD reader accepts label markup variants (lantern archon, lemure and kolyarut join the pilot) and reports tables it cannot read; good saves are chosen jointly.
+- R5: new `src/engine/creature-roundtrip.js`: every parsed line must render back to its text; a mismatch is unparsed. No pilot record has one.
+- R6: tests for all of the above (creature tests now 14 + 10 + 11).
+
+Result: 269 creatures, 232 consistent, 37 review; checks 4,829 pass, 31 flag, 173 skipped. The review's architecture items A1–A6 are recorded as CRE-007 and must be settled before Monster Manual II–V.
+
+Next: the CRE-007 prerequisites (verification without a second source calibrated on Monster Manual I, DM rulings, schema version 2), then the multi-column reader and a read-only monster view (review item 14).
