@@ -110,19 +110,47 @@ export function parseSigned(text,label,unparsed=[]){
  unparsed.push(label);return null;
 }
 
-export function parseSpeed(text,unparsed=[]){
- const modes=[];const notes=[];
- for(const part of splitTop(text.replace(/\s+/g,' ').trim())){
-  const m=/^(?:(burrow|climb|fly|swim)\s+)?(\d+)\s*ft\.?(?:\s*\((\d+) squares?\))?(?:\s*\((clumsy|poor|average|good|perfect)\))?(.*)$/i.exec(part);
+// Speed: modes as printed. When armor or barding lowers the speed the
+// line reads "35 ft. (7 squares), swim 30 ft. in breastplate; base speed
+// 50 ft., swim 40 ft.": the printed modes get the condition and the part
+// after the semicolon gives the base modes. A movement mode listed twice is
+// reported as unparsed.
+const SPEED_MODE=/^(?:(burrow|climb|fly|swim)\s+)?(\d+)\s*ft\.?(?:\s*\((\d+) squares?\))?(?:\s*\((clumsy|poor|average|good|perfect)\))?(.*)$/i;
+function speedModes(text,notes){
+ const modes=[];
+ for(const part of splitTop(text)){
+  const m=SPEED_MODE.exec(part);
   if(!m){notes.push(part);continue;}
-  const mode=m[1]?m[1].toLowerCase():'land';
-  const entry={mode,feet:Number(m[2])};
+  const entry={mode:m[1]?m[1].toLowerCase():'land',feet:Number(m[2])};
   if(m[4])entry.maneuverability=m[4].toLowerCase();
-  if(m[5].trim())entry.note=m[5].trim();
+  // A stray period after the squares ("40 ft (8 squares).") is a misprint.
+  const rest=m[5].replace(/\(\d+ squares?\)/,'').replace(/\s+/g,' ').trim().replace(/^\.$/,'');
+  if(rest)entry.note=rest;
   modes.push(entry);
  }
+ return modes;
+}
+export function parseSpeed(text,unparsed=[]){
+ const notes=[];
+ const [printed,baseText,...more]=splitTop(text.replace(/\s+/g,' ').trim(),';').map(x=>x.trim());
+ const modes=speedModes(printed||'',notes);
+ const out={modes,notes};
+ if(baseText!==undefined){
+  // The armor condition ("in breastplate") applies to every printed mode.
+  const conditions=[...new Set(modes.map(m=>m.note).filter(Boolean))];
+  if(conditions.length===1&&/^in [a-z -]+$/.test(conditions[0])){out.condition=conditions[0];for(const m of modes)delete m.note;}
+  else unparsed.push('Speed: armor condition');
+  const base=splitTop(baseText).map(x=>x.replace(/^base\s+/,'').replace(/^(?:(land|burrow|climb|fly|swim)\s+)?speed\s+/,(m,mode)=>mode&&mode!=='land'?mode+' ':''));
+  out.base=speedModes(base.join(', '),notes);
+  if(!out.base.length||base.length!==out.base.length)unparsed.push('Speed: base speed');
+ }
+ if(more.length)unparsed.push('Speed: '+more.join('; '));
+ for(const list of [modes,out.base||[]]){
+  const seen=list.map(m=>m.mode);
+  if(new Set(seen).size!==seen.length)unparsed.push('Speed: movement mode listed twice');
+ }
  if(!modes.length)unparsed.push('Speed');
- return {modes,notes};
+ return out;
 }
 
 function acComponent(label){
@@ -215,6 +243,23 @@ export function parseList(text){
  return splitTop(t);
 }
 
+// Special attacks and qualities: comma-separated, but an enumeration after
+// "immunity to", "resistance to" or "vulnerability to" stays one entry
+// ("immunity to acid, cold, and petrification"). It ends with its "and"
+// part; an "and" part without such a start is reported as unparsed.
+const ENUMERATION=/^(?:immunity|immune|resistance|vulnerability) to /i;
+export function parseAbilityList(text,label,unparsed=[]){
+ const parts=parseList(text),out=[];
+ for(let i=0;i<parts.length;i++){
+  const end=parts.findIndex((x,j)=>j>i&&/^and /.test(x));
+  if(ENUMERATION.test(parts[i])&&!/ and /.test(parts[i])&&end>i&&parts.slice(i+1,end+1).every(x=>x.split(' ').length<=4)&&!parts.slice(i+1,end).some(x=>ENUMERATION.test(x))){
+   out.push(parts.slice(i,end+1).join(', '));i=end;continue;
+  }
+  if(/^and /.test(parts[i]))unparsed.push(label+': '+parts[i]);
+  out.push(parts[i]);
+ }
+ return out;
+}
 export function parseSaves(text,unparsed=[]){
  const out={fort:null,ref:null,will:null},notes=[];
  for(const part of splitTop(text.replace(/\s+/g,' ').trim())){
@@ -268,11 +313,22 @@ export function parseChallengeRating(text,unparsed=[]){
  return out;
 }
 
-export function parseAdvancement(text){
+// Advancement: ";"-separated ranges "5–16 HD (Huge)", also without "HD"
+// ("13–24 (Medium)") and open-ended ("33+ HD (Colossal)", max null), or
+// "By character class". Any other segment is reported as unparsed.
+export function parseAdvancement(text,unparsed=[]){
  const t=text.replace(/\s+/g,' ').trim();
- if(NONE.test(t))return {ranges:[],byClass:false};
- const ranges=[...t.matchAll(/(\d+)(?:–(\d+))? HD \(([A-Za-z]+)\)/g)].filter(m=>SIZES.includes(m[3])).map(m=>({min:Number(m[1]),max:Number(m[2]||m[1]),size:m[3]}));
- return {ranges,byClass:/by character class/i.test(t)};
+ const out={ranges:[],byClass:false};
+ if(NONE.test(t)||t==='None')return out;
+ // Segments are separated by ";" or, in a few entries, by "," ("3–5 HD
+ // (Medium), 6–10 HD (Large), or by character class").
+ for(const part of splitTop(t,';').flatMap(x=>splitTop(x)).map(x=>x.trim().replace(/^or\s+/,'')).filter(Boolean)){
+  if(/^by character class$/i.test(part)){out.byClass=true;continue;}
+  const m=/^(\d+)(?:\s*[–-]\s*(\d+)|(\+))?(?: HD)? \(([A-Za-z]+)\)$/.exec(part);
+  if(!m||!SIZES.includes(m[4])){unparsed.push('Advancement: '+part);continue;}
+  out.ranges.push({min:Number(m[1]),max:m[3]?null:Number(m[2]||m[1]),size:m[4]});
+ }
+ return out;
 }
 
 export function parseLevelAdjustment(text,unparsed=[]){
@@ -298,8 +354,8 @@ export function parseStatBlock(texts,typeLine){
  c.attack=parseAttackLine(get('Attack'),'Attack',unparsed);
  c.fullAttack=parseAttackLine(get('Full Attack'),'Full Attack',unparsed);
  c.spaceReach=parseSpaceReach(get('Space/Reach'),unparsed);
- c.specialAttacks=parseList(get('Special Attacks'));
- c.specialQualities=parseList(get('Special Qualities'));
+ c.specialAttacks=parseAbilityList(get('Special Attacks'),'Special Attacks',unparsed);
+ c.specialQualities=parseAbilityList(get('Special Qualities'),'Special Qualities',unparsed);
  c.saves=parseSaves(get('Saves'),unparsed);
  const abilityFootnotes=[];
  c.abilities=parseAbilities(get('Abilities'),unparsed,abilityFootnotes);
@@ -311,7 +367,7 @@ export function parseStatBlock(texts,typeLine){
  c.challengeRating=parseChallengeRating(get('Challenge Rating'),unparsed);
  c.treasure='Treasure' in texts?get('Treasure').replace(/\s+/g,' ').trim():null;
  c.alignment='Alignment' in texts?get('Alignment').replace(/\s+/g,' ').trim():null;
- c.advancement=parseAdvancement(get('Advancement'));
+ c.advancement=parseAdvancement(get('Advancement'),unparsed);
  c.levelAdjustment=parseLevelAdjustment(get('Level Adjustment'),unparsed);
  return {creature:c,unparsed};
 }

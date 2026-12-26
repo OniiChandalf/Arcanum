@@ -20,19 +20,19 @@
    "not a creature stat block (template or rules text)": 6,
    "stat block interleaved with another stat block in the text layer": 9
   },
-  "creatures": 266,
-  "noSecondSource": 24,
+  "creatures": 269,
+  "noSecondSource": 21,
   "srdMatch": 212,
-  "srdExplained": 54,
+  "srdExplained": 57,
   "srdDiffers": 0,
-  "errataApplied": 21,
-  "textErrataNoted": 18,
-  "consistent": 227,
-  "review": 39,
+  "errataApplied": 32,
+  "textErrataNoted": 21,
+  "consistent": 232,
+  "review": 37,
   "checks": {
-   "pass": 4772,
-   "flag": 39,
-   "skip": 167
+   "pass": 4829,
+   "flag": 31,
+   "skip": 173
   }
  },
  "creatures": [
@@ -461,8 +461,7 @@
       {
        "mode": "fly",
        "feet": 30,
-       "maneuverability": "perfect",
-       "note": "(6 squares)"
+       "maneuverability": "perfect"
       }
      ],
      "notes": []
@@ -718,6 +717,43 @@
     "name": "Angel, Astral Deva",
     "agreement": "match"
    },
+   "errata": [
+    {
+     "id": "mm-2006.text.angel-astral-deva",
+     "op": "addSpecialQuality",
+     "changes": [
+      {
+       "field": "specialQualities",
+       "before": [
+        "Damage reduction 10/evil",
+        "darkvision 60 ft.",
+        "low-light vision",
+        "immunity to acid, cold, and petrification",
+        "protective aura",
+        "resistance to electricity 10 and fire 10",
+        "spell resistance 30",
+        "tongues",
+        "uncanny dodge"
+       ],
+       "after": [
+        "Damage reduction 10/evil",
+        "darkvision 60 ft.",
+        "low-light vision",
+        "immunity to acid, cold, and petrification",
+        "protective aura",
+        "resistance to electricity 10 and fire 10",
+        "spell resistance 30",
+        "tongues",
+        "uncanny dodge",
+        "change shape"
+       ]
+      }
+     ]
+    }
+   ],
+   "textErrata": [
+    "Angel, Astral Deva"
+   ],
    "statistics": {
     "size": "Medium",
     "type": "outsider",
@@ -833,14 +869,13 @@
      "Damage reduction 10/evil",
      "darkvision 60 ft.",
      "low-light vision",
-     "immunity to acid",
-     "cold",
-     "and petrification",
+     "immunity to acid, cold, and petrification",
      "protective aura",
      "resistance to electricity 10 and fire 10",
      "spell resistance 30",
      "tongues",
-     "uncanny dodge"
+     "uncanny dodge",
+     "change shape"
     ],
     "saves": {
      "fort": 14,
@@ -1072,6 +1107,43 @@
     "name": "Angel, Planetar",
     "agreement": "match"
    },
+   "errata": [
+    {
+     "id": "mm-2006.text.angel-planetar",
+     "op": "addSpecialQuality",
+     "changes": [
+      {
+       "field": "specialQualities",
+       "before": [
+        "Damage reduction 10/evil",
+        "darkvision 60 ft.",
+        "low-light vision",
+        "immunity to acid, cold, and petrification",
+        "protective aura",
+        "regeneration 10",
+        "resistance to electricity 10 and fire 10",
+        "spell resistance 30",
+        "tongues"
+       ],
+       "after": [
+        "Damage reduction 10/evil",
+        "darkvision 60 ft.",
+        "low-light vision",
+        "immunity to acid, cold, and petrification",
+        "protective aura",
+        "regeneration 10",
+        "resistance to electricity 10 and fire 10",
+        "spell resistance 30",
+        "tongues",
+        "change shape"
+       ]
+      }
+     ]
+    }
+   ],
+   "textErrata": [
+    "Angel, Planetar (printed under the heading Angel, Astral Deva)"
+   ],
    "statistics": {
     "size": "Large",
     "type": "outsider",
@@ -1192,14 +1264,13 @@
      "Damage reduction 10/evil",
      "darkvision 60 ft.",
      "low-light vision",
-     "immunity to acid",
-     "cold",
-     "and petrification",
+     "immunity to acid, cold, and petrification",
      "protective aura",
      "regeneration 10",
      "resistance to electricity 10 and fire 10",
      "spell resistance 30",
-     "tongues"
+     "tongues",
+     "change shape"
     ],
     "saves": {
      "fort": 14,
@@ -1435,6 +1506,43 @@
     "name": "Angel, Solar",
     "agreement": "match"
    },
+   "errata": [
+    {
+     "id": "mm-2006.text.angel-solar",
+     "op": "addSpecialQuality",
+     "changes": [
+      {
+       "field": "specialQualities",
+       "before": [
+        "Damage reduction 15/epic and evil",
+        "darkvision 60 ft.",
+        "low-light vision",
+        "immunity to acid, cold, and petrification",
+        "protective aura",
+        "regeneration 15",
+        "resistance to electricity 10 and fire 10",
+        "spell resistance 32",
+        "tongues"
+       ],
+       "after": [
+        "Damage reduction 15/epic and evil",
+        "darkvision 60 ft.",
+        "low-light vision",
+        "immunity to acid, cold, and petrification",
+        "protective aura",
+        "regeneration 15",
+        "resistance to electricity 10 and fire 10",
+        "spell resistance 32",
+        "tongues",
+        "change shape"
+       ]
+      }
+     ]
+    }
+   ],
+   "textErrata": [
+    "Angel, Solar"
+   ],
    "statistics": {
     "size": "Large",
     "type": "outsider",
@@ -1581,14 +1689,13 @@
      "Damage reduction 15/epic and evil",
      "darkvision 60 ft.",
      "low-light vision",
-     "immunity to acid",
-     "cold",
-     "and petrification",
+     "immunity to acid, cold, and petrification",
      "protective aura",
      "regeneration 15",
      "resistance to electricity 10 and fire 10",
      "spell resistance 32",
-     "tongues"
+     "tongues",
+     "change shape"
     ],
     "saves": {
      "fort": 18,
@@ -2326,6 +2433,297 @@
    "status": "consistent"
   },
   {
+   "id": "monster-manual.lantern-archon",
+   "name": "Lantern Archon",
+   "heading": "LANTERN ARCHON",
+   "source": {
+    "bookId": "monster-manual",
+    "pdfPage": 16,
+    "printedPage": 16,
+    "extractedPageSha256": "b8e817264e75c98882a2673520b90cdb00dd08f10c468a8086b4697179c79c16"
+   },
+   "lines": {
+    "Size and Type": {
+     "text": "Small Outsider (Archon, Extraplanar, Good, Lawful)"
+    },
+    "Hit Dice": {
+     "text": "1d8 (4 hp)"
+    },
+    "Initiative": {
+     "text": "+4"
+    },
+    "Speed": {
+     "text": "Fly 60 ft. (perfect) (12 squares)"
+    },
+    "Armor Class": {
+     "text": "15 (+1 size, +4 natural), touch 11, flat-footed 15"
+    },
+    "Base Attack/Grapple": {
+     "text": "+1/–8"
+    },
+    "Attack": {
+     "text": "Light ray +2 ranged touch (1d6)"
+    },
+    "Full Attack": {
+     "text": "2 light rays +2 ranged touch (1d6)"
+    },
+    "Space/Reach": {
+     "text": "5 ft./5 ft."
+    },
+    "Special Attacks": {
+     "text": "Spell-like abilities"
+    },
+    "Special Qualities": {
+     "text": "Aura of menace, damage reduction 10/evil and magic, darkvision 60 ft., immunity to electricity and petri- fication, magic circle against evil, teleport, tongues"
+    },
+    "Saves": {
+     "text": "Fort +2 (+6 against poison), Ref +2, Will +2"
+    },
+    "Abilities": {
+     "text": "Str 1, Dex 11, Con 10, Int 6, Wis 11, Cha 10"
+    },
+    "Skills": {
+     "text": "Concentration +4, Diplomacy +4, Knowledge (the planes) +2, Listen +4, Sense Motive +4, Spot +4"
+    },
+    "Feats": {
+     "text": "Improved Initiative"
+    },
+    "Environment": {
+     "text": "Seven Mounting Heavens of Celestia"
+    },
+    "Organization": {
+     "text": "Solitary, pair, or squad (3–5)"
+    },
+    "Challenge Rating": {
+     "text": "2"
+    },
+    "Treasure": {
+     "text": "None"
+    },
+    "Alignment": {
+     "text": "Always lawful good"
+    },
+    "Advancement": {
+     "text": "2–4 HD (Small)"
+    },
+    "Level Adjustment": {
+     "text": "—"
+    }
+   },
+   "srd": {
+    "entryId": "monster-archon",
+    "name": "Lantern Archon",
+    "agreement": "explained",
+    "differences": [
+     {
+      "line": "Environment",
+      "monsterManual": "Seven Mounting Heavens of Celestia",
+      "srd": "A lawful good-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
+     }
+    ]
+   },
+   "statistics": {
+    "size": "Small",
+    "type": "outsider",
+    "subtypes": [
+     "Archon",
+     "Extraplanar",
+     "Good",
+     "Lawful"
+    ],
+    "augmented": null,
+    "hitDice": {
+     "dice": [
+      {
+       "count": 1,
+       "die": 8
+      }
+     ],
+     "bonus": 0,
+     "hp": 4
+    },
+    "initiative": 4,
+    "speed": {
+     "modes": [
+      {
+       "mode": "fly",
+       "feet": 60,
+       "maneuverability": "perfect"
+      }
+     ],
+     "notes": []
+    },
+    "armorClass": {
+     "total": 15,
+     "components": [
+      {
+       "type": "size",
+       "value": 1,
+       "label": "size"
+      },
+      {
+       "type": "natural",
+       "value": 4,
+       "label": "natural"
+      }
+     ],
+     "touch": 11,
+     "flatFooted": 15
+    },
+    "baseAttack": 1,
+    "grapple": -8,
+    "attack": [
+     [
+      {
+       "count": 1,
+       "weapon": "Light ray",
+       "bonuses": [
+        2
+       ],
+       "kind": "ranged touch",
+       "damage": "1d6"
+      }
+     ]
+    ],
+    "fullAttack": [
+     [
+      {
+       "count": 2,
+       "weapon": "light rays",
+       "bonuses": [
+        2
+       ],
+       "kind": "ranged touch",
+       "damage": "1d6"
+      }
+     ]
+    ],
+    "spaceReach": {
+     "space": 5,
+     "reach": 5
+    },
+    "specialAttacks": [
+     "Spell-like abilities"
+    ],
+    "specialQualities": [
+     "Aura of menace",
+     "damage reduction 10/evil and magic",
+     "darkvision 60 ft.",
+     "immunity to electricity and petrification",
+     "magic circle against evil",
+     "teleport",
+     "tongues"
+    ],
+    "saves": {
+     "fort": 2,
+     "ref": 2,
+     "will": 2,
+     "notes": [
+      "Fort +2 (+6 against poison)"
+     ]
+    },
+    "abilities": {
+     "str": 1,
+     "dex": 11,
+     "con": 10,
+     "int": 6,
+     "wis": 11,
+     "cha": 10
+    },
+    "skills": [
+     {
+      "name": "Concentration",
+      "bonus": 4
+     },
+     {
+      "name": "Diplomacy",
+      "bonus": 4
+     },
+     {
+      "name": "Knowledge (the planes)",
+      "bonus": 2
+     },
+     {
+      "name": "Listen",
+      "bonus": 4
+     },
+     {
+      "name": "Sense Motive",
+      "bonus": 4
+     },
+     {
+      "name": "Spot",
+      "bonus": 4
+     }
+    ],
+    "feats": [
+     {
+      "name": "Improved Initiative",
+      "bonus": false
+     }
+    ],
+    "environment": "Seven Mounting Heavens of Celestia",
+    "organization": "Solitary, pair, or squad (3–5)",
+    "challengeRating": {
+     "value": 2
+    },
+    "treasure": "None",
+    "alignment": "Always lawful good",
+    "advancement": {
+     "ranges": [
+      {
+       "min": 2,
+       "max": 4,
+       "size": "Small"
+      }
+     ],
+     "byClass": false
+    },
+    "levelAdjustment": {
+     "value": null
+    }
+   },
+   "checks": {
+    "summary": {
+     "pass": 16,
+     "flag": 0,
+     "skip": 1
+    },
+    "pass": [
+     "hp-average",
+     "hp-bonus",
+     "hit-die",
+     "base-attack",
+     "grapple",
+     "ac-total",
+     "ac-size",
+     "ac-dex",
+     "ac-touch",
+     "ac-flat-footed",
+     "initiative",
+     "save-fort",
+     "save-ref",
+     "save-will",
+     "feat-count",
+     "space-reach"
+    ],
+    "flags": [],
+    "skipped": [
+     {
+      "id": "attack-1",
+      "detail": "manufactured or unrecognised weapon"
+     }
+    ]
+   },
+   "status": "consistent"
+  },
+  {
    "id": "monster-manual.trumpet-archon",
    "name": "Trumpet Archon",
    "heading": "TRUMPET ARCHON",
@@ -2869,6 +3267,11 @@
        "min": 17,
        "max": 32,
        "size": "Gargantuan"
+      },
+      {
+       "min": 33,
+       "max": null,
+       "size": "Colossal"
       }
      ],
      "byClass": false
@@ -3035,11 +3438,17 @@
      "modes": [
       {
        "mode": "land",
-       "feet": 35,
-       "note": "in hide armor (7 squares); base speed 50 ft."
+       "feet": 35
       }
      ],
-     "notes": []
+     "notes": [],
+     "condition": "in hide armor",
+     "base": [
+      {
+       "mode": "land",
+       "feet": 50
+      }
+     ]
     },
     "armorClass": {
      "total": 20,
@@ -3385,11 +3794,17 @@
      "modes": [
       {
        "mode": "land",
-       "feet": 20,
-       "note": "in scale mail (4 squares); base speed 30 ft."
+       "feet": 20
       }
      ],
-     "notes": []
+     "notes": [],
+     "condition": "in scale mail",
+     "base": [
+      {
+       "mode": "land",
+       "feet": 30
+      }
+     ]
     },
     "armorClass": {
      "total": 23,
@@ -7435,6 +7850,28 @@
     "name": "Couatl",
     "agreement": "match"
    },
+   "errata": [
+    {
+     "id": "mm-2006.text.couatl",
+     "op": "addSpecialQuality",
+     "changes": [
+      {
+       "field": "specialQualities",
+       "before": [
+        "Darkvision 60 ft.",
+        "ethereal jaunt",
+        "telepathy 90 ft."
+       ],
+       "after": [
+        "Darkvision 60 ft.",
+        "ethereal jaunt",
+        "telepathy 90 ft.",
+        "change shape"
+       ]
+      }
+     ]
+    }
+   ],
    "textErrata": [
     "Couatl"
    ],
@@ -7534,7 +7971,8 @@
     "specialQualities": [
      "Darkvision 60 ft.",
      "ethereal jaunt",
-     "telepathy 90 ft."
+     "telepathy 90 ft.",
+     "change shape"
     ],
     "saves": {
      "fort": 8,
@@ -8452,9 +8890,7 @@
      "darkvision 60 ft.",
      "immunity to electricity and poison",
      "protective slime",
-     "resistance to acid 10",
-     "cold 10",
-     "and fire 10",
+     "resistance to acid 10, cold 10, and fire 10",
      "spell resistance 14",
      "telepathy 100 ft."
     ],
@@ -8848,9 +9284,7 @@
      "Damage reduction 15/cold iron and good",
      "darkvision 60 ft.",
      "flaming body",
-     "immunity to electricity",
-     "fire",
-     "and poison",
+     "immunity to electricity, fire, and poison",
      "resistance to acid 10 and cold 10",
      "spell resistance 28",
      "telepathy 100 ft.",
@@ -9636,9 +10070,7 @@
      "Damage reduction 5/cold iron or good",
      "darkvision 60 ft.",
      "immunity to electricity and poison",
-     "resistance to acid 10",
-     "cold 10",
-     "and fire 10",
+     "resistance to acid 10, cold 10, and fire 10",
      "telepathy 100 ft."
     ],
     "saves": {
@@ -9965,9 +10397,7 @@
      "Damage reduction 10/good",
      "darkvision 60 ft.",
      "immunity to electricity and poison",
-     "resistance to acid 10",
-     "cold 10",
-     "and fire 10",
+     "resistance to acid 10, cold 10, and fire 10",
      "spell resistance 21",
      "telepathy 100 ft.",
      "true seeing"
@@ -10340,9 +10770,7 @@
      "Damage reduction 10/good",
      "darkvision 60 ft.",
      "immunity to electricity and poison",
-     "resistance to acid 10",
-     "cold 10",
-     "and fire 10",
+     "resistance to acid 10, cold 10, and fire 10",
      "spell resistance 19",
      "telepathy 100 ft."
     ],
@@ -10766,9 +11194,7 @@
      "Damage reduction 10/good and cold iron",
      "darkvision 60 ft.",
      "immunity to electricity and poison",
-     "resistance to acid 10",
-     "cold 10",
-     "and fire 10",
+     "resistance to acid 10, cold 10, and fire 10",
      "spell resistance 25",
      "telepathy 100 ft."
     ],
@@ -11167,9 +11593,7 @@
      "Damage reduction 10/good",
      "darkvision 60 ft.",
      "immunity to electricity and poison",
-     "resistance to acid 10",
-     "cold 10",
-     "and fire 10",
+     "resistance to acid 10, cold 10, and fire 10",
      "spell resistance 22",
      "telepathy 100 ft.",
      "true seeing"
@@ -12084,6 +12508,36 @@
      }
     ]
    },
+   "errata": [
+    {
+     "id": "mm-2006.text.demon-succubus",
+     "op": "addSpecialQuality",
+     "changes": [
+      {
+       "field": "specialQualities",
+       "before": [
+        "Damage reduction 10/cold iron or good",
+        "darkvision 60 ft.",
+        "immunity to electricity and poison",
+        "resistance to acid 10, cold 10, and fire 10",
+        "spell resistance 18",
+        "telepathy 100 ft.",
+        "tongues"
+       ],
+       "after": [
+        "Damage reduction 10/cold iron or good",
+        "darkvision 60 ft.",
+        "immunity to electricity and poison",
+        "resistance to acid 10, cold 10, and fire 10",
+        "spell resistance 18",
+        "telepathy 100 ft.",
+        "tongues",
+        "change shape"
+       ]
+      }
+     ]
+    }
+   ],
    "textErrata": [
     "Demon, Succubus"
    ],
@@ -12180,12 +12634,11 @@
      "Damage reduction 10/cold iron or good",
      "darkvision 60 ft.",
      "immunity to electricity and poison",
-     "resistance to acid 10",
-     "cold 10",
-     "and fire 10",
+     "resistance to acid 10, cold 10, and fire 10",
      "spell resistance 18",
      "telepathy 100 ft.",
-     "tongues"
+     "tongues",
+     "change shape"
     ],
     "saves": {
      "fort": 6,
@@ -12564,9 +13017,7 @@
      "Damage reduction 10/good",
      "darkvision 60 ft.",
      "immunity to electricity and poison",
-     "resistance to acid 10",
-     "cold 10",
-     "and fire 10",
+     "resistance to acid 10, cold 10, and fire 10",
      "spell resistance 17",
      "telepathy 100 ft."
     ],
@@ -13599,6 +14050,11 @@
     "alignment": "Always lawful evil",
     "advancement": {
      "ranges": [
+      {
+       "min": 13,
+       "max": 24,
+       "size": "Medium"
+      },
       {
        "min": 25,
        "max": 36,
@@ -16656,6 +17112,262 @@
    "status": "consistent"
   },
   {
+   "id": "monster-manual.lemure",
+   "name": "Lemure",
+   "heading": "LEMURE",
+   "source": {
+    "bookId": "monster-manual",
+    "pdfPage": 57,
+    "printedPage": 57,
+    "extractedPageSha256": "15b534beb289a9ea121180e305153cc09b7611b0f1dff2e73b2b83f384915daf"
+   },
+   "lines": {
+    "Size and Type": {
+     "text": "Medium Outsider (Baatezu, Evil, Extraplanar, Lawful)"
+    },
+    "Hit Dice": {
+     "text": "2d8 (9 hp)"
+    },
+    "Initiative": {
+     "text": "+0"
+    },
+    "Speed": {
+     "text": "20 ft. (4 squares)"
+    },
+    "Armor Class": {
+     "text": "14 (+4 natural) touch 10, flat-footed 14"
+    },
+    "Base Attack/Grapple": {
+     "text": "+2/+2"
+    },
+    "Attack": {
+     "text": "Claw +2 melee (1d4)"
+    },
+    "Full Attack": {
+     "text": "2 claws +2 melee (1d4)"
+    },
+    "Space/Reach": {
+     "text": "5 ft./5 ft."
+    },
+    "Special Attacks": {
+     "text": "—"
+    },
+    "Special Qualities": {
+     "text": "Damage reduction 5/good or silver, dark- vision 60 ft., immunity to fire and poison, mindless, resistance to acid 10 and cold 10, mindless, see in darkness"
+    },
+    "Saves": {
+     "text": "Fort +3, Ref +3, Will +3"
+    },
+    "Abilities": {
+     "text": "Str 10, Dex 10, Con 10, Int —, Wis 11, Cha 5"
+    },
+    "Environment": {
+     "text": "Nine Hells of Baator"
+    },
+    "Organization": {
+     "text": "Solitary, pair, gang (3–5), swarm (6–15), or mob (10–40)"
+    },
+    "Challenge Rating": {
+     "text": "1"
+    },
+    "Treasure": {
+     "text": "None"
+    },
+    "Alignment": {
+     "text": "Always lawful evil"
+    },
+    "Advancement": {
+     "text": "3–6 HD (Medium)"
+    },
+    "Level Adjustment": {
+     "text": "—"
+    }
+   },
+   "srd": {
+    "entryId": "monster-devil",
+    "name": "Lemure",
+    "agreement": "explained",
+    "differences": [
+     {
+      "line": "Size and Type",
+      "monsterManual": "Medium Outsider (Baatezu, Evil, Extraplanar, Lawful)",
+      "srd": "Medium Outsider (Evil, Extraplanar, Lawful)",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "fiend-and-celestial-subtypes"
+       ]
+      }
+     },
+     {
+      "line": "Environment",
+      "monsterManual": "Nine Hells of Baator",
+      "srd": "A lawful evil-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
+     }
+    ]
+   },
+   "statistics": {
+    "size": "Medium",
+    "type": "outsider",
+    "subtypes": [
+     "Baatezu",
+     "Evil",
+     "Extraplanar",
+     "Lawful"
+    ],
+    "augmented": null,
+    "hitDice": {
+     "dice": [
+      {
+       "count": 2,
+       "die": 8
+      }
+     ],
+     "bonus": 0,
+     "hp": 9
+    },
+    "initiative": 0,
+    "speed": {
+     "modes": [
+      {
+       "mode": "land",
+       "feet": 20
+      }
+     ],
+     "notes": []
+    },
+    "armorClass": {
+     "total": 14,
+     "components": [
+      {
+       "type": "natural",
+       "value": 4,
+       "label": "natural"
+      }
+     ],
+     "touch": 10,
+     "flatFooted": 14
+    },
+    "baseAttack": 2,
+    "grapple": 2,
+    "attack": [
+     [
+      {
+       "count": 1,
+       "weapon": "Claw",
+       "bonuses": [
+        2
+       ],
+       "kind": "melee",
+       "damage": "1d4"
+      }
+     ]
+    ],
+    "fullAttack": [
+     [
+      {
+       "count": 2,
+       "weapon": "claws",
+       "bonuses": [
+        2
+       ],
+       "kind": "melee",
+       "damage": "1d4"
+      }
+     ]
+    ],
+    "spaceReach": {
+     "space": 5,
+     "reach": 5
+    },
+    "specialAttacks": [],
+    "specialQualities": [
+     "Damage reduction 5/good or silver",
+     "darkvision 60 ft.",
+     "immunity to fire and poison",
+     "mindless",
+     "resistance to acid 10 and cold 10",
+     "mindless",
+     "see in darkness"
+    ],
+    "saves": {
+     "fort": 3,
+     "ref": 3,
+     "will": 3
+    },
+    "abilities": {
+     "str": 10,
+     "dex": 10,
+     "con": 10,
+     "int": null,
+     "wis": 11,
+     "cha": 5
+    },
+    "skills": null,
+    "feats": null,
+    "environment": "Nine Hells of Baator",
+    "organization": "Solitary, pair, gang (3–5), swarm (6–15), or mob (10–40)",
+    "challengeRating": {
+     "value": 1
+    },
+    "treasure": "None",
+    "alignment": "Always lawful evil",
+    "advancement": {
+     "ranges": [
+      {
+       "min": 3,
+       "max": 6,
+       "size": "Medium"
+      }
+     ],
+     "byClass": false
+    },
+    "levelAdjustment": {
+     "value": null
+    }
+   },
+   "checks": {
+    "summary": {
+     "pass": 17,
+     "flag": 0,
+     "skip": 1
+    },
+    "pass": [
+     "hp-average",
+     "hp-bonus",
+     "hit-die",
+     "base-attack",
+     "grapple",
+     "ac-total",
+     "ac-size",
+     "ac-dex",
+     "ac-touch",
+     "ac-flat-footed",
+     "initiative",
+     "save-fort",
+     "save-ref",
+     "save-will",
+     "attack-1-1-bonus",
+     "attack-1-1-damage",
+     "space-reach"
+    ],
+    "flags": [],
+    "skipped": [
+     {
+      "id": "feat-count",
+      "detail": "no Feats line"
+     }
+    ]
+   },
+   "status": "consistent"
+  },
+  {
    "id": "monster-manual.pit-fiend",
    "name": "Pit Fiend",
    "heading": "PIT FIEND",
@@ -19227,7 +19939,7 @@
       "id": "save-fort",
       "expected": 11,
       "actual": 10,
-      "detail": "good base 6 at 8 HD, con 5 (good or poor allowed by type)"
+      "detail": "good base 6 at 8 HD, con 5 (good saves chosen jointly: fort, ref)"
      }
     ],
     "skipped": []
@@ -21929,7 +22641,18 @@
     "treasure": "None",
     "alignment": "Always neutral",
     "advancement": {
-     "ranges": [],
+     "ranges": [
+      {
+       "min": 19,
+       "max": 32,
+       "size": "Huge"
+      },
+      {
+       "min": 33,
+       "max": 54,
+       "size": "Gargantuan"
+      }
+     ],
      "byClass": false
     },
     "levelAdjustment": {
@@ -22235,6 +22958,11 @@
        "min": 17,
        "max": 32,
        "size": "Large"
+      },
+      {
+       "min": 33,
+       "max": 48,
+       "size": "Huge"
       }
      ],
      "byClass": false
@@ -23542,9 +24270,7 @@
     ],
     "specialQualities": [
      "Darkvision 60 ft.",
-     "immunity to fire",
-     "sleep",
-     "and paralysis",
+     "immunity to fire, sleep, and paralysis",
      "low-light vision",
      "scent"
     ],
@@ -26344,11 +27070,17 @@
      "modes": [
       {
        "mode": "land",
-       "feet": 30,
-       "note": "in hide armor (6 squares); base speed 40 ft."
+       "feet": 30
       }
      ],
-     "notes": []
+     "notes": [],
+     "condition": "in hide armor",
+     "base": [
+      {
+       "mode": "land",
+       "feet": 40
+      }
+     ]
     },
     "armorClass": {
      "total": 18,
@@ -27381,6 +28113,11 @@
        "min": 8,
        "max": 10,
        "size": "Large"
+      },
+      {
+       "min": 11,
+       "max": 21,
+       "size": "Huge"
       }
      ],
      "byClass": false
@@ -27503,6 +28240,32 @@
     "name": "Efreeti",
     "agreement": "match"
    },
+   "errata": [
+    {
+     "id": "mm-2006.text.genie-efreeti",
+     "op": "addSpecialQuality",
+     "changes": [
+      {
+       "field": "specialQualities",
+       "before": [
+        "Darkvision 60 ft.",
+        "immunity to fire",
+        "plane shift",
+        "telepathy 100 ft.",
+        "vulnerability to cold"
+       ],
+       "after": [
+        "Darkvision 60 ft.",
+        "immunity to fire",
+        "plane shift",
+        "telepathy 100 ft.",
+        "vulnerability to cold",
+        "change shape"
+       ]
+      }
+     ]
+    }
+   ],
    "textErrata": [
     "Genie, Efreeti"
    ],
@@ -27603,7 +28366,8 @@
      "immunity to fire",
      "plane shift",
      "telepathy 100 ft.",
-     "vulnerability to cold"
+     "vulnerability to cold",
+     "change shape"
     ],
     "saves": {
      "fort": 9,
@@ -27854,12 +28618,21 @@
       {
        "mode": "fly",
        "feet": 15,
-       "maneuverability": "perfect",
-       "note": "in chainmail; base land speed 30 ft."
+       "maneuverability": "perfect"
       }
      ],
-     "notes": [
-      "base fly speed 20 ft. (perfect)"
+     "notes": [],
+     "condition": "in chainmail",
+     "base": [
+      {
+       "mode": "land",
+       "feet": 30
+      },
+      {
+       "mode": "fly",
+       "feet": 20,
+       "maneuverability": "perfect"
+      }
      ]
     },
     "armorClass": {
@@ -28562,11 +29335,17 @@
      "modes": [
       {
        "mode": "land",
-       "feet": 30,
-       "note": "in half-plate armor (6 squares); base speed 40 ft."
+       "feet": 30
       }
      ],
-     "notes": []
+     "notes": [],
+     "condition": "in half-plate armor",
+     "base": [
+      {
+       "mode": "land",
+       "feet": 40
+      }
+     ]
     },
     "armorClass": {
      "total": 23,
@@ -28901,11 +29680,17 @@
      "modes": [
       {
        "mode": "land",
-       "feet": 30,
-       "note": "in hide armor (6 squares); base speed 40 ft."
+       "feet": 30
       }
      ],
-     "notes": []
+     "notes": [],
+     "condition": "in hide armor",
+     "base": [
+      {
+       "mode": "land",
+       "feet": 40
+      }
+     ]
     },
     "armorClass": {
      "total": 20,
@@ -29231,11 +30016,17 @@
      "modes": [
       {
        "mode": "land",
-       "feet": 30,
-       "note": "in hide armor (6 squares); base speed 40 ft."
+       "feet": 30
       }
      ],
-     "notes": []
+     "notes": [],
+     "condition": "in hide armor",
+     "base": [
+      {
+       "mode": "land",
+       "feet": 40
+      }
+     ]
     },
     "armorClass": {
      "total": 25,
@@ -29567,15 +30358,21 @@
       },
       {
        "mode": "swim",
-       "feet": 30,
-       "note": "in breastplate; base speed 50 ft."
+       "feet": 30
+      }
+     ],
+     "notes": [],
+     "condition": "in breastplate",
+     "base": [
+      {
+       "mode": "land",
+       "feet": 50
       },
       {
        "mode": "swim",
        "feet": 40
       }
-     ],
-     "notes": []
+     ]
     },
     "armorClass": {
      "total": 27,
@@ -29922,6 +30719,37 @@
     "name": "Gibbering Mouther",
     "agreement": "match"
    },
+   "errata": [
+    {
+     "id": "mm-2006.text.gibbering-mouther",
+     "op": "replaceSpecialAttack",
+     "changes": [
+      {
+       "field": "specialAttacks",
+       "before": [
+        "Gibbering",
+        "spittle",
+        "improved grab",
+        "blood drain",
+        "engulf",
+        "ground manipulation"
+       ],
+       "after": [
+        "Gibbering",
+        "spittle",
+        "improved grab",
+        "blood drain",
+        "ground manipulation",
+        "swallow whole"
+       ]
+      }
+     ],
+     "alreadyListed": [
+      "improved grab",
+      "blood drain"
+     ]
+    }
+   ],
    "textErrata": [
     "Gibbering Mouther"
    ],
@@ -30028,8 +30856,8 @@
      "spittle",
      "improved grab",
      "blood drain",
-     "engulf",
-     "ground manipulation"
+     "ground manipulation",
+     "swallow whole"
     ],
     "specialQualities": [
      "Amorphous",
@@ -36182,6 +37010,415 @@
    "status": "consistent"
   },
   {
+   "id": "monster-manual.kolyarut",
+   "name": "Kolyarut",
+   "heading": "KOLYARUT",
+   "source": {
+    "bookId": "monster-manual",
+    "pdfPage": 159,
+    "printedPage": 159,
+    "extractedPageSha256": "a4372b8abf475334598bf34f60ba8994c0132756cfb09a30030d91f7fc85eaa9"
+   },
+   "lines": {
+    "Size and Type": {
+     "text": "Medium Construct (Extraplanar, Lawful)"
+    },
+    "Hit Dice": {
+     "text": "13d10+20 (91 hp)"
+    },
+    "Initiative": {
+     "text": "+1"
+    },
+    "Speed": {
+     "text": "20 ft. in banded mail (4 squares); base speed 30 ft."
+    },
+    "Armor Class": {
+     "text": "27 (+1 Dex, +10 natural, +6 banded mail) touch 11, flat-footed 26"
+    },
+    "Base Attack/Grapple": {
+     "text": "+9/+11"
+    },
+    "Attack": {
+     "text": "Vampiric touch +11 melee touch (5d6) or enervation ray +10 ranged touch (as spell) or +2 longsword +13 melee (1d8+5/19–20) or slam +11 melee (1d6+3)"
+    },
+    "Full Attack": {
+     "text": "Vampiric touch +11/+6 melee touch (5d6) or ener- vation ray +10 ranged touch (as spell) or +2 longsword +13/+8 melee (1d8+5/19–20) or slam +11/+6 melee (1d6+3)"
+    },
+    "Space/Reach": {
+     "text": "5 ft./5 ft."
+    },
+    "Special Attacks": {
+     "text": "Enervation ray, spell-like abilities, vampiric touch"
+    },
+    "Special Qualities": {
+     "text": "Construct traits, damage reduction 10/chaotic, darkvision 60 ft., fast healing 5, low-light vision, spell resistance 22"
+    },
+    "Saves": {
+     "text": "Fort +6, Ref +7, Will +7"
+    },
+    "Abilities": {
+     "text": "Str 14, Dex 13, Con —, Int 10, Wis 17, Cha 16"
+    },
+    "Skills": {
+     "text": "Diplomacy +5, Disguise +12, Gather Information +12, Listen +11, Search +5, Sense Motive +12, Spot +11, Survival +3 (+5 following tracks)"
+    },
+    "Feats": {
+     "text": "Alertness, Combat Casting, Great Fortitude, Lightning Reflexes, Quickened Spell-Like Ability (suggestion)"
+    },
+    "Environment": {
+     "text": "Clockwork Nirvana of Mechanus"
+    },
+    "Organization": {
+     "text": "Solitary"
+    },
+    "Challenge Rating": {
+     "text": "12"
+    },
+    "Treasure": {
+     "text": "None"
+    },
+    "Alignment": {
+     "text": "Always lawful neutral"
+    },
+    "Advancement": {
+     "text": "14–22 HD (Medium); 23–39 HD (Large)"
+    },
+    "Level Adjustment": {
+     "text": "—"
+    }
+   },
+   "srd": {
+    "entryId": "monster-inevitable",
+    "name": "Kolyarut",
+    "agreement": "explained",
+    "differences": [
+     {
+      "line": "Environment",
+      "monsterManual": "Clockwork Nirvana of Mechanus",
+      "srd": "A lawful-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
+     }
+    ]
+   },
+   "statistics": {
+    "size": "Medium",
+    "type": "construct",
+    "subtypes": [
+     "Extraplanar",
+     "Lawful"
+    ],
+    "augmented": null,
+    "hitDice": {
+     "dice": [
+      {
+       "count": 13,
+       "die": 10
+      }
+     ],
+     "bonus": 20,
+     "hp": 91
+    },
+    "initiative": 1,
+    "speed": {
+     "modes": [
+      {
+       "mode": "land",
+       "feet": 20
+      }
+     ],
+     "notes": [],
+     "condition": "in banded mail",
+     "base": [
+      {
+       "mode": "land",
+       "feet": 30
+      }
+     ]
+    },
+    "armorClass": {
+     "total": 27,
+     "components": [
+      {
+       "type": "dex",
+       "value": 1,
+       "label": "Dex"
+      },
+      {
+       "type": "natural",
+       "value": 10,
+       "label": "natural"
+      },
+      {
+       "type": "armor",
+       "value": 6,
+       "label": "banded mail"
+      }
+     ],
+     "touch": 11,
+     "flatFooted": 26
+    },
+    "baseAttack": 9,
+    "grapple": 11,
+    "attack": [
+     [
+      {
+       "count": 1,
+       "weapon": "Vampiric touch",
+       "bonuses": [
+        11
+       ],
+       "kind": "melee touch",
+       "damage": "5d6"
+      }
+     ],
+     [
+      {
+       "count": 1,
+       "weapon": "enervation ray",
+       "bonuses": [
+        10
+       ],
+       "kind": "ranged touch",
+       "damage": "as spell"
+      }
+     ],
+     [
+      {
+       "count": 1,
+       "weapon": "+2 longsword",
+       "bonuses": [
+        13
+       ],
+       "kind": "melee",
+       "damage": "1d8+5/19–20"
+      }
+     ],
+     [
+      {
+       "count": 1,
+       "weapon": "slam",
+       "bonuses": [
+        11
+       ],
+       "kind": "melee",
+       "damage": "1d6+3"
+      }
+     ]
+    ],
+    "fullAttack": [
+     [
+      {
+       "count": 1,
+       "weapon": "Vampiric touch",
+       "bonuses": [
+        11,
+        6
+       ],
+       "kind": "melee touch",
+       "damage": "5d6"
+      }
+     ],
+     [
+      {
+       "count": 1,
+       "weapon": "enervation ray",
+       "bonuses": [
+        10
+       ],
+       "kind": "ranged touch",
+       "damage": "as spell"
+      }
+     ],
+     [
+      {
+       "count": 1,
+       "weapon": "+2 longsword",
+       "bonuses": [
+        13,
+        8
+       ],
+       "kind": "melee",
+       "damage": "1d8+5/19–20"
+      }
+     ],
+     [
+      {
+       "count": 1,
+       "weapon": "slam",
+       "bonuses": [
+        11,
+        6
+       ],
+       "kind": "melee",
+       "damage": "1d6+3"
+      }
+     ]
+    ],
+    "spaceReach": {
+     "space": 5,
+     "reach": 5
+    },
+    "specialAttacks": [
+     "Enervation ray",
+     "spell-like abilities",
+     "vampiric touch"
+    ],
+    "specialQualities": [
+     "Construct traits",
+     "damage reduction 10/chaotic",
+     "darkvision 60 ft.",
+     "fast healing 5",
+     "low-light vision",
+     "spell resistance 22"
+    ],
+    "saves": {
+     "fort": 6,
+     "ref": 7,
+     "will": 7
+    },
+    "abilities": {
+     "str": 14,
+     "dex": 13,
+     "con": null,
+     "int": 10,
+     "wis": 17,
+     "cha": 16
+    },
+    "skills": [
+     {
+      "name": "Diplomacy",
+      "bonus": 5
+     },
+     {
+      "name": "Disguise",
+      "bonus": 12
+     },
+     {
+      "name": "Gather Information",
+      "bonus": 12
+     },
+     {
+      "name": "Listen",
+      "bonus": 11
+     },
+     {
+      "name": "Search",
+      "bonus": 5
+     },
+     {
+      "name": "Sense Motive",
+      "bonus": 12
+     },
+     {
+      "name": "Spot",
+      "bonus": 11
+     },
+     {
+      "name": "Survival",
+      "bonus": 3,
+      "note": "+5 following tracks"
+     }
+    ],
+    "feats": [
+     {
+      "name": "Alertness",
+      "bonus": false
+     },
+     {
+      "name": "Combat Casting",
+      "bonus": false
+     },
+     {
+      "name": "Great Fortitude",
+      "bonus": false
+     },
+     {
+      "name": "Lightning Reflexes",
+      "bonus": false
+     },
+     {
+      "name": "Quickened Spell-Like Ability (suggestion)",
+      "bonus": false
+     }
+    ],
+    "environment": "Clockwork Nirvana of Mechanus",
+    "organization": "Solitary",
+    "challengeRating": {
+     "value": 12
+    },
+    "treasure": "None",
+    "alignment": "Always lawful neutral",
+    "advancement": {
+     "ranges": [
+      {
+       "min": 14,
+       "max": 22,
+       "size": "Medium"
+      },
+      {
+       "min": 23,
+       "max": 39,
+       "size": "Large"
+      }
+     ],
+     "byClass": false
+    },
+    "levelAdjustment": {
+     "value": null
+    }
+   },
+   "checks": {
+    "summary": {
+     "pass": 16,
+     "flag": 0,
+     "skip": 4
+    },
+    "pass": [
+     "hp-average",
+     "hp-bonus",
+     "hit-die",
+     "base-attack",
+     "grapple",
+     "ac-total",
+     "ac-size",
+     "ac-dex",
+     "ac-touch",
+     "ac-flat-footed",
+     "initiative",
+     "save-fort",
+     "save-ref",
+     "save-will",
+     "feat-count",
+     "space-reach"
+    ],
+    "flags": [],
+    "skipped": [
+     {
+      "id": "attack-1",
+      "detail": "manufactured or unrecognised weapon"
+     },
+     {
+      "id": "attack-2",
+      "detail": "manufactured or unrecognised weapon"
+     },
+     {
+      "id": "attack-3",
+      "detail": "manufactured or unrecognised weapon"
+     },
+     {
+      "id": "attack-4",
+      "detail": "manufactured or unrecognised weapon"
+     }
+    ]
+   },
+   "status": "consistent"
+  },
+  {
    "id": "monster-manual.marut",
    "name": "Marut",
    "heading": "MARUT",
@@ -36300,11 +37537,17 @@
      "modes": [
       {
        "mode": "land",
-       "feet": 30,
-       "note": "in full plate armor (6 squares); base speed 40 ft."
+       "feet": 30
       }
      ],
-     "notes": []
+     "notes": [],
+     "condition": "in full plate armor",
+     "base": [
+      {
+       "mode": "land",
+       "feet": 40
+      }
+     ]
     },
     "armorClass": {
      "total": 34,
@@ -36911,22 +38154,27 @@
      "modes": [
       {
        "mode": "land",
-       "feet": 35,
-       "note": "in plate barding (7 squares)"
+       "feet": 35
       },
       {
        "mode": "fly",
        "feet": 40,
-       "maneuverability": "average",
-       "note": "in plate barding (8 squares); base speed 50 ft."
+       "maneuverability": "average"
+      }
+     ],
+     "notes": [],
+     "condition": "in plate barding",
+     "base": [
+      {
+       "mode": "land",
+       "feet": 50
       },
       {
        "mode": "fly",
        "feet": 60,
        "maneuverability": "average"
       }
-     ],
-     "notes": []
+     ]
     },
     "armorClass": {
      "total": 27,
@@ -41266,6 +42514,32 @@
     "name": "Magma Mephit",
     "agreement": "match"
    },
+   "errata": [
+    {
+     "id": "mm-2006.text.mephit-magma",
+     "op": "addSpecialQuality",
+     "changes": [
+      {
+       "field": "specialQualities",
+       "before": [
+        "Damage reduction 5/magic",
+        "darkvision 60 ft.",
+        "fast healing 2",
+        "immunity to fire",
+        "vulnerability to cold"
+       ],
+       "after": [
+        "Damage reduction 5/magic",
+        "darkvision 60 ft.",
+        "fast healing 2",
+        "immunity to fire",
+        "vulnerability to cold",
+        "change shape"
+       ]
+      }
+     ]
+    }
+   ],
    "textErrata": [
     "Mephit, Magma"
    ],
@@ -41366,7 +42640,8 @@
      "darkvision 60 ft.",
      "fast healing 2",
      "immunity to fire",
-     "vulnerability to cold"
+     "vulnerability to cold",
+     "change shape"
     ],
     "saves": {
      "fort": 3,
@@ -44920,6 +46195,28 @@
      }
     ]
    },
+   "errata": [
+    {
+     "id": "mm-2006.text.night-hag",
+     "op": "addSpecialQuality",
+     "changes": [
+      {
+       "field": "specialQualities",
+       "before": [
+        "Damage reduction 10/cold iron and magic",
+        "immunity to fire, cold, charm, sleep, and fear",
+        "spell resistance 25"
+       ],
+       "after": [
+        "Damage reduction 10/cold iron and magic",
+        "immunity to fire, cold, charm, sleep, and fear",
+        "spell resistance 25",
+        "change shape"
+       ]
+      }
+     ]
+    }
+   ],
    "textErrata": [
     "Night Hag"
    ],
@@ -45006,12 +46303,9 @@
     ],
     "specialQualities": [
      "Damage reduction 10/cold iron and magic",
-     "immunity to fire",
-     "cold",
-     "charm",
-     "sleep",
-     "and fear",
-     "spell resistance 25"
+     "immunity to fire, cold, charm, sleep, and fear",
+     "spell resistance 25",
+     "change shape"
     ],
     "saves": {
      "fort": 12,
@@ -45111,8 +46405,8 @@
    },
    "checks": {
     "summary": {
-     "pass": 15,
-     "flag": 3,
+     "pass": 18,
+     "flag": 0,
      "skip": 0
     },
     "pass": [
@@ -45127,39 +46421,35 @@
      "ac-touch",
      "ac-flat-footed",
      "initiative",
+     "save-fort",
+     "save-ref",
+     "save-will",
      "feat-count",
      "attack-1-1-bonus",
      "attack-1-1-damage",
      "space-reach"
     ],
-    "flags": [
+    "flags": [],
+    "skipped": [],
+    "adjusted": [
      {
-      "id": "save-fort",
-      "expected": 10,
-      "actual": 12,
-      "detail": "good base 6 at 8 HD, con 4"
+      "check": "save-fort",
+      "adjustment": "night-hag-heartstone",
+      "value": 2
      },
      {
-      "id": "save-ref",
-      "expected": 7,
-      "actual": 9,
-      "detail": "good base 6 at 8 HD, dex 1"
+      "check": "save-ref",
+      "adjustment": "night-hag-heartstone",
+      "value": 2
      },
      {
-      "id": "save-will",
-      "expected": 8,
-      "actual": 10,
-      "detail": "good base 6 at 8 HD, wis 2"
+      "check": "save-will",
+      "adjustment": "night-hag-heartstone",
+      "value": 2
      }
-    ],
-    "skipped": []
+    ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "check flag (save-fort)",
-    "check flag (save-ref)",
-    "check flag (save-will)"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.water-naga",
@@ -45757,8 +47047,8 @@
    },
    "checks": {
     "summary": {
-     "pass": 19,
-     "flag": 1,
+     "pass": 20,
+     "flag": 0,
      "skip": 0
     },
     "pass": [
@@ -45766,6 +47056,7 @@
      "hp-bonus",
      "hit-die",
      "base-attack",
+     "grapple",
      "ac-total",
      "ac-size",
      "ac-dex",
@@ -45782,20 +47073,18 @@
      "attack-1-2-damage",
      "space-reach"
     ],
-    "flags": [
-     {
-      "id": "grapple",
-      "expected": 43,
-      "actual": 45,
-      "detail": "BAB 12, Str 19, size 12"
-     }
-    ],
+    "flags": [],
     "skipped": [],
     "adjusted": [
      {
       "check": "hp-bonus",
       "adjustment": "nightshade-desecrating-aura-hit-points",
       "value": 50
+     },
+     {
+      "check": "grapple",
+      "adjustment": "nightshade-desecrating-aura-grapple",
+      "value": 2
      },
      {
       "check": "save-fort",
@@ -45836,7 +47125,7 @@
    },
    "status": "review",
    "reviewReasons": [
-    "check flag (grapple)"
+    "adjustment interpretation (nightshade-desecrating-aura-grapple)"
    ]
   },
   {
@@ -45944,8 +47233,7 @@
      "modes": [
       {
        "mode": "land",
-       "feet": 40,
-       "note": "."
+       "feet": 40
       },
       {
        "mode": "fly",
@@ -46148,8 +47436,8 @@
    },
    "checks": {
     "summary": {
-     "pass": 17,
-     "flag": 1,
+     "pass": 18,
+     "flag": 0,
      "skip": 0
     },
     "pass": [
@@ -46157,6 +47445,7 @@
      "hp-bonus",
      "hit-die",
      "base-attack",
+     "grapple",
      "ac-total",
      "ac-size",
      "ac-dex",
@@ -46171,20 +47460,18 @@
      "attack-1-1-damage",
      "space-reach"
     ],
-    "flags": [
-     {
-      "id": "grapple",
-      "expected": 32,
-      "actual": 34,
-      "detail": "BAB 10, Str 14, size 8"
-     }
-    ],
+    "flags": [],
     "skipped": [],
     "adjusted": [
      {
       "check": "hp-bonus",
       "adjustment": "nightshade-desecrating-aura-hit-points",
       "value": 42
+     },
+     {
+      "check": "grapple",
+      "adjustment": "nightshade-desecrating-aura-grapple",
+      "value": 2
      },
      {
       "check": "save-fort",
@@ -46215,7 +47502,7 @@
    },
    "status": "review",
    "reviewReasons": [
-    "check flag (grapple)"
+    "adjustment interpretation (nightshade-desecrating-aura-grapple)"
    ]
   },
   {
@@ -46513,8 +47800,8 @@
    },
    "checks": {
     "summary": {
-     "pass": 17,
-     "flag": 1,
+     "pass": 18,
+     "flag": 0,
      "skip": 0
     },
     "pass": [
@@ -46522,6 +47809,7 @@
      "hp-bonus",
      "hit-die",
      "base-attack",
+     "grapple",
      "ac-total",
      "ac-size",
      "ac-dex",
@@ -46536,20 +47824,18 @@
      "attack-1-1-damage",
      "space-reach"
     ],
-    "flags": [
-     {
-      "id": "grapple",
-      "expected": 26,
-      "actual": 28,
-      "detail": "BAB 8, Str 10, size 8"
-     }
-    ],
+    "flags": [],
     "skipped": [],
     "adjusted": [
      {
       "check": "hp-bonus",
       "adjustment": "nightshade-desecrating-aura-hit-points",
       "value": 34
+     },
+     {
+      "check": "grapple",
+      "adjustment": "nightshade-desecrating-aura-grapple",
+      "value": 2
      },
      {
       "check": "save-fort",
@@ -46580,7 +47866,7 @@
    },
    "status": "review",
    "reviewReasons": [
-    "check flag (grapple)"
+    "adjustment interpretation (nightshade-desecrating-aura-grapple)"
    ]
   },
   {
@@ -46993,6 +48279,30 @@
     "name": "Ogre Mage",
     "agreement": "match"
    },
+   "errata": [
+    {
+     "id": "mm-2006.text.ogre-ogre-mage",
+     "op": "addSpecialQuality",
+     "changes": [
+      {
+       "field": "specialQualities",
+       "before": [
+        "Darkvision 90 ft.",
+        "low-light vision",
+        "regeneration 5",
+        "spell resistance 19"
+       ],
+       "after": [
+        "Darkvision 90 ft.",
+        "low-light vision",
+        "regeneration 5",
+        "spell resistance 19",
+        "change shape"
+       ]
+      }
+     ]
+    }
+   ],
    "textErrata": [
     "Ogre, Ogre Mage"
    ],
@@ -47109,7 +48419,8 @@
      "Darkvision 90 ft.",
      "low-light vision",
      "regeneration 5",
-     "spell resistance 19"
+     "spell resistance 19",
+     "change shape"
     ],
     "saves": {
      "fort": 7,
@@ -49880,8 +51191,8 @@
    },
    "checks": {
     "summary": {
-     "pass": 16,
-     "flag": 2,
+     "pass": 18,
+     "flag": 0,
      "skip": 0
     },
     "pass": [
@@ -49896,33 +51207,30 @@
      "ac-touch",
      "ac-flat-footed",
      "initiative",
+     "save-fort",
+     "save-ref",
      "save-will",
      "feat-count",
      "attack-1-1-bonus",
      "attack-1-1-damage",
      "space-reach"
     ],
-    "flags": [
+    "flags": [],
+    "skipped": [],
+    "adjusted": [
      {
-      "id": "save-fort",
-      "expected": 7,
-      "actual": 11,
-      "detail": "poor base 5 at 15 HD, con 2"
+      "check": "save-fort",
+      "adjustment": "phasm-resilient",
+      "value": 4
      },
      {
-      "id": "save-ref",
-      "expected": 7,
-      "actual": 11,
-      "detail": "poor base 5 at 15 HD, dex 2"
+      "check": "save-ref",
+      "adjustment": "phasm-resilient",
+      "value": 4
      }
-    ],
-    "skipped": []
+    ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "check flag (save-fort)",
-    "check flag (save-ref)"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.aasimar-1st-level-warrior",
@@ -50030,11 +51338,17 @@
      "modes": [
       {
        "mode": "land",
-       "feet": 20,
-       "note": "in scale mail (4 squares); base speed 30 ft."
+       "feet": 20
       }
      ],
-     "notes": []
+     "notes": [],
+     "condition": "in scale mail",
+     "base": [
+      {
+       "mode": "land",
+       "feet": 30
+      }
+     ]
     },
     "armorClass": {
      "total": 16,
@@ -50112,9 +51426,7 @@
     ],
     "specialQualities": [
      "Darkvision 60 ft.",
-     "resistance to acid 5",
-     "cold 5",
-     "and electricity 5"
+     "resistance to acid 5, cold 5, and electricity 5"
     ],
     "saves": {
      "fort": 3,
@@ -50440,9 +51752,7 @@
     ],
     "specialQualities": [
      "Darkvision 60 ft.",
-     "resistance to cold 5",
-     "electricity 5",
-     "and fire 5"
+     "resistance to cold 5, electricity 5, and fire 5"
     ],
     "saves": {
      "fort": 3,
@@ -52711,6 +54021,11 @@
        "min": 19,
        "max": 32,
        "size": "Gargantuan"
+      },
+      {
+       "min": 33,
+       "max": 54,
+       "size": "Colossal"
       }
      ],
      "byClass": false
@@ -60742,11 +62057,7 @@
     "specialQualities": [
      "Carapace",
      "damage reduction 15/epic",
-     "immunity to fire",
-     "poison",
-     "disease",
-     "energy drain",
-     "and ability damage",
+     "immunity to fire, poison, disease, energy drain, and ability damage",
      "regeneration 40",
      "scent",
      "spell resistance 32"
@@ -60841,7 +62152,13 @@
     "treasure": "None",
     "alignment": "Always neutral",
     "advancement": {
-     "ranges": [],
+     "ranges": [
+      {
+       "min": 49,
+       "max": null,
+       "size": "Colossal"
+      }
+     ],
      "byClass": false
     },
     "levelAdjustment": {
@@ -61569,6 +62886,28 @@
      }
     ]
    },
+   "errata": [
+    {
+     "id": "mm-2006.text.titan",
+     "op": "addSpecialQuality",
+     "changes": [
+      {
+       "field": "specialQualities",
+       "before": [
+        "Damage reduction 15/lawful",
+        "darkvision 60 ft.",
+        "spell resistance 32"
+       ],
+       "after": [
+        "Damage reduction 15/lawful",
+        "darkvision 60 ft.",
+        "spell resistance 32",
+        "change shape"
+       ]
+      }
+     ]
+    }
+   ],
    "textErrata": [
     "Titan"
    ],
@@ -61595,11 +62934,17 @@
      "modes": [
       {
        "mode": "land",
-       "feet": 40,
-       "note": "in half-plate armor (8 squares); base speed 60 ft."
+       "feet": 40
       }
      ],
-     "notes": []
+     "notes": [],
+     "condition": "in half-plate armor",
+     "base": [
+      {
+       "mode": "land",
+       "feet": 60
+      }
+     ]
     },
     "armorClass": {
      "total": 38,
@@ -61697,7 +63042,8 @@
     "specialQualities": [
      "Damage reduction 15/lawful",
      "darkvision 60 ft.",
-     "spell resistance 32"
+     "spell resistance 32",
+     "change shape"
     ],
     "saves": {
      "fort": 26,
@@ -63033,8 +64379,7 @@
       {
        "mode": "fly",
        "feet": 30,
-       "maneuverability": "good",
-       "note": "(6 squares)"
+       "maneuverability": "good"
       }
      ],
      "notes": []
@@ -63566,8 +64911,7 @@
       {
        "mode": "fly",
        "feet": 50,
-       "maneuverability": "perfect",
-       "note": "(10 squares)"
+       "maneuverability": "perfect"
       }
      ],
      "notes": []
@@ -82208,11 +83552,6 @@
    ]
   },
   {
-   "name": "LANTERN ARCHON",
-   "pdfPage": 16,
-   "reason": "no SRD stat block with this name (no second source)"
-  },
-  {
    "name": "GAUTH",
    "pdfPage": 26,
    "reason": "no SRD stat block with this name (no second source)"
@@ -82230,11 +83569,6 @@
   {
    "name": "Celestial Lion",
    "pdfPage": 31,
-   "reason": "no SRD stat block with this name (no second source)"
-  },
-  {
-   "name": "LEMURE",
-   "pdfPage": 57,
    "reason": "no SRD stat block with this name (no second source)"
   },
   {
@@ -82270,11 +83604,6 @@
   {
    "name": "Half-Fiend 7th-Level Human Cleric",
    "pdfPage": 147,
-   "reason": "no SRD stat block with this name (no second source)"
-  },
-  {
-   "name": "KOLYARUT",
-   "pdfPage": 159,
    "reason": "no SRD stat block with this name (no second source)"
   },
   {
@@ -82330,27 +83659,87 @@
   {
    "name": "monster-manual.gelatinous-cube",
    "pdfPage": null,
-   "reason": "errata target outside the pilot: mm-2006.statistics.gelatinous-cube"
-  },
-  {
-   "name": "monster-manual.astral-deva",
-   "pdfPage": null,
-   "reason": "text errata target outside the pilot: Angel, Astral Deva"
-  },
-  {
-   "name": "monster-manual.planetar",
-   "pdfPage": null,
-   "reason": "text errata target outside the pilot: Angel, Planetar (printed under the heading Angel, Astral Deva)"
-  },
-  {
-   "name": "monster-manual.solar",
-   "pdfPage": null,
-   "reason": "text errata target outside the pilot: Angel, Solar"
+   "reason": "errata target out of scope (mm-2006.statistics.gelatinous-cube): The printed stat block (p. 201) is interleaved with another block in the text layer and is not read by the pilot."
   },
   {
    "name": "monster-manual.lammasu",
    "pdfPage": null,
-   "reason": "text errata target outside the pilot: Lammasu"
+   "reason": "text errata target out of scope (Lammasu): Multi-column stat block (p. 166), not read by the pilot."
+  },
+  {
+   "name": null,
+   "pdfPage": null,
+   "reason": "SRD table not read as a stat block (monster-increasing-hit-dice): Hit Dice row not recognised"
+  },
+  {
+   "name": "Creating a Celestial Creature",
+   "pdfPage": null,
+   "reason": "SRD table not read as a stat block (monster-celestial-creature): Hit Dice row not recognised"
+  },
+  {
+   "name": "Black Dragon",
+   "pdfPage": null,
+   "reason": "SRD table not read as a stat block (monster-chromatic-dragons): Hit Dice row not recognised"
+  },
+  {
+   "name": "Blue Dragon",
+   "pdfPage": null,
+   "reason": "SRD table not read as a stat block (monster-chromatic-dragons): Hit Dice row not recognised"
+  },
+  {
+   "name": "Green Dragon",
+   "pdfPage": null,
+   "reason": "SRD table not read as a stat block (monster-chromatic-dragons): Hit Dice row not recognised"
+  },
+  {
+   "name": "Red Dragon",
+   "pdfPage": null,
+   "reason": "SRD table not read as a stat block (monster-chromatic-dragons): Hit Dice row not recognised"
+  },
+  {
+   "name": "White Dragon",
+   "pdfPage": null,
+   "reason": "SRD table not read as a stat block (monster-chromatic-dragons): Hit Dice row not recognised"
+  },
+  {
+   "name": "Brass Dragon",
+   "pdfPage": null,
+   "reason": "SRD table not read as a stat block (monster-metallic-dragons): Hit Dice row not recognised"
+  },
+  {
+   "name": "Bronze Dragon",
+   "pdfPage": null,
+   "reason": "SRD table not read as a stat block (monster-metallic-dragons): Hit Dice row not recognised"
+  },
+  {
+   "name": "Copper Dragon",
+   "pdfPage": null,
+   "reason": "SRD table not read as a stat block (monster-metallic-dragons): Hit Dice row not recognised"
+  },
+  {
+   "name": "Gold Dragon",
+   "pdfPage": null,
+   "reason": "SRD table not read as a stat block (monster-metallic-dragons): Hit Dice row not recognised"
+  },
+  {
+   "name": "Silver Dragon",
+   "pdfPage": null,
+   "reason": "SRD table not read as a stat block (monster-metallic-dragons): Hit Dice row not recognised"
+  },
+  {
+   "name": "Creating a Fiendish Creature",
+   "pdfPage": null,
+   "reason": "SRD table not read as a stat block (monster-fiendish-creature): Hit Dice row not recognised"
+  },
+  {
+   "name": "Creating a Skeleton",
+   "pdfPage": null,
+   "reason": "SRD table not read as a stat block (monster-skeleton): Hit Dice row not recognised"
+  },
+  {
+   "name": "Creating a Zombie",
+   "pdfPage": null,
+   "reason": "SRD table not read as a stat block (monster-zombie): Hit Dice row not recognised"
   }
  ]
 }

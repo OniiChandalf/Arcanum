@@ -625,8 +625,9 @@
  ],
  "textErrata": [
   {
+   "id": "mm-2006.text.angel-astral-deva",
    "targets": [
-    "monster-manual.astral-deva"
+    "monster-manual.angel-astral-deva"
    ],
    "heading": "Angel, Astral Deva",
    "sources": [
@@ -638,11 +639,18 @@
      "quote": "Angel, Astral Deva Monster Manual, page 11 Remove “polymorph (self only)” from spell-like abilities. Add the following entry: Change Shape (Su): An astral deva can assume the form of any Small or Medium humanoid.",
      "section": "Creatures · Angel, Astral Deva"
     }
+   ],
+   "changes": [
+    {
+     "op": "addSpecialQuality",
+     "value": "change shape"
+    }
    ]
   },
   {
+   "id": "mm-2006.text.angel-planetar",
    "targets": [
-    "monster-manual.planetar"
+    "monster-manual.angel-planetar"
    ],
    "heading": "Angel, Planetar (printed under the heading Angel, Astral Deva)",
    "sources": [
@@ -655,11 +663,18 @@
      "section": "Creatures · Angel, Planetar (printed under the heading Angel, Astral Deva)"
     }
    ],
+   "changes": [
+    {
+     "op": "addSpecialQuality",
+     "value": "change shape"
+    }
+   ],
    "note": "The errata prints this entry under a second \"Angel, Astral Deva\" heading; its text names the planetar."
   },
   {
+   "id": "mm-2006.text.angel-solar",
    "targets": [
-    "monster-manual.solar"
+    "monster-manual.angel-solar"
    ],
    "heading": "Angel, Solar",
    "sources": [
@@ -671,9 +686,16 @@
      "quote": "Angel, Solar Monster Manual, page 12 Remove “polymorph (self only)” from spell-like abilities. Add the following entry: Change Shape (Su): A solar can assume the form of any Small or Medium humanoid.” Problem: Power word stun was listed in spell-like abilities as both at will and 1/day. Solution: It can use power word stun 1/day.",
      "section": "Creatures · Angel, Solar"
     }
+   ],
+   "changes": [
+    {
+     "op": "addSpecialQuality",
+     "value": "change shape"
+    }
    ]
   },
   {
+   "id": "mm-2006.text.couatl",
    "targets": [
     "monster-manual.couatl"
    ],
@@ -687,9 +709,16 @@
      "quote": "Couatl Monster Manual, page 37 Remove “polymorph (self only)” from psionic abilities. Add the following entry: Change Shape (Su): A couatl can assume the form of any Small or Medium humanoid.",
      "section": "Creatures · Couatl"
     }
+   ],
+   "changes": [
+    {
+     "op": "addSpecialQuality",
+     "value": "change shape"
+    }
    ]
   },
   {
+   "id": "mm-2006.text.demon-marilith",
    "targets": [
     "monster-manual.marilith"
    ],
@@ -706,6 +735,7 @@
    ]
   },
   {
+   "id": "mm-2006.text.demon-quasit",
    "targets": [
     "monster-manual.quasit"
    ],
@@ -722,6 +752,7 @@
    ]
   },
   {
+   "id": "mm-2006.text.demon-succubus",
    "targets": [
     "monster-manual.succubus"
    ],
@@ -735,9 +766,16 @@
      "quote": "Demon, Succubus Monster Manual, page 48 Remove “polymorph (self only)” from spell-like abilities. Add the following entry: Change Shape (Su): A succubus can assume the form of any Small or Medium humanoid.",
      "section": "Creatures · Demon, Succubus"
     }
+   ],
+   "changes": [
+    {
+     "op": "addSpecialQuality",
+     "value": "change shape"
+    }
    ]
   },
   {
+   "id": "mm-2006.text.devil-imp",
    "targets": [
     "monster-manual.imp"
    ],
@@ -754,6 +792,7 @@
    ]
   },
   {
+   "id": "mm-2006.text.genie-efreeti",
    "targets": [
     "monster-manual.efreeti"
    ],
@@ -767,9 +806,16 @@
      "quote": "Genie, Efreeti Monster Manual, page 116 Remove “polymorph (self only)” from spell-like abilities. Add the following entry: Change Shape (Su): An efreeti can assume the form of any Small, Medium, or Large humanoid or giant.",
      "section": "Creatures · Genie, Efreeti"
     }
+   ],
+   "changes": [
+    {
+     "op": "addSpecialQuality",
+     "value": "change shape"
+    }
    ]
   },
   {
+   "id": "mm-2006.text.gibbering-mouther",
    "targets": [
     "monster-manual.gibbering-mouther"
    ],
@@ -782,10 +828,47 @@
      "extractedPageSha256": "9ae53387723133954b8544407d4483eeb68d7e761ac42dee3b9b7058711049f2",
      "quote": "The engulf ability needs additional clarification. Replace it with the following information.",
      "section": "Creatures · Gibbering Mouther"
+    },
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 332,
+     "printedPage": 332,
+     "extractedPageSha256": "9ae53387723133954b8544407d4483eeb68d7e761ac42dee3b9b7058711049f2",
+     "quote": "Improved Grab (Ex): To use this ability, a gibbering mouther must hit a Medium or smaller foe with a bite attack.",
+     "section": "Creatures · Gibbering Mouther"
+    },
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 332,
+     "printedPage": 332,
+     "extractedPageSha256": "9ae53387723133954b8544407d4483eeb68d7e761ac42dee3b9b7058711049f2",
+     "quote": "Swallow Whole (Ex): The gibbering mouther can attempt to swallow a grappled opponent of Medium or smaller size by making a successful grapple check.",
+     "section": "Creatures · Gibbering Mouther"
+    },
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 332,
+     "printedPage": 332,
+     "extractedPageSha256": "9ae53387723133954b8544407d4483eeb68d7e761ac42dee3b9b7058711049f2",
+     "quote": "Blood Drain (Ex): A swallowed opponent automatically takes 1d4 points of Constitution damage each round.",
+     "section": "Creatures · Gibbering Mouther"
     }
-   ]
+   ],
+   "changes": [
+    {
+     "op": "replaceSpecialAttack",
+     "remove": "engulf",
+     "add": [
+      "improved grab",
+      "swallow whole",
+      "blood drain"
+     ]
+    }
+   ],
+   "note": "The printed Special Attacks line already lists improved grab and blood drain; the erratum removes engulf and adds swallow whole."
   },
   {
+   "id": "mm-2006.text.golem-iron",
    "targets": [
     "monster-manual.iron-golem"
    ],
@@ -802,6 +885,7 @@
    ]
   },
   {
+   "id": "mm-2006.text.guardinal-leonal",
    "targets": [
     "monster-manual.leonal"
    ],
@@ -818,6 +902,7 @@
    ]
   },
   {
+   "id": "mm-2006.text.hag-covey",
    "targets": [
     "monster-manual.annis",
     "monster-manual.green-hag",
@@ -836,6 +921,7 @@
    ]
   },
   {
+   "id": "mm-2006.text.mephit-magma",
    "targets": [
     "monster-manual.magma-mephit"
    ],
@@ -846,12 +932,19 @@
      "pdfPage": 332,
      "printedPage": 332,
      "extractedPageSha256": "9ae53387723133954b8544407d4483eeb68d7e761ac42dee3b9b7058711049f2",
-     "quote": "Mephit, Magma Monster Manual, page 183 Remove first paragraph of Spell-Like Abilities entry.",
+     "quote": "Mephit, Magma Monster Manual, page 183 Remove first paragraph of Spell-Like Abilities entry. Add the following entry: Change Shape (Su): Once per hour, a magma mephit can assume the form of a pool of lava 3 feet in diameter and 6 inches deep.",
      "section": "Creatures · Mephit, Magma"
+    }
+   ],
+   "changes": [
+    {
+     "op": "addSpecialQuality",
+     "value": "change shape"
     }
    ]
   },
   {
+   "id": "mm-2006.text.night-hag",
    "targets": [
     "monster-manual.night-hag"
    ],
@@ -865,9 +958,16 @@
      "quote": "Night Hag Monster Manual, page 194 Remove “polymorph (self only)” from spell-like abilities. Add the following entry: Change Shape (Su): A night hag can assume the form of any Small or Medium humanoid.",
      "section": "Creatures · Night Hag"
     }
+   ],
+   "changes": [
+    {
+     "op": "addSpecialQuality",
+     "value": "change shape"
+    }
    ]
   },
   {
+   "id": "mm-2006.text.ogre-ogre-mage",
    "targets": [
     "monster-manual.ogre-mage"
    ],
@@ -881,9 +981,16 @@
      "quote": "Ogre, Ogre Mage Monster Manual, page 200 Remove polymorph from spell-like abilities. Change Shape (Su): An ogre mage can assume the form of any Small, Medium, or Large humanoid or giant.",
      "section": "Creatures · Ogre, Ogre Mage"
     }
+   ],
+   "changes": [
+    {
+     "op": "addSpecialQuality",
+     "value": "change shape"
+    }
    ]
   },
   {
+   "id": "mm-2006.text.phasm",
    "targets": [
     "monster-manual.phasm"
    ],
@@ -900,6 +1007,7 @@
    ]
   },
   {
+   "id": "mm-2006.text.sprite-pixie",
    "targets": [
     "monster-manual.pixie"
    ],
@@ -916,6 +1024,7 @@
    ]
   },
   {
+   "id": "mm-2006.text.titan",
    "targets": [
     "monster-manual.titan"
    ],
@@ -929,9 +1038,16 @@
      "quote": "Titan Monster Manual, page 243 Remove “polymorph (humanoid forms only, duration 1 hour)” from spell-like abilities. Add the following entry: Change Shape (Su): A titan can assume the form of any Small or Medium humanoid. The titan retains its oversized weapon special attack regardless of form.",
      "section": "Creatures · Titan"
     }
+   ],
+   "changes": [
+    {
+     "op": "addSpecialQuality",
+     "value": "change shape"
+    }
    ]
   },
   {
+   "id": "mm-2006.text.lammasu",
    "targets": [
     "monster-manual.lammasu"
    ],
@@ -946,6 +1062,567 @@
      "section": "Creatures · Lammasu"
     }
    ]
+  }
+ ],
+ "outOfScope": [
+  {
+   "target": "monster-manual.gelatinous-cube",
+   "reason": "The printed stat block (p. 201) is interleaved with another block in the text layer and is not read by the pilot."
+  },
+  {
+   "target": "monster-manual.lammasu",
+   "reason": "Multi-column stat block (p. 166), not read by the pilot."
+  }
+ ],
+ "errataHeadings": [
+  {
+   "heading": "Angel, Astral Deva",
+   "handling": "statistics",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 330,
+     "printedPage": 330,
+     "extractedPageSha256": "4699e79e10efb2a8be7f1f7938792b01e28c54d6ef5ddfa96838ba0590306d41",
+     "quote": "Angel, Astral Deva Monster Manual, page 11",
+     "section": "Creatures · Angel, Astral Deva"
+    }
+   ]
+  },
+  {
+   "heading": "Angel, Astral Deva",
+   "handling": "statistics",
+   "note": "Second heading of this name; its entry names the planetar (Angel, Planetar).",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 330,
+     "printedPage": 330,
+     "extractedPageSha256": "4699e79e10efb2a8be7f1f7938792b01e28c54d6ef5ddfa96838ba0590306d41",
+     "quote": "or Medium humanoid. Angel, Astral Deva Monster Manual, page 11",
+     "section": "Creatures · Angel, Planetar"
+    }
+   ]
+  },
+  {
+   "heading": "Angel, Solar",
+   "handling": "statistics",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 330,
+     "printedPage": 330,
+     "extractedPageSha256": "4699e79e10efb2a8be7f1f7938792b01e28c54d6ef5ddfa96838ba0590306d41",
+     "quote": "Angel, Solar Monster Manual, page 12",
+     "section": "Creatures · Angel, Solar"
+    }
+   ]
+  },
+  {
+   "heading": "Beholder and Gauth",
+   "handling": "out-of-scope",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 330,
+     "printedPage": 330,
+     "extractedPageSha256": "4699e79e10efb2a8be7f1f7938792b01e28c54d6ef5ddfa96838ba0590306d41",
+     "quote": "Beholder and Gauth Monster Manual, page 26",
+     "section": "Creatures · Beholder and Gauth"
+    }
+   ],
+   "reason": "The bundled SRD has no stat block for this creature (product identity), so it is not in the pilot."
+  },
+  {
+   "heading": "Couatl",
+   "handling": "statistics",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 330,
+     "printedPage": 330,
+     "extractedPageSha256": "4699e79e10efb2a8be7f1f7938792b01e28c54d6ef5ddfa96838ba0590306d41",
+     "quote": "Couatl Monster Manual, page 37",
+     "section": "Creatures · Couatl"
+    }
+   ]
+  },
+  {
+   "heading": "Demon, Marilith",
+   "handling": "text",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 330,
+     "printedPage": 330,
+     "extractedPageSha256": "4699e79e10efb2a8be7f1f7938792b01e28c54d6ef5ddfa96838ba0590306d41",
+     "quote": "Demon, Marilith Monster Manual, page 45",
+     "section": "Creatures · Demon, Marilith"
+    }
+   ]
+  },
+  {
+   "heading": "Demon, Quasit",
+   "handling": "text",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 330,
+     "printedPage": 330,
+     "extractedPageSha256": "4699e79e10efb2a8be7f1f7938792b01e28c54d6ef5ddfa96838ba0590306d41",
+     "quote": "Demon, Quasit Monster Manual, page 46",
+     "section": "Creatures · Demon, Quasit"
+    }
+   ]
+  },
+  {
+   "heading": "Demon, Succubus",
+   "handling": "statistics",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 331,
+     "printedPage": 331,
+     "extractedPageSha256": "3c160abc2c0c6905437e0335b8dec4b2913f01dfb3698f1952ec28706f28bb4c",
+     "quote": "Demon, Succubus Monster Manual, page 48",
+     "section": "Creatures · Demon, Succubus"
+    }
+   ]
+  },
+  {
+   "heading": "Devil, Imp",
+   "handling": "text",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 331,
+     "printedPage": 331,
+     "extractedPageSha256": "3c160abc2c0c6905437e0335b8dec4b2913f01dfb3698f1952ec28706f28bb4c",
+     "quote": "Devil, Imp Monster Manual, page 56",
+     "section": "Creatures · Devil, Imp"
+    }
+   ]
+  },
+  {
+   "heading": "Dinosaur, Deinonychus",
+   "handling": "statistics",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 331,
+     "printedPage": 331,
+     "extractedPageSha256": "3c160abc2c0c6905437e0335b8dec4b2913f01dfb3698f1952ec28706f28bb4c",
+     "quote": "Dinosaur, Deinonychus Monster Manual, page 60",
+     "section": "Creatures · Dinosaur, Deinonychus"
+    }
+   ]
+  },
+  {
+   "heading": "Dinosaur, Megaraptor",
+   "handling": "statistics",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 331,
+     "printedPage": 331,
+     "extractedPageSha256": "3c160abc2c0c6905437e0335b8dec4b2913f01dfb3698f1952ec28706f28bb4c",
+     "quote": "Dinosaur, Megaraptor Monster Manual, page 60",
+     "section": "Creatures · Dinosaur, Megaraptor"
+    }
+   ]
+  },
+  {
+   "heading": "Dragon, Red",
+   "handling": "out-of-scope",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 331,
+     "printedPage": 331,
+     "extractedPageSha256": "3c160abc2c0c6905437e0335b8dec4b2913f01dfb3698f1952ec28706f28bb4c",
+     "quote": "Dragon, Red Monster Manual, page 77",
+     "section": "Creatures · Dragon, Red"
+    }
+   ],
+   "reason": "True dragons are not read by the pilot (age-category tables)."
+  },
+  {
+   "heading": "Dragon, Bronze",
+   "handling": "out-of-scope",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 331,
+     "printedPage": 331,
+     "extractedPageSha256": "3c160abc2c0c6905437e0335b8dec4b2913f01dfb3698f1952ec28706f28bb4c",
+     "quote": "Dragon, Bronze Monster Manual, page 82",
+     "section": "Creatures · Dragon, Bronze"
+    }
+   ],
+   "reason": "True dragons are not read by the pilot (age-category tables)."
+  },
+  {
+   "heading": "Juvenile Bronze Dragon",
+   "handling": "out-of-scope",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 331,
+     "printedPage": 331,
+     "extractedPageSha256": "3c160abc2c0c6905437e0335b8dec4b2913f01dfb3698f1952ec28706f28bb4c",
+     "quote": "Juvenile Bronze Dragon Monster Manual, page 82",
+     "section": "Creatures · Juvenile Bronze Dragon"
+    }
+   ],
+   "reason": "True dragons are not read by the pilot (age-category tables)."
+  },
+  {
+   "heading": "Dragon, Gold",
+   "handling": "out-of-scope",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 331,
+     "printedPage": 331,
+     "extractedPageSha256": "3c160abc2c0c6905437e0335b8dec4b2913f01dfb3698f1952ec28706f28bb4c",
+     "quote": "Dragon, Gold Monster Manual, page 85",
+     "section": "Creatures · Dragon, Gold"
+    }
+   ],
+   "reason": "True dragons are not read by the pilot (age-category tables)."
+  },
+  {
+   "heading": "Adult Gold Dragon",
+   "handling": "out-of-scope",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 331,
+     "printedPage": 331,
+     "extractedPageSha256": "3c160abc2c0c6905437e0335b8dec4b2913f01dfb3698f1952ec28706f28bb4c",
+     "quote": "Adult Gold Dragon Monster Manual, page 86",
+     "section": "Creatures · Adult Gold Dragon"
+    }
+   ],
+   "reason": "True dragons are not read by the pilot (age-category tables)."
+  },
+  {
+   "heading": "Dragon, Silver",
+   "handling": "out-of-scope",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 331,
+     "printedPage": 331,
+     "extractedPageSha256": "3c160abc2c0c6905437e0335b8dec4b2913f01dfb3698f1952ec28706f28bb4c",
+     "quote": "Dragon, Silver Monster Manual, page 87",
+     "section": "Creatures · Dragon, Silver"
+    }
+   ],
+   "reason": "True dragons are not read by the pilot (age-category tables)."
+  },
+  {
+   "heading": "Young Adult Silver Dragon",
+   "handling": "out-of-scope",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 331,
+     "printedPage": 331,
+     "extractedPageSha256": "3c160abc2c0c6905437e0335b8dec4b2913f01dfb3698f1952ec28706f28bb4c",
+     "quote": "Young Adult Silver Dragon Monster Manual, page 88",
+     "section": "Creatures · Young Adult Silver Dragon"
+    }
+   ],
+   "reason": "True dragons are not read by the pilot (age-category tables)."
+  },
+  {
+   "heading": "Genie, Efreeti",
+   "handling": "statistics",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 331,
+     "printedPage": 331,
+     "extractedPageSha256": "3c160abc2c0c6905437e0335b8dec4b2913f01dfb3698f1952ec28706f28bb4c",
+     "quote": "Genie, Efreeti Monster Manual, page 116",
+     "section": "Creatures · Genie, Efreeti"
+    }
+   ]
+  },
+  {
+   "heading": "Gibbering Mouther",
+   "handling": "statistics",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 331,
+     "printedPage": 331,
+     "extractedPageSha256": "3c160abc2c0c6905437e0335b8dec4b2913f01dfb3698f1952ec28706f28bb4c",
+     "quote": "Gibbering Mouther Monster Manual, page 126",
+     "section": "Creatures · Gibbering Mouther"
+    }
+   ]
+  },
+  {
+   "heading": "Golem, Iron",
+   "handling": "text",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 332,
+     "printedPage": 332,
+     "extractedPageSha256": "9ae53387723133954b8544407d4483eeb68d7e761ac42dee3b9b7058711049f2",
+     "quote": "Golem, Iron Monster Manual, page 137",
+     "section": "Creatures · Golem, Iron"
+    }
+   ]
+  },
+  {
+   "heading": "Golem, Stone",
+   "handling": "out-of-scope",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 332,
+     "printedPage": 332,
+     "extractedPageSha256": "9ae53387723133954b8544407d4483eeb68d7e761ac42dee3b9b7058711049f2",
+     "quote": "Golem, Stone Monster Manual, page 137",
+     "section": "Creatures · Golem, Stone"
+    }
+   ],
+   "reason": "Construction prerequisites only; the stone golem stat blocks are a multi-column table not read by the pilot."
+  },
+  {
+   "heading": "Guardinal, Leonal",
+   "handling": "text",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 332,
+     "printedPage": 332,
+     "extractedPageSha256": "9ae53387723133954b8544407d4483eeb68d7e761ac42dee3b9b7058711049f2",
+     "quote": "Guardinal, Leonal Monster Manual, page 142",
+     "section": "Creatures · Guardinal, Leonal"
+    }
+   ]
+  },
+  {
+   "heading": "Hag Covey",
+   "handling": "text",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 332,
+     "printedPage": 332,
+     "extractedPageSha256": "9ae53387723133954b8544407d4483eeb68d7e761ac42dee3b9b7058711049f2",
+     "quote": "Hag Covey Monster Manual, page 144",
+     "section": "Creatures · Hag Covey"
+    }
+   ]
+  },
+  {
+   "heading": "Lammasu",
+   "handling": "out-of-scope",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 332,
+     "printedPage": 332,
+     "extractedPageSha256": "9ae53387723133954b8544407d4483eeb68d7e761ac42dee3b9b7058711049f2",
+     "quote": "Lammasu Monster Manual, page 165",
+     "section": "Creatures · Lammasu"
+    }
+   ],
+   "reason": "Multi-column stat block (p. 166), not read by the pilot."
+  },
+  {
+   "heading": "Lycanthrope",
+   "handling": "out-of-scope",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 332,
+     "printedPage": 332,
+     "extractedPageSha256": "9ae53387723133954b8544407d4483eeb68d7e761ac42dee3b9b7058711049f2",
+     "quote": "Lycanthrope Monster Manual, page 176 and 178",
+     "section": "Creatures · Lycanthrope"
+    }
+   ],
+   "reason": "Template rules (alternate form, changing form); the lycanthrope stat blocks are multi-column and not read by the pilot."
+  },
+  {
+   "heading": "Mephit, Magma",
+   "handling": "statistics",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 332,
+     "printedPage": 332,
+     "extractedPageSha256": "9ae53387723133954b8544407d4483eeb68d7e761ac42dee3b9b7058711049f2",
+     "quote": "Mephit, Magma Monster Manual, page 183",
+     "section": "Creatures · Mephit, Magma"
+    }
+   ]
+  },
+  {
+   "heading": "Mind Flayer",
+   "handling": "out-of-scope",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 332,
+     "printedPage": 332,
+     "extractedPageSha256": "9ae53387723133954b8544407d4483eeb68d7e761ac42dee3b9b7058711049f2",
+     "quote": "Mind Flayer Monster Manual, page 186–188",
+     "section": "Creatures · Mind Flayer"
+    }
+   ],
+   "reason": "The bundled SRD has no stat block for this creature (product identity), so it is not in the pilot. The erratum adds telepathy as a special quality."
+  },
+  {
+   "heading": "Night Hag",
+   "handling": "statistics",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 332,
+     "printedPage": 332,
+     "extractedPageSha256": "9ae53387723133954b8544407d4483eeb68d7e761ac42dee3b9b7058711049f2",
+     "quote": "Night Hag Monster Manual, page 194",
+     "section": "Creatures · Night Hag"
+    }
+   ]
+  },
+  {
+   "heading": "Ogre, Ogre Mage",
+   "handling": "statistics",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 332,
+     "printedPage": 332,
+     "extractedPageSha256": "9ae53387723133954b8544407d4483eeb68d7e761ac42dee3b9b7058711049f2",
+     "quote": "Ogre, Ogre Mage Monster Manual, page 200",
+     "section": "Creatures · Ogre, Ogre Mage"
+    }
+   ]
+  },
+  {
+   "heading": "Gelatinous Cube",
+   "handling": "out-of-scope",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 332,
+     "printedPage": 332,
+     "extractedPageSha256": "9ae53387723133954b8544407d4483eeb68d7e761ac42dee3b9b7058711049f2",
+     "quote": "Gelatinous Cube Monster Manual, page 201",
+     "section": "Creatures · Gelatinous Cube"
+    }
+   ],
+   "reason": "The printed stat block (p. 201) is interleaved with another block in the text layer and is not read by the pilot."
+  },
+  {
+   "heading": "Phasm",
+   "handling": "text",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 333,
+     "printedPage": 333,
+     "extractedPageSha256": "cee4cf4c85cf4bb0671b8bff86c019e2563b1b9fadce5eb9328d8a583bbf1da7",
+     "quote": "Phasm Monster Manual, page 208",
+     "section": "Creatures · Phasm"
+    }
+   ]
+  },
+  {
+   "heading": "Sprite, Pixie",
+   "handling": "text",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 333,
+     "printedPage": 333,
+     "extractedPageSha256": "cee4cf4c85cf4bb0671b8bff86c019e2563b1b9fadce5eb9328d8a583bbf1da7",
+     "quote": "Sprite, Pixie Monster Manual, page 236",
+     "section": "Creatures · Sprite, Pixie"
+    }
+   ]
+  },
+  {
+   "heading": "Swarms",
+   "handling": "statistics",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 333,
+     "printedPage": 333,
+     "extractedPageSha256": "cee4cf4c85cf4bb0671b8bff86c019e2563b1b9fadce5eb9328d8a583bbf1da7",
+     "quote": "Swarms Monster Manual, pages 237–240",
+     "section": "Creatures · Swarms"
+    }
+   ]
+  },
+  {
+   "heading": "Titan",
+   "handling": "statistics",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 333,
+     "printedPage": 333,
+     "extractedPageSha256": "cee4cf4c85cf4bb0671b8bff86c019e2563b1b9fadce5eb9328d8a583bbf1da7",
+     "quote": "Titan Monster Manual, page 243",
+     "section": "Creatures · Titan"
+    }
+   ]
+  },
+  {
+   "heading": "Vampire",
+   "handling": "out-of-scope",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 333,
+     "printedPage": 333,
+     "extractedPageSha256": "cee4cf4c85cf4bb0671b8bff86c019e2563b1b9fadce5eb9328d8a583bbf1da7",
+     "quote": "Vampire Monster Manual, page 252",
+     "section": "Creatures · Vampire"
+    }
+   ],
+   "reason": "Template; the vampire example stat block is interleaved in the text layer and not read by the pilot."
+  },
+  {
+   "heading": "Yuan-Ti",
+   "handling": "out-of-scope",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 333,
+     "printedPage": 333,
+     "extractedPageSha256": "cee4cf4c85cf4bb0671b8bff86c019e2563b1b9fadce5eb9328d8a583bbf1da7",
+     "quote": "Yuan-Ti Monster Manual, page 263",
+     "section": "Creatures · Yuan-Ti"
+    }
+   ],
+   "reason": "The bundled SRD has no stat block for this creature (product identity), so it is not in the pilot."
+  },
+  {
+   "heading": "Zombie",
+   "handling": "out-of-scope",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 333,
+     "printedPage": 333,
+     "extractedPageSha256": "cee4cf4c85cf4bb0671b8bff86c019e2563b1b9fadce5eb9328d8a583bbf1da7",
+     "quote": "Zombie Monster Manual, page 266",
+     "section": "Creatures · Zombie"
+    }
+   ],
+   "reason": "Template; the zombie stat blocks are multi-column and not read by the pilot. The erratum gives all zombies damage reduction 5/slashing."
   }
  ],
  "adjustments": [
@@ -1082,8 +1759,84 @@
      "quote": "All undead within 20 feet of the nightshade (including the creature itself ) gain a +2 profane bonus on attack rolls, damage rolls, and saving throws, and +2 hit points per HD. (The nightshade Hit Dice, attack, and save entries given here include these profane bonuses.)",
      "section": "Nightshade · Desecrating Aura"
     }
+   ]
+  },
+  {
+   "id": "phasm-resilient",
+   "targets": [
+    "monster-manual.phasm"
    ],
-   "note": "The grapple bonus is not adjusted: the text names attack rolls, damage rolls and saves, but the printed grapple bonuses also include +2, so the grapple flag stays for review."
+   "checks": [
+    "save-fort",
+    "save-ref"
+   ],
+   "value": 4,
+   "reason": "resilient: racial bonus on Fortitude and Reflex saves",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 208,
+     "printedPage": 208,
+     "extractedPageSha256": "1177aa80baa0f091309c59a1cd51cbe19b7f0e9a203315ecd4f580a79f67bac2",
+     "quote": "Resilient (Ex): A phasm has a +4 racial bonus on Fortitude and Reflex saves (included in the statistics block).",
+     "section": "Phasm · Resilient"
+    }
+   ]
+  },
+  {
+   "id": "night-hag-heartstone",
+   "targets": [
+    "monster-manual.night-hag"
+   ],
+   "checks": [
+    "save-fort",
+    "save-ref",
+    "save-will"
+   ],
+   "value": 2,
+   "reason": "heartstone: resistance bonus on all saving throws",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 194,
+     "printedPage": 194,
+     "extractedPageSha256": "98756e24a31e49e8ece12ccc2e5585b2bdf937eb6c0e2dd5430b0fd60c627e09",
+     "quote": "a heartstone provides a +2 resistance bonus on all saving throws (this bonus is included in the statistics block).",
+     "section": "Night Hag · Heartstone"
+    }
+   ]
+  },
+  {
+   "id": "nightshade-desecrating-aura-grapple",
+   "targets": [
+    "monster-manual.nightcrawler",
+    "monster-manual.nightwalker",
+    "monster-manual.nightwing"
+   ],
+   "checks": [
+    "grapple"
+   ],
+   "value": 2,
+   "reason": "desecrating aura: +2 profane bonus on attack rolls, applied to grapple checks",
+   "interpretation": "The aura names attack rolls, damage rolls and saves; the printed grapple bonuses include the +2 as well. A grapple check is like a melee attack roll (PHB p. 156), which supports applying the bonus. DM review.",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 195,
+     "printedPage": 195,
+     "extractedPageSha256": "e23936f3e2761cf090e99364052f749d05ea0236d64e09a7440a71f28790a07d",
+     "quote": "All undead within 20 feet of the nightshade (including the creature itself ) gain a +2 profane bonus on attack rolls, damage rolls, and saving throws, and +2 hit points per HD. (The nightshade Hit Dice, attack, and save entries given here include these profane bonuses.)",
+     "section": "Nightshade · Desecrating Aura"
+    },
+    {
+     "bookId": "player-s-handbook",
+     "pdfPage": 156,
+     "printedPage": 156,
+     "extractedPageSha256": "a898c03ce3d7868f25f128794b5a9804ee13811a7e163c4de7559ac734665da2",
+     "quote": "A grapple check is like a melee attack roll.",
+     "section": "Grapple Checks"
+    }
+   ]
   },
   {
    "id": "nightshade-desecrating-aura-hit-points",
@@ -1328,6 +2081,20 @@
     }
    ],
    "note": "The Special Attacks line is kept as printed and is the correct rend value."
+  },
+  {
+   "id": "monstrous-deities",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 333,
+     "printedPage": 333,
+     "extractedPageSha256": "cee4cf4c85cf4bb0671b8bff86c019e2563b1b9fadce5eb9328d8a583bbf1da7",
+     "quote": "Monstrous Deities Some creature entries, such as aquatic elves and kobolds, make reference to deities not found in the Player’s Handbook.",
+     "section": "Monstrous Deities"
+    }
+   ],
+   "note": "Favored weapons and Table A–1 of deities referenced by creature entries; no stat block values."
   },
   {
    "id": "alternate-form-change-shape",

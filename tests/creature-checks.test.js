@@ -85,10 +85,16 @@ test('natural attacks: secondary attacks, Multiattack and herbivore footnotes', 
 test('swarms occupy 10 feet with reach 0; elementals with two element subtypes', ()=>{
  const swarm=creature('Tiny Animal (Swarm)',{'Space/Reach':'10 ft./0 ft.','Attack':'Swarm (1d6)','Full Attack':'Swarm (1d6)'});
  assert.equal(byId(runCreatureChecks(swarm),'space-reach').result,'pass');
- const thoqqua=creature('Medium Elemental (Earth, Extraplanar, Fire)',{'Hit Dice':'3d8+3 (16 hp)','Base Attack/Grapple':'+2/+3','Saves':'Fort +4, Ref +4, Will +1','Abilities':'Str 15, Dex 13, Con 13, Int 6, Wis 12, Cha 10','Feats':'Alertness, Track','Attack':'Slam +3 melee (1d6+3)','Full Attack':'Slam +3 melee (1d6+3)'});
+ const thoqqua=creature('Medium Elemental (Earth, Extraplanar, Fire)',{'Hit Dice':'3d8+3 (16 hp)','Base Attack/Grapple':'+2/+3','Saves':'Fort +4, Ref +2, Will +2','Abilities':'Str 15, Dex 13, Con 13, Int 6, Wis 12, Cha 10','Feats':'Alertness, Track','Attack':'Slam +3 melee (1d6+3)','Full Attack':'Slam +3 melee (1d6+3)'});
+ // Monster Manual thoqqua (p. 242): earth and fire subtypes, good Fort only.
  const t=runCreatureChecks(thoqqua);
- assert.equal(byId(t,'save-fort').result,'pass');
- assert.equal(byId(t,'save-ref').result,'pass');
+ assert.deepEqual(['save-fort','save-ref','save-will'].map(id=>byId(t,id).result),['pass','pass','pass']);
+ // The good save set is chosen jointly: Fort and Ref both good fits neither set.
+ const both=runCreatureChecks({...thoqqua,saves:{fort:4,ref:4,will:2}});
+ assert.equal(['save-fort','save-ref'].filter(id=>byId(both,id).result==='flag').length,1);
+ const humanoid=creature('Medium Humanoid (Reptilian)',{'Hit Dice':'2d8+2 (11 hp)','Saves':'Fort +4, Ref +4, Will +3','Abilities':'Str 13, Dex 13, Con 13, Int 9, Wis 12, Cha 6','Feats':'Alertness'});
+ const h=runCreatureChecks(humanoid);
+ assert.equal(['save-fort','save-ref','save-will'].filter(id=>byId(h,id).result==='flag').length,2);
 });
 
 test('reviewed adjustments change expected values only and must match a check', ()=>{

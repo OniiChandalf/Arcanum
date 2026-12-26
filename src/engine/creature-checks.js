@@ -159,11 +159,21 @@ export function runCreatureChecks(c,context={}){
   else if(tr.optionalGoodSaves)goodOptions=[tr.goodSaves,[...tr.goodSaves,...tr.optionalGoodSaves]];
   else goodOptions=[tr.goodSaves];
   if(!goodOptions)out.push(skip('saves','elemental without an element subtype',['baseSaves','typeTable']));
-  else for(const s of ['fort','ref','will']){
-   if(c.saves?.[s]===null||c.saves?.[s]===undefined){out.push(skip('save-'+s,'save not read',['baseSaves']));continue;}
-   const ok=goodOptions.some(g=>fits(s,g.includes(s)));
-   const good=goodOptions[0].includes(s);
-   out.push(result('save-'+s,ok,base(good,n)+extra(s),c.saves[s],`${good?'good':'poor'} base ${base(good,n)} at ${n} HD, ${saveAbility[s]} ${mod(saveAbility[s])}${hasFeat(c,rules.saveFeats[s])?', '+rules.saveFeats[s]+' +2':''}${goodOptions.length>1?' (good or poor allowed by type)':''}`,['baseSaves','typeTable','saveFeats','nonabilities']));
+  else{
+   // Where the type allows several sets of good saves (a humanoid's any one
+   // good save, the animal's optional good Will, an elemental with two
+   // element subtypes), one set is chosen for all three saves together: the
+   // set that fits the most printed saves, the first such set on a tie.
+   // Reviewed adjustments are applied afterwards and do not take part in the
+   // choice (no current record combines both).
+   const read=['fort','ref','will'].filter(s=>c.saves?.[s]!==null&&c.saves?.[s]!==undefined);
+   const score=g=>read.filter(s=>fits(s,g.includes(s))).length;
+   const chosen=goodOptions.reduce((best,g)=>score(g)>score(best)?g:best,goodOptions[0]);
+   for(const s of ['fort','ref','will']){
+    if(!read.includes(s)){out.push(skip('save-'+s,'save not read',['baseSaves']));continue;}
+    const good=chosen.includes(s);
+    out.push(result('save-'+s,fits(s,good),base(good,n)+extra(s),c.saves[s],`${good?'good':'poor'} base ${base(good,n)} at ${n} HD, ${saveAbility[s]} ${mod(saveAbility[s])}${hasFeat(c,rules.saveFeats[s])?', '+rules.saveFeats[s]+' +2':''}${goodOptions.length>1?` (good saves chosen jointly: ${chosen.join(', ')||'none'})`:''}`,['baseSaves','typeTable','saveFeats','nonabilities']));
+   }
   }
  }
 

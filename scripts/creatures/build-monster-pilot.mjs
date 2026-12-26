@@ -9,10 +9,11 @@ import {createHash} from 'node:crypto';
 import {readFile,writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {extractClassicStatBlocks} from './extract-classic.mjs';
-import {srdStatBlocks} from './srd-statblocks.mjs';
+import {srdStatBlockTables} from './srd-statblocks.mjs';
 import {CLASSIC_LABELS,joinLines,citationText,parseStatBlock} from '../../src/engine/creature-statblock.js';
 import {runCreatureChecks,checkSummary} from '../../src/engine/creature-checks.js';
 import {DIFFERENCE_KINDS,CORRECTING_KINDS} from '../../src/engine/creatures.js';
+import {roundTripMismatches} from '../../src/engine/creature-roundtrip.js';
 
 export const OUTPUT='src/rules-data/creatures/monster-manual.json';
 export const CONFIG='src/rules-data/creatures/monster-manual-import.json';
@@ -92,6 +93,39 @@ function classifyDifference(d,id,cmp,used){
  return null;
 }
 
+// Errata printed as text entries that change a stat block line.
+function applyTextChange(stats,ch,id){
+ const changes=[],alreadyListed=[];
+ const has=(list,v)=>list.some(x=>x.toLowerCase()===v.toLowerCase());
+ if(ch.op==='addSpecialQuality'){
+  const before=[...stats.specialQualities];
+  if(has(before,ch.value))throw Error('Special quality already listed: '+id+' '+ch.value);
+  stats.specialQualities=[...before,ch.value];
+  changes.push({field:'specialQualities',before,after:stats.specialQualities});
+ }else if(ch.op==='replaceSpecialAttack'){
+  const before=[...stats.specialAttacks];
+  if(!has(before,ch.remove))throw Error('Special attack to replace not listed: '+id+' '+ch.remove);
+  let after=before.filter(x=>x.toLowerCase()!==ch.remove.toLowerCase());
+  for(const v of ch.add){if(has(after,v))alreadyListed.push(v);else after=[...after,v];}
+  stats.specialAttacks=after;
+  changes.push({field:'specialAttacks',before,after});
+ }else throw Error('Unknown text errata operation: '+ch.op);
+ return {changes,alreadyListed};
+}
+
+// Every errata heading ("<name> Monster Manual, page N") on the errata pages
+// must be listed in errataHeadings, so that no erratum is overlooked.
+const ERRATA_HEADING=/Monster Manual, pages? \d/g;
+function checkErrataHeadings(book,config){
+ const squash=t=>String(t).replace(/\s+/g,' ');
+ for(let p=config.errataPages.first;p<=config.errataPages.last;p++){
+  const printed=(squash(book.pages[p-1].text).match(ERRATA_HEADING)||[]).length;
+  const listed=(config.errataHeadings||[]).filter(h=>h.sources[0].pdfPage===p).length;
+  if(printed!==listed)throw Error(`Errata page ${p} has ${printed} headings, errataHeadings lists ${listed}`);
+ }
+ for(const h of config.errataHeadings||[])if(h.handling==='out-of-scope'&&!h.reason)throw Error('Out-of-scope errata heading without a reason: '+h.heading);
+}
+
 // Errata operations on parsed statistics. Each returns a list of changes
 // {field, before, after} or throws when the target does not look as expected.
 function applyErratum(stats,e,errataBlocks,book){
@@ -147,7 +181,8 @@ export function buildMonsterPilot({book,compendium,config}){
  if(config?.kind!=='creature-import'||config.schemaVersion!==1)throw Error('Unsupported creature import file.');
  const {blocks,skipped}=extractClassicStatBlocks(book,config.creaturePages);
  const errataBlocks=extractClassicStatBlocks(book,config.errataPages).blocks;
- const srd=srdStatBlocks(compendium);
+ const {blocks:srd,problems:srdProblems}=srdStatBlockTables(compendium);
+ checkErrataHeadings(book,config);
  const aliases=new Map(config.nameAliases.map(a=>[a.name,a.srdName]));
  const creatures=[],excluded=[],ids=new Set(),usedReviewed=new Set();
  for(const s of skipped)excluded.push({name:null,pdfPage:s.pdfPage,reason:s.reason,context:s.context});
@@ -175,6 +210,9 @@ export function buildMonsterPilot({book,compendium,config}){
    if(c?.corrected!==undefined){if(d.line==='Size and Type')statTypeLine=c.corrected;else statTexts[d.line]=c.corrected;}
   }
   const {creature:stats,unparsed}=parseStatBlock(statTexts,statTypeLine);
+  // Round-trip invariant: a parsed line that does not render back to its
+  // text lost or changed part of a value.
+  for(const m of roundTripMismatches(stats,statTexts))unparsed.push('round-trip: '+m.label);
   const record={
    id,name,heading,
    source:{bookId:config.bookId,pdfPage:block.pdfPage,printedPage:page.printedPage,extractedPageSha256:sha(page.text)},
@@ -198,12 +236,21 @@ export function buildMonsterPilot({book,compendium,config}){
    if(e.interpretation){entry.interpretation=e.interpretation;reasons.add('errata interpretation');}
    errata.push(entry);
   }
+  // Errata printed as text entries: their stat block parts (an added special
+  // quality, a replaced special attack) are applied; the rest is noted.
+  for(const t of config.textErrata.filter(x=>x.targets.includes(id)&&x.changes)){
+   for(const ch of t.changes){
+    const applied=applyTextChange(stats,ch,t.id);
+    errata.push({id:t.id,op:ch.op,changes:applied.changes,...(applied.alreadyListed.length?{alreadyListed:applied.alreadyListed}:{})});
+   }
+  }
   if(errata.length)record.errata=errata;
   const textErrata=config.textErrata.filter(t=>t.targets.includes(id)).map(t=>t.heading);
   if(textErrata.length)record.textErrata=textErrata;
   record.statistics=stats;
   if(unparsed.length)record.unparsed=unparsed;
   const adjustments=(config.adjustments||[]).filter(a=>a.targets.includes(id));
+  for(const a of adjustments)if(a.interpretation)reasons.add(`adjustment interpretation (${a.id})`);
   const checks=runCreatureChecks(stats,{classLevels,adjustments});
   record.checks={summary:checkSummary(checks),pass:checks.filter(c=>c.result==='pass').map(c=>c.id),flags:checks.filter(c=>c.result==='flag').map(({id,expected,actual,detail,adjustments})=>({id,expected,actual,detail,...(adjustments?{adjustments}:{})})),skipped:checks.filter(c=>c.result==='skip').map(({id,detail})=>({id,detail}))};
   const adjusted=checks.filter(c=>c.adjustments).flatMap(c=>c.adjustments.map(a=>({check:c.id,adjustment:a.id,value:a.value})));
@@ -215,8 +262,19 @@ export function buildMonsterPilot({book,compendium,config}){
   if(reasons.size)record.reviewReasons=[...reasons].sort();
   creatures.push(record);
  }
- for(const e of config.errata)if(!ids.has(e.target))excluded.push({name:e.target,pdfPage:null,reason:'errata target outside the pilot: '+e.id});
- for(const t of config.textErrata)for(const target of t.targets)if(!ids.has(target))excluded.push({name:target,pdfPage:null,reason:'text errata target outside the pilot: '+t.heading});
+ // Every errata target must be a pilot creature or be listed as out of
+ // scope with a reason; an unknown target fails the build.
+ const outOfScope=new Map((config.outOfScope||[]).map(o=>[o.target,o.reason]));
+ const usedOutOfScope=new Set();
+ const target=(t,what)=>{
+  if(ids.has(t)){if(outOfScope.has(t))throw Error('Out-of-scope target is a pilot creature: '+t);return true;}
+  if(!outOfScope.has(t))throw Error('Unknown '+what+' target (not a pilot creature and not listed as out of scope): '+t);
+  usedOutOfScope.add(t);return false;
+ };
+ for(const e of config.errata)if(!target(e.target,'errata'))excluded.push({name:e.target,pdfPage:null,reason:'errata target out of scope ('+e.id+'): '+outOfScope.get(e.target)});
+ for(const t of config.textErrata)for(const x of t.targets)if(!target(x,'text errata'))excluded.push({name:x,pdfPage:null,reason:'text errata target out of scope ('+t.heading+'): '+outOfScope.get(x)});
+ for(const o of config.outOfScope||[])if(!usedOutOfScope.has(o.target))throw Error('Out-of-scope entry that no erratum targets: '+o.target);
+ for(const p of srdProblems)excluded.push({name:p.heading,pdfPage:null,reason:'SRD table not read as a stat block ('+p.entryId+'): '+p.reason});
  for(const a of config.adjustments||[])for(const target of a.targets)if(!ids.has(target))throw Error('Adjustment target outside the pilot: '+a.id+' '+target);
  for(const r of config.srdComparison.reviewed)if(!usedReviewed.has(r))throw Error('Reviewed SRD difference that no longer occurs: '+r.target+' '+r.line);
  creatures.sort((a,b)=>a.source.pdfPage-b.source.pdfPage||(a.id<b.id?-1:1));

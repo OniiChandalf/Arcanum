@@ -78,7 +78,7 @@ test('official errata: replaced stat blocks, bonus feats and interpretations', (
  const pseudodragon=get(committed,'Pseudodragon');
  assert.ok(pseudodragon.statistics.feats.some(f=>f.name==='Weapon Finesse'&&f.bonus));
  assert.ok(get(committed,'Bat Swarm').reviewReasons.includes('errata interpretation'));
- assert.ok(committed.excluded.some(e=>e.name==='monster-manual.gelatinous-cube'&&/errata target outside the pilot/.test(e.reason)));
+ assert.ok(committed.excluded.some(e=>e.name==='monster-manual.gelatinous-cube'&&/errata target out of scope/.test(e.reason)));
 });
 
 test('checks flag printed inconsistencies without changing values; adjustments cite the description', ()=>{
@@ -88,9 +88,10 @@ test('checks flag printed inconsistencies without changing values; adjustments c
  assert.equal(golem.statistics.baseAttack,12);
  const nightwing=get(committed,'Nightwing');
  assert.ok(nightwing.checks.adjusted.some(a=>a.adjustment==='nightshade-desecrating-aura'&&a.check==='save-will'));
- assert.deepEqual(nightwing.reviewReasons,['check flag (grapple)']);
- const nymph=get(committed,'Nymph');
- assert.equal(nymph.status,'consistent');
+ // The grapple bonus carries the aura's +2 as an interpretation for the DM.
+ assert.deepEqual(nightwing.reviewReasons,['adjustment interpretation (nightshade-desecrating-aura-grapple)']);
+ assert.ok(nightwing.checks.pass.includes('grapple'));
+ for(const name of ['Nymph','Phasm','Night Hag'])assert.equal(get(committed,name).status,'consistent',name);
 });
 
 test('record validation rejects inconsistent records', ()=>{
@@ -105,4 +106,36 @@ test('record validation rejects inconsistent records', ()=>{
  const errors=validateCreatureRecord(bad,'monster-manual');
  assert.ok(errors.some(e=>/size/.test(e)));
  assert.ok(errors.some(e=>/line page not cited/.test(e)));
+});
+
+test('review fixes: text errata with stat block effects, scope of errata targets and the errata heading index', ()=>{
+ for(const name of ['Angel, Astral Deva','Angel, Planetar','Angel, Solar','Couatl','Succubus','Efreeti','Magma Mephit','Night Hag','Ogre Mage','Titan']){
+  const c=committed.creatures.find(x=>x.name===name||x.heading.toLowerCase()===name.toLowerCase());
+  assert.ok(c,name);
+  assert.ok(c.statistics.specialQualities.includes('change shape'),name);
+  assert.ok(c.errata.some(e=>e.op==='addSpecialQuality'),name);
+ }
+ const mouther=get(committed,'Gibbering Mouther');
+ assert.ok(!mouther.statistics.specialAttacks.includes('engulf'));
+ assert.ok(mouther.statistics.specialAttacks.includes('swallow whole'));
+ assert.deepEqual(mouther.errata[0].alreadyListed,['improved grab','blood drain']);
+ const unknown=structuredClone(inputs.config);
+ unknown.textErrata.find(t=>t.targets.includes('monster-manual.angel-solar')).targets=['monster-manual.solar'];
+ assert.throws(()=>buildMonsterPilot({...inputs,config:unknown}),/Unknown text errata target/);
+ const unused=structuredClone(inputs.config);
+ unused.outOfScope.push({target:'monster-manual.nobody',reason:'test'});
+ assert.throws(()=>buildMonsterPilot({...inputs,config:unused}),/no erratum targets/);
+ const missing=structuredClone(inputs.config);
+ missing.errataHeadings=missing.errataHeadings.filter(h=>h.heading!=='Mind Flayer');
+ assert.throws(()=>buildMonsterPilot({...inputs,config:missing}),/Errata page 332 has 11 headings, errataHeadings lists 10/);
+});
+
+test('review fixes: advancement, special ability enumerations, armored speeds and SRD markup variants', ()=>{
+ assert.deepEqual(get(committed,'Tarrasque').statistics.advancement.ranges,[{min:49,max:null,size:'Colossal'}]);
+ assert.equal(get(committed,'Dire Shark').statistics.advancement.ranges.length,2);
+ assert.ok(get(committed,'Balor').statistics.specialQualities.includes('immunity to electricity, fire, and poison'));
+ assert.ok(committed.creatures.every(c=>[...c.statistics.specialAttacks,...c.statistics.specialQualities].every(x=>!/^and /.test(x))));
+ const storm=get(committed,'Storm Giant').statistics.speed;
+ assert.deepEqual([storm.condition,storm.modes.map(m=>m.mode+' '+m.feet),storm.base.map(m=>m.mode+' '+m.feet)],['in breastplate',['land 35','swim 30'],['land 50','swim 40']]);
+ for(const name of ['Lantern Archon','Lemure','Kolyarut'])assert.equal(get(committed,name).status,'consistent',name);
 });

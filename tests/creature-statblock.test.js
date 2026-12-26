@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import {
  joinLines,parseTypeLine,parseHitDice,parseSpeed,parseArmorClass,parseBaseAttackGrapple,parseAttackLine,
  parseSpaceReach,parseSaves,parseAbilities,parseSkills,parseFeats,parseChallengeRating,parseAdvancement,
- parseLevelAdjustment,parseStatBlock,CLASSIC_LABELS
+ parseLevelAdjustment,parseStatBlock,parseAbilityList,CLASSIC_LABELS
 } from '../src/engine/creature-statblock.js';
+import {roundTripMismatches,renderStatistics} from '../src/engine/creature-roundtrip.js';
 
 test('line joining keeps hyphens of compound words and drops soft hyphens', ()=>{
  assert.equal(joinLines(['+3 natu-','ral)']),'+3 natural)');
@@ -91,4 +92,45 @@ test('a complete stat block reports missing required lines as unparsed', ()=>{
  assert.equal(creature.hitDice.hp,11);
  delete texts['Saves'];
  assert.ok(parseStatBlock(texts,'Medium Animal').unparsed.includes('missing line: Saves'));
+});
+
+test('advancement: open-ended ranges, ranges without "HD", comma segments; anything else unparsed', ()=>{
+ assert.deepEqual(parseAdvancement('5–16 HD (Huge); 17–32 HD (Gargantuan); 33+ HD (Colossal)').ranges.at(-1),{min:33,max:null,size:'Colossal'});
+ assert.deepEqual(parseAdvancement('13–24 (Medium); 25–36 HD (Large)').ranges,[{min:13,max:24,size:'Medium'},{min:25,max:36,size:'Large'}]);
+ assert.deepEqual(parseAdvancement('3–5 HD (Medium), 6–10 HD (Large), or by character class'),{ranges:[{min:3,max:5,size:'Medium'},{min:6,max:10,size:'Large'}],byClass:true});
+ assert.deepEqual(parseAdvancement('None'),{ranges:[],byClass:false});
+ const unparsed=[];
+ parseAdvancement('7–12 HD (Medium) or by character class',unparsed);
+ assert.deepEqual(unparsed,['Advancement: 7–12 HD (Medium) or by character class']);
+});
+
+test('special abilities keep immunity and resistance enumerations together', ()=>{
+ const unparsed=[];
+ assert.deepEqual(parseAbilityList('Damage reduction 10/evil, immunity to acid, cold, and petrification, resistance to electricity 10 and fire 10, tongues','Special Qualities',unparsed),['Damage reduction 10/evil','immunity to acid, cold, and petrification','resistance to electricity 10 and fire 10','tongues']);
+ assert.deepEqual(unparsed,[]);
+ parseAbilityList('Darkvision 60 ft., and more','Special Qualities',unparsed);
+ assert.deepEqual(unparsed,['Special Qualities: and more']);
+});
+
+test('speed: armor condition and base speeds; a repeated movement mode is unparsed', ()=>{
+ const sp=parseSpeed('35 ft. in plate barding (7 squares), fly 40 ft. (average) in plate barding (8 squares); base speed 50 ft., fly 60 ft. (average)');
+ assert.deepEqual(sp,{modes:[{mode:'land',feet:35},{mode:'fly',feet:40,maneuverability:'average'}],notes:[],condition:'in plate barding',base:[{mode:'land',feet:50},{mode:'fly',feet:60,maneuverability:'average'}]});
+ assert.deepEqual(parseSpeed('20 ft. (4 squares), fly 15 ft. (perfect) in chainmail; base land speed 30 ft., base fly speed 20 ft. (perfect)').base,[{mode:'land',feet:30},{mode:'fly',feet:20,maneuverability:'perfect'}]);
+ const unparsed=[];
+ parseSpeed('30 ft. (6 squares), swim 30 ft., swim 40 ft.',unparsed);
+ assert.deepEqual(unparsed,['Speed: movement mode listed twice']);
+});
+
+test('round trip: parsed values render back to their lines; a dropped value is found', ()=>{
+ const texts=Object.fromEntries(CLASSIC_LABELS.map(l=>[l,'—']));
+ Object.assign(texts,{'Hit Dice':'2d8+2 (11 hp)','Initiative':'+1','Speed':'30 ft. (6 squares), climb 20 ft.','Armor Class':'13 (+1 Dex, +2 natural), touch 11, flat-footed 12','Base Attack/Grapple':'+1/+2','Attack':'Bite +2 melee (1d6+1)','Full Attack':'Bite +2 melee (1d6+1) and 2 claws –3 melee (1d3)','Space/Reach':'5 ft./5 ft.','Special Qualities':'Darkvision 60 ft., immunity to acid, cold, and petrification','Saves':'Fort +4, Ref +4, Will +1','Abilities':'Str 13, Dex 13, Con 13, Int 2, Wis 12, Cha 6','Skills':'Listen +3*','Feats':'Alertness','Challenge Rating':'1','Advancement':'3–4 HD (Medium); 5+ HD (Large)','Level Adjustment':'—'});
+ const {creature}=parseStatBlock(texts,'Medium Animal');
+ assert.deepEqual(roundTripMismatches(creature,texts),[]);
+ assert.match(renderStatistics(creature).Advancement,/5\+ HD \(Large\)/);
+ const dropped=structuredClone(creature);
+ dropped.advancement.ranges.pop();
+ assert.deepEqual(roundTripMismatches(dropped,texts).map(m=>m.label),['Advancement']);
+ const split=structuredClone(creature);
+ split.specialQualities=['Darkvision 60 ft.','immunity to acid'];
+ assert.deepEqual(roundTripMismatches(split,texts).map(m=>m.label),['Special Qualities']);
 });

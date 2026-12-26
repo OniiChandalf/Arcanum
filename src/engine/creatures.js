@@ -22,7 +22,9 @@ export const SRD_AGREEMENTS=['match','explained','differs'];
 // text-layer and printing read the statistics from the corrected text.
 export const DIFFERENCE_KINDS=['srd-editorial','srd-wording','srd-defect','text-layer','printing'];
 export const CORRECTING_KINDS=['text-layer','printing'];
-export const ERRATA_OPS=['replaceStatBlock','weaponFinesseBonusFeat','weaponDamageImmunity','flyManeuverability'];
+export const ERRATA_OPS=['replaceStatBlock','weaponFinesseBonusFeat','weaponDamageImmunity','flyManeuverability','addSpecialQuality','replaceSpecialAttack'];
+export const TEXT_ERRATA_OPS=['addSpecialQuality','replaceSpecialAttack'];
+export const ERRATA_HANDLING=['statistics','text','out-of-scope'];
 export const HIT_DIE_SIZES=[4,6,8,10,12];
 
 const SHA=/^[0-9a-f]{64}$/;
@@ -97,7 +99,8 @@ export function validateCreatureStatistics(s,where='statistics'){
  }
  if(!intOrNull(s.initiative))errors.push(where+': initiative');
  if(!isObj(s.speed)||!Array.isArray(s.speed.modes)||!Array.isArray(s.speed.notes)||!s.speed.notes.every(isStr))errors.push(where+': speed');
- else for(const m of s.speed.modes){
+ else if(s.speed.condition!==undefined&&!(nonEmpty(s.speed.condition)&&Array.isArray(s.speed.base)&&s.speed.base.length))errors.push(where+': speed condition needs base speeds');
+ else for(const m of [...s.speed.modes,...(s.speed.base||[])]){
   if(!MOVEMENT_MODES.includes(m.mode)||!isInt(m.feet)||m.feet<0)errors.push(where+': speed mode');
   if(m.maneuverability!==undefined&&!MANEUVERABILITY.includes(m.maneuverability))errors.push(where+': maneuverability');
   if(m.note!==undefined&&!nonEmpty(m.note))errors.push(where+': speed note');
@@ -128,7 +131,7 @@ export function validateCreatureStatistics(s,where='statistics'){
  const cr=s.challengeRating;
  if(cr!==null&&(!isObj(cr)||!(isInt(cr.value)&&cr.value>=0||CR_FRACTIONS.includes(cr.value))||(cr.note!==undefined&&!nonEmpty(cr.note))))errors.push(where+': challengeRating');
  const adv=s.advancement;
- if(!isObj(adv)||!Array.isArray(adv.ranges)||typeof adv.byClass!=='boolean'||!adv.ranges.every(r=>isInt(r.min)&&isInt(r.max)&&r.min<=r.max&&SIZES.includes(r.size)))errors.push(where+': advancement');
+ if(!isObj(adv)||!Array.isArray(adv.ranges)||typeof adv.byClass!=='boolean'||!adv.ranges.every(r=>isInt(r.min)&&(r.max===null||(isInt(r.max)&&r.min<=r.max))&&SIZES.includes(r.size)))errors.push(where+': advancement');
  const la=s.levelAdjustment;
  if(la!==null&&(!isObj(la)||!intOrNull(la.value)||(la.note!==undefined&&!nonEmpty(la.note))))errors.push(where+': levelAdjustment');
  return errors;
@@ -191,7 +194,8 @@ export function validateCreatureRecord(r,bookId){
  if(r.errata!==undefined){
   if(!Array.isArray(r.errata)||!r.errata.length)errors.push(where+': errata');
   else for(const e of r.errata){
-   if(!nonEmpty(e.id)||!ERRATA_OPS.includes(e.op)||!Array.isArray(e.changes))errors.push(where+': erratum');
+   if(!nonEmpty(e.id)||!ERRATA_OPS.includes(e.op)||!Array.isArray(e.changes)||!e.changes.length)errors.push(where+': erratum');
+   if(e.alreadyListed!==undefined&&!(Array.isArray(e.alreadyListed)&&e.alreadyListed.every(nonEmpty)))errors.push(where+': erratum alreadyListed');
    if(e.source!==undefined)validatePageCitation(e.source,where+' erratum source',errors);
   }
  }
@@ -257,8 +261,22 @@ export function validateCreatureImport(c){
   validateSources(e.sources,'erratum '+e.id,errors);
  }
  for(const t of c.textErrata||[]){
+  if(!nonEmpty(t.id)||ids.has(t.id))errors.push('text erratum id: '+t.heading);
+  ids.add(t.id);
   if(!Array.isArray(t.targets)||!t.targets.length||!t.targets.every(target))errors.push('text erratum targets: '+t.heading);
+  for(const ch of t.changes||[]){
+   if(!TEXT_ERRATA_OPS.includes(ch.op))errors.push('text erratum change: '+t.heading);
+   if(ch.op==='addSpecialQuality'&&!nonEmpty(ch.value))errors.push('text erratum value: '+t.heading);
+   if(ch.op==='replaceSpecialAttack'&&!(nonEmpty(ch.remove)&&Array.isArray(ch.add)&&ch.add.every(nonEmpty)))errors.push('text erratum replacement: '+t.heading);
+  }
   validateSources(t.sources,'text erratum '+t.heading,errors);
+ }
+ for(const o of c.outOfScope||[])if(!target(o.target)||!nonEmpty(o.reason))errors.push('out-of-scope entry: '+o.target);
+ if(!Array.isArray(c.errataHeadings)||!c.errataHeadings.length)errors.push('errataHeadings missing');
+ else for(const h of c.errataHeadings){
+  if(!nonEmpty(h.heading)||!ERRATA_HANDLING.includes(h.handling))errors.push('errata heading: '+h.heading);
+  if(h.handling==='out-of-scope'&&!nonEmpty(h.reason))errors.push('out-of-scope errata heading without reason: '+h.heading);
+  validateSources(h.sources,'errata heading '+h.heading,errors);
  }
  for(const a of c.adjustments||[]){
   const w='adjustment '+a.id;
@@ -273,6 +291,7 @@ export function validateCreatureImport(c){
   if(a.addAbility!==undefined&&!ABILITIES.includes(a.addAbility))errors.push(w+': addAbility');
   if(a.replaceAbility!==undefined&&!(ABILITIES.includes(a.replaceAbility.from)&&ABILITIES.includes(a.replaceAbility.to)))errors.push(w+': replaceAbility');
   if(!nonEmpty(a.reason))errors.push(w+': reason');
+  if(a.interpretation!==undefined&&!nonEmpty(a.interpretation))errors.push(w+': interpretation');
   validateSources(a.sources,w,errors);
  }
  const cmp=c.srdComparison;
