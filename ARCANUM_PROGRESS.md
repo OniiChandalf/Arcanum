@@ -1387,6 +1387,6 @@ The independent review of 26 Dec 2026 (report `reviews/PR35_CREATURE_DATA_REVIEW
 - R5: new `src/engine/creature-roundtrip.js`: every parsed line must render back to its text; a mismatch is unparsed. No pilot record has one.
 - R6: tests for all of the above (creature tests now 14 + 10 + 11).
 
-Result: 269 creatures, 232 consistent, 37 review; checks 4,829 pass, 31 flag, 173 skipped. The review's architecture items A1–A6 are recorded as CRE-007 and must be settled before Monster Manual II–V.
+Result: 269 creatures, 232 consistent, 37 review; checks 4,829 pass, 31 flag, 173 skipped. Full regression on commit `0d5a53b`: **864 passed / 0 failed / 10 skipped** (the `add-book` cases, no pinned book toolchain here), 27.8 min; `npm run build` passed on the final commit (Worker built with 37 reference files). The review's architecture items A1–A6 are recorded as CRE-007 and must be settled before Monster Manual II–V.
 
 Next: the CRE-007 prerequisites (verification without a second source calibrated on Monster Manual I, DM rulings, schema version 2), then the multi-column reader and a read-only monster view (review item 14).
