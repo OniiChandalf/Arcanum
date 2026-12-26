@@ -69,14 +69,26 @@ LIGATURES = '\ufb00\ufb01\ufb02\ufb03\ufb04'
 
 def line_chars(line):
     """The characters of one text layer line, without the space glyphs that some
-    PDFs (Monster Manual III and V) set inside the box of a ligature: "modiﬁ er"
-    is printed as one word. A space that starts before the ligature's right
-    edge takes no room on the page and is not a word break; a real space
-    starts after it."""
+    PDFs (Monster Manual III and V) set where no word break is printed. Such a
+    space takes no room on the page:
+    - after a ligature, it starts before the ligature's right edge ("modiﬁ er"
+      is printed as one word; SRC-009);
+    - between two letters of a horizontal line, the next letter starts where
+      the space starts ("Im proved", "Power At tack": SRC-010).
+    A real space starts after the previous glyph and the next glyph starts
+    after it. Vertical lines (illustration credits) are left as they are."""
+    chars = [c for span in line['spans'] for c in span['chars']]
+    horizontal = abs(line['dir'][0] - 1) < 1e-3 and abs(line['dir'][1]) < 1e-3
     out = []
-    for c in (c for span in line['spans'] for c in span['chars']):
-        if c['c'] == ' ' and out and out[-1]['c'] in LIGATURES and c['bbox'][0] < out[-1]['bbox'][2] - 0.3:
-            continue
+    for i, c in enumerate(chars):
+        if c['c'] == ' ' and out:
+            prev = out[-1]
+            nxt = chars[i + 1] if i + 1 < len(chars) else None
+            if prev['c'] in LIGATURES and c['bbox'][0] < prev['bbox'][2] - 0.3:
+                continue
+            if (horizontal and nxt is not None and prev['c'].isalpha() and nxt['c'].isalpha()
+                    and nxt['bbox'][0] <= c['bbox'][0] + 0.3):
+                continue
         out.append(c)
     return out
 
@@ -89,8 +101,9 @@ def page_lines(p):
 
 def page_text(p):
     """get_text('text') of a page, rebuilt from the character boxes without the
-    ligature spaces. Without such spaces it equals get_text('text') (checked on
-    all pages of Monster Manual I and III, 26 Dec 2026)."""
+    spaces line_chars drops. Without such spaces it equals get_text('text')
+    (checked on all pages of Monster Manual I and III, 26 Dec 2026; the
+    letter rule drops no space in Monster Manual I or II)."""
     return ''.join(text + '\n' for _, text in page_lines(p))
 
 def extract_text(file, idx):

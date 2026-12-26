@@ -129,12 +129,13 @@ def check_pdf(source, pdf, fitz):
 
 
 def stamp_cache(folder, stamp):
-    """Page caches are only reused by the same source file and toolchain."""
+    """Page caches are only reused by the same source file, toolchain and page
+    extraction code (scripts/extract-books.py)."""
     folder.mkdir(parents=True, exist_ok=True)
     marker = folder / 'stamp.json'
     text = json.dumps(stamp, sort_keys=True)
     if marker.exists() and marker.read_text() != text:
-        raise Refused(f'{folder} was made with another source file or toolchain; delete it to extract again')
+        raise Refused(f'{folder} was made with another source file, toolchain or extraction code; delete it to extract again')
     marker.write_text(text)
 
 
@@ -192,7 +193,8 @@ def main(argv=None):
 
     work = root / '.qa/book-build' / args.book
     folder = work / ('pages-' + actual['sha256'][:12])
-    stamp_cache(folder, {'source': actual, 'toolchain': toolchain})
+    stamp_cache(folder, {'source': actual, 'toolchain': toolchain,
+                         'extractor': sha256_file(SCRIPTS / 'extract-books.py')})
     pending = []
     toc, count, pages = extractor.extract_pages(pdf, folder, pending)
     extractor.run_ocr(pending, workers=max(1, args.workers), task=ocr_task)
