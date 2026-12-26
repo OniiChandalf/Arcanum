@@ -1401,7 +1401,7 @@ First prerequisite from the independent review before Monster Manual II–V: a p
 - Schema (`src/engine/creatures.js`): `RULING_DECISIONS`, `validateRuling`, status `ruled`, record `rulings`, summary `ruled`. The preflight reports the number of rulings and of creatures awaiting review.
 - Tests: two new tests in `tests/creature-pilot.test.js` (printed values stand, a corrected line evaluated again, partial rulings, a correction that raises a new question, stale or ineffective rulings, validation); the example rulings exist only in the tests. Creature tests 14 + 10 + 13 pass; preflight passes.
 
-Data effect: none except the review reason wording (37 review, 0 ruled). Not done: the DM's decisions themselves; A1, A3–A6.
+Data effect: none except the review reason wording (37 review, 0 ruled). Full regression on `32e005a`: 866 passed / 0 failed / 10 skipped (`add-book`, no pinned toolchain), 27.8 min; `npm run build` passed. Merged as PR 36. Not done: the DM's decisions themselves; A1, A3–A6.
 
 ## Creature IDs in the catalog gate and the precedence workflow (CRE-007 item A6) · 26 December 2026 (version label assigned at merge)
 
