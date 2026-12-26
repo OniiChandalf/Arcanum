@@ -84,15 +84,22 @@ test('official errata: replaced stat blocks, bonus feats and interpretations', (
 });
 
 test('checks flag printed inconsistencies without changing values; adjustments cite the description', ()=>{
- const golem=get(committed,'Iron Golem');
+ // Without the owner's rulings the flags are review reasons.
+ const golem=get(unruled(),'Iron Golem');
  assert.equal(golem.status,'review');
  assert.ok(golem.reviewReasons.includes('check flag (base-attack)'));
  assert.equal(golem.statistics.baseAttack,12);
- const nightwing=get(committed,'Nightwing');
+ const nightwing=get(unruled(),'Nightwing');
  assert.ok(nightwing.checks.adjusted.some(a=>a.adjustment==='nightshade-desecrating-aura'&&a.check==='save-will'));
  // The grapple bonus carries the aura's +2 as an interpretation for the DM.
  assert.deepEqual(nightwing.reviewReasons,['adjustment interpretation (nightshade-desecrating-aura-grapple)']);
  assert.ok(nightwing.checks.pass.includes('grapple'));
+ // With them, the printed values stand and the flags stay recorded.
+ const ruledGolem=get(committed,'Iron Golem');
+ assert.equal(ruledGolem.status,'ruled');
+ assert.equal(ruledGolem.statistics.baseAttack,12);
+ assert.equal(ruledGolem.checks.flags.length,3);
+ assert.deepEqual(ruledGolem.rulings.map(r=>[r.id,r.decision]),[['cre-003.iron-golem','printed-stands']]);
  for(const name of ['Nymph','Phasm','Night Hag'])assert.equal(get(committed,name).status,'consistent',name);
 });
 
@@ -146,9 +153,20 @@ test('review fixes: advancement, special ability enumerations, armored speeds an
 // and are recorded in the import file only from the owner's own words.
 const ruling=(over)=>({id:'test.ruling',target:'monster-manual.gorgon',reasons:['check flag (hp-average)'],decision:'printed-stands',basis:'campaign-ruling',decidedBy:'owner',decided:'2026-12-26',issue:'CRE-003',rule:'Test ruling.',...over});
 const withRulings=list=>buildMonsterPilot({...inputs,config:{...inputs.config,rulings:list}});
+let unruledFile;
+const unruled=()=>unruledFile??=withRulings([]);
 
 test('DM rulings: printed values stand, corrected lines are evaluated again, and the status follows', ()=>{
- assert.deepEqual(inputs.config.rulings,[],'no ruling is recorded without the owner');
+ // The recorded rulings: the owner's answer of 26 Dec 2026 ("Die gedruckten
+ // Werte") on the review groups 1 to 4; printing and errata questions stay open.
+ assert.equal(inputs.config.rulings.length,27);
+ for(const r of inputs.config.rulings){
+  assert.deepEqual([r.decision,r.basis,r.decidedBy,r.decided,r.issue],['printed-stands','campaign-ruling','owner','2026-12-26','CRE-003'],r.id);
+  assert.ok(r.rule.includes('"Die gedruckten Werte"'),r.id);
+  assert.ok(r.reasons.every(x=>x.startsWith('check flag (')||x.startsWith('adjustment interpretation (')),r.id);
+ }
+ assert.equal(committed.summary.ruled,25);
+ assert.deepEqual(committed.creatures.filter(c=>c.status==='review').flatMap(c=>c.reviewReasons).filter(x=>x.startsWith('check flag')),[]);
  const stands=withRulings([ruling()]);
  const gorgon=get(stands,'Gorgon');
  assert.equal(gorgon.status,'ruled');
@@ -156,7 +174,7 @@ test('DM rulings: printed values stand, corrected lines are evaluated again, and
  assert.equal(gorgon.checks.flags[0].id,'hp-average','the flag stays recorded');
  assert.deepEqual(gorgon.rulings.map(r=>[r.id,r.decision]),[['test.ruling','printed-stands']]);
  assert.equal(stands.summary.ruled,1);
- assert.equal(stands.summary.review,fresh.summary.review-1);
+ assert.equal(stands.summary.review,unruled().summary.review-1);
  assert.deepEqual(validateCreatureFile(stands),[]);
  // A correction replaces the line the statistics are read from; the cited
  // line keeps the printed text.
@@ -191,7 +209,7 @@ test('DM rulings: stale, unknown or ineffective rulings fail the build; incomple
  assert.ok(errors(ruling({decision:'corrected',corrections:[{line:'Hit Points',text:'x'}]})).some(e=>/correction/.test(e)));
  assert.ok(errors(ruling({basis:'book-rule'})).some(e=>/basis/.test(e)));
  assert.ok(errors(ruling({target:'gorgon'})).some(e=>/target/.test(e)));
- const record={...get(fresh,'Gorgon'),status:'ruled'};
+ const record={...get(unruled(),'Gorgon'),status:'ruled'};
  delete record.reviewReasons;
  assert.ok(validateCreatureRecord(record,'monster-manual').some(e=>/ruled needs rulings/.test(e)));
 });
@@ -324,7 +342,9 @@ test('verification facets state what each kind of evidence shows', ()=>{
  assert.equal(s.secondReading.none,committed.creatures.length);
  assert.equal(s.parse.unparsed,committed.creatures.filter(c=>c.unparsed).length);
  const gorgon=get(committed,'Gorgon');
- assert.deepEqual(gorgon.verification,{extraction:'complete',parse:'complete',roundTrip:'pass',checks:'flag',secondSource:'match',secondReading:'none',pageReview:'none',rulings:'none'});
+ assert.deepEqual(gorgon.verification,{extraction:'complete',parse:'complete',roundTrip:'pass',checks:'flag',secondSource:'match',secondReading:'none',pageReview:'none',rulings:'all'});
+ assert.equal(get(unruled(),'Gorgon').verification.rulings,'none');
+ assert.equal(get(committed,'Rat Swarm').verification.rulings,'some');
  const wrong=structuredClone(gorgon);wrong.verification.checks='pass';
  assert.ok(validateCreatureRecord(wrong,'monster-manual').some(e=>/verification facet checks/.test(e)));
  const missing=structuredClone(gorgon);delete missing.verification.pageReview;

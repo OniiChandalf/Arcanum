@@ -32,8 +32,8 @@
   "errataApplied": 32,
   "textErrataNoted": 21,
   "consistent": 229,
-  "review": 40,
-  "ruled": 0,
+  "review": 15,
+  "ruled": 25,
   "verification": {
    "extraction": {
     "complete": 266,
@@ -61,7 +61,9 @@
     "none": 269
    },
    "rulings": {
-    "none": 269
+    "all": 25,
+    "none": 242,
+    "some": 2
    }
   },
   "checks": {
@@ -5883,11 +5885,21 @@
     ],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "check flag (attack-1-2-bonus)",
-    "check flag (attack-1-3-bonus)"
+   "rulings": [
+    {
+     "id": "cre-003.belker",
+     "decision": "printed-stands",
+     "reasons": [
+      "check flag (attack-1-2-bonus)",
+      "check flag (attack-1-3-bonus)"
+     ],
+     "decidedBy": "owner",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on natural attacks: \"Die gedruckten Werte\"). The printed +4 for the secondary bite and claws stands; the natural attack rules give +7."
+    }
    ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
     "parse": "complete",
@@ -5896,7 +5908,7 @@
     "secondSource": "match",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "all"
    }
   },
   {
@@ -8851,10 +8863,20 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "check flag (space-reach)"
+   "rulings": [
+    {
+     "id": "cre-003.choker",
+     "decision": "printed-stands",
+     "reasons": [
+      "check flag (space-reach)"
+     ],
+     "decidedBy": "owner",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on grapple and reach: \"Die gedruckten Werte\"). The printed space/reach 5 ft./10 ft. stands; a Small creature has 5 ft./5 ft."
+    }
    ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
     "parse": "complete",
@@ -8863,7 +8885,7 @@
     "secondSource": "match",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "all"
    }
   },
   {
@@ -11456,10 +11478,20 @@
     ],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "check flag (attack-1-2-bonus)"
+   "rulings": [
+    {
+     "id": "cre-003.babau",
+     "decision": "printed-stands",
+     "reasons": [
+      "check flag (attack-1-2-bonus)"
+     ],
+     "decidedBy": "owner",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on natural attacks: \"Die gedruckten Werte\"). The printed +7 for the secondary bite stands; the natural attack rules give +10."
+    }
    ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
     "parse": "complete",
@@ -11468,7 +11500,7 @@
     "secondSource": "explained",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "all"
    }
   },
   {
@@ -12009,10 +12041,20 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "check flag (attack-2-1-damage)"
+   "rulings": [
+    {
+     "id": "cre-003.balor",
+     "decision": "printed-stands",
+     "reasons": [
+      "check flag (attack-2-1-damage)"
+     ],
+     "decidedBy": "owner",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on natural attacks: \"Die gedruckten Werte\"). The printed slam damage 1d10+7 stands; Str 35 gives 1d10+12."
+    }
    ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
     "parse": "complete",
@@ -12021,7 +12063,7 @@
     "secondSource": "explained",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "all"
    }
   },
   {
@@ -12474,10 +12516,20 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "check flag (grapple)"
+   "rulings": [
+    {
+     "id": "cre-003.bebilith",
+     "decision": "printed-stands",
+     "reasons": [
+      "check flag (grapple)"
+     ],
+     "decidedBy": "owner",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on grapple and reach: \"Die gedruckten Werte\"). The printed grapple +29 stands; with Improved Grapple the rules give +33."
+    }
    ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
     "parse": "complete",
@@ -12486,7 +12538,7 @@
     "secondSource": "explained",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "all"
    }
   },
   {
@@ -15762,10 +15814,20 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "check flag (hp-bonus)"
+   "rulings": [
+    {
+     "id": "cre-003.retriever",
+     "decision": "printed-stands",
+     "reasons": [
+      "check flag (hp-bonus)"
+     ],
+     "decidedBy": "owner",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on calculation errors with a clear rules value: \"Die gedruckten Werte\"). The printed +80 construct bonus hit points (135 hp) stand; a Huge construct gets +40 (95 hp)."
+    }
    ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
     "parse": "complete",
@@ -15774,7 +15836,7 @@
     "secondSource": "explained",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "all"
    }
   },
   {
@@ -25528,10 +25590,20 @@
     ],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "check flag (save-fort)"
+   "rulings": [
+    {
+     "id": "cre-003.megaraptor",
+     "decision": "printed-stands",
+     "reasons": [
+      "check flag (save-fort)"
+     ],
+     "decidedBy": "owner",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on calculation errors with a clear rules value: \"Die gedruckten Werte\"). The printed Fort +10 of the errata stat block stands; the rules give +11."
+    }
    ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
     "parse": "complete",
@@ -25540,7 +25612,7 @@
     "secondSource": "match",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "all"
    }
   },
   {
@@ -28941,10 +29013,20 @@
     ],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "check flag (feat-count)"
+   "rulings": [
+    {
+     "id": "cre-003.dire-shark",
+     "decision": "printed-stands",
+     "reasons": [
+      "check flag (feat-count)"
+     ],
+     "decidedBy": "owner",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on calculation errors with a clear rules value: \"Die gedruckten Werte\"). The printed six feats stand; 18 HD give seven."
+    }
    ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
     "parse": "complete",
@@ -28953,7 +29035,7 @@
     "secondSource": "match",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "all"
    }
   },
   {
@@ -32877,10 +32959,20 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "check flag (attack-3-1-damage)"
+   "rulings": [
+    {
+     "id": "cre-003.bralani",
+     "decision": "printed-stands",
+     "reasons": [
+      "check flag (attack-3-1-damage)"
+     ],
+     "decidedBy": "owner",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on natural attacks: \"Die gedruckten Werte\"). The printed slam damage 1d6+4 stands; as the sole natural weapon with Str 18 the rules give 1d6+6."
+    }
    ],
+   "status": "ruled",
    "verification": {
     "extraction": "lines-removed-after-caption",
     "parse": "complete",
@@ -32889,7 +32981,7 @@
     "secondSource": "explained",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "all"
    }
   },
   {
@@ -39983,10 +40075,20 @@
     ],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "check flag (ac-flat-footed)"
+   "rulings": [
+    {
+     "id": "cre-003.girallon",
+     "decision": "printed-stands",
+     "reasons": [
+      "check flag (ac-flat-footed)"
+     ],
+     "decidedBy": "owner",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on touch and flat-footed armor class: \"Die gedruckten Werte\"). The printed flat-footed armor class 15 stands; the printed components give 13."
+    }
    ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
     "parse": "complete",
@@ -39995,7 +40097,7 @@
     "secondSource": "match",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "all"
    }
   },
   {
@@ -41706,12 +41808,22 @@
     ],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "check flag (attack-1-1-bonus)",
-    "check flag (base-attack)",
-    "check flag (grapple)"
+   "rulings": [
+    {
+     "id": "cre-003.iron-golem",
+     "decision": "printed-stands",
+     "reasons": [
+      "check flag (attack-1-1-bonus)",
+      "check flag (base-attack)",
+      "check flag (grapple)"
+     ],
+     "decidedBy": "owner",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on calculation errors with a clear rules value: \"Die gedruckten Werte\"). The printed base attack +12 stands (a construct of 18 HD has +13), and with it the printed grapple +28 and slam +23."
+    }
    ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
     "parse": "complete",
@@ -41720,7 +41832,7 @@
     "secondSource": "match",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "all"
    }
   },
   {
@@ -42039,10 +42151,20 @@
     ],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "check flag (hp-average)"
+   "rulings": [
+    {
+     "id": "cre-003.gorgon",
+     "decision": "printed-stands",
+     "reasons": [
+      "check flag (hp-average)"
+     ],
+     "decidedBy": "owner",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on calculation errors with a clear rules value: \"Die gedruckten Werte\"). The printed 85 hit points stand; 8d10+40 averages 84."
+    }
    ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
     "parse": "complete",
@@ -42051,7 +42173,7 @@
     "secondSource": "match",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "all"
    }
   },
   {
@@ -56909,10 +57031,20 @@
     ],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "check flag (ac-flat-footed)"
+   "rulings": [
+    {
+     "id": "cre-003.mimic",
+     "decision": "printed-stands",
+     "reasons": [
+      "check flag (ac-flat-footed)"
+     ],
+     "decidedBy": "owner",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on touch and flat-footed armor class: \"Die gedruckten Werte\"). The printed flat-footed armor class 15 stands; the printed components give 14."
+    }
    ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
     "parse": "complete",
@@ -56921,7 +57053,7 @@
     "secondSource": "match",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "all"
    }
   },
   {
@@ -57719,11 +57851,21 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "check flag (ac-flat-footed)",
-    "check flag (initiative)"
+   "rulings": [
+    {
+     "id": "cre-003.mohrg",
+     "decision": "printed-stands",
+     "reasons": [
+      "check flag (ac-flat-footed)",
+      "check flag (initiative)"
+     ],
+     "decidedBy": "owner",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on calculation errors with a clear rules value: \"Die gedruckten Werte\"). The printed initiative +9 stands (Dex +4 and Improved Initiative give +8), and so does the printed flat-footed armor class 14 (the rules give 19)."
+    }
    ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
     "parse": "complete",
@@ -57732,7 +57874,7 @@
     "secondSource": "match",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "all"
    }
   },
   {
@@ -60135,10 +60277,20 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "adjustment interpretation (nightshade-desecrating-aura-grapple)"
+   "rulings": [
+    {
+     "id": "cre-003.nightcrawler",
+     "decision": "printed-stands",
+     "reasons": [
+      "adjustment interpretation (nightshade-desecrating-aura-grapple)"
+     ],
+     "decidedBy": "owner",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on grapple and reach: \"Die gedruckten Werte\"). The printed grapple +45 stands; it includes the +2 the desecrating aura gives on attack rolls."
+    }
    ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
     "parse": "complete",
@@ -60147,7 +60299,7 @@
     "secondSource": "match",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "all"
    }
   },
   {
@@ -60580,10 +60732,20 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "adjustment interpretation (nightshade-desecrating-aura-grapple)"
+   "rulings": [
+    {
+     "id": "cre-003.nightwalker",
+     "decision": "printed-stands",
+     "reasons": [
+      "adjustment interpretation (nightshade-desecrating-aura-grapple)"
+     ],
+     "decidedBy": "owner",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on grapple and reach: \"Die gedruckten Werte\"). The printed grapple +34 stands; it includes the +2 the desecrating aura gives on attack rolls."
+    }
    ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
     "parse": "complete",
@@ -60592,7 +60754,7 @@
     "secondSource": "match",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "all"
    }
   },
   {
@@ -61026,10 +61188,20 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "adjustment interpretation (nightshade-desecrating-aura-grapple)"
+   "rulings": [
+    {
+     "id": "cre-003.nightwing",
+     "decision": "printed-stands",
+     "reasons": [
+      "adjustment interpretation (nightshade-desecrating-aura-grapple)"
+     ],
+     "decidedBy": "owner",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on grapple and reach: \"Die gedruckten Werte\"). The printed grapple +28 stands; it includes the +2 the desecrating aura gives on attack rolls."
+    }
    ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
     "parse": "complete",
@@ -61038,7 +61210,7 @@
     "secondSource": "match",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "all"
    }
   },
   {
@@ -66625,11 +66797,21 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "check flag (attack-1-1-bonus)",
-    "check flag (attack-1-2-bonus)"
+   "rulings": [
+    {
+     "id": "cre-003.pseudodragon",
+     "decision": "printed-stands",
+     "reasons": [
+      "check flag (attack-1-1-bonus)",
+      "check flag (attack-1-2-bonus)"
+     ],
+     "decidedBy": "owner",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on natural attacks: \"Die gedruckten Werte\"). The printed sting +4 and bite -1 stand; with Weapon Finesse the rules give +6 and +1."
+    }
    ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
     "parse": "complete",
@@ -66638,7 +66820,7 @@
     "secondSource": "match",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "all"
    }
   },
   {
@@ -72593,10 +72775,20 @@
     ],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "check flag (feat-count)"
+   "rulings": [
+    {
+     "id": "cre-003.androsphinx",
+     "decision": "printed-stands",
+     "reasons": [
+      "check flag (feat-count)"
+     ],
+     "decidedBy": "owner",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on calculation errors with a clear rules value: \"Die gedruckten Werte\"). The printed six feats stand; 12 HD give five."
+    }
    ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
     "parse": "complete",
@@ -72605,7 +72797,7 @@
     "secondSource": "match",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "all"
    }
   },
   {
@@ -72959,10 +73151,20 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "check flag (ac-flat-footed)"
+   "rulings": [
+    {
+     "id": "cre-003.spectre",
+     "decision": "printed-stands",
+     "reasons": [
+      "check flag (ac-flat-footed)"
+     ],
+     "decidedBy": "owner",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on touch and flat-footed armor class: \"Die gedruckten Werte\"). The printed flat-footed armor class 13 stands; the printed components give 12."
+    }
    ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
     "parse": "complete",
@@ -72971,7 +73173,7 @@
     "secondSource": "match",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "all"
    }
   },
   {
@@ -74936,10 +75138,20 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "check flag (ac-flat-footed)"
+   "rulings": [
+    {
+     "id": "cre-003.grig",
+     "decision": "printed-stands",
+     "reasons": [
+      "check flag (ac-flat-footed)"
+     ],
+     "decidedBy": "owner",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on touch and flat-footed armor class: \"Die gedruckten Werte\"). The printed flat-footed armor class 16 stands; the printed components give 14."
+    }
    ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
     "parse": "complete",
@@ -74948,7 +75160,7 @@
     "secondSource": "match",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "all"
    }
   },
   {
@@ -76771,10 +76983,22 @@
      }
     ]
    },
+   "rulings": [
+    {
+     "id": "cre-003.bat-swarm",
+     "decision": "printed-stands",
+     "reasons": [
+      "check flag (ac-flat-footed)",
+      "check flag (ac-touch)"
+     ],
+     "decidedBy": "owner",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on touch and flat-footed armor class: \"Die gedruckten Werte\"). The printed touch armor class 14 and flat-footed armor class 12 stand; the printed components give 16 and 14. The errata question (immunity to weapon damage) is not part of this ruling."
+    }
+   ],
    "status": "review",
    "reviewReasons": [
-    "check flag (ac-flat-footed)",
-    "check flag (ac-touch)",
     "errata interpretation (mm-2006.swarm.bat-swarm)"
    ],
    "verification": {
@@ -76785,7 +77009,7 @@
     "secondSource": "match",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "some"
    }
   },
   {
@@ -78245,9 +78469,21 @@
      }
     ]
    },
+   "rulings": [
+    {
+     "id": "cre-003.rat-swarm",
+     "decision": "printed-stands",
+     "reasons": [
+      "check flag (hp-average)"
+     ],
+     "decidedBy": "owner",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on calculation errors with a clear rules value: \"Die gedruckten Werte\"). The printed 13 hit points stand; 4d8 averages 18."
+    }
+   ],
    "status": "review",
    "reviewReasons": [
-    "check flag (hp-average)",
     "errata skill not listed (mm-2006.weapon-finesse.rat-swarm)"
    ],
    "verification": {
@@ -78258,7 +78494,7 @@
     "secondSource": "match",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "some"
    }
   },
   {
@@ -82089,10 +82325,20 @@
     ],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "check flag (ac-touch)"
+   "rulings": [
+    {
+     "id": "cre-003.vargouille",
+     "decision": "printed-stands",
+     "reasons": [
+      "check flag (ac-touch)"
+     ],
+     "decidedBy": "owner",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on touch and flat-footed armor class: \"Die gedruckten Werte\"). The printed touch armor class 11 stands; the printed components give 12."
+    }
    ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
     "parse": "complete",
@@ -82101,7 +82347,7 @@
     "secondSource": "explained",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "all"
    }
   },
   {
@@ -84000,11 +84246,21 @@
     ],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "check flag (attack-1-2-damage)",
-    "check flag (attack-1-4-damage)"
+   "rulings": [
+    {
+     "id": "cre-003.wyvern",
+     "decision": "printed-stands",
+     "reasons": [
+      "check flag (attack-1-2-damage)",
+      "check flag (attack-1-4-damage)"
+     ],
+     "decidedBy": "owner",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on natural attacks: \"Die gedruckten Werte\"). The printed damage bonus +4 of the secondary attacks stands; half of Str 19 gives +2."
+    }
    ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
     "parse": "complete",
@@ -84013,7 +84269,7 @@
     "secondSource": "match",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "all"
    }
   },
   {
@@ -84584,10 +84840,20 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "check flag (attack-2-1-bonus)"
+   "rulings": [
+    {
+     "id": "cre-003.xill",
+     "decision": "printed-stands",
+     "reasons": [
+      "check flag (attack-2-1-bonus)"
+     ],
+     "decidedBy": "owner",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on natural attacks: \"Die gedruckten Werte\"). The printed +5 of the \"4 claws\" option stands; as natural attacks the rules give +7."
+    }
    ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
     "parse": "complete",
@@ -84596,7 +84862,7 @@
     "secondSource": "explained",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "all"
    }
   },
   {
@@ -96513,10 +96779,20 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "check flag (grapple)"
+   "rulings": [
+    {
+     "id": "cre-003.octopus",
+     "decision": "printed-stands",
+     "reasons": [
+      "check flag (grapple)"
+     ],
+     "decidedBy": "owner",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on grapple and reach: \"Die gedruckten Werte\"). The printed grapple +2 stands; without a racial bonus named in the text the rules give -2."
+    }
    ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
     "parse": "complete",
@@ -96525,7 +96801,7 @@
     "secondSource": "match",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "all"
    }
   },
   {
