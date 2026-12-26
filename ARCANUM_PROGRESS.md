@@ -1402,3 +1402,9 @@ First prerequisite from the independent review before Monster Manual II–V: a p
 - Tests: two new tests in `tests/creature-pilot.test.js` (printed values stand, a corrected line evaluated again, partial rulings, a correction that raises a new question, stale or ineffective rulings, validation); the example rulings exist only in the tests. Creature tests 14 + 10 + 13 pass; preflight passes.
 
 Data effect: none except the review reason wording (37 review, 0 ruled). Not done: the DM's decisions themselves; A1, A3–A6.
+
+## Creature IDs in the catalog gate and the precedence workflow (CRE-007 item A6) · 26 December 2026 (version label assigned at merge)
+
+- Catalog ID stability gate (`scripts/build/catalog-ids.mjs`): new catalog shape `creatures`; `src/rules-data/creatures/monster-manual.json` is a gated catalog, and its 269 creature IDs are recorded in `scripts/build/catalog-ids.json` (17,428 recorded IDs in total). A lost or changed creature ID now fails `npm run build` like a lost spell or class ID, before any consumer stores creature references.
+- Precedence (CRE-002): `PRECEDENCE_RULES` (`statistics-block`, `rules-text`) in `src/engine/creatures.js`; the import validation accepts only these, and the build refuses a rule it does not implement (`rules-text`), so a Monster Manual III import cannot run under the Monster Manual rule by mistake. The workflow effect of `rules-text` is defined in `ARCANUM_CREATURE_DATA.md` (proposed corrections from quoted rules or the creature's own text, confirmed by a DM ruling; called-out exceptions and interpretations excluded); it is implemented with the Monster Manual III import.
+- Tests: `tests/catalog-ids.test.js` (creature catalog: recording, a renamed creature ID fails, malformed file), `tests/creature-pilot.test.js` (unimplemented precedence stops the build, unknown rule fails validation).

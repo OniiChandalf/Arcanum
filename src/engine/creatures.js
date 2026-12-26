@@ -23,6 +23,12 @@ export const CREATURE_STATUSES=['consistent','review','ruled'];
 // printed-stands keeps the printed values; corrected replaces lines of the
 // text the statistics are read from.
 export const RULING_DECISIONS=['printed-stands','corrected'];
+// The precedence rule of a book's errata (CRE-002): statistics-block (MM, MM
+// II: the statistics block supersedes the descriptive text) or rules-text
+// (MM III: the rules text is correct, the statistics block is not). Only
+// statistics-block is implemented; see ARCANUM_CREATURE_DATA.md, Precedence.
+export const PRECEDENCE_RULES=['statistics-block','rules-text'];
+export const IMPLEMENTED_PRECEDENCE=['statistics-block'];
 const DATE=/^\d{4}-\d{2}-\d{2}$/;
 export const SRD_AGREEMENTS=['match','explained','differs'];
 // srd-editorial, srd-wording and srd-defect keep the printed line;
@@ -284,7 +290,7 @@ export function validateCreatureImport(c){
  if(c?.kind!=='creature-import'||c.schemaVersion!==1)return ['Unexpected creature import schema.'];
  if(!SLUG.test(c.bookId||''))errors.push('bookId');
  for(const k of ['creaturePages','errataPages'])if(!isInt(c[k]?.first)||!isInt(c[k]?.last)||c[k].first>c[k].last)errors.push(k);
- if(!nonEmpty(c.precedence?.rule))errors.push('precedence rule');
+ if(!PRECEDENCE_RULES.includes(c.precedence?.rule))errors.push('precedence rule: one of '+PRECEDENCE_RULES.join(', '));
  validateSources(c.precedence?.sources,'precedence',errors);
  const target=t=>isStr(t)&&t.startsWith(c.bookId+'.')&&SLUG.test(t.slice(c.bookId.length+1));
  const ids=new Set();

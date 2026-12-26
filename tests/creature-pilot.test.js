@@ -193,3 +193,10 @@ test('DM rulings: stale, unknown or ineffective rulings fail the build; incomple
  delete record.reviewReasons;
  assert.ok(validateCreatureRecord(record,'monster-manual').some(e=>/ruled needs rulings/.test(e)));
 });
+
+test('a precedence rule that is not implemented stops the build; an unknown rule fails validation', ()=>{
+ const precedence={...inputs.config.precedence,rule:'rules-text'};
+ assert.throws(()=>buildMonsterPilot({...inputs,config:{...inputs.config,precedence}}),/Precedence rule not implemented yet/);
+ assert.deepEqual(validateCreatureImport({...inputs.config,precedence}),[]);
+ assert.ok(validateCreatureImport({...inputs.config,precedence:{...precedence,rule:'text'}}).some(e=>/precedence rule/.test(e)));
+});

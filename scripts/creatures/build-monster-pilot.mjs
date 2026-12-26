@@ -12,7 +12,7 @@ import {extractClassicStatBlocks} from './extract-classic.mjs';
 import {srdStatBlockTables} from './srd-statblocks.mjs';
 import {CLASSIC_LABELS,joinLines,citationText,parseStatBlock} from '../../src/engine/creature-statblock.js';
 import {runCreatureChecks,checkSummary} from '../../src/engine/creature-checks.js';
-import {DIFFERENCE_KINDS,CORRECTING_KINDS,LINE_LABELS} from '../../src/engine/creatures.js';
+import {DIFFERENCE_KINDS,CORRECTING_KINDS,LINE_LABELS,IMPLEMENTED_PRECEDENCE} from '../../src/engine/creatures.js';
 import {roundTripMismatches} from '../../src/engine/creature-roundtrip.js';
 
 export const OUTPUT='src/rules-data/creatures/monster-manual.json';
@@ -182,6 +182,9 @@ function applyErratum(stats,e,errataBlocks,book){
 
 export function buildMonsterPilot({book,compendium,config}){
  if(config?.kind!=='creature-import'||config.schemaVersion!==1)throw Error('Unsupported creature import file.');
+ // A book whose errata make the rules text win (Monster Manual III) needs the
+ // precedence workflow first; it is not silently read like the Monster Manual.
+ if(!IMPLEMENTED_PRECEDENCE.includes(config.precedence?.rule))throw Error('Precedence rule not implemented yet (CRE-002): '+config.precedence?.rule);
  const {blocks,skipped}=extractClassicStatBlocks(book,config.creaturePages);
  const errataBlocks=extractClassicStatBlocks(book,config.errataPages).blocks;
  const {blocks:srd,problems:srdProblems}=srdStatBlockTables(compendium);

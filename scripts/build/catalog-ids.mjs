@@ -1,7 +1,9 @@
 // Catalog ID stability (IMP-005, IMP-003).
 //
 // Saved characters refer to catalog content by ID: spells, feats, items, book
-// options, skill tricks, powers, classes and races. A regenerated catalog that
+// options, skill tricks, powers, classes and races. Structured creature
+// records (src/rules-data/creatures/) are recorded too, before any consumer
+// (combat tracker, companions) stores creature references (CRE-007, A6). A regenerated catalog that
 // loses or re-types an ID silently breaks those references (a lost spell ID
 // drops its school, a lost class ID becomes an unknown class). This module
 // compares the current catalogs with a reviewed, recorded list of IDs.
@@ -21,7 +23,8 @@ export const CATALOGS=[
  {file:'src/book-classes.json',shape:'classes'},
  {file:'src/srd-classes.json',shape:'classes'},
  {file:'src/psionic-classes.json',shape:'classes'},
- {file:'src/book-races.json',shape:'races'}
+ {file:'src/book-races.json',shape:'races'},
+ {file:'src/rules-data/creatures/monster-manual.json',shape:'creatures'}
 ];
 // Catalogs whose entries are looked up together by ID in the app.
 export const SHARED_LOOKUP=[['public/book-options.json','public/compendium.json']];
@@ -44,6 +47,12 @@ export function catalogRows(shape,data){
    if(c&&typeof c.id==='string'&&c.id!==id)problems.push(`Class key ${id} holds a record with ID ${c.id}.`);
    rows.push({id,kind:'class',bookId:text(c?.bookId)});
   }
+ }else if(shape==='creatures'){
+  if(data?.kind!=='creature-data'||!Array.isArray(data.creatures))return {rows,problems:['Creature file is not creature data.']};
+  data.creatures.forEach((c,i)=>{
+   if(!c||typeof c.id!=='string'||!c.id){problems.push(`Creature ${i} has no ID.`);return;}
+   rows.push({id:c.id,kind:'creature',bookId:text(data.bookId)});
+  });
  }else problems.push('Unknown catalog shape: '+shape);
  return {rows,problems};
 }

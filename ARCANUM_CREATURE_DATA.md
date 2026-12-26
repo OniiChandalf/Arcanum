@@ -30,7 +30,7 @@ Decided per the review's recommendation (owner rule of 26 Dec 2026: a recommenda
 
 ## Record fields
 
-- `id` (`<bookId>.<slug>`), `name` (the SRD name), `heading` (the printed heading).
+- `id` (`<bookId>.<slug>`, the slug of the SRD name for the Monster Manual), `name` (the SRD name), `heading` (the printed heading). Creature IDs are recorded in the catalog ID stability gate (`scripts/build/catalog-ids.json`, IMP-005): a lost or changed ID fails `npm run build` unless a reviewed retired record names it, so a later change of how IDs are derived (for example from printed names when there is no SRD name) must keep the recorded IDs.
 - `source`: `bookId`, `pdfPage`, `printedPage`, `extractedPageSha256`, optional `continuedOn` (pages the block continues on).
 - `lines`: printed lines by label ("Size and Type" plus the 21 classic labels): `text`, optional `pdfPage` (when not the source page) and `printedLabel` (when the book misprints the label, for example "AC:").
 - `classLevels`: true for blocks with character class levels (type checks skipped).
@@ -76,7 +76,13 @@ Review cases are the DM's to decide. A decision is recorded in the `rulings` lis
 
 ## Precedence (CRE-002)
 
-The import file records the precedence rule of the book's errata. For the Monster Manual: "A monster's statistics block supersedes the descriptive text" (errata p. 329). Checks compare the stat block with the general rules, not with the descriptive text, and never replace a printed value. The opposite Monster Manual III rule must be recorded in that book's import file when it is imported.
+The import file records the precedence rule of the book's errata: `statistics-block` or `rules-text`. For the Monster Manual: "A monster's statistics block supersedes the descriptive text" (errata p. 329); Monster Manual II has the same rule. Monster Manual III has the opposite one: "the primary source (actual rules text) is correct and any secondary reference (such as in a monster's statistics block) is incorrect. Exceptions to the rule will be called out specifically."
+
+What the rule changes in the workflow (defined 26 Dec 2026, review item A6):
+
+- `statistics-block` (implemented): a check flag is a question for the DM. The printed value stands until a DM ruling; the creature is in review. Adjustments may only explain a printed value with the creature's own text.
+- `rules-text` (Monster Manual III; not implemented): a disagreement between the statistics block and rules text is settled by the book's own errata in favour of the rules text. The build will therefore carry, for each flag whose expected value comes from a quoted rule or from the creature's own text, the rules value as a proposed correction; the creature stays in review until a DM ruling confirms the corrections (a confirmation may cover all proposed corrections of a book at once). Values the errata call out as exceptions keep the printed value. Flags that rest on an interpretation (CRE-005) get no proposed correction.
+- The build refuses an import file whose precedence rule is not implemented, so a Monster Manual III import cannot run under the Monster Manual rule by mistake.
 
 ## SRD differences
 
