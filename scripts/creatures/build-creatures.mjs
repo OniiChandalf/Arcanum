@@ -392,7 +392,7 @@ export function buildCreatureFile({book,compendium,config,secondReading=null}){
   if(unparsed.length)record.unparsed=unparsed;
   record.checks=ev.checks;
   if(reviews.length)record.pageReviews=reviews.map(r=>{const findings=(r.findings||[]).filter(f=>f.target===id).map(({line,note})=>({line,note}));return {id:r.id,reviewedBy:r.reviewedBy,reviewed:r.reviewed,method:r.method,...(findings.length?{findings}:{})};});
-  if(rulings.length)record.rulings=rulings.map(r=>({id:r.id,decision:r.decision,reasons:[...r.reasons].sort(),...(r.corrections?{corrections:r.corrections}:{}),decidedBy:r.decidedBy,decided:r.decided,issue:r.issue,rule:r.rule}));
+  if(rulings.length)record.rulings=rulings.map(r=>({id:r.id,decision:r.decision,reasons:[...r.reasons].sort(),...(r.corrections?{corrections:r.corrections}:{}),decidedBy:r.decidedBy,...(r.recommendedBy?{recommendedBy:r.recommendedBy}:{}),decided:r.decided,issue:r.issue,rule:r.rule}));
   // Reasons a correction removed are gone from ev.reasons; reasons a
   // correction introduced are not settled and stay open.
   const open=[...ev.reasons].filter(x=>!settled.has(x));
