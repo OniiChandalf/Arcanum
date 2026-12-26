@@ -35,6 +35,7 @@ export function featCount(feat){
  return m?Number(m[1]||m[2]):1;
 }
 const baseName=feat=>featKey(feat.name.replace(/\s*(?:\((\d+)\)|×\s*(\d+))\s*$/,''));
+const ABILITY_DAMAGE=/^(?:Str|Dex|Con|Int|Wis|Cha)\b/;
 const hasFeat=(c,name)=>(c.feats||[]).some(f=>baseName(f)===featKey(name));
 const featTimes=(c,name)=>(c.feats||[]).filter(f=>baseName(f)===featKey(name)).reduce((s,f)=>s+featCount(f),0);
 const totalHitDice=c=>(c.hitDice?.dice||[]).reduce((s,d)=>s+d.count,0);
@@ -74,6 +75,17 @@ function applyAdjustments(c,out,adjustments){
   const res=a.checks.map(patternRe);
   const hits=out.filter(r=>r.result!=='skip'&&res.some(re=>re.test(r.id)));
   if(!hits.length)throw Error('Adjustment matches no check: '+a.id);
+  // A reach the creature's own text gives (boneclaw: reaching claws)
+  // replaces the reach of the size table; the space is still checked.
+  if(a.reach!==undefined){
+   for(const r of hits){
+    if(r.id!=='space-reach')throw Error('Reach adjustment on another check: '+a.id+' '+r.id);
+    r.expected=`${String(r.expected).split('/')[0]}/${a.reach}`;
+    r.result=r.expected===r.actual?'pass':'flag';
+    (r.adjustments||=[]).push({id:a.id,value:a.reach});
+   }
+   continue;
+  }
   const delta=adjustmentDelta(c,a);
   for(const r of hits){
    if(!Number.isInteger(r.expected)||!Number.isInteger(r.actual))throw Error('Adjustment on a non-numeric check: '+a.id+' '+r.id);
@@ -97,16 +109,29 @@ export function runCreatureChecks(c,context={}){
 
  // Hit points: average of the dice, rounded down, plus the listed bonus.
  if(c.hitDice){
-  const avg=Math.floor(c.hitDice.dice.reduce((s,d)=>s+d.count*(d.die+1)/2,0)+c.hitDice.bonus);
+  // The "plus N" hit points Monster Manual III prints apart count with the bonus.
+  const printedBonus=c.hitDice.bonus+(c.hitDice.plus??0);
+  const avg=Math.floor(c.hitDice.dice.reduce((s,d)=>s+d.count*(d.die+1)/2,0)+printedBonus);
   out.push(result('hp-average',avg===c.hitDice.hp,avg,c.hitDice.hp,null,['hitPoints']));
-  // Bonus hit points: Constitution modifier per Hit Die, Toughness, construct size bonus.
+  // Bonus hit points: Constitution modifier per Hit Die, Toughness, Improved
+  // Toughness (1 per Hit Die), unholy toughness (Charisma modifier per Hit
+  // Die, a quality defined in the creature's own entry), construct size bonus.
+  const n=wholeHitDice(c);
   const toughness=featTimes(c,rules.toughness.feat)*rules.toughness.hitPoints;
-  const construct=c.type==='construct'?rules.constructBonusHitPoints[c.size]??0:0;
-  const expected=mod('con')*wholeHitDice(c)+toughness+construct;
-  const parts=[`Con ${mod('con')} × ${wholeHitDice(c)} HD`];
+  const improved=hasFeat(c,rules.improvedToughness.feat)?rules.improvedToughness.hitPointsPerHitDie*n:0;
+  const unholy=(c.specialQualities||[]).some(q=>q.toLowerCase()===rules.unholyToughness.quality)?mod(rules.unholyToughness.ability)*n:0;
+  // A living construct gets no size bonus (MM III glossary).
+  const living=(c.subtypes||[]).includes(rules.livingConstruct.subtype);
+  const construct=c.type==='construct'&&!living?rules.constructBonusHitPoints[c.size]??0:0;
+  const expected=mod('con')*n+toughness+improved+unholy+construct;
+  const parts=[`Con ${mod('con')} × ${n} HD`];
   if(toughness)parts.push(`Toughness +${toughness}`);
+  if(improved)parts.push(`Improved Toughness +${improved}`);
+  if(unholy)parts.push(`unholy toughness Cha ${mod(rules.unholyToughness.ability)} × ${n} HD`);
   if(construct)parts.push(`construct size +${construct}`);
-  out.push(result('hp-bonus',expected===c.hitDice.bonus,expected,c.hitDice.bonus,parts.join(', '),['hitPoints','toughness','constructs','nonabilities']));
+  if(c.hitDice.plus!==undefined)parts.push(`printed ${c.hitDice.bonus?(c.hitDice.bonus>0?'+':'')+c.hitDice.bonus+' ':''}plus ${c.hitDice.plus}`);
+  if(living)parts.push('living construct: no size bonus');
+  out.push(result('hp-bonus',expected===printedBonus,expected,printedBonus,parts.join(', '),['hitPoints','toughness',...(improved?['improvedToughness']:[]),...(unholy?['unholyToughness']:[]),'constructs',...(living?['livingConstruct']:[]),'nonabilities']));
   if(classLevels||!tr)out.push(skip('hit-die',classLevels?'class levels':'unknown type',['typeTable']));
   else out.push(result('hit-die',c.hitDice.dice.every(d=>d.die===tr.hitDie),tr.hitDie,c.hitDice.dice.map(d=>d.die).join('+'),featureType,['typeTable']));
  }else out.push(skip('hp-average','Hit Dice not read',['hitPoints']));
@@ -143,9 +168,17 @@ export function runCreatureChecks(c,context={}){
   // Dexterity entry larger than the modifier is a flag.
   out.push(result('ac-dex',armored?dexComp<=mod('dex'):dexComp===mod('dex'),mod('dex'),dexComp,armored?'armor can cap the Dexterity bonus':null,['armorClass']));
   const touch=ac.total-sum(['armor','shield','natural']);
-  out.push(result('ac-touch',touch===ac.touch,touch,ac.touch,'total without armor, shield and natural armor',['armorClass']));
+  // Components named for a feat (Two-Weapon Defense, Mithral Body) count by
+  // the bonus type the feat gives (armorClassComponents).
+  const featComponent=ac.components.some(x=>/two-weapon defense|(?:mithral|adamantine) body/i.test(x.label.replace(/- /g,'-')));
+  out.push(result('ac-touch',touch===ac.touch,touch,ac.touch,'total without armor, shield and natural armor',['armorClass',...(featComponent?['armorClassComponents']:[])]));
   const flat=ac.total-Math.max(0,dexComp)-sum(['dodge']);
+  // Uncanny dodge keeps the Dexterity bonus when flat-footed. Monster Manual
+  // III (and its errata) print that value; the Monster Manual prints the
+  // value without the bonus (astral deva). Either form passes (CRE-005).
+  const uncanny=(c.specialQualities||[]).some(q=>q.toLowerCase()===rules.uncannyDodge.quality);
   if(ac.flatFooted===null)out.push(skip('ac-flat-footed','no flat-footed value printed (see text)',['armorClass']));
+  else if(uncanny&&flat!==ac.total)out.push(result('ac-flat-footed',ac.flatFooted===ac.total||ac.flatFooted===flat,`${ac.total} or ${flat}`,ac.flatFooted,'uncanny dodge: total with the Dexterity bonus, or without it as printed in the Monster Manual',['armorClass','uncannyDodge']));
   else out.push(result('ac-flat-footed',flat===ac.flatFooted,flat,ac.flatFooted,'total without a Dexterity bonus and dodge bonuses',['armorClass']));
  }
 
@@ -166,10 +199,17 @@ export function runCreatureChecks(c,context={}){
   const fits=(s,good)=>c.saves?.[s]===base(good,n)+extra(s);
   let goodOptions;
   if(tr.goodSavesBySubtype){
-   // An elemental with two element subtypes (thoqqua: earth and fire) may
-   // use the good save of either.
+   // An elemental with several element subtypes may use the good save of
+   // any one of its elements (thoqqua, earth and fire: Fort only) or the
+   // good saves of all of them (Monster Manual III omnimental, all four
+   // elements: Fort and Ref). The type rule names one element; both
+   // readings are accepted (CRE-005).
    const subs=Object.keys(tr.goodSavesBySubtype).filter(k=>(c.subtypes||[]).includes(k));
    goodOptions=subs.length?subs.map(k=>tr.goodSavesBySubtype[k]):null;
+   if(subs.length>1){
+    const all=['fort','ref','will'].filter(x=>goodOptions.some(g=>g.includes(x)));
+    if(!goodOptions.some(g=>g.length===all.length))goodOptions.push(all);
+   }
   }else if(tr.goodSavesAnyOne)goodOptions=[['fort'],['ref'],['will']];
   else if(tr.optionalGoodSaves)goodOptions=[tr.goodSaves,[...tr.goodSaves,...tr.optionalGoodSaves]];
   else goodOptions=[tr.goodSaves];
@@ -226,6 +266,9 @@ export function runCreatureChecks(c,context={}){
    out.push(result(`${id}-${i+1}-bonus`,expected===a.bonuses[0],expected,a.bonuses[0],`${a.count>1?a.count+' ':''}${a.weapon}: BAB ${c.baseAttack}, ${a.kind.startsWith('ranged')?'Dex':finesse&&mod('dex')>strMod?'Dex (Weapon Finesse)':'Str'} ${ability}, size ${size.acAttack}${focus?', Weapon Focus +1':''}${primary?'':`, secondary ${penalty}${a.footnote?' (footnote: herbivore)':''}`}`,['attacks','sizeTable','weaponFocus',...(a.footnote?['herbivores']:[])]));
    const dm=/^\s*\d+d\d+\s*(?:([+–−-])\s*(\d+))?(?![d\d])/.exec(String(a.damage||''));
    if(!dm||a.kind.startsWith('ranged')){out.push(skip(`${id}-${i+1}-damage`,'damage not read or ranged',['damage']));return;}
+   // Damage that is ability damage only ("1d2 Wis") is not a hit point
+   // damage roll; Strength is not checked on it.
+   if(ABILITY_DAMAGE.test(a.damageParts?.[0]?.components[0]?.type||'')){out.push(skip(`${id}-${i+1}-damage`,'ability damage, no hit point damage roll',['damage']));return;}
    const listed=dm[1]?(dm[1]==='+'?1:-1)*Number(dm[2]):0;
    const exp=strMod<=0?strMod:primary?(total===1?Math.floor(strMod*1.5):strMod):Math.floor(strMod/2);
    out.push(result(`${id}-${i+1}-damage`,exp===listed,exp,listed,`${primary?(total===1?'sole natural weapon, 1-1/2 × Str':'primary, Str'):'secondary, 1/2 Str'} ${strMod}`,['damage']));

@@ -83,19 +83,35 @@ test('natural attacks: secondary attacks, Multiattack and herbivore footnotes', 
  assert.ok(h.rules.includes('herbivores'));
 });
 
-test('swarms occupy 10 feet with reach 0; elementals with two element subtypes', ()=>{
+test('swarms occupy 10 feet with reach 0; elementals with several element subtypes', ()=>{
  const swarm=creature('Tiny Animal (Swarm)',{'Space/Reach':'10 ft./0 ft.','Attack':'Swarm (1d6)','Full Attack':'Swarm (1d6)'});
  assert.equal(byId(runCreatureChecks(swarm),'space-reach').result,'pass');
  const thoqqua=creature('Medium Elemental (Earth, Extraplanar, Fire)',{'Hit Dice':'3d8+3 (16 hp)','Base Attack/Grapple':'+2/+3','Saves':'Fort +4, Ref +2, Will +2','Abilities':'Str 15, Dex 13, Con 13, Int 6, Wis 12, Cha 10','Feats':'Alertness, Track','Attack':'Slam +3 melee (1d6+3)','Full Attack':'Slam +3 melee (1d6+3)'});
  // Monster Manual thoqqua (p. 242): earth and fire subtypes, good Fort only.
  const t=runCreatureChecks(thoqqua);
  assert.deepEqual(['save-fort','save-ref','save-will'].map(id=>byId(t,id).result),['pass','pass','pass']);
- // The good save set is chosen jointly: Fort and Ref both good fits neither set.
+ // The good saves of all its elements are accepted too (Monster Manual III
+ // omnimental, all four elements: Fort and Ref good).
  const both=runCreatureChecks({...thoqqua,saves:{fort:4,ref:4,will:2}});
- assert.equal(['save-fort','save-ref'].filter(id=>byId(both,id).result==='flag').length,1);
+ assert.deepEqual(['save-fort','save-ref','save-will'].map(id=>byId(both,id).result),['pass','pass','pass']);
+ assert.match(byId(both,'save-ref').detail,/chosen jointly: fort, ref/);
+ // The set is chosen jointly: a good Will fits no set of an earth and fire elemental.
+ const will=runCreatureChecks({...thoqqua,saves:{fort:4,ref:2,will:4}});
+ assert.deepEqual(['save-fort','save-ref','save-will'].map(id=>byId(will,id).result),['pass','pass','flag']);
  const humanoid=creature('Medium Humanoid (Reptilian)',{'Hit Dice':'2d8+2 (11 hp)','Saves':'Fort +4, Ref +4, Will +3','Abilities':'Str 13, Dex 13, Con 13, Int 9, Wis 12, Cha 6','Feats':'Alertness'});
  const h=runCreatureChecks(humanoid);
  assert.equal(['save-fort','save-ref','save-will'].filter(id=>byId(h,id).result==='flag').length,2);
+});
+
+test('a reach the creature text gives replaces the size table reach; the space is still checked', ()=>{
+ const c=creature('Large Undead',{'Space/Reach':'10 ft./20 ft.'});
+ const plain=byId(runCreatureChecks(c),'space-reach');
+ assert.deepEqual([plain.result,plain.expected,plain.actual],['flag','10/10 or 5','10/20']);
+ const r=byId(runCreatureChecks(c,{adjustments:[{id:'reaching-claws',checks:['space-reach'],reach:20}]}),'space-reach');
+ assert.deepEqual([r.result,r.expected,r.adjustments],['pass','10/20',[{id:'reaching-claws',value:20}]]);
+ const wrongSpace=byId(runCreatureChecks({...c,spaceReach:{space:15,reach:20}},{adjustments:[{id:'reaching-claws',checks:['space-reach'],reach:20}]}),'space-reach');
+ assert.equal(wrongSpace.result,'flag');
+ assert.throws(()=>runCreatureChecks(c,{adjustments:[{id:'bad',checks:['grapple','space-reach'],reach:20}]}),/Reach adjustment on another check/);
 });
 
 test('reviewed adjustments change expected values only and must match a check', ()=>{

@@ -79976,7 +79976,7 @@
         57
        ],
        "kind": "melee",
-       "damage": "4d8+17/ 18–20/×3",
+       "damage": "4d8+17/18–20/×3",
        "damageParts": [
         {
          "components": [
