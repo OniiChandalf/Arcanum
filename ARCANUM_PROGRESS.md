@@ -1440,6 +1440,8 @@ Data effect: none except the review reason wording (37 review, 0 ruled). Full re
 - Result: 261 creatures with senses, 68 with damage reduction, 49 with spell resistance, 76 with immunities, 36 with energy resistances. Three printing problems surface and go to DM review: Derro and Ghaele (a missing comma merges spell resistance with the next entry), Rust Monster ("Darkvision" without a range). Status: 229 consistent, 40 review.
 - Tests: `tests/creature-statblock.test.js` (every form, misfits reported), `tests/creature-pilot.test.js` (pilot values, errata, the three review cases).
 
+Verification of items A6, A4 and A3 (merged as PR 37): full regression on `a873a8f`, `node --test --test-concurrency=1 --test-timeout=1200000 tests/*.test.js`: 875 passed / 0 failed / 10 skipped (`add-book`, no pinned toolchain), 26.9 min; `npm run build` passed (catalog IDs stable: 17,428 recorded IDs present; Worker built with 37 reference files).
+
 ## Creature build and preflight for several books (CRE-007 item A5) · 26 December 2026 (version label assigned at merge)
 
 - `scripts/creatures/build-monster-pilot.mjs` → `scripts/creatures/build-creatures.mjs`: builds every book with an import file (`src/rules-data/creatures/<bookId>-import.json` → `<bookId>.json`), or one with `--book`; `--check` compares. `EXTRACTORS` maps each verified format to its stat block reader (`classic-3.5` only). The second source is optional: the import file declares `secondSource: {kind: srd, required}`; without it, creatures are kept without `secondSource` and go to review ("no second source"). Errata printed in the book are optional; the heading pattern of the errata index moves into the import file (`errataHeadingPattern`).
