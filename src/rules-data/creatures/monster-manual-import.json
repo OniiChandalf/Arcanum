@@ -2045,7 +2045,366 @@
   ]
  },
  "rulingsNote": "DM rulings on review reasons (ARCANUM_RULES_ISSUES.md, CRE-003). Each entry: id, target, the review reasons it settles exactly as the build reports them, decision printed-stands (the printed values stand) or corrected (corrections replace lines of the text the statistics are read from), basis campaign-ruling, decidedBy owner, decided date, issue, rule (the decision in words), optional sources. Only the owner decides; an entry is recorded here only from the owner's own decision. A ruling that names a review reason the build no longer produces fails the build.",
- "rulings": [],
+ "rulings": [
+  {
+   "id": "cre-003.gorgon",
+   "target": "monster-manual.gorgon",
+   "reasons": [
+    "check flag (hp-average)"
+   ],
+   "decision": "printed-stands",
+   "basis": "campaign-ruling",
+   "decidedBy": "owner",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on calculation errors with a clear rules value: \"Die gedruckten Werte\"). The printed 85 hit points stand; 8d10+40 averages 84."
+  },
+  {
+   "id": "cre-003.rat-swarm",
+   "target": "monster-manual.rat-swarm",
+   "reasons": [
+    "check flag (hp-average)"
+   ],
+   "decision": "printed-stands",
+   "basis": "campaign-ruling",
+   "decidedBy": "owner",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on calculation errors with a clear rules value: \"Die gedruckten Werte\"). The printed 13 hit points stand; 4d8 averages 18."
+  },
+  {
+   "id": "cre-003.iron-golem",
+   "target": "monster-manual.iron-golem",
+   "reasons": [
+    "check flag (attack-1-1-bonus)",
+    "check flag (base-attack)",
+    "check flag (grapple)"
+   ],
+   "decision": "printed-stands",
+   "basis": "campaign-ruling",
+   "decidedBy": "owner",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on calculation errors with a clear rules value: \"Die gedruckten Werte\"). The printed base attack +12 stands (a construct of 18 HD has +13), and with it the printed grapple +28 and slam +23."
+  },
+  {
+   "id": "cre-003.megaraptor",
+   "target": "monster-manual.megaraptor",
+   "reasons": [
+    "check flag (save-fort)"
+   ],
+   "decision": "printed-stands",
+   "basis": "campaign-ruling",
+   "decidedBy": "owner",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on calculation errors with a clear rules value: \"Die gedruckten Werte\"). The printed Fort +10 of the errata stat block stands; the rules give +11."
+  },
+  {
+   "id": "cre-003.retriever",
+   "target": "monster-manual.retriever",
+   "reasons": [
+    "check flag (hp-bonus)"
+   ],
+   "decision": "printed-stands",
+   "basis": "campaign-ruling",
+   "decidedBy": "owner",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on calculation errors with a clear rules value: \"Die gedruckten Werte\"). The printed +80 construct bonus hit points (135 hp) stand; a Huge construct gets +40 (95 hp)."
+  },
+  {
+   "id": "cre-003.mohrg",
+   "target": "monster-manual.mohrg",
+   "reasons": [
+    "check flag (ac-flat-footed)",
+    "check flag (initiative)"
+   ],
+   "decision": "printed-stands",
+   "basis": "campaign-ruling",
+   "decidedBy": "owner",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on calculation errors with a clear rules value: \"Die gedruckten Werte\"). The printed initiative +9 stands (Dex +4 and Improved Initiative give +8), and so does the printed flat-footed armor class 14 (the rules give 19)."
+  },
+  {
+   "id": "cre-003.dire-shark",
+   "target": "monster-manual.dire-shark",
+   "reasons": [
+    "check flag (feat-count)"
+   ],
+   "decision": "printed-stands",
+   "basis": "campaign-ruling",
+   "decidedBy": "owner",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on calculation errors with a clear rules value: \"Die gedruckten Werte\"). The printed six feats stand; 18 HD give seven."
+  },
+  {
+   "id": "cre-003.androsphinx",
+   "target": "monster-manual.androsphinx",
+   "reasons": [
+    "check flag (feat-count)"
+   ],
+   "decision": "printed-stands",
+   "basis": "campaign-ruling",
+   "decidedBy": "owner",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on calculation errors with a clear rules value: \"Die gedruckten Werte\"). The printed six feats stand; 12 HD give five."
+  },
+  {
+   "id": "cre-003.girallon",
+   "target": "monster-manual.girallon",
+   "reasons": [
+    "check flag (ac-flat-footed)"
+   ],
+   "decision": "printed-stands",
+   "basis": "campaign-ruling",
+   "decidedBy": "owner",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on touch and flat-footed armor class: \"Die gedruckten Werte\"). The printed flat-footed armor class 15 stands; the printed components give 13."
+  },
+  {
+   "id": "cre-003.mimic",
+   "target": "monster-manual.mimic",
+   "reasons": [
+    "check flag (ac-flat-footed)"
+   ],
+   "decision": "printed-stands",
+   "basis": "campaign-ruling",
+   "decidedBy": "owner",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on touch and flat-footed armor class: \"Die gedruckten Werte\"). The printed flat-footed armor class 15 stands; the printed components give 14."
+  },
+  {
+   "id": "cre-003.spectre",
+   "target": "monster-manual.spectre",
+   "reasons": [
+    "check flag (ac-flat-footed)"
+   ],
+   "decision": "printed-stands",
+   "basis": "campaign-ruling",
+   "decidedBy": "owner",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on touch and flat-footed armor class: \"Die gedruckten Werte\"). The printed flat-footed armor class 13 stands; the printed components give 12."
+  },
+  {
+   "id": "cre-003.grig",
+   "target": "monster-manual.grig",
+   "reasons": [
+    "check flag (ac-flat-footed)"
+   ],
+   "decision": "printed-stands",
+   "basis": "campaign-ruling",
+   "decidedBy": "owner",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on touch and flat-footed armor class: \"Die gedruckten Werte\"). The printed flat-footed armor class 16 stands; the printed components give 14."
+  },
+  {
+   "id": "cre-003.vargouille",
+   "target": "monster-manual.vargouille",
+   "reasons": [
+    "check flag (ac-touch)"
+   ],
+   "decision": "printed-stands",
+   "basis": "campaign-ruling",
+   "decidedBy": "owner",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on touch and flat-footed armor class: \"Die gedruckten Werte\"). The printed touch armor class 11 stands; the printed components give 12."
+  },
+  {
+   "id": "cre-003.bat-swarm",
+   "target": "monster-manual.bat-swarm",
+   "reasons": [
+    "check flag (ac-flat-footed)",
+    "check flag (ac-touch)"
+   ],
+   "decision": "printed-stands",
+   "basis": "campaign-ruling",
+   "decidedBy": "owner",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on touch and flat-footed armor class: \"Die gedruckten Werte\"). The printed touch armor class 14 and flat-footed armor class 12 stand; the printed components give 16 and 14. The errata question (immunity to weapon damage) is not part of this ruling."
+  },
+  {
+   "id": "cre-003.belker",
+   "target": "monster-manual.belker",
+   "reasons": [
+    "check flag (attack-1-2-bonus)",
+    "check flag (attack-1-3-bonus)"
+   ],
+   "decision": "printed-stands",
+   "basis": "campaign-ruling",
+   "decidedBy": "owner",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on natural attacks: \"Die gedruckten Werte\"). The printed +4 for the secondary bite and claws stands; the natural attack rules give +7."
+  },
+  {
+   "id": "cre-003.babau",
+   "target": "monster-manual.babau",
+   "reasons": [
+    "check flag (attack-1-2-bonus)"
+   ],
+   "decision": "printed-stands",
+   "basis": "campaign-ruling",
+   "decidedBy": "owner",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on natural attacks: \"Die gedruckten Werte\"). The printed +7 for the secondary bite stands; the natural attack rules give +10."
+  },
+  {
+   "id": "cre-003.balor",
+   "target": "monster-manual.balor",
+   "reasons": [
+    "check flag (attack-2-1-damage)"
+   ],
+   "decision": "printed-stands",
+   "basis": "campaign-ruling",
+   "decidedBy": "owner",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on natural attacks: \"Die gedruckten Werte\"). The printed slam damage 1d10+7 stands; Str 35 gives 1d10+12."
+  },
+  {
+   "id": "cre-003.bralani",
+   "target": "monster-manual.bralani",
+   "reasons": [
+    "check flag (attack-3-1-damage)"
+   ],
+   "decision": "printed-stands",
+   "basis": "campaign-ruling",
+   "decidedBy": "owner",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on natural attacks: \"Die gedruckten Werte\"). The printed slam damage 1d6+4 stands; as the sole natural weapon with Str 18 the rules give 1d6+6."
+  },
+  {
+   "id": "cre-003.wyvern",
+   "target": "monster-manual.wyvern",
+   "reasons": [
+    "check flag (attack-1-2-damage)",
+    "check flag (attack-1-4-damage)"
+   ],
+   "decision": "printed-stands",
+   "basis": "campaign-ruling",
+   "decidedBy": "owner",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on natural attacks: \"Die gedruckten Werte\"). The printed damage bonus +4 of the secondary attacks stands; half of Str 19 gives +2."
+  },
+  {
+   "id": "cre-003.pseudodragon",
+   "target": "monster-manual.pseudodragon",
+   "reasons": [
+    "check flag (attack-1-1-bonus)",
+    "check flag (attack-1-2-bonus)"
+   ],
+   "decision": "printed-stands",
+   "basis": "campaign-ruling",
+   "decidedBy": "owner",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on natural attacks: \"Die gedruckten Werte\"). The printed sting +4 and bite -1 stand; with Weapon Finesse the rules give +6 and +1."
+  },
+  {
+   "id": "cre-003.xill",
+   "target": "monster-manual.xill",
+   "reasons": [
+    "check flag (attack-2-1-bonus)"
+   ],
+   "decision": "printed-stands",
+   "basis": "campaign-ruling",
+   "decidedBy": "owner",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on natural attacks: \"Die gedruckten Werte\"). The printed +5 of the \"4 claws\" option stands; as natural attacks the rules give +7."
+  },
+  {
+   "id": "cre-003.bebilith",
+   "target": "monster-manual.bebilith",
+   "reasons": [
+    "check flag (grapple)"
+   ],
+   "decision": "printed-stands",
+   "basis": "campaign-ruling",
+   "decidedBy": "owner",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on grapple and reach: \"Die gedruckten Werte\"). The printed grapple +29 stands; with Improved Grapple the rules give +33."
+  },
+  {
+   "id": "cre-003.octopus",
+   "target": "monster-manual.octopus",
+   "reasons": [
+    "check flag (grapple)"
+   ],
+   "decision": "printed-stands",
+   "basis": "campaign-ruling",
+   "decidedBy": "owner",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on grapple and reach: \"Die gedruckten Werte\"). The printed grapple +2 stands; without a racial bonus named in the text the rules give -2."
+  },
+  {
+   "id": "cre-003.choker",
+   "target": "monster-manual.choker",
+   "reasons": [
+    "check flag (space-reach)"
+   ],
+   "decision": "printed-stands",
+   "basis": "campaign-ruling",
+   "decidedBy": "owner",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on grapple and reach: \"Die gedruckten Werte\"). The printed space/reach 5 ft./10 ft. stands; a Small creature has 5 ft./5 ft."
+  },
+  {
+   "id": "cre-003.nightcrawler",
+   "target": "monster-manual.nightcrawler",
+   "reasons": [
+    "adjustment interpretation (nightshade-desecrating-aura-grapple)"
+   ],
+   "decision": "printed-stands",
+   "basis": "campaign-ruling",
+   "decidedBy": "owner",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on grapple and reach: \"Die gedruckten Werte\"). The printed grapple +45 stands; it includes the +2 the desecrating aura gives on attack rolls."
+  },
+  {
+   "id": "cre-003.nightwalker",
+   "target": "monster-manual.nightwalker",
+   "reasons": [
+    "adjustment interpretation (nightshade-desecrating-aura-grapple)"
+   ],
+   "decision": "printed-stands",
+   "basis": "campaign-ruling",
+   "decidedBy": "owner",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on grapple and reach: \"Die gedruckten Werte\"). The printed grapple +34 stands; it includes the +2 the desecrating aura gives on attack rolls."
+  },
+  {
+   "id": "cre-003.nightwing",
+   "target": "monster-manual.nightwing",
+   "reasons": [
+    "adjustment interpretation (nightshade-desecrating-aura-grapple)"
+   ],
+   "decision": "printed-stands",
+   "basis": "campaign-ruling",
+   "decidedBy": "owner",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on grapple and reach: \"Die gedruckten Werte\"). The printed grapple +28 stands; it includes the +2 the desecrating aura gives on attack rolls."
+  }
+ ],
  "pageReviewsNote": "Page reviews (CRE-007 item A1): the owner or DM compared the stat block lines of the listed creatures with the printed page. Each entry: id, reviewedBy owner or dm, reviewed date, method (what was compared, how), creatures (ids), optional findings (target, line, note: what the page shows). A finding is a review reason until a ruling settles it. Recorded only from the reviewer's own words.",
  "pageReviews": [],
  "generalErrata": [
