@@ -10,7 +10,7 @@ import {readFile,writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {extractClassicStatBlocks} from './extract-classic.mjs';
 import {srdStatBlockTables} from './srd-statblocks.mjs';
-import {CLASSIC_LABELS,joinLines,citationText,parseStatBlock} from '../../src/engine/creature-statblock.js';
+import {CLASSIC_LABELS,joinLines,citationText,parseStatBlock,parseQualities} from '../../src/engine/creature-statblock.js';
 import {runCreatureChecks,checkSummary,checkModeFor,creatureCheckRules} from '../../src/engine/creature-checks.js';
 import {DIFFERENCE_KINDS,CORRECTING_KINDS,IMPLEMENTED_PRECEDENCE,CREATURE_SCHEMA_VERSION} from '../../src/engine/creatures.js';
 import {formatLabels} from '../../src/engine/creature-formats.js';
@@ -250,6 +250,12 @@ export function buildMonsterPilot({book,compendium,config}){
      const applied=applyTextChange(stats,ch,t.id);
      errata.push({id:t.id,op:ch.op,changes:applied.changes,...(applied.alreadyListed.length?{alreadyListed:applied.alreadyListed}:{})});
     }
+   }
+   // Senses and defenses follow the special qualities as errata leave them.
+   if(errata.length){
+    const again=[];
+    Object.assign(stats,parseQualities(stats.specialQualities,again));
+    for(const u of again)if(!unparsed.includes(u))unparsed.push(u);
    }
    const adjustments=(config.adjustments||[]).filter(a=>a.targets.includes(id));
    for(const a of adjustments)if(a.interpretation)reasons.add(`adjustment interpretation (${a.id})`);

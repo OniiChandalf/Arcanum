@@ -13,7 +13,7 @@
 // See ARCANUM_CREATURE_DATA.md for the field reference and the verification
 // path.
 
-import {CLASSIC_LABELS,SIZES,TYPES,ABILITIES,MOVEMENT_MODES,MANEUVERABILITY,AC_COMPONENTS} from './creature-statblock.js';
+import {SIZES,TYPES,ABILITIES,MOVEMENT_MODES,MANEUVERABILITY,AC_COMPONENTS,RANGED_SENSES,PLAIN_SENSES,ENERGY_TYPES} from './creature-statblock.js';
 import {CREATURE_EDITIONS,checkModeFor} from './creature-checks.js';
 import {formatLabels} from './creature-formats.js';
 
@@ -132,7 +132,7 @@ function validateAttackOptions(options,where,errors){
 export function validateCreatureStatistics(s,where='statistics'){
  const errors=[];
  if(!isObj(s))return [where+': missing'];
- const keys=['size','type','subtypes','augmented','hitDice','initiative','speed','armorClass','baseAttack','grapple','grappleFootnote','grappleNote','attack','fullAttack','spaceReach','specialAttacks','specialQualities','saves','abilities','abilityFootnotes','skills','feats','environment','organization','challengeRating','treasure','alignment','advancement','levelAdjustment'];
+ const keys=['size','type','subtypes','augmented','hitDice','initiative','speed','armorClass','baseAttack','grapple','grappleFootnote','grappleNote','attack','fullAttack','spaceReach','specialAttacks','specialQualities','senses','telepathy','defenses','saves','abilities','abilityFootnotes','skills','feats','environment','organization','challengeRating','treasure','alignment','advancement','levelAdjustment'];
  only(s,keys,where,errors);
  if(!SIZES.includes(s.size))errors.push(where+': size');
  if(!TYPES.includes(s.type))errors.push(where+': type');
@@ -163,6 +163,18 @@ export function validateCreatureStatistics(s,where='statistics'){
  const sr=s.spaceReach;
  if(sr!==null&&(!isObj(sr)||typeof sr.space!=='number'||typeof sr.reach!=='number'||(sr.note!==undefined&&!nonEmpty(sr.note))))errors.push(where+': spaceReach');
  for(const k of ['specialAttacks','specialQualities'])if(!Array.isArray(s[k])||!s[k].every(nonEmpty))errors.push(where+': '+k);
+ // Senses and defenses (schema version 2), structured from the special qualities.
+ if(!Array.isArray(s.senses)||!s.senses.every(x=>isObj(x)&&(RANGED_SENSES.includes(x.sense)?isInt(x.range)&&x.range>0:PLAIN_SENSES.includes(x.sense)&&x.range===undefined)))errors.push(where+': senses');
+ if(!(s.telepathy===null||(isInt(s.telepathy)&&s.telepathy>0)))errors.push(where+': telepathy');
+ const d=s.defenses;
+ if(!isObj(d))errors.push(where+': defenses');
+ else{
+  only(d,['damageReduction','spellResistance','immunities','resistances','vulnerabilities','fastHealing','regeneration','turnResistance'],where+' defenses',errors);
+  if(!Array.isArray(d.damageReduction)||!d.damageReduction.every(r=>isInt(r.amount)&&r.amount>0&&Array.isArray(r.bypass)&&r.bypass.every(nonEmpty)&&(r.bypass.length>1?['and','or'].includes(r.combine):r.combine===undefined)))errors.push(where+': damageReduction');
+  for(const k of ['spellResistance','fastHealing','regeneration','turnResistance'])if(!(d[k]===null||(isInt(d[k])&&d[k]>0)))errors.push(where+': '+k);
+  for(const k of ['immunities','vulnerabilities'])if(!Array.isArray(d[k])||!d[k].every(nonEmpty))errors.push(where+': '+k);
+  if(!Array.isArray(d.resistances)||!d.resistances.every(r=>ENERGY_TYPES.includes(r.type)&&isInt(r.amount)&&r.amount>0))errors.push(where+': resistances');
+ }
  if(!isObj(s.saves)||!['fort','ref','will'].every(k=>intOrNull(s.saves[k]))||(s.saves.notes!==undefined&&!(Array.isArray(s.saves.notes)&&s.saves.notes.every(nonEmpty))))errors.push(where+': saves');
  if(!isObj(s.abilities)||Object.keys(s.abilities).length!==6||!ABILITIES.every(k=>intOrNull(s.abilities[k])))errors.push(where+': abilities');
  if(s.abilityFootnotes!==undefined&&!(Array.isArray(s.abilityFootnotes)&&s.abilityFootnotes.length&&s.abilityFootnotes.every(k=>ABILITIES.includes(k))))errors.push(where+': abilityFootnotes');

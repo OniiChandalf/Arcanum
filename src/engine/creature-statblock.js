@@ -428,6 +428,69 @@ export function parseLevelAdjustment(text,unparsed=[]){
 }
 
 // texts: {label: joined field text} for the labels present, plus typeLine.
+// Senses and defenses read from the special qualities (schema version 2,
+// review item A3). The special quality entries stay as printed; these fields
+// structure the entries that follow a fixed form: the glossary senses with
+// their range, telepathy, damage reduction, spell resistance, immunities,
+// energy resistances, vulnerabilities, fast healing, regeneration and turn
+// resistance. An entry that starts like one of them but does not fit its
+// form is reported as unparsed; nothing is guessed.
+export const RANGED_SENSES=['blindsense','blindsight','darkvision','tremorsense'];
+export const PLAIN_SENSES=['low-light vision','scent'];
+const LIST_SPLIT=/,\s*(?:and\s+)?|\s+and\s+/;
+const listItems=text=>{
+ const items=text.split(LIST_SPLIT).map(x=>x.trim()).filter(Boolean);
+ const key=t=>t.toLowerCase().replace(/,|\band\b/g,' ').replace(/\s+/g,' ').trim();
+ return key(items.join(' '))===key(text)?items:null;
+};
+export function emptyQualities(){
+ return {senses:[],telepathy:null,defenses:{damageReduction:[],spellResistance:null,immunities:[],resistances:[],vulnerabilities:[],fastHealing:null,regeneration:null,turnResistance:null}};
+}
+export function parseQualities(entries,unparsed=[]){
+ const q=emptyQualities(),d=q.defenses;
+ const bad=e=>unparsed.push('Special Qualities: '+e);
+ for(const entry of entries||[]){
+  const e=entry.replace(/\s+/g,' ').trim(),low=e.toLowerCase();
+  let m;
+  if((m=/^(blindsense|blindsight|darkvision|tremorsense) (\d+) ft\.?$/i.exec(e)))q.senses.push({sense:m[1].toLowerCase(),range:Number(m[2])});
+  else if(RANGED_SENSES.some(k=>low.startsWith(k)))bad(e);
+  else if(PLAIN_SENSES.includes(low))q.senses.push({sense:low});
+  else if((m=/^telepathy (\d+) ft\.?$/i.exec(e)))q.telepathy=Number(m[1]);
+  else if(low.startsWith('telepathy'))bad(e);
+  else if((m=/^damage reduction (\d+)\/(.+)$/i.exec(e))){
+   const text=m[2].trim(),and=/ and /.test(text),or=/ or /.test(text);
+   if(and&&or){bad(e);continue;}
+   const bypass=text==='—'?[]:text.split(and?' and ':' or ').map(x=>x.trim());
+   d.damageReduction.push({amount:Number(m[1]),bypass,...(bypass.length>1?{combine:and?'and':'or'}:{})});
+  }
+  else if(low.startsWith('damage reduction'))bad(e);
+  else if((m=/^spell resistance (\d+)$/i.exec(e)))d.spellResistance=Number(m[1]);
+  else if(low.startsWith('spell resistance'))bad(e);
+  else if((m=/^(?:immunity|immune) to (.+)$/i.exec(e))){
+   const items=listItems(m[1]);
+   if(items)d.immunities.push(...items);else bad(e);
+  }
+  else if((m=/^resistance to (.+)$/i.exec(e))){
+   const items=listItems(m[1]);
+   const typed=items?.map(x=>/^(acid|cold|electricity|fire|sonic) (\d+)$/.exec(x));
+   // "resistance to charm" (no amount) is a named quality, not an energy resistance.
+   if(typed?.every(Boolean))d.resistances.push(...typed.map(t=>({type:t[1],amount:Number(t[2])})));
+   else if(/\d/.test(m[1]))bad(e);
+  }
+  else if((m=/^vulnerability to (.+)$/i.exec(e))){
+   const items=listItems(m[1]);
+   if(items)d.vulnerabilities.push(...items);else bad(e);
+  }
+  else if((m=/^fast healing (\d+)$/i.exec(e)))d.fastHealing=Number(m[1]);
+  else if(low.startsWith('fast healing'))bad(e);
+  else if((m=/^regeneration (\d+)$/i.exec(e)))d.regeneration=Number(m[1]);
+  else if(low.startsWith('regeneration'))bad(e);
+  else if((m=/^\+(\d+) turn resistance$/i.exec(e)))d.turnResistance=Number(m[1]);
+  else if(/turn resistance/.test(low))bad(e);
+ }
+ return q;
+}
+
 export function parseStatBlock(texts,typeLine){
  const unparsed=[];
  const get=l=>texts[l]??'';
@@ -443,6 +506,7 @@ export function parseStatBlock(texts,typeLine){
  c.spaceReach=parseSpaceReach(get('Space/Reach'),unparsed);
  c.specialAttacks=parseAbilityList(get('Special Attacks'),'Special Attacks',unparsed);
  c.specialQualities=parseAbilityList(get('Special Qualities'),'Special Qualities',unparsed);
+ Object.assign(c,parseQualities(c.specialQualities,unparsed));
  c.saves=parseSaves(get('Saves'),unparsed);
  const abilityFootnotes=[];
  c.abilities=parseAbilities(get('Abilities'),unparsed,abilityFootnotes);

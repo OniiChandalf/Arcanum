@@ -160,3 +160,22 @@ test('attack damage is read into parts that render back exactly; anything else s
  assert.equal(attack.damageParts,undefined);
  assert.deepEqual(unparsed,['Attack: damage 1d6+2 plus 2d4 holy']);
 });
+
+test('senses and defenses are structured from the special qualities; misfits are reported, not guessed', async()=>{
+ const {parseQualities}=await import('../src/engine/creature-statblock.js');
+ const unparsed=[];
+ const q=parseQualities(['Darkvision 60 ft.','low-light vision','scent','Blindsight 30 ft.','telepathy 100 ft','Damage reduction 10/good and cold iron','damage reduction 5/silver or good','damage reduction 10/—','spell resistance 28','immunity to acid, cold, and petrification','immune to weapon damage','resistance to acid 10, cold 10, and fire 10','resistance to charm','vulnerability to cold','fast healing 5','regeneration 10','+2 turn resistance','change shape'],unparsed);
+ assert.deepEqual(q.senses,[{sense:'darkvision',range:60},{sense:'low-light vision'},{sense:'scent'},{sense:'blindsight',range:30}]);
+ assert.equal(q.telepathy,100);
+ assert.deepEqual(q.defenses.damageReduction,[{amount:10,bypass:['good','cold iron'],combine:'and'},{amount:5,bypass:['silver','good'],combine:'or'},{amount:10,bypass:[]}]);
+ assert.equal(q.defenses.spellResistance,28);
+ assert.deepEqual(q.defenses.immunities,['acid','cold','petrification','weapon damage']);
+ assert.deepEqual(q.defenses.resistances,[{type:'acid',amount:10},{type:'cold',amount:10},{type:'fire',amount:10}]);
+ assert.deepEqual(q.defenses.vulnerabilities,['cold']);
+ assert.deepEqual([q.defenses.fastHealing,q.defenses.regeneration,q.defenses.turnResistance],[5,10,2]);
+ assert.deepEqual(unparsed,[]);
+ // A missing comma or a missing range is a printing problem for the DM.
+ const bad=[];
+ parseQualities(['Darkvision','spell resistance 15 vulnerability to sunlight','resistance to cold 10 and fire 10 spell resistance 28','damage reduction 10/magic and good or evil'],bad);
+ assert.equal(bad.length,4);
+});

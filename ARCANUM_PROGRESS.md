@@ -1432,3 +1432,10 @@ Data effect: none except the review reason wording (37 review, 0 ruled). Not don
 - Schema: `damageParts` validation (component kinds, joins, critical).
 - Result: all 808 damage texts of the Monster Manual pilot are structured; no new unparsed line; checks and statuses unchanged.
 - Tests: `tests/creature-statblock.test.js` (dice, critical, fixed, typed, alternatives, effects, several weapons, unknown types refused), `tests/creature-pilot.test.js` (every pilot damage structured, malformed parts rejected).
+
+## Structured senses and defenses (CRE-007 item A3, part 3) · 26 December 2026 (version label assigned at merge)
+
+- `src/engine/creature-statblock.js`: `parseQualities` structures the special quality entries that follow a fixed form into `senses` (blindsense, blindsight, darkvision, tremorsense with range; low-light vision, scent), `telepathy` and `defenses` (damage reduction with bypass and and/or, spell resistance, immunities, energy resistances, vulnerabilities, fast healing, regeneration, turn resistance). The entries stay as printed; an entry that starts like one of these forms but does not fit it is reported as unparsed. The build structures them again after errata (bat and spider swarm immunity, Change Shape).
+- Schema: validation of `senses`, `telepathy`, `defenses`.
+- Result: 261 creatures with senses, 68 with damage reduction, 49 with spell resistance, 76 with immunities, 36 with energy resistances. Three printing problems surface and go to DM review: Derro and Ghaele (a missing comma merges spell resistance with the next entry), Rust Monster ("Darkvision" without a range). Status: 229 consistent, 40 review.
+- Tests: `tests/creature-statblock.test.js` (every form, misfits reported), `tests/creature-pilot.test.js` (pilot values, errata, the three review cases).

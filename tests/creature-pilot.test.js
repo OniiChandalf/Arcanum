@@ -252,3 +252,17 @@ test('every printed attack damage in the pilot is structured and validated', ()=
  delete join.statistics.fullAttack[0][1].damageParts[0].components[1].join;
  assert.ok(validateCreatureRecord(join,'monster-manual').some(e=>/join/.test(e)));
 });
+
+test('senses and defenses in the pilot follow the errata; printing problems go to review', ()=>{
+ const balor=get(committed,'Balor');
+ assert.deepEqual(balor.statistics.defenses.damageReduction,[{amount:15,bypass:['cold iron','good'],combine:'and'}]);
+ assert.equal(balor.statistics.defenses.spellResistance,28);
+ assert.ok(balor.statistics.senses.some(s=>s.sense==='darkvision'&&s.range===60));
+ // The bat swarm erratum replaces half damage with immunity to weapon damage.
+ assert.ok(get(committed,'Bat Swarm').statistics.defenses.immunities.includes('weapon damage'));
+ for(const [name,line] of [['Derro','spell resistance 15 vulnerability to sunlight'],['Rust Monster','Darkvision']]){
+  const c=get(committed,name);
+  assert.equal(c.status,'review');
+  assert.ok(c.unparsed.includes('Special Qualities: '+line));
+ }
+});

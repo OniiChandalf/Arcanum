@@ -31,8 +31,8 @@
   "secondSourceDiffers": 0,
   "errataApplied": 32,
   "textErrataNoted": 21,
-  "consistent": 232,
-  "review": 37,
+  "consistent": 229,
+  "review": 40,
   "ruled": 0,
   "checks": {
    "pass": 4829,
@@ -276,6 +276,23 @@
      "Darkvision 60 ft.",
      "spell resistance 19"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": 19,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 7,
      "ref": 6,
@@ -600,6 +617,23 @@
      "+2 turn resistance",
      "undead traits"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": 2
+    },
     "saves": {
      "fort": 1,
      "ref": 4,
@@ -1012,6 +1046,46 @@
      "uncanny dodge",
      "change shape"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 10,
+       "bypass": [
+        "evil"
+       ]
+      }
+     ],
+     "spellResistance": 30,
+     "immunities": [
+      "acid",
+      "cold",
+      "petrification"
+     ],
+     "resistances": [
+      {
+       "type": "electricity",
+       "amount": 10
+      },
+      {
+       "type": "fire",
+       "amount": 10
+      }
+     ],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 14,
      "ref": 12,
@@ -1466,6 +1540,46 @@
      "tongues",
      "change shape"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 10,
+       "bypass": [
+        "evil"
+       ]
+      }
+     ],
+     "spellResistance": 30,
+     "immunities": [
+      "acid",
+      "cold",
+      "petrification"
+     ],
+     "resistances": [
+      {
+       "type": "electricity",
+       "amount": 10
+      },
+      {
+       "type": "fire",
+       "amount": 10
+      }
+     ],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": 10,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 14,
      "ref": 13,
@@ -1990,6 +2104,48 @@
      "tongues",
      "change shape"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 15,
+       "bypass": [
+        "epic",
+        "evil"
+       ],
+       "combine": "and"
+      }
+     ],
+     "spellResistance": 32,
+     "immunities": [
+      "acid",
+      "cold",
+      "petrification"
+     ],
+     "resistances": [
+      {
+       "type": "electricity",
+       "amount": 10
+      },
+      {
+       "type": "fire",
+       "amount": 10
+      }
+     ],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": 15,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 18,
      "ref": 18,
@@ -2377,6 +2533,30 @@
      "low-light vision",
      "tremorsense 60 ft."
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "tremorsense",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 6,
      "ref": 3,
@@ -2701,6 +2881,26 @@
      "darkvision 60 ft.",
      "low-light vision"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 5,
      "ref": 5,
@@ -3020,6 +3220,35 @@
      "teleport",
      "tongues"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 10,
+       "bypass": [
+        "evil",
+        "magic"
+       ],
+       "combine": "and"
+      }
+     ],
+     "spellResistance": null,
+     "immunities": [
+      "electricity",
+      "petrification"
+     ],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 2,
      "ref": 2,
@@ -3353,6 +3582,33 @@
      "teleport",
      "tongues"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 10,
+       "bypass": [
+        "evil"
+       ]
+      }
+     ],
+     "spellResistance": 29,
+     "immunities": [
+      "electricity",
+      "petrification"
+     ],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 14,
      "ref": 11,
@@ -3694,6 +3950,37 @@
      "plant traits",
      "resistance to cold 10 and fire 10"
     ],
+    "senses": [
+     {
+      "sense": "blindsight",
+      "range": 30
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [
+      "electricity"
+     ],
+     "resistances": [
+      {
+       "type": "cold",
+       "amount": 10
+      },
+      {
+       "type": "fire",
+       "amount": 10
+      }
+     ],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 7,
      "ref": 1,
@@ -4121,6 +4408,23 @@
     "specialQualities": [
      "Darkvision 60 ft."
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 9,
      "ref": 5,
@@ -4531,6 +4835,27 @@
      "spell resistance 13",
      "vulnerability to cold"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": 13,
+     "immunities": [
+      "fire"
+     ],
+     "resistances": [],
+     "vulnerabilities": [
+      "cold"
+     ],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 4,
      "ref": 4,
@@ -4844,6 +5169,31 @@
      "low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [
+      "electricity"
+     ],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 11,
      "ref": 7,
@@ -5203,6 +5553,23 @@
      "elemental traits",
      "smoke form"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 3,
      "ref": 10,
@@ -5512,6 +5879,29 @@
      "low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 4,
      "ref": 7,
@@ -5829,6 +6219,43 @@
      "undead traits",
      "vulnerability to sunlight"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 10,
+       "bypass": [
+        "cold iron"
+       ]
+      }
+     ],
+     "spellResistance": null,
+     "immunities": [
+      "electricity"
+     ],
+     "resistances": [
+      {
+       "type": "acid",
+       "amount": 10
+      },
+      {
+       "type": "fire",
+       "amount": 10
+      }
+     ],
+     "vulnerabilities": [
+      "sunlight"
+     ],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 3,
      "ref": 5,
@@ -6180,6 +6607,26 @@
      "Darkvision 60 ft.",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 2,
      "ref": 4,
@@ -6502,6 +6949,33 @@
      "scent",
      "tremorsense 60 ft."
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     },
+     {
+      "sense": "tremorsense",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 11,
      "ref": 8,
@@ -6881,6 +7355,23 @@
     "specialQualities": [
      "Darkvision 60 ft."
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 3,
      "ref": 6,
@@ -7178,6 +7669,26 @@
      "immunity to critical hits and transformation",
      "spell resistance 15"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": 15,
+     "immunities": [
+      "critical hits",
+      "transformation"
+     ],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 7,
      "ref": 7,
@@ -7574,6 +8085,29 @@
      "low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 9,
      "ref": 7,
@@ -7885,6 +8419,23 @@
      "Darkvision 60 ft.",
      "quickness"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 2,
      "ref": 5,
@@ -8204,6 +8755,25 @@
      "darkvision 60 ft.",
      "immunity to poison"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [
+      "poison"
+     ],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 7,
      "ref": 6,
@@ -8535,6 +9105,23 @@
      "Darkvision 60 ft.",
      "shadow shift"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 5,
      "ref": 5,
@@ -8843,6 +9430,26 @@
      "Darkvision 60 ft.",
      "low-light vision"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 4,
      "ref": 7,
@@ -9179,6 +9786,23 @@
      "telepathy 90 ft.",
      "change shape"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": 90,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 8,
      "ref": 9,
@@ -9521,6 +10145,23 @@
     "specialQualities": [
      "Blindsight 90 ft."
     ],
+    "senses": [
+     {
+      "sense": "blindsight",
+      "range": 90
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 3,
      "ref": 2,
@@ -9828,6 +10469,29 @@
      "stone shape",
      "tremorsense 60 ft."
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "tremorsense",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [
+      "acid"
+     ],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 12,
      "ref": 6,
@@ -10211,6 +10875,48 @@
      "spell resistance 14",
      "telepathy 100 ft."
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": 100,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 10,
+       "bypass": [
+        "cold iron",
+        "good"
+       ],
+       "combine": "or"
+      }
+     ],
+     "spellResistance": 14,
+     "immunities": [
+      "electricity",
+      "poison"
+     ],
+     "resistances": [
+      {
+       "type": "acid",
+       "amount": 10
+      },
+      {
+       "type": "cold",
+       "amount": 10
+      },
+      {
+       "type": "fire",
+       "amount": 10
+      }
+     ],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 10,
      "ref": 6,
@@ -10679,6 +11385,45 @@
      "telepathy 100 ft.",
      "true seeing"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": 100,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 15,
+       "bypass": [
+        "cold iron",
+        "good"
+       ],
+       "combine": "and"
+      }
+     ],
+     "spellResistance": 28,
+     "immunities": [
+      "electricity",
+      "fire",
+      "poison"
+     ],
+     "resistances": [
+      {
+       "type": "acid",
+       "amount": 10
+      },
+      {
+       "type": "cold",
+       "amount": 10
+      }
+     ],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 22,
      "ref": 19,
@@ -11133,6 +11878,33 @@
      "scent",
      "telepathy 100 ft."
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": 100,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 10,
+       "bypass": [
+        "good"
+       ]
+      }
+     ],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 16,
      "ref": 9,
@@ -11550,6 +12322,48 @@
      "resistance to acid 10, cold 10, and fire 10",
      "telepathy 100 ft."
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": 100,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 5,
+       "bypass": [
+        "cold iron",
+        "good"
+       ],
+       "combine": "or"
+      }
+     ],
+     "spellResistance": null,
+     "immunities": [
+      "electricity",
+      "poison"
+     ],
+     "resistances": [
+      {
+       "type": "acid",
+       "amount": 10
+      },
+      {
+       "type": "cold",
+       "amount": 10
+      },
+      {
+       "type": "fire",
+       "amount": 10
+      }
+     ],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 5,
      "ref": 3,
@@ -11932,6 +12746,46 @@
      "telepathy 100 ft.",
      "true seeing"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": 100,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 10,
+       "bypass": [
+        "good"
+       ]
+      }
+     ],
+     "spellResistance": 21,
+     "immunities": [
+      "electricity",
+      "poison"
+     ],
+     "resistances": [
+      {
+       "type": "acid",
+       "amount": 10
+      },
+      {
+       "type": "cold",
+       "amount": 10
+      },
+      {
+       "type": "fire",
+       "amount": 10
+      }
+     ],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 18,
      "ref": 8,
@@ -12344,6 +13198,46 @@
      "spell resistance 19",
      "telepathy 100 ft."
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": 100,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 10,
+       "bypass": [
+        "good"
+       ]
+      }
+     ],
+     "spellResistance": 19,
+     "immunities": [
+      "electricity",
+      "poison"
+     ],
+     "resistances": [
+      {
+       "type": "acid",
+       "amount": 10
+      },
+      {
+       "type": "cold",
+       "amount": 10
+      },
+      {
+       "type": "fire",
+       "amount": 10
+      }
+     ],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 16,
      "ref": 7,
@@ -12882,6 +13776,48 @@
      "spell resistance 25",
      "telepathy 100 ft."
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": 100,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 10,
+       "bypass": [
+        "good",
+        "cold iron"
+       ],
+       "combine": "and"
+      }
+     ],
+     "spellResistance": 25,
+     "immunities": [
+      "electricity",
+      "poison"
+     ],
+     "resistances": [
+      {
+       "type": "acid",
+       "amount": 10
+      },
+      {
+       "type": "cold",
+       "amount": 10
+      },
+      {
+       "type": "fire",
+       "amount": 10
+      }
+     ],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 19,
      "ref": 14,
@@ -13322,6 +14258,46 @@
      "telepathy 100 ft.",
      "true seeing"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": 100,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 10,
+       "bypass": [
+        "good"
+       ]
+      }
+     ],
+     "spellResistance": 22,
+     "immunities": [
+      "electricity",
+      "poison"
+     ],
+     "resistances": [
+      {
+       "type": "acid",
+       "amount": 10
+      },
+      {
+       "type": "cold",
+       "amount": 10
+      },
+      {
+       "type": "fire",
+       "amount": 10
+      }
+     ],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 17,
      "ref": 10,
@@ -13738,6 +14714,39 @@
      "immunity to poison",
      "resistance to fire 10"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 5,
+       "bypass": [
+        "cold iron",
+        "good"
+       ],
+       "combine": "or"
+      }
+     ],
+     "spellResistance": null,
+     "immunities": [
+      "poison"
+     ],
+     "resistances": [
+      {
+       "type": "fire",
+       "amount": 10
+      }
+     ],
+     "vulnerabilities": [],
+     "fastHealing": 2,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 3,
      "ref": 6,
@@ -14118,6 +15127,26 @@
      "fast healing 5",
      "low-light vision"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": 5,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 3,
      "ref": 6,
@@ -14479,6 +15508,48 @@
      "tongues",
      "change shape"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": 100,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 10,
+       "bypass": [
+        "cold iron",
+        "good"
+       ],
+       "combine": "or"
+      }
+     ],
+     "spellResistance": 18,
+     "immunities": [
+      "electricity",
+      "poison"
+     ],
+     "resistances": [
+      {
+       "type": "acid",
+       "amount": 10
+      },
+      {
+       "type": "cold",
+       "amount": 10
+      },
+      {
+       "type": "fire",
+       "amount": 10
+      }
+     ],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 6,
      "ref": 6,
@@ -14913,6 +15984,46 @@
      "spell resistance 17",
      "telepathy 100 ft."
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": 100,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 10,
+       "bypass": [
+        "good"
+       ]
+      }
+     ],
+     "spellResistance": 17,
+     "immunities": [
+      "electricity",
+      "poison"
+     ],
+     "resistances": [
+      {
+       "type": "acid",
+       "amount": 10
+      },
+      {
+       "type": "cold",
+       "amount": 10
+      },
+      {
+       "type": "fire",
+       "amount": 10
+      }
+     ],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 14,
      "ref": 9,
@@ -15332,6 +16443,18 @@
      "Madness",
      "spell resistance 15 vulnerability to sunlight"
     ],
+    "senses": [],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 2,
      "ref": 5,
@@ -15393,6 +16516,9 @@
      "note": "+2 if sane"
     }
    },
+   "unparsed": [
+    "Special Qualities: spell resistance 15 vulnerability to sunlight"
+   ],
    "checks": {
     "summary": {
      "pass": 16,
@@ -15436,7 +16562,10 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "review",
+   "reviewReasons": [
+    "unparsed text (Special Qualities)"
+   ]
   },
   {
    "id": "monster-manual.destrachan",
@@ -15635,6 +16764,23 @@
      "immunities",
      "protection from sonics"
     ],
+    "senses": [
+     {
+      "sense": "blindsight",
+      "range": 100
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 5,
      "ref": 5,
@@ -15986,6 +17132,42 @@
      "spell-like abilities",
      "telepathy 100 ft."
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": 100,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 10,
+       "bypass": [
+        "good"
+       ]
+      }
+     ],
+     "spellResistance": 23,
+     "immunities": [
+      "fire",
+      "poison"
+     ],
+     "resistances": [
+      {
+       "type": "acid",
+       "amount": 10
+      },
+      {
+       "type": "cold",
+       "amount": 10
+      }
+     ],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 14,
      "ref": 14,
@@ -16422,6 +17604,44 @@
      "spell resistance 17",
      "telepathy 100 ft."
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": 100,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 5,
+       "bypass": [
+        "silver",
+        "good"
+       ],
+       "combine": "or"
+      }
+     ],
+     "spellResistance": 17,
+     "immunities": [
+      "fire",
+      "poison"
+     ],
+     "resistances": [
+      {
+       "type": "acid",
+       "amount": 10
+      },
+      {
+       "type": "cold",
+       "amount": 10
+      }
+     ],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 8,
      "ref": 7,
@@ -16856,6 +18076,42 @@
      "spell resistance 21",
      "telepathy 100 ft."
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": 100,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 10,
+       "bypass": [
+        "good"
+       ]
+      }
+     ],
+     "spellResistance": 21,
+     "immunities": [
+      "fire",
+      "poison"
+     ],
+     "resistances": [
+      {
+       "type": "acid",
+       "amount": 10
+      },
+      {
+       "type": "cold",
+       "amount": 10
+      }
+     ],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 12,
      "ref": 12,
@@ -17223,6 +18479,34 @@
      "regeneration 2",
      "spell resistance 18"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 5,
+       "bypass": [
+        "silver",
+        "good"
+       ],
+       "combine": "or"
+      }
+     ],
+     "spellResistance": 18,
+     "immunities": [
+      "cold"
+     ],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": 2,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 8,
      "ref": 8,
@@ -17700,6 +18984,42 @@
      "telepathy 100 ft.",
      "true seeing"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": 100,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 5,
+       "bypass": [
+        "good"
+       ]
+      }
+     ],
+     "spellResistance": 20,
+     "immunities": [
+      "fire",
+      "poison"
+     ],
+     "resistances": [
+      {
+       "type": "acid",
+       "amount": 10
+      },
+      {
+       "type": "cold",
+       "amount": 10
+      }
+     ],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 11,
      "ref": 11,
@@ -18096,6 +19416,38 @@
      "spell resistance 19",
      "telepathy 100 ft."
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": 100,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 5,
+       "bypass": [
+        "good"
+       ]
+      }
+     ],
+     "spellResistance": 19,
+     "immunities": [],
+     "resistances": [
+      {
+       "type": "fire",
+       "amount": 10
+      }
+     ],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 9,
      "ref": 11,
@@ -18650,6 +20002,44 @@
      "spell resistance 28",
      "telepathy 100 ft."
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": 100,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 10,
+       "bypass": [
+        "good",
+        "silver"
+       ],
+       "combine": "and"
+      }
+     ],
+     "spellResistance": 28,
+     "immunities": [
+      "fire",
+      "poison"
+     ],
+     "resistances": [
+      {
+       "type": "acid",
+       "amount": 10
+      },
+      {
+       "type": "cold",
+       "amount": 10
+      }
+     ],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": 5,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 16,
      "ref": 16,
@@ -19216,6 +20606,42 @@
      "spell resistance 25",
      "telepathy 100 ft."
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": 100,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 10,
+       "bypass": [
+        "good"
+       ]
+      }
+     ],
+     "spellResistance": 25,
+     "immunities": [
+      "fire",
+      "poison"
+     ],
+     "resistances": [
+      {
+       "type": "acid",
+       "amount": 10
+      },
+      {
+       "type": "cold",
+       "amount": 10
+      }
+     ],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": 5,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 15,
      "ref": 14,
@@ -19615,6 +21041,39 @@
      "immunity to poison",
      "resistance to fire 5"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 5,
+       "bypass": [
+        "good",
+        "silver"
+       ],
+       "combine": "or"
+      }
+     ],
+     "spellResistance": null,
+     "immunities": [
+      "poison"
+     ],
+     "resistances": [
+      {
+       "type": "fire",
+       "amount": 5
+      }
+     ],
+     "vulnerabilities": [],
+     "fastHealing": 2,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 3,
      "ref": 6,
@@ -19942,6 +21401,44 @@
      "mindless",
      "see in darkness"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 5,
+       "bypass": [
+        "good",
+        "silver"
+       ],
+       "combine": "or"
+      }
+     ],
+     "spellResistance": null,
+     "immunities": [
+      "fire",
+      "poison"
+     ],
+     "resistances": [
+      {
+       "type": "acid",
+       "amount": 10
+      },
+      {
+       "type": "cold",
+       "amount": 10
+      }
+     ],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 3,
      "ref": 3,
@@ -20339,6 +21836,44 @@
      "spell resistance 32",
      "telepathy 100 ft."
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": 100,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 15,
+       "bypass": [
+        "good",
+        "silver"
+       ],
+       "combine": "and"
+      }
+     ],
+     "spellResistance": 32,
+     "immunities": [
+      "fire",
+      "poison"
+     ],
+     "resistances": [
+      {
+       "type": "acid",
+       "amount": 10
+      },
+      {
+       "type": "cold",
+       "amount": 10
+      }
+     ],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": 5,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 19,
      "ref": 19,
@@ -20738,6 +22273,23 @@
      "spell resistance 21",
      "undead traits"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": 21,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 4,
      "ref": 4,
@@ -21066,6 +22618,31 @@
      "low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [
+      "acid"
+     ],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 9,
      "ref": 10,
@@ -21838,6 +23415,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 8,
      "ref": 6,
@@ -22137,6 +23733,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 15,
      "ref": 9,
@@ -22945,6 +24560,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 10,
      "ref": 8,
@@ -23261,6 +24895,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 19,
      "ref": 9,
@@ -23552,6 +25205,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 16,
      "ref": 12,
@@ -23880,6 +25552,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 6,
      "ref": 6,
@@ -24192,6 +25883,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 7,
      "ref": 6,
@@ -24481,6 +26191,23 @@
     "specialQualities": [
      "Blindsense 40 ft."
     ],
+    "senses": [
+     {
+      "sense": "blindsense",
+      "range": 40
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 7,
      "ref": 10,
@@ -24794,6 +26521,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 12,
      "ref": 9,
@@ -25093,6 +26839,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 8,
      "ref": 5,
@@ -25420,6 +27185,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 9,
      "ref": 8,
@@ -25733,6 +27517,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 3,
      "ref": 5,
@@ -26037,6 +27840,18 @@
     "specialQualities": [
      "Keen scent"
     ],
+    "senses": [],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 14,
      "ref": 13,
@@ -26364,6 +28179,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 13,
      "ref": 12,
@@ -26681,6 +28515,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 3,
      "ref": 7,
@@ -26979,6 +28832,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 8,
      "ref": 7,
@@ -27307,6 +29179,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 8,
      "ref": 7,
@@ -27595,6 +29486,21 @@
      "Change shape",
      "immunity to sleep and charm effects"
     ],
+    "senses": [],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [
+      "sleep",
+      "charm effects"
+     ],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 4,
      "ref": 5,
@@ -27920,6 +29826,33 @@
      "low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [
+      "fire",
+      "sleep",
+      "paralysis"
+     ],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 13,
      "ref": 8,
@@ -28279,6 +30212,29 @@
      "low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 9,
      "ref": 8,
@@ -28710,6 +30666,23 @@
      "Darkvision 60 ft.",
      "spell resistance 17"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": 17,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 5,
      "ref": 4,
@@ -29068,6 +31041,25 @@
      "tree dependent",
      "wild empathy"
     ],
+    "senses": [],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 5,
+       "bypass": [
+        "cold iron"
+       ]
+      }
+     ],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 3,
      "ref": 8,
@@ -29553,6 +31545,47 @@
      "spell resistance 17",
      "tongues"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 10,
+       "bypass": [
+        "cold iron",
+        "evil"
+       ],
+       "combine": "or"
+      }
+     ],
+     "spellResistance": 17,
+     "immunities": [
+      "electricity",
+      "petrification"
+     ],
+     "resistances": [
+      {
+       "type": "cold",
+       "amount": 10
+      },
+      {
+       "type": "fire",
+       "amount": 10
+      }
+     ],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 8,
      "ref": 9,
@@ -29931,6 +31964,22 @@
      "Low-light vision",
      "evasion"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 5,
      "ref": 7,
@@ -30343,6 +32392,38 @@
      "resistance to cold 10 and fire 10 spell resistance 28",
      "tongues"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 10,
+       "bypass": [
+        "evil",
+        "cold iron"
+       ],
+       "combine": "and"
+      }
+     ],
+     "spellResistance": null,
+     "immunities": [
+      "electricity",
+      "petrification"
+     ],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 9,
      "ref": 8,
@@ -30451,6 +32532,9 @@
      "value": null
     }
    },
+   "unparsed": [
+    "Special Qualities: resistance to cold 10 and fire 10 spell resistance 28"
+   ],
    "checks": {
     "summary": {
      "pass": 16,
@@ -30487,7 +32571,10 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "review",
+   "reviewReasons": [
+    "unparsed text (Special Qualities)"
+   ]
   },
   {
    "id": "monster-manual.ethereal-filcher",
@@ -30679,6 +32766,23 @@
      "detect magic",
      "ethereal jaunt"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 1,
      "ref": 5,
@@ -30964,6 +33068,23 @@
      "Darkvision 60 ft.",
      "ethereal jaunt"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 3,
      "ref": 4,
@@ -31330,6 +33451,22 @@
      "Low-light vision",
      "superior two-weapon fighting"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 9,
      "ref": 2,
@@ -31648,6 +33785,30 @@
      "low-light vision",
      "vulnerability to fire"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [
+      "cold"
+     ],
+     "resistances": [],
+     "vulnerabilities": [
+      "fire"
+     ],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 14,
      "ref": 9,
@@ -31996,6 +34157,30 @@
      "darkvision 60 ft.",
      "freeze"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 10,
+       "bypass": [
+        "magic"
+       ]
+      }
+     ],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 5,
      "ref": 6,
@@ -32303,6 +34488,25 @@
      "plane shift",
      "telepathy 100 ft."
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": 100,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [
+      "acid"
+     ],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 7,
      "ref": 9,
@@ -32700,6 +34904,27 @@
      "vulnerability to cold",
      "change shape"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": 100,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [
+      "fire"
+     ],
+     "resistances": [],
+     "vulnerabilities": [
+      "cold"
+     ],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 9,
      "ref": 10,
@@ -33120,6 +35345,28 @@
      "resistance to fire 10",
      "telepathy 100 ft."
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": 100,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [
+      {
+       "type": "fire",
+       "amount": 10
+      }
+     ],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 6,
      "ref": 7,
@@ -33577,6 +35824,25 @@
      "rock catching",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 16,
      "ref": 6,
@@ -34033,6 +36299,26 @@
      "rock catching",
      "vulnerability to cold"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [
+      "fire"
+     ],
+     "resistances": [],
+     "vulnerabilities": [
+      "cold"
+     ],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 14,
      "ref": 4,
@@ -34454,6 +36740,22 @@
      "Low-light vision",
      "rock catching"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 12,
      "ref": 3,
@@ -34870,6 +37172,26 @@
      "low-light vision",
      "rock catching"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 13,
      "ref": 6,
@@ -35312,6 +37634,24 @@
      "rock catching",
      "water breathing"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [
+      "electricity"
+     ],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 17,
      "ref": 8,
@@ -35740,6 +38080,30 @@
      "damage reduction 5/bludgeoning",
      "darkvision 60 ft."
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 5,
+       "bypass": [
+        "bludgeoning"
+       ]
+      }
+     ],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 7,
      "ref": 4,
@@ -36075,6 +38439,29 @@
      "low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 7,
      "ref": 8,
@@ -36435,6 +38822,23 @@
     "specialQualities": [
      "Darkvision 60 ft."
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 4,
      "ref": 0,
@@ -36766,6 +39170,23 @@
     "specialQualities": [
      "Darkvision 60 ft."
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 3,
      "ref": 1,
@@ -37079,6 +39500,37 @@
      "immunity to magic",
      "low-light vision"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 10,
+       "bypass": [
+        "adamantine",
+        "bludgeoning"
+       ],
+       "combine": "and"
+      }
+     ],
+     "spellResistance": null,
+     "immunities": [
+      "magic"
+     ],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 3,
      "ref": 2,
@@ -37350,6 +39802,35 @@
      "immunity to magic",
      "low-light vision"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 5,
+       "bypass": [
+        "adamantine"
+       ]
+      }
+     ],
+     "spellResistance": null,
+     "immunities": [
+      "magic"
+     ],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 3,
      "ref": 2,
@@ -37624,6 +40105,35 @@
      "immunity to magic",
      "low-light vision"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 15,
+       "bypass": [
+        "adamantine"
+       ]
+      }
+     ],
+     "spellResistance": null,
+     "immunities": [
+      "magic"
+     ],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 6,
      "ref": 5,
@@ -37910,6 +40420,29 @@
      "low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 11,
      "ref": 6,
@@ -38227,6 +40760,29 @@
      "low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 14,
      "ref": 7,
@@ -38548,6 +41104,33 @@
      "darkvision 60 ft.",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 10,
+       "bypass": [
+        "magic"
+       ]
+      }
+     ],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 0,
      "ref": 2,
@@ -38874,6 +41457,29 @@
      "low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 8,
      "ref": 7,
@@ -39182,6 +41788,26 @@
      "immunities",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "blindsight",
+      "range": 40
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 1,
      "ref": 4,
@@ -39553,6 +42179,47 @@
      "spell resistance 25",
      "true seeing"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 10,
+       "bypass": [
+        "evil",
+        "silver"
+       ],
+       "combine": "or"
+      }
+     ],
+     "spellResistance": 25,
+     "immunities": [
+      "electricity",
+      "petrification"
+     ],
+     "resistances": [
+      {
+       "type": "cold",
+       "amount": 10
+      },
+      {
+       "type": "sonic",
+       "amount": 10
+      }
+     ],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 10,
      "ref": 11,
@@ -39940,6 +42607,47 @@
      "speak with animals",
      "spell resistance 28"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 10,
+       "bypass": [
+        "evil",
+        "silver"
+       ],
+       "combine": "and"
+      }
+     ],
+     "spellResistance": 28,
+     "immunities": [
+      "electricity",
+      "petrification"
+     ],
+     "resistances": [
+      {
+       "type": "cold",
+       "amount": 10
+      },
+      {
+       "type": "sonic",
+       "amount": 10
+      }
+     ],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 13,
      "ref": 11,
@@ -40318,6 +43026,30 @@
      "darkvision 60 ft.",
      "spell resistance 19"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 2,
+       "bypass": [
+        "bludgeoning"
+       ]
+      }
+     ],
+     "spellResistance": 19,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 6,
      "ref": 6,
@@ -40624,6 +43356,23 @@
      "Darkvision 90 ft.",
      "spell resistance 18"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 90
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": 18,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 6,
      "ref": 7,
@@ -40936,6 +43685,18 @@
      "Amphibious",
      "spell resistance 14"
     ],
+    "senses": [],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": 14,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 2,
      "ref": 4,
@@ -41301,6 +44062,18 @@
     "specialQualities": [
      "Halfling traits"
     ],
+    "senses": [],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 4,
      "ref": 2,
@@ -41627,6 +44400,29 @@
      "low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 6,
      "ref": 5,
@@ -41980,6 +44776,23 @@
     "specialQualities": [
      "Darkvision 60 ft."
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 4,
      "ref": 1,
@@ -42285,6 +45098,26 @@
      "darkvision 60 ft.",
      "low-light vision"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 0,
      "ref": 4,
@@ -42619,6 +45452,23 @@
     "specialQualities": [
      "Darkvision 60 ft."
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 7,
      "ref": 8,
@@ -43108,6 +45958,33 @@
      "low-light vision",
      "spell resistance 22"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 10,
+       "bypass": [
+        "chaotic"
+       ]
+      }
+     ],
+     "spellResistance": 22,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": 5,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 6,
      "ref": 7,
@@ -43521,6 +46398,33 @@
      "low-light vision",
      "spell resistance 25"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 15,
+       "bypass": [
+        "chaotic"
+       ]
+      }
+     ],
+     "spellResistance": 25,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": 10,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 7,
      "ref": 6,
@@ -43856,6 +46760,23 @@
      "natural invisibility",
      "improved tracking"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 4,
      "ref": 10,
@@ -44214,6 +47135,33 @@
      "low-light vision",
      "spell resistance 20"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 10,
+       "bypass": [
+        "chaotic"
+       ]
+      }
+     ],
+     "spellResistance": 20,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": 5,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 4,
      "ref": 2,
@@ -44595,6 +47543,23 @@
      "Darkvision 60 ft.",
      "light sensitivity"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 2,
      "ref": 1,
@@ -44977,6 +47942,26 @@
      "low-light vision",
      "spell-like abilities"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 21,
      "ref": 12,
@@ -45350,6 +48335,29 @@
      "low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 3,
      "ref": 5,
@@ -45750,6 +48758,26 @@
      "Darkvision 60 ft.",
      "low-light vision"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 7,
      "ref": 8,
@@ -46127,6 +49155,30 @@
      "immunity to poison",
      "resistance to fire 10"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [
+      "poison"
+     ],
+     "resistances": [
+      {
+       "type": "fire",
+       "amount": 10
+      }
+     ],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 7,
      "ref": 10,
@@ -46521,6 +49573,34 @@
      "melt weapons",
      "vulnerability to cold"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 5,
+       "bypass": [
+        "magic"
+       ]
+      }
+     ],
+     "spellResistance": null,
+     "immunities": [
+      "fire"
+     ],
+     "resistances": [],
+     "vulnerabilities": [
+      "cold"
+     ],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 3,
      "ref": 3,
@@ -46890,6 +49970,29 @@
      "low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 9,
      "ref": 7,
@@ -47307,6 +50410,23 @@
     "specialQualities": [
      "Darkvision 60 ft."
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 3,
      "ref": 7,
@@ -47621,6 +50741,30 @@
      "darkvision 60 ft.",
      "fast healing 2"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 5,
+       "bypass": [
+        "magic"
+       ]
+      }
+     ],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": 2,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 3,
      "ref": 6,
@@ -47953,6 +51097,30 @@
      "darkvision 60 ft.",
      "fast healing 2"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 5,
+       "bypass": [
+        "magic"
+       ]
+      }
+     ],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": 2,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 3,
      "ref": 6,
@@ -48286,6 +51454,30 @@
      "darkvision 60 ft.",
      "fast healing 2"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 5,
+       "bypass": [
+        "magic"
+       ]
+      }
+     ],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": 2,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 4,
      "ref": 2,
@@ -48638,6 +51830,34 @@
      "fast healing 2",
      "vulnerability to cold"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 5,
+       "bypass": [
+        "magic"
+       ]
+      }
+     ],
+     "spellResistance": null,
+     "immunities": [
+      "fire"
+     ],
+     "resistances": [],
+     "vulnerabilities": [
+      "cold"
+     ],
+     "fastHealing": 2,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 3,
      "ref": 4,
@@ -48987,6 +52207,34 @@
      "immunity to cold",
      "vulnerability to fire"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 5,
+       "bypass": [
+        "magic"
+       ]
+      }
+     ],
+     "spellResistance": null,
+     "immunities": [
+      "cold"
+     ],
+     "resistances": [],
+     "vulnerabilities": [
+      "fire"
+     ],
+     "fastHealing": 2,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 3,
      "ref": 6,
@@ -49365,6 +52613,34 @@
      "vulnerability to cold",
      "change shape"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 5,
+       "bypass": [
+        "magic"
+       ]
+      }
+     ],
+     "spellResistance": null,
+     "immunities": [
+      "fire"
+     ],
+     "resistances": [],
+     "vulnerabilities": [
+      "cold"
+     ],
+     "fastHealing": 2,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 3,
      "ref": 4,
@@ -49692,6 +52968,30 @@
      "darkvision 60 ft.",
      "fast healing 2"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 5,
+       "bypass": [
+        "magic"
+       ]
+      }
+     ],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": 2,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 4,
      "ref": 3,
@@ -50024,6 +53324,30 @@
      "darkvision 60 ft.",
      "fast healing 2"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 5,
+       "bypass": [
+        "magic"
+       ]
+      }
+     ],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": 2,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 4,
      "ref": 2,
@@ -50372,6 +53696,34 @@
      "immunity to fire",
      "vulnerability to cold"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 5,
+       "bypass": [
+        "magic"
+       ]
+      }
+     ],
+     "spellResistance": null,
+     "immunities": [
+      "fire"
+     ],
+     "resistances": [],
+     "vulnerabilities": [
+      "cold"
+     ],
+     "fastHealing": 2,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 3,
      "ref": 4,
@@ -50755,6 +54107,22 @@
      "Amphibious",
      "low-light vision"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 4,
      "ref": 1,
@@ -51057,6 +54425,30 @@
      "darkvision 60 ft.",
      "fast healing 2"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 5,
+       "bypass": [
+        "magic"
+       ]
+      }
+     ],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": 2,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 4,
      "ref": 3,
@@ -51382,6 +54774,25 @@
      "immunity to acid",
      "mimic shape"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [
+      "acid"
+     ],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 5,
      "ref": 5,
@@ -51750,6 +55161,26 @@
      "natural cunning",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 6,
      "ref": 5,
@@ -52078,6 +55509,23 @@
      "Darkvision 60 ft.",
      "undead traits"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 4,
      "ref": 10,
@@ -52444,6 +55892,25 @@
      "immunity to poison",
      "resistance to charm"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [
+      "poison"
+     ],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 5,
      "ref": 7,
@@ -52822,6 +56289,23 @@
     "specialQualities": [
      "Darkvision 60 ft."
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 7,
      "ref": 7,
@@ -53163,6 +56647,23 @@
     "specialQualities": [
      "Darkvision 60 ft."
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 7,
      "ref": 6,
@@ -53516,6 +57017,33 @@
      "spell resistance 25",
      "change shape"
     ],
+    "senses": [],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 10,
+       "bypass": [
+        "cold iron",
+        "magic"
+       ],
+       "combine": "and"
+      }
+     ],
+     "spellResistance": 25,
+     "immunities": [
+      "fire",
+      "cold",
+      "charm",
+      "sleep",
+      "fear"
+     ],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 12,
      "ref": 9,
@@ -53870,6 +57398,23 @@
     "specialQualities": [
      "Darkvision 60 ft."
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 6,
      "ref": 5,
@@ -54220,6 +57765,38 @@
      "tremorsense 60 ft.",
      "undead traits"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "tremorsense",
+      "range": 60
+     }
+    ],
+    "telepathy": 100,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 15,
+       "bypass": [
+        "silver",
+        "magic"
+       ],
+       "combine": "and"
+      }
+     ],
+     "spellResistance": 31,
+     "immunities": [
+      "cold"
+     ],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 12,
      "ref": 10,
@@ -54634,6 +58211,34 @@
      "telepathy 100 ft.",
      "undead traits"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": 100,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 15,
+       "bypass": [
+        "silver",
+        "magic"
+       ],
+       "combine": "and"
+      }
+     ],
+     "spellResistance": 29,
+     "immunities": [
+      "cold"
+     ],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 11,
      "ref": 11,
@@ -55051,6 +58656,34 @@
      "telepathy 100 ft.",
      "undead traits"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": 100,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 15,
+       "bypass": [
+        "silver",
+        "magic"
+       ],
+       "combine": "and"
+      }
+     ],
+     "spellResistance": 27,
+     "immunities": [
+      "cold"
+     ],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 9,
      "ref": 11,
@@ -55437,6 +59070,29 @@
      "unearthly grace",
      "wild empathy"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 10,
+       "bypass": [
+        "cold iron"
+       ]
+      }
+     ],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 7,
      "ref": 12,
@@ -55882,6 +59538,26 @@
      "spell resistance 19",
      "change shape"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 90
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": 19,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": 5,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 7,
      "ref": 1,
@@ -56184,6 +59860,26 @@
      "ooze traits",
      "transparent"
     ],
+    "senses": [
+     {
+      "sense": "blindsight",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [
+      "cold",
+      "fire"
+     ],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 6,
      "ref": -4,
@@ -56484,6 +60180,23 @@
      "split",
      "ooze traits"
     ],
+    "senses": [
+     {
+      "sense": "blindsight",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 8,
      "ref": -3,
@@ -56802,6 +60515,23 @@
      "Darkvision 60 ft.",
      "light sensitivity"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 3,
      "ref": 0,
@@ -57110,6 +60840,26 @@
      "Darkvision 60 ft.",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 3,
      "ref": 2,
@@ -57431,6 +61181,18 @@
     "specialQualities": [
      "Superior low-light vision"
     ],
+    "senses": [],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 5,
      "ref": 7,
@@ -57750,6 +61512,22 @@
     "specialQualities": [
      "Scent"
     ],
+    "senses": [
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 9,
      "ref": 5,
@@ -58065,6 +61843,29 @@
      "scent",
      "spell-like abilities"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 7,
      "ref": 6,
@@ -58346,6 +62147,22 @@
      "plant traits",
      "greater invisibility"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 6,
      "ref": 0,
@@ -58646,6 +62463,26 @@
      "ethereal jaunt",
      "low-light vision"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 7,
      "ref": 7,
@@ -58938,6 +62775,26 @@
      "telepathy 100 ft.",
      "tremorsense 60 ft."
     ],
+    "senses": [
+     {
+      "sense": "scent"
+     },
+     {
+      "sense": "tremorsense",
+      "range": 60
+     }
+    ],
+    "telepathy": 100,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 11,
      "ref": 11,
@@ -59351,6 +63208,36 @@
      "Darkvision 60 ft.",
      "resistance to acid 5, cold 5, and electricity 5"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [
+      {
+       "type": "acid",
+       "amount": 5
+      },
+      {
+       "type": "cold",
+       "amount": 5
+      },
+      {
+       "type": "electricity",
+       "amount": 5
+      }
+     ],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 3,
      "ref": 0,
@@ -59742,6 +63629,36 @@
      "Darkvision 60 ft.",
      "resistance to cold 5, electricity 5, and fire 5"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [
+      {
+       "type": "cold",
+       "amount": 5
+      },
+      {
+       "type": "electricity",
+       "amount": 5
+      },
+      {
+       "type": "fire",
+       "amount": 5
+      }
+     ],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 3,
      "ref": 1,
@@ -60168,6 +64085,33 @@
      "spell resistance 19",
      "telepathy 60 ft."
     ],
+    "senses": [
+     {
+      "sense": "blindsense",
+      "range": 60
+     },
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": 60,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": 19,
+     "immunities": [
+      "sleep",
+      "paralysis"
+     ],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 4,
      "ref": 5,
@@ -60527,6 +64471,23 @@
     "specialQualities": [
      "Tremorsense 60 ft."
     ],
+    "senses": [
+     {
+      "sense": "tremorsense",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 17,
      "ref": 8,
@@ -60869,6 +64830,32 @@
      "darkvision 60 ft.",
      "spell resistance 27"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 15,
+       "bypass": [
+        "good",
+        "piercing"
+       ],
+       "combine": "and"
+      }
+     ],
+     "spellResistance": 27,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 8,
      "ref": 7,
@@ -61244,6 +65231,27 @@
      "immunity to fire",
      "vulnerability to cold"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [
+      "fire"
+     ],
+     "resistances": [],
+     "vulnerabilities": [
+      "cold"
+     ],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 5,
      "ref": 5,
@@ -61631,6 +65639,25 @@
      "flight",
      "immunity to fire"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [
+      "fire"
+     ],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 4,
      "ref": 3,
@@ -61952,6 +65979,30 @@
      "low-light vision",
      "tremorsense 60 ft."
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "tremorsense",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 10,
      "ref": 6,
@@ -62266,6 +66317,22 @@
     "specialQualities": [
      "Low-light vision"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 18,
      "ref": 13,
@@ -62623,6 +66690,35 @@
      "spell resistance 30",
      "vulnerability to fire"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": 30,
+     "immunities": [
+      "electricity"
+     ],
+     "resistances": [
+      {
+       "type": "cold",
+       "amount": 10
+      }
+     ],
+     "vulnerabilities": [
+      "fire"
+     ],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 10,
      "ref": 8,
@@ -62938,6 +67034,22 @@
      "Darkvision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 2,
      "ref": 4,
@@ -62997,6 +67109,9 @@
      "value": null
     }
    },
+   "unparsed": [
+    "Special Qualities: Darkvision"
+   ],
    "checks": {
     "summary": {
      "pass": 16,
@@ -63029,7 +67144,10 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "review",
+   "reviewReasons": [
+    "unparsed text (Special Qualities)"
+   ]
   },
   {
    "id": "monster-manual.sahuagin",
@@ -63379,6 +67497,27 @@
      "speak with sharks",
      "water dependent"
     ],
+    "senses": [
+     {
+      "sense": "blindsense",
+      "range": 30
+     },
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 3,
      "ref": 4,
@@ -63731,6 +67870,29 @@
      "low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 8,
      "ref": 6,
@@ -64026,6 +68188,26 @@
      "shadow blend",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 7,
      "ref": 5,
@@ -64333,6 +68515,33 @@
      "plant traits",
      "resistance to fire 10"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [
+      "electricity"
+     ],
+     "resistances": [
+      {
+       "type": "fire",
+       "amount": 10
+      }
+     ],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 9,
      "ref": 2,
@@ -64621,6 +68830,26 @@
      "shield other",
      "spell storing"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": 5,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 5,
      "ref": 5,
@@ -64926,6 +69155,28 @@
      "immunity to electricity",
      "low-light vision"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [
+      "electricity"
+     ],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 4,
      "ref": 5,
@@ -65247,6 +69498,23 @@
      "Darkvision 60 ft.",
      "amphibious"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 1,
      "ref": 1,
@@ -65549,6 +69817,26 @@
      "Darkvision 60 ft.",
      "low-light vision"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 12,
      "ref": 8,
@@ -65888,6 +70176,23 @@
      "undead traits",
      "unnatural aura"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": 2
+    },
     "saves": {
      "fort": 2,
      "ref": 5,
@@ -66232,6 +70537,26 @@
      "Darkvision 60 ft.",
      "low-light vision"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 10,
      "ref": 7,
@@ -66540,6 +70865,26 @@
      "Darkvision 60 ft.",
      "low-light vision"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 7,
      "ref": 7,
@@ -66884,6 +71229,26 @@
      "Darkvision 60 ft.",
      "low-light vision"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 8,
      "ref": 8,
@@ -67219,6 +71584,29 @@
      "low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 9,
      "ref": 5,
@@ -67685,6 +72073,29 @@
      "low-light vision",
      "spell resistance 17"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 5,
+       "bypass": [
+        "cold iron"
+       ]
+      }
+     ],
+     "spellResistance": 17,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 1,
      "ref": 6,
@@ -68212,6 +72623,29 @@
      "water breathing",
      "wild empathy"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 5,
+       "bypass": [
+        "cold iron"
+       ]
+      }
+     ],
+     "spellResistance": 16,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 0,
      "ref": 5,
@@ -68736,6 +73170,29 @@
      "low-light vision",
      "spell resistance 15"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 10,
+       "bypass": [
+        "cold iron"
+       ]
+      }
+     ],
+     "spellResistance": 15,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 0,
      "ref": 6,
@@ -69080,6 +73537,26 @@
      "Darkvision 60 ft.",
      "low-light vision"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 2,
      "ref": 6,
@@ -69398,6 +73875,28 @@
      "swarm traits",
      "immune to weapon damage"
     ],
+    "senses": [
+     {
+      "sense": "blindsense",
+      "range": 20
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [
+      "weapon damage"
+     ],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 3,
      "ref": 7,
@@ -69704,6 +74203,29 @@
      "tremorsense 30 ft.",
      "vermin traits"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "tremorsense",
+      "range": 30
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [
+      "weapon damage"
+     ],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 5,
      "ref": 7,
@@ -70041,6 +74563,40 @@
      "low-light vision",
      "swarm traits"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 10,
+       "bypass": [
+        "magic"
+       ]
+      }
+     ],
+     "spellResistance": null,
+     "immunities": [
+      "weapon damage"
+     ],
+     "resistances": [
+      {
+       "type": "fire",
+       "amount": 10
+      }
+     ],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 10,
      "ref": 14,
@@ -70338,6 +74894,25 @@
      "swarm traits",
      "vermin traits"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [
+      "weapon damage"
+     ],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 4,
      "ref": 6,
@@ -70711,6 +75286,25 @@
      "scent",
      "swarm traits"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 4,
      "ref": 6,
@@ -71075,6 +75669,29 @@
      "vermin traits",
      "immune to weapon damage"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "tremorsense",
+      "range": 30
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [
+      "weapon damage"
+     ],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 3,
      "ref": 3,
@@ -71436,6 +76053,35 @@
      "scent",
      "spell resistance 32"
     ],
+    "senses": [
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 15,
+       "bypass": [
+        "epic"
+       ]
+      }
+     ],
+     "spellResistance": 32,
+     "immunities": [
+      "fire",
+      "poison",
+      "disease",
+      "energy drain",
+      "ability damage"
+     ],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": 40,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 38,
      "ref": 29,
@@ -71828,6 +76474,22 @@
      "plant traits",
      "regeneration 10"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": 10,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 12,
      "ref": 2,
@@ -72158,6 +76820,31 @@
      "tremorsense 60 ft.",
      "vulnerability to cold"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "tremorsense",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [
+      "fire"
+     ],
+     "resistances": [],
+     "vulnerabilities": [
+      "cold"
+     ],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 4,
      "ref": 2,
@@ -72576,6 +77263,30 @@
      "spell resistance 32",
      "change shape"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 15,
+       "bypass": [
+        "lawful"
+       ]
+      }
+     ],
+     "spellResistance": 32,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 26,
      "ref": 13,
@@ -73021,6 +77732,23 @@
     "specialQualities": [
      "Darkvision 60 ft."
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 4,
      "ref": 3,
@@ -73504,6 +78232,23 @@
     "specialQualities": [
      "Darkvision 90 ft."
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 90
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 5,
      "ref": -1,
@@ -73802,6 +78547,39 @@
      "spider climb",
      "undead traits"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 5,
+       "bypass": [
+        "silver"
+       ]
+      }
+     ],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [
+      {
+       "type": "cold",
+       "amount": 10
+      },
+      {
+       "type": "electricity",
+       "amount": 10
+      }
+     ],
+     "vulnerabilities": [],
+     "fastHealing": 2,
+     "regeneration": null,
+     "turnResistance": 2
+    },
     "saves": {
      "fort": 1,
      "ref": 5,
@@ -74220,6 +78998,23 @@
     "specialQualities": [
      "Darkvision 60 ft."
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 3,
      "ref": 3,
@@ -74526,6 +79321,23 @@
      "Darkvision 60 ft.",
      "undead traits"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 1,
      "ref": 2,
@@ -74819,6 +79631,25 @@
      "immunity to magic",
      "natural invisibility"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [
+      "magic"
+     ],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 3,
      "ref": 12,
@@ -75166,6 +79997,33 @@
      "scent",
      "vulnerability to fire"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [
+      "cold"
+     ],
+     "resistances": [],
+     "vulnerabilities": [
+      "fire"
+     ],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 8,
      "ref": 6,
@@ -75482,6 +80340,29 @@
      "low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 6,
      "ref": 6,
@@ -75912,6 +80793,32 @@
      "low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [
+      "sleep",
+      "paralysis"
+     ],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 7,
      "ref": 6,
@@ -76416,6 +81323,23 @@
      "planewalk",
      "spell resistance 21"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": 21,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 6,
      "ref": 7,
@@ -76794,6 +81718,33 @@
      "flight",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [
+      {
+       "amount": 10,
+       "bypass": [
+        "silver"
+       ]
+      }
+     ],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 5,
      "ref": 5,
@@ -77168,6 +82119,25 @@
      "immunities",
      "vulnerability to sonic"
     ],
+    "senses": [
+     {
+      "sense": "blindsight",
+      "range": 120
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [
+      "sonic"
+     ],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 11,
      "ref": 10,
@@ -77491,6 +82461,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 6,
      "ref": 6,
@@ -77769,6 +82758,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 3,
      "ref": 4,
@@ -78139,6 +83147,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 4,
      "ref": 5,
@@ -78395,6 +83422,26 @@
      "Blindsense 20 ft.",
      "low-light vision"
     ],
+    "senses": [
+     {
+      "sense": "blindsense",
+      "range": 20
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 2,
      "ref": 4,
@@ -78683,6 +83730,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 5,
      "ref": 4,
@@ -78990,6 +84056,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 9,
      "ref": 6,
@@ -79282,6 +84367,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 10,
      "ref": 7,
@@ -79596,6 +84700,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 7,
      "ref": 4,
@@ -79861,6 +84984,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 6,
      "ref": 3,
@@ -80138,6 +85280,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 5,
      "ref": 6,
@@ -80514,6 +85675,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 2,
      "ref": 4,
@@ -80811,6 +85991,25 @@
      "scent",
      "sprint"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 5,
      "ref": 7,
@@ -81143,6 +86342,22 @@
      "Hold breath",
      "low-light vision"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 6,
      "ref": 4,
@@ -81481,6 +86696,22 @@
      "Hold breath",
      "low-light vision"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 9,
      "ref": 6,
@@ -81769,6 +87000,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 4,
      "ref": 5,
@@ -82040,6 +87290,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 5,
      "ref": 5,
@@ -82315,6 +87584,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 4,
      "ref": 4,
@@ -82658,6 +87946,22 @@
     "specialQualities": [
      "Low-light vision"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 3,
      "ref": 4,
@@ -82976,6 +88280,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 12,
      "ref": 7,
@@ -83316,6 +88639,22 @@
     "specialQualities": [
      "Low-light vision"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 2,
      "ref": 5,
@@ -83587,6 +88926,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 5,
      "ref": 4,
@@ -83858,6 +89216,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 5,
      "ref": 4,
@@ -84147,6 +89524,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 7,
      "ref": 5,
@@ -84413,6 +89809,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 5,
      "ref": 5,
@@ -84717,6 +90132,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 5,
      "ref": 7,
@@ -85054,6 +90488,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 6,
      "ref": 7,
@@ -85364,6 +90817,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 6,
      "ref": 4,
@@ -85708,6 +91180,22 @@
     "specialQualities": [
      "Low-light vision"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 2,
      "ref": 4,
@@ -85988,6 +91476,22 @@
     "specialQualities": [
      "Low-light vision"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 8,
      "ref": 5,
@@ -86276,6 +91780,22 @@
     "specialQualities": [
      "Low-light vision"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 4,
      "ref": 4,
@@ -86628,6 +92148,22 @@
     "specialQualities": [
      "Low-light vision"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 2,
      "ref": 4,
@@ -86916,6 +92452,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 6,
      "ref": 4,
@@ -87206,6 +92761,22 @@
      "jet",
      "low-light vision"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 3,
      "ref": 6,
@@ -87547,6 +93118,22 @@
      "jet",
      "low-light vision"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 7,
      "ref": 8,
@@ -87907,6 +93494,22 @@
     "specialQualities": [
      "Low-light vision"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 2,
      "ref": 5,
@@ -88184,6 +93787,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 4,
      "ref": 4,
@@ -88442,6 +94064,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 5,
      "ref": 4,
@@ -88701,6 +94342,26 @@
      "hold breath",
      "low-light vision"
     ],
+    "senses": [
+     {
+      "sense": "blindsight",
+      "range": 120
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 4,
      "ref": 6,
@@ -89058,6 +94719,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 2,
      "ref": 4,
@@ -89386,6 +95066,22 @@
     "specialQualities": [
      "Low-light vision"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 2,
      "ref": 4,
@@ -89663,6 +95359,22 @@
     "specialQualities": [
      "Low-light vision"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 11,
      "ref": 6,
@@ -89950,6 +95662,22 @@
     "specialQualities": [
      "Scent"
     ],
+    "senses": [
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 4,
      "ref": 6,
@@ -90254,6 +95982,22 @@
     "specialQualities": [
      "Scent"
     ],
+    "senses": [
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 8,
      "ref": 10,
@@ -90571,6 +96315,22 @@
      "jet",
      "low-light vision"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 3,
      "ref": 6,
@@ -90895,6 +96655,22 @@
      "jet",
      "low-light vision"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 9,
      "ref": 11,
@@ -91252,6 +97028,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 8,
      "ref": 7,
@@ -91567,6 +97362,26 @@
      "hold breath",
      "low-light vision"
     ],
+    "senses": [
+     {
+      "sense": "blindsight",
+      "range": 120
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 14,
      "ref": 9,
@@ -91804,6 +97619,22 @@
      "Amphibious",
      "low-light vision"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 2,
      "ref": 3,
@@ -92147,6 +97978,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 2,
      "ref": 4,
@@ -92452,6 +98302,26 @@
      "hold breath",
      "low-light vision"
     ],
+    "senses": [
+     {
+      "sense": "blindsight",
+      "range": 120
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 15,
      "ref": 9,
@@ -92751,6 +98621,26 @@
      "hold breath",
      "low-light vision"
     ],
+    "senses": [
+     {
+      "sense": "blindsight",
+      "range": 120
+     },
+     {
+      "sense": "low-light vision"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 11,
      "ref": 8,
@@ -93040,6 +98930,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 5,
      "ref": 5,
@@ -93358,6 +99267,25 @@
      "Low-light vision",
      "scent"
     ],
+    "senses": [
+     {
+      "sense": "low-light vision"
+     },
+     {
+      "sense": "scent"
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 7,
      "ref": 5,
@@ -93654,6 +99582,23 @@
      "Darkvision 60 ft.",
      "vermin traits"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 3,
      "ref": 3,
@@ -93919,6 +99864,23 @@
      "Darkvision 60 ft.",
      "vermin traits"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 2,
      "ref": 0,
@@ -94200,6 +100162,23 @@
      "Darkvision 60 ft.",
      "vermin traits"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 6,
      "ref": 0,
@@ -94482,6 +100461,23 @@
      "Darkvision 60 ft.",
      "vermin traits"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 8,
      "ref": 2,
@@ -94757,6 +100753,23 @@
      "Darkvision 60 ft.",
      "vermin traits"
     ],
+    "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     }
+    ],
+    "telepathy": null,
+    "defenses": {
+     "damageReduction": [],
+     "spellResistance": null,
+     "immunities": [],
+     "resistances": [],
+     "vulnerabilities": [],
+     "fastHealing": null,
+     "regeneration": null,
+     "turnResistance": null
+    },
     "saves": {
      "fort": 6,
      "ref": 2,
