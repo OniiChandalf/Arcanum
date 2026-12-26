@@ -227,11 +227,19 @@ test('DM rulings: stale, unknown or ineffective rulings fail the build; incomple
  assert.ok(validateCreatureRecord(record,'monster-manual').some(e=>/ruled needs rulings/.test(e)));
 });
 
-test('a precedence rule that is not implemented stops the build; an unknown rule fails validation', ()=>{
+test('precedence: under rules-text a printed value kept against a check flag names its exception; an unknown rule fails', ()=>{
  const precedence={...inputs.config.precedence,rule:'rules-text'};
- assert.throws(()=>buildMonsterPilot({...inputs,config:{...inputs.config,precedence}}),/Precedence rule not implemented yet/);
  assert.deepEqual(validateCreatureImport({...inputs.config,precedence}),[]);
+ // The Monster Manual rulings keep printed values without an exception, which
+ // its statistics-block precedence allows and the rules-text precedence does not.
+ assert.throws(()=>buildMonsterPilot({...inputs,config:{...inputs.config,precedence}}),/rules-text precedence a printed-stands ruling on a check flag names its exception: cre-003\./);
+ const excepted=inputs.config.rulings.map(r=>r.decision==='printed-stands'?{...r,exception:'test'}:r);
+ const built=buildMonsterPilot({...inputs,config:{...inputs.config,precedence,rulings:excepted}});
+ assert.equal(get(built,'Gorgon').rulings[0].exception,'test');
+ assert.throws(()=>buildMonsterPilot({...inputs,config:{...inputs.config,rulings:excepted}}),/An exception belongs to the rules-text precedence/);
+ assert.ok(validateCreatureImport({...inputs.config,rulings:[{...inputs.config.rulings[0],decision:'corrected',corrections:[{line:'Feats',text:'x'}],exception:'test'}]}).some(e=>/exception belongs to printed-stands rulings/.test(e)));
  assert.ok(validateCreatureImport({...inputs.config,precedence:{...precedence,rule:'text'}}).some(e=>/precedence rule/.test(e)));
+ assert.throws(()=>buildMonsterPilot({...inputs,config:{...inputs.config,precedence:{...precedence,rule:'text'}}}),/Precedence rule not implemented \(CRE-002\): text/);
 });
 
 test('the creature file names its check rules; edition and format must fit', ()=>{
@@ -311,7 +319,7 @@ test('senses and defenses in the pilot follow the errata; printing problems go t
 
 test('several books: every import file is a book; a book without a second source or errata can be built', async()=>{
  const {listCreatureBooks,importPath,outputPath:out,EXTRACTORS}=await import('../scripts/creatures/build-creatures.mjs');
- assert.deepEqual(await listCreatureBooks(),['monster-manual']);
+ assert.deepEqual(await listCreatureBooks(),['monster-manual','monster-manual-iii']);
  assert.equal(importPath('monster-manual-iii'),'src/rules-data/creatures/monster-manual-iii-import.json');
  assert.equal(out('monster-manual-iii'),'src/rules-data/creatures/monster-manual-iii.json');
  assert.deepEqual(Object.keys(EXTRACTORS),['classic-3.5']);

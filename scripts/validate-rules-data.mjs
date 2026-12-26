@@ -421,6 +421,15 @@ for(const bookId of creatureBooks){
  const book=registry.sources.find(s=>s.id===bookId);
  if(!book)creatureErrors.push('Creature import book is not registered: '+bookId);
  else if(book.edition!==creatureInputs.config.edition)creatureErrors.push(`Creature import edition ${creatureInputs.config.edition} differs from the registered edition ${book.edition} of ${book.id}.`);
+ // An errata document (Monster Manual III) is read from the archive member
+ // its book's registry record names (scripts/add-errata.py).
+ const doc=creatureInputs.errataDocument;
+ if(doc){
+  const record=(book?.errata||[]).find(e=>e.id===creatureInputs.config.errataDocument.id);
+  const src=doc.build?.source||{};
+  if(!record)creatureErrors.push(bookId+' errata document is not an errata record of the book: '+creatureInputs.config.errataDocument.id);
+  else if(doc.id!==record.id||doc.kind!=='errata-document'||doc.bookId!==bookId||src.member!==record.member||src.sha256!==record.sha256||src.archiveSha256!==record.archiveSha256||src.pages!==doc.pages?.length)creatureErrors.push(bookId+' errata document does not match its registry record: '+record.id);
+ }
  const importQuotes=collectQuotes(creatureInputs.config);
  for(const {path,quote} of importQuotes)await checkQuote(bookId+' creature import '+path,quote,creatureErrors);
  const output=outputPath(bookId);

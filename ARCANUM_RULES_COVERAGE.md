@@ -750,3 +750,20 @@ Conflicts: stat block versus descriptive text precedence differs between the Mon
 | App | — | unchanged: no creature data is shipped or shown yet |
 
 Unsupported (CRE-004, CRE-006, CRE-007): multi-column and interleaved blocks, templates, true dragons, skill, CR and level adjustment checks, special attack and quality mechanics, page reviews, second readings of Monster Manual II–V, Monster Manual II–V. (Attack damage is structured since schema version 2; creatures without a second source can be built since A5 and become consistent only with a complete agreeing second reading.)
+
+## Monster Manual III creature data · 26 December 2026
+
+| Area | Before | After |
+|---|---|---|
+| Rulebook ingestion (stat blocks) | reader file only | Monster Manual III pp. 8–205: 121 of 152 stat blocks read (single-column); 29 multi-column and 2 template blocks not read |
+| Structured creature data | Monster Manual only | 121 Monster Manual III creatures in `src/rules-data/creatures/monster-manual-iii.json`, every printed line cited to its fingerprinted page; IDs in the catalog ID gate |
+| Errata applied | none | Monster Manual III errata of 07/12/2006 (separate document, `public/books/mm3-2006-errata.json`): 58 errata on 54 creatures, 24 text errata noted, 88 headings and every stat block passage accounted for |
+| Source verification | — | no second source; second reading (two OCR passes) agrees on every line of 111 creatures, the 11 lines read differently checked against the page image; **no sample page review yet** (`pageReview: none` for all 121) |
+| Deterministic support | — | the Monster Manual checks plus Improved Toughness, unholy toughness, living construct hit points, uncanny dodge, feat-named AC components, multi-element elemental saves; 17 adjustments from the creature text; 2,088 pass, 8 flag (all ruled), 117 skipped |
+| Precedence | statistics block only | `rules-text` implemented: flags are proposed corrections, a kept printed value names its exception |
+| DM rulings | — | 22 rulings (CRE-008), all recommendations under the owner's general rule; 101 consistent, 20 ruled, 0 review |
+| Automated evidence | — | `tests/creature-mm3.test.js`, `tests/creature-mm3-forms.test.js`, `tests/add-errata.test.js` (with the extraction rule of SRC-009/SRC-010), extended `tests/creature-checks.test.js` and `tests/creature-pilot.test.js`; the preflight regenerates the file, checks the errata document against its registry record and every quote against its page |
+| App | — | unchanged: the reader file, errata document and creature file are not deployed and have no consumer |
+
+Unsupported: multi-column blocks and templates of Monster Manual III; skill, CR and level adjustment checks; special attack and quality mechanics; Monster Manual II, IV and V (waiting for the Monster Manual III result).
+

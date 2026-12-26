@@ -14,6 +14,7 @@ const feet=n=>(n===2.5?'2-1/2':String(n))+' ft.';
 export const roundTripKey=s=>String(s??'').toLowerCase()
  .replace(/\(\d+ squares?\)/g,'')
  .replace(/[–−]/g,'-').replace(/[’‘]/g,"'").replace(/[×x\uf0d7](?=\d)/g,'')
+ .replace(/(\d) ?feet\b/g,'$1 ft')
  .replace(/[\s,.*;-]/g,'');
 
 function speedText(sp){
@@ -26,13 +27,13 @@ function speedText(sp){
 function attackText(options){
  // Structured damage is rendered from its parts, so the round trip covers it.
  const dmg=a=>a.damageParts?renderDamage(a.damageParts):a.damage;
- return options.map(o=>o.map(a=>a.raw??(a.kind==='swarm'?`Swarm (${dmg(a)})`:`${a.count>1?a.count+' ':''}${a.weapon} ${a.bonuses.map(signed).join('/')} ${a.kind}${a.damage!==null?` (${dmg(a)})`:''}`)).join(' and ')).join(' or ');
+ return options.map(o=>o.map(a=>a.raw??(a.kind==='swarm'?`Swarm (${dmg(a)})`:a.upTo?`up to ${a.count} ${a.weapon} (${dmg(a)})`:`${a.count>1?a.count+' ':''}${a.weapon} ${a.bonuses.map(signed).join('/')} ${a.kind}${a.damage!==null?` (${dmg(a)})`:''}`)).join(' and ')).join(' or ');
 }
 
 // Renders the parsed fields that have a printed line. Returns {label: text}.
 export function renderStatistics(s){
  const out={};
- if(s.hitDice)out['Hit Dice']=s.hitDice.dice.map(d=>fraction(d.count)+'d'+d.die).join('+')+(s.hitDice.bonus?signed(s.hitDice.bonus):'')+` (${s.hitDice.hp} hp)`;
+ if(s.hitDice)out['Hit Dice']=s.hitDice.dice.map(d=>fraction(d.count)+'d'+d.die).join('+')+(s.hitDice.bonus?signed(s.hitDice.bonus):'')+(s.hitDice.plus!==undefined?' plus '+s.hitDice.plus:'')+` (${s.hitDice.hp} hp)`;
  if(s.initiative!==null)out.Initiative=signed(s.initiative);
  if(s.speed?.modes.length)out.Speed=speedText(s.speed);
  const ac=s.armorClass;
@@ -59,7 +60,8 @@ export function renderStatistics(s){
 // out or "or" before "by character class" in Advancement, "None".
 function lineKey(label,text){
  let t=String(text??'');
- if(label==='Attack'||label==='Full Attack')t=t.replace(/;\s*or\b/g,' or').replace(/;/g,' and ').replace(/,(?=\s*\d?\s*[a-z])/gi,' and ');
+ // A count of one printed as a number ("and 1 bite +8 melee") renders without it.
+ if(label==='Attack'||label==='Full Attack')t=t.replace(/;\s*or\b/g,' or').replace(/;/g,' and ').replace(/,(?=\s*\d?\s*[a-z])/gi,' and ').replace(/(^|\band |\bor )1 (?=[a-z])/gi,'$1');
  if(label==='Advancement')t=t.replace(/\bNone\b/,'—').replace(/(\d)\s*\(/g,'$1 HD (').replace(/HD\s+HD/g,'HD').replace(/,?\s*or\s+by/gi,'; by').replace(/,(?=\s*\d)/g,';');
  let k=roundTripKey(t);
  if(label==='Attack'||label==='Full Attack')k=k.replace(/and/g,'');

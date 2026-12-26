@@ -24,7 +24,8 @@ export const CATALOGS=[
  {file:'src/srd-classes.json',shape:'classes'},
  {file:'src/psionic-classes.json',shape:'classes'},
  {file:'src/book-races.json',shape:'races'},
- {file:'src/rules-data/creatures/monster-manual.json',shape:'creatures'}
+ {file:'src/rules-data/creatures/monster-manual.json',shape:'creatures'},
+ {file:'src/rules-data/creatures/monster-manual-iii.json',shape:'creatures'}
 ];
 // Catalogs whose entries are looked up together by ID in the app.
 export const SHARED_LOOKUP=[['public/book-options.json','public/compendium.json']];

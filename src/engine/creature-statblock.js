@@ -23,6 +23,9 @@ export const AC_COMPONENTS=['size','dex','natural','armor','shield','deflection'
 // one of these word parts (flat-footed, spell-like, low-light ...); otherwise
 // it is a soft hyphen of a word broken across lines and is dropped.
 const KEEP_HYPHEN=new Set(['flat','spell','low','half','cold','warm','one','two','three','four','five','six','self','non','semi','well','all','air','fire','water','earth','long','short','light','heavy','full','first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth','eleventh','twelfth','touch','hit','x','free','double','triple']);
+// Words that start like a hyphenated compound but are one word
+// ("Light-" / "ning Reflexes" in Monster Manual III).
+const JOINED_WORDS=new Set(['lightning']);
 export function joinLines(lines){
  let out='';
  for(const raw of lines){
@@ -31,8 +34,12 @@ export function joinLines(lines){
   if(!out){out=line;continue;}
   const m=/([A-Za-z]+)-$/.exec(out);
   if(m&&/^[a-z]/.test(line)){
-   out=KEEP_HYPHEN.has(m[1].toLowerCase())?out+line:out.slice(0,-1)+line;
+   const word=(m[1]+line.split(/[\s,;.()]/)[0]).toLowerCase();
+   out=KEEP_HYPHEN.has(m[1].toLowerCase())&&!JOINED_WORDS.has(word)?out+line:out.slice(0,-1)+line;
   }else if(/-$/.test(out)&&/^[A-Z]/.test(line))out+=line;
+  // A value broken after a slash or a minus sign: "(1d12+3/" and
+  // "×3)", "+13/" and "+8 melee", "(3d6+8/17–" and "20)", "sword –" and "1 melee".
+  else if(/(?:\/|\d–|\s–)$/.test(out)&&/^[\d+×x–]/.test(line))out+=line;
   else out+=' '+line;
  }
  return out;
@@ -59,7 +66,8 @@ export function splitTop(text,sep=','){
 }
 const fraction=s=>{const m=/^(\d+)\/(\d+)$/.exec(s);return m?Number(m[1])/Number(m[2]):Number(s);};
 const feet=s=>{
- const m=/^(?:(\d+)-)?(\d+(?:\/\d+)?)\s*ft\.?$/.exec(s.trim());
+ // "2-1/2 ft." (Monster Manual) or "2 1/2 ft." (Monster Manual III).
+ const m=/^(?:(\d+)[- ])?(\d+(?:\/\d+)?)\s*ft\.?$/.exec(s.trim());
  if(!m)return null;
  return (m[1]?Number(m[1]):0)+fraction(m[2]);
 };
@@ -87,11 +95,15 @@ export function parseTypeLine(text,unparsed=[]){
  return {size,type,subtypes:kept,augmented};
 }
 
+// Monster Manual III prints the hit points that do not come from Constitution
+// (Toughness, Improved Toughness, unholy toughness) after "plus": "16d12 plus
+// 16 (120 hp)", "7d8+14 plus 7 (52 hp)". They are kept apart as `plus`.
 export function parseHitDice(text,unparsed=[]){
  const t=text.replace(/\s+/g,' ').trim();
  const m=/^(.*?)\s*\((\d+) hp\)\s*$/.exec(t);
  if(!m){unparsed.push('Hit Dice');return null;}
- const expr=m[1].replace(/\s/g,'').replace(/[–−]/g,'-');
+ const p=/^(.*?)\s+plus\s+(\d+)$/.exec(m[1]);
+ const expr=(p?p[1]:m[1]).replace(/\s/g,'').replace(/[–−]/g,'-');
  const terms=expr.match(/[+-]?[^+-]+/g)||[];
  const dice=[];let bonus=0,ok=terms.length>0;
  for(const term of terms){
@@ -101,7 +113,7 @@ export function parseHitDice(text,unparsed=[]){
   ok=false;
  }
  if(!ok||!dice.length){unparsed.push('Hit Dice');return null;}
- return {dice,bonus,hp:Number(m[2])};
+ return {dice,bonus,...(p?{plus:Number(p[2])}:{}),hp:Number(m[2])};
 }
 
 export function parseSigned(text,label,unparsed=[]){
@@ -115,7 +127,7 @@ export function parseSigned(text,label,unparsed=[]){
 // 50 ft., swim 40 ft.": the printed modes get the condition and the part
 // after the semicolon gives the base modes. A movement mode listed twice is
 // reported as unparsed.
-const SPEED_MODE=/^(?:(burrow|climb|fly|swim)\s+)?(\d+)\s*ft\.?(?:\s*\((\d+) squares?\))?(?:\s*\((clumsy|poor|average|good|perfect)\))?(.*)$/i;
+const SPEED_MODE=/^(?:(burrow|climb|fly|swim)\s+)?(\d+)\s*(?:ft\.?|feet)(?:\s*\((\d+) squares?\))?(?:\s*\((clumsy|poor|average|good|perfect)\))?(.*)$/i;
 function speedModes(text,notes){
  const modes=[];
  for(const part of splitTop(text)){
@@ -154,19 +166,25 @@ export function parseSpeed(text,unparsed=[]){
 }
 
 function acComponent(label){
- const l=label.toLowerCase();
+ // "Two- Weapon Defense": a line-break hyphen kept inside the line.
+ const l=label.toLowerCase().replace(/- /g,'-');
  if(l==='size')return 'size';
  if(l==='dex')return 'dex';
  if(l==='natural')return 'natural';
  for(const k of ['deflection','dodge','insight','sacred','profane','luck'])if(l===k)return k;
- if(/shield|buckler/.test(l))return 'shield';
- if(/armor|mail|plate|leather|hide|chain shirt|breastplate|padded|bracers/.test(l))return 'armor';
+ // The Two-Weapon Defense feat gives a shield bonus (Player's Handbook p. 102).
+ if(/shield|buckler|^two-weapon defense(?: feat)?$/.test(l))return 'shield';
+ // "+4 mithril shirt", "+2 composite plating" (warforged: an armor bonus,
+ // Monster Manual III p. 191); the Mithral Body and Adamantine Body feats
+ // raise that armor bonus (p. 192).
+ if(/armor|mail|plate|plating|leather|hide|shirt|breastplate|padded|bracers|^(?:mithral|adamantine) body$/.test(l))return 'armor';
  return 'other';
 }
 export function parseArmorClass(text,unparsed=[]){
  const t=text.replace(/\s+/g,' ').trim();
  // "flat-footed — (see text)": a creature that is never flat-footed (minotaur).
- const m=/^(\d+)\s*(?:\(([^()]*)\))?,?\s*touch\s+(\d+),?\s*flat-footed\s+(\d+|—)(.*)$/.exec(t);
+ // "flat- footed": the text layer keeps a line-break hyphen inside a line.
+ const m=/^(\d+)\s*(?:\(([^()]*)\))?,?\s*touch\s+(\d+),?\s*flat-\s?footed\s+(\d+|—)(.*)$/.exec(t);
  if(!m){unparsed.push('Armor Class');return null;}
  const components=[];
  for(const part of m[2]?splitTop(m[2]):[]){
@@ -200,7 +218,9 @@ export function parseBaseAttackGrapple(text,unparsed=[]){
 // structured (null), so the parts never lose or change a value.
 export const ENERGY_TYPES=['acid','cold','electricity','fire','sonic'];
 const ABILITY_NAMES='Str|Dex|Con|Int|Wis|Cha|Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma';
-const DAMAGE_TYPE=new RegExp(`^(?:${ENERGY_TYPES.join('|')}|(?:${ABILITY_NAMES}) (?:damage|drain))$`);
+// Monster Manual III writes ability damage as the ability alone ("1d6 Str",
+// "1 Wis") and drain with the word ("1d4 Cha drain").
+const DAMAGE_TYPE=new RegExp(`^(?:${ENERGY_TYPES.join('|')}|negative energy|(?:${ABILITY_NAMES})(?: (?:damage|drain))?)$`);
 const DAMAGE_DICE=/^(\d+)d(\d+)(?:\s*([+–−-])\s*(\d+))?(\*)?(?: (.+))?$/;
 const DAMAGE_FIXED=/^(\d+)(\*)?(?: (.+))?$/;
 const EFFECT=/^[a-z][a-z' -]*$/i;
@@ -235,18 +255,19 @@ export function renderDamageComponent(c){
  const amount=c.dice?`${c.dice.count}d${c.dice.die}${c.bonus?dash(c.bonus):''}`:String(c.fixed);
  return amount+(c.footnote?'*':'')+(c.type?' '+c.type:'');
 }
-export function renderDamage(parts){
- return parts.map(p=>p.components.map((c,i)=>{
+function renderComponents(p){
+ return p.components.map((c,i)=>{
   let t=(i?` ${c.join} `:'')+renderDamageComponent(c);
   if(i===0&&p.critical)t=t.replace(/(\*)?((?: \S.*)?)$/,(all,star,rest)=>`${p.critical.threat?'/'+p.critical.threat+'–20':''}${p.critical.multiplier?'/×'+p.critical.multiplier:''}${star||''}${rest}`);
   return t;
- }).join('')).join(', ');
+ }).join('');
+}
+export function renderDamage(parts){
+ return parts.map(p=>renderComponents(p)+(p.alternative?` or ${p.alternative.name} ${renderComponents(p.alternative)}`:'')).join(', ');
 }
 const damageKey=s=>String(s).replace(/\s+/g,'').replace(/[–−]/g,'-').replace(/[x\uf0d7]/g,'×');
-export function parseDamage(text){
- if(text===null||text===undefined)return null;
- const parts=[];
- for(const entry of splitTop(String(text).trim(),',')){
+// One weapon's damage: components with an optional critical, in the first.
+function damageEntry(entry){
   const pieces=entry.trim().split(/ (plus|and) /);
   const components=[];let critical=null;
   for(let i=0;i<pieces.length;i+=2){
@@ -269,25 +290,51 @@ export function parseDamage(text){
    if(i)c.join=pieces[i-1];
    components.push(c);
   }
-  parts.push({components,...(critical?{critical}:{})});
+  return {components,...(critical?{critical}:{})};
+}
+// The damage of a named alternative use of the attack (Monster Manual III,
+// Powerful Charge feat): "1d8+4 or Powerful Charge 1d8+4 plus 2d6".
+const NAMED_ALTERNATIVE=/^(.+?) or ((?:[A-Z][a-z]+ )*[A-Z][a-z]+) (\d.*)$/;
+export function parseDamage(text){
+ if(text===null||text===undefined)return null;
+ const parts=[];
+ for(const entry of splitTop(String(text).trim(),',')){
+  const named=NAMED_ALTERNATIVE.exec(entry.trim());
+  const part=damageEntry(named?named[1]:entry);
+  if(!part)return null;
+  if(named){
+   const alternative=damageEntry(named[3]);
+   if(!alternative)return null;
+   part.alternative={name:named[2],...alternative};
+  }
+  parts.push(part);
  }
  return damageKey(renderDamage(parts))===damageKey(text)?parts:null;
 }
 
-const ATTACK=/^(?:(\d+)\s+)?(.+?)\s+((?:[+–−-]\s?\d+)(?:\/[+–−-]\d+)*)\s+(melee|ranged)(\s+touch)?(\*)?(?:\s*\((.+)\))?$/;
+// A footnote asterisk stands after the bonus, inside the damage or, in
+// Monster Manual III ("Includes adjustments for Power Attack feat"), after
+// the damage: "Bite +8 melee (1d8+9)*".
+const ATTACK=/^(?:(\d+)\s+)?(.+?)\s+((?:[+–−-]\s?\d+)(?:\/[+–−-]\d+)*)\s+(melee|ranged)(\s+touch)?(\*)?(?:\s*\((.+)\))?(\*)?$/;
 const SWARM=/^(Swarm)\s*\((.+)\)$/i;
+// Damage dealt without an attack roll as part of a full attack (Monster
+// Manual III vasuthant: "and up to 4 enervating crushes (1d4 plus 1d4 Str)",
+// dealt to grappled victims, see the creature's Enervating Crush).
+const UP_TO=/^up to (\d+) (.+?) \((.+)\)$/;
 export function parseAttackItem(text){
  const t=text.replace(/\s+/g,' ').trim();
  const m=ATTACK.exec(t);
  if(m){
   const a={count:m[1]?Number(m[1]):1,weapon:m[2],bonuses:m[3].replace(/\s/g,'').split('/').map(num),kind:m[4]+(m[5]?' touch':''),damage:m[7]??null};
   // A footnote asterisk on the bonus or in the damage ("(1d6+1*)").
-  if(m[6]||/\*/.test(m[7]||''))a.footnote=true;
+  if(m[6]||m[8]||/\*/.test(m[7]||''))a.footnote=true;
   if(a.damage!==null){const parts=parseDamage(a.damage);if(parts)a.damageParts=parts;}
   return a;
  }
  const s=SWARM.exec(t);
  if(s){const a={count:1,weapon:'swarm',bonuses:[],kind:'swarm',damage:s[2]};const parts=parseDamage(s[2]);if(parts)a.damageParts=parts;return a;}
+ const u=UP_TO.exec(t);
+ if(u){const a={count:Number(u[1]),weapon:u[2],bonuses:[],kind:'no attack roll',upTo:true,damage:u[3]};const parts=parseDamage(u[3]);if(parts)a.damageParts=parts;return a;}
  return {raw:t};
 }
 // Attack and Full Attack: alternatives separated by "or" ("; or" in longer
@@ -364,10 +411,10 @@ export function parseSaves(text,unparsed=[]){
 export function parseAbilities(text,unparsed=[],footnotes=[]){
  const out={};
  for(const part of splitTop(text.replace(/\s+/g,' ').trim())){
-  const m=/^(Str|Dex|Con|Int|Wis|Cha)\s+(\d+|—)(\*)?$/.exec(part);
+  const m=/^(Str|Dex|Con|Int|Wis|Cha)(?:\s+(\d+)|\s*(—))(\*)?$/.exec(part);
   if(!m){unparsed.push('Abilities: '+part);continue;}
-  out[m[1].toLowerCase()]=m[2]==='—'?null:Number(m[2]);
-  if(m[3])footnotes.push(m[1].toLowerCase());
+  out[m[1].toLowerCase()]=m[3]?null:Number(m[2]);
+  if(m[4])footnotes.push(m[1].toLowerCase());
  }
  for(const a of ABILITIES)if(!(a in out)){unparsed.push('Abilities: '+a+' missing');out[a]=null;}
  return out;
@@ -457,6 +504,14 @@ export function parseQualities(entries,unparsed=[]){
   else if(PLAIN_SENSES.includes(low))q.senses.push({sense:low});
   else if((m=/^telepathy (\d+) ft\.?$/i.exec(e)))q.telepathy=Number(m[1]);
   else if(low.startsWith('telepathy'))bad(e);
+  else if((m=/^damage reduction (\d+)\/(.+?) and (\d+)\/(.+)$/i.exec(e))&&!/ and /.test(m[2]+m[4])){
+   // Two reductions in one entry (alchemical golem: "10/adamantine and
+   // 20/piercing or slashing"): each is read like a single one.
+   for(const [amount,text] of [[m[1],m[2]],[m[3],m[4]]]){
+    const bypass=text.trim()==='—'?[]:text.trim().split(' or ').map(x=>x.trim());
+    d.damageReduction.push({amount:Number(amount),bypass,...(bypass.length>1?{combine:'or'}:{})});
+   }
+  }
   else if((m=/^damage reduction (\d+)\/(.+)$/i.exec(e))){
    const text=m[2].trim(),and=/ and /.test(text),or=/ or /.test(text);
    if(and&&or){bad(e);continue;}

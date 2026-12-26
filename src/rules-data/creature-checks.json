@@ -445,6 +445,17 @@
   "feat": "Toughness",
   "hitPoints": 3
  },
+ "improvedToughness": {
+  "feat": "Improved Toughness",
+  "hitPointsPerHitDie": 1
+ },
+ "unholyToughness": {
+  "quality": "unholy toughness",
+  "ability": "cha"
+ },
+ "uncannyDodge": {
+  "quality": "uncanny dodge"
+ },
  "weaponFocus": {
   "feat": "Weapon Focus",
   "bonus": 1
@@ -469,6 +480,9 @@
   "Huge": 40,
   "Gargantuan": 60,
   "Colossal": 80
+ },
+ "livingConstruct": {
+  "subtype": "Living Construct"
  },
  "featCount": {
   "first": 1,
@@ -551,6 +565,32 @@
     "extractedPageSha256": "837a8cc89e94aad64b9c592c6fbeea963e7c0958491996623da8b067198a1ac3",
     "quote": "Any situation that denies you your Dexterity bonus also denies you dodge bonuses.",
     "section": "Dodge Bonuses"
+   }
+  ],
+  "armorClassComponents": [
+   {
+    "bookId": "player-s-handbook",
+    "pdfPage": 102,
+    "printedPage": 102,
+    "extractedPageSha256": "7fb1159fcdd1c6ae58d4df8ff80662f49ed2f6c2ca92798dcd691994b931288d",
+    "quote": "Benefit: When wielding a double weapon or two weapons (not including natural weapons or unarmed strikes), you gain a +1 shield bonus to your AC.",
+    "section": "Two-Weapon Defense"
+   },
+   {
+    "bookId": "monster-manual-iii",
+    "pdfPage": 192,
+    "printedPage": 192,
+    "extractedPageSha256": "4097f87bde440935a07fc27aee260ba228b0d115ea1d62940b6f519b5d925822",
+    "quote": "Benefit: The warforged's armor bonus is increased to +5, and the character is considered to be wearing light armor.",
+    "section": "Warforged feats · Mithral Body"
+   },
+   {
+    "bookId": "monster-manual-iii",
+    "pdfPage": 192,
+    "printedPage": 192,
+    "extractedPageSha256": "4097f87bde440935a07fc27aee260ba228b0d115ea1d62940b6f519b5d925822",
+    "quote": "warforged charger (reflected in the Adamantine Body feat), providing a +8 armor bonus and granting damage reduction 2/adamantine.",
+    "section": "Warforged charger · Adamantine Plating (continued from p. 191)"
    }
   ],
   "grapple": [
@@ -669,6 +709,36 @@
     "section": "Toughness"
    }
   ],
+  "improvedToughness": [
+   {
+    "bookId": "monster-manual-iii",
+    "pdfPage": 207,
+    "printedPage": 207,
+    "extractedPageSha256": "6aab3b44adaa86da93403a2cccf6606ad3c4ac3010a1fb6f554c000da8afb4aa",
+    "quote": "Benefit: The creature gains a number of hit points equal to its current Hit Dice.",
+    "section": "Monster Feats · Improved Toughness"
+   }
+  ],
+  "unholyToughness": [
+   {
+    "bookId": "monster-manual-iii",
+    "pdfPage": 17,
+    "printedPage": 17,
+    "extractedPageSha256": "a133a98dc9feae456e529b7aee98f612f268f044c319b804ddd1685b7f494f57",
+    "quote": "Unholy Toughness (Ex): A boneclaw gains a bonus to its hit points equal to its Charisma modifier × its Hit Dice.",
+    "section": "Boneclaw · Unholy Toughness (Ex); the same sentence defines the quality in each Monster Manual III entry that lists it"
+   }
+  ],
+  "uncannyDodge": [
+   {
+    "bookId": "player-s-handbook",
+    "pdfPage": 26,
+    "printedPage": 26,
+    "extractedPageSha256": "c159de662ea39df78b13daf002cf59f347732962e3c0b01c62d784a89ef2c61a",
+    "quote": "He retains his Dexterity bonus to AC (if any) even if he is caught flat-footed or struck by an invisible attacker.",
+    "section": "Barbarian · Uncanny Dodge (Ex)"
+   }
+  ],
   "weaponFocus": [
    {
     "bookId": "player-s-handbook",
@@ -739,6 +809,16 @@
     "extractedPageSha256": "a706721705ebf6654a0a8ab9eba11dc5ca31a73202f1a8c59d5512f44bc88e29",
     "quote": "Bonus Bonus Construct Size Hit Points Construct Size Hit Points Fine — Large 30 Diminutive — Huge 40 Tiny — Gargantuan 60 Small 10 Colossal 80 Medium 20",
     "section": "Construct Type"
+   }
+  ],
+  "livingConstruct": [
+   {
+    "bookId": "monster-manual-iii",
+    "pdfPage": 215,
+    "printedPage": 215,
+    "extractedPageSha256": "ed8d03e265f27a341d419c82a203e0f079dc6122cc1b3627af14e7ea2ea2065d",
+    "quote": "A living construct does not gain bonus hit points by size but gains (or loses) bonus hit points through a Consti- tution bonus (or penalty) as with other living creatures.",
+    "section": "Glossary · Living Construct Subtype"
    }
   ],
   "humanoidWarriors": [

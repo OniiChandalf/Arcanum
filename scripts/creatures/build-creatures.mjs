@@ -16,7 +16,8 @@ import {extractClassicStatBlocks} from './extract-classic.mjs';
 import {srdStatBlockTables} from './srd-statblocks.mjs';
 import {CLASSIC_LABELS,joinLines,citationText,parseStatBlock,parseQualities} from '../../src/engine/creature-statblock.js';
 import {runCreatureChecks,checkSummary,checkModeFor,creatureCheckRules} from '../../src/engine/creature-checks.js';
-import {DIFFERENCE_KINDS,CORRECTING_KINDS,IMPLEMENTED_PRECEDENCE,CREATURE_SCHEMA_VERSION} from '../../src/engine/creatures.js';
+import {DIFFERENCE_KINDS,CORRECTING_KINDS,IMPLEMENTED_PRECEDENCE,DOCUMENT_ERRATA_OPS,CREATURE_SCHEMA_VERSION} from '../../src/engine/creatures.js';
+import {applyDocumentErrata,checkErrataDocument} from './errata-document.mjs';
 import {formatLabels} from '../../src/engine/creature-formats.js';
 import {roundTripMismatches} from '../../src/engine/creature-roundtrip.js';
 import {compareReading,validateSecondReading} from '../../src/engine/second-reading.js';
@@ -24,6 +25,7 @@ import {compareReading,validateSecondReading} from '../../src/engine/second-read
 export const CREATURE_DIR='src/rules-data/creatures/';
 export const importPath=bookId=>CREATURE_DIR+bookId+'-import.json';
 export const secondReadingPath=bookId=>'src/rules-data/second-readings/'+bookId+'.json';
+export const errataDocumentPath=id=>'public/books/'+id+'.json';
 export const outputPath=bookId=>CREATURE_DIR+bookId+'.json';
 // One stat block reader per verified format (src/engine/creature-formats.js).
 export const EXTRACTORS={'classic-3.5':extractClassicStatBlocks};
@@ -46,12 +48,22 @@ const LINE_LABELS=formatLabels('classic-3.5');
 const unparsedLine=u=>{const l=u.replace(/^round-trip: /,'').split(':')[0];return LINE_LABELS.includes(l)?l:'other';};
 
 // The creature's name: the line above the size and type line. A column
-// heading broken over two lines ("Tiefling, 1st-Level" / "Warrior") is joined.
+// heading broken over two lines ("Tiefling, 1st-Level" / "Warrior") is joined,
+// and so is a heading with its other name below it ("WARBOUND IMPALER" /
+// "(LESSER BATTLEBRIAR)"). Where the page number stands above the size and
+// type line, the block has no heading of its own and the running head above
+// the page number names it (Monster Manual III, ambush drake: "Ambush drake"
+// / "8").
 export function blockName(nameLines){
  const last=nameLines[nameLines.length-1]||'',prev=nameLines[nameLines.length-2]||'';
  if(/(?:,|-Level|-Level [A-Z][a-z-]+)$/.test(prev)&&/^[A-Z]/.test(last)&&last.length<30)return {name:prev+' '+last,heading:prev+' '+last};
+ if(/^\([^()]+\)$/.test(last)&&/^[A-Z][A-Z ,’'-]+$/.test(prev))return {name:prev+' '+last,heading:prev+' '+last};
+ if(/^\d+$/.test(last)&&prev)return {name:titleCase(prev),heading:prev};
  return {name:last,heading:last};
 }
+// A name printed in capitals is given in title case ("NIGHT TWIST": "Night
+// Twist"); the printed heading is kept beside it.
+const displayName=n=>/[a-z]/.test(n)?n:titleCase(n);
 
 function lineRecord(field,label,defaultPage){
  const r={text:citationText(field.raw)};
@@ -136,7 +148,7 @@ function checkErrataHeadings(book,config){
  const ERRATA_HEADING=new RegExp(config.errataHeadingPattern,'g');
  for(let p=config.errataPages.first;p<=config.errataPages.last;p++){
   const printed=(squash(book.pages[p-1].text).match(ERRATA_HEADING)||[]).length;
-  const listed=(config.errataHeadings||[]).filter(h=>h.sources[0].pdfPage===p).length;
+  const listed=(config.errataHeadings||[]).filter(h=>h.sources[0].bookId===config.bookId&&h.sources[0].pdfPage===p).length;
   if(printed!==listed)throw Error(`Errata page ${p} has ${printed} headings, errataHeadings lists ${listed}`);
  }
  for(const h of config.errataHeadings||[])if(h.handling==='out-of-scope'&&!h.reason)throw Error('Out-of-scope errata heading without a reason: '+h.heading);
@@ -221,10 +233,8 @@ function secondReadingLines(book,config,file){
  };
 }
 
-export function buildCreatureFile({book,compendium,config,secondReading=null}){
+export function buildCreatureFile({book,compendium,config,secondReading=null,errataDocument=null}){
  if(config?.kind!=='creature-import'||config.schemaVersion!==1)throw Error('Unsupported creature import file.');
- // A book whose errata make the rules text win (Monster Manual III) needs the
- // precedence workflow first; it is not silently read like the Monster Manual.
  // Only a verified stat block format can be read (src/engine/creature-formats.js).
  const extract=EXTRACTORS[config.format];
  if(!extract||!formatLabels(config.format))throw Error('No stat block reader for this format (verified formats with a reader: '+Object.keys(EXTRACTORS).join(', ')+'): '+config.format);
@@ -235,7 +245,9 @@ export function buildCreatureFile({book,compendium,config,secondReading=null}){
  const second=config.secondSource??null;
  if(second&&second.kind!=='srd')throw Error('Unknown second source: '+second.kind);
  if(second&&!compendium)throw Error('The SRD second source needs public/compendium.json.');
- if(!IMPLEMENTED_PRECEDENCE.includes(config.precedence?.rule))throw Error('Precedence rule not implemented yet (CRE-002): '+config.precedence?.rule);
+ // The book's precedence rule (CRE-002): statistics-block (Monster Manual)
+ // or rules-text (Monster Manual III), never assumed.
+ if(!IMPLEMENTED_PRECEDENCE.includes(config.precedence?.rule))throw Error('Precedence rule not implemented (CRE-002): '+config.precedence?.rule);
  // Check rules are selected by the book's edition (CRE-007, A4).
  const checkMode=checkModeFor(config.edition);
  if(!checkMode)throw Error('Unknown edition: '+config.edition);
@@ -244,6 +256,20 @@ export function buildCreatureFile({book,compendium,config,secondReading=null}){
  const errataBlocks=config.errataPages?extract(book,config.errataPages).blocks:[];
  const {blocks:srd,problems:srdProblems}=second?srdStatBlockTables(compendium):{blocks:[],problems:[]};
  checkErrataHeadings(book,config);
+ // Errata published as a document of their own (Monster Manual III).
+ if(config.errataDocument){
+  const d=errataDocument;
+  if(d?.kind!=='errata-document'||d.id!==config.errataDocument.id||d.bookId!==config.bookId)throw Error('The import file names errata document '+config.errataDocument.id+'; load '+errataDocumentPath(config.errataDocument.id)+' of this book.');
+  checkErrataDocument(d,config);
+ }else if((config.errata||[]).some(e=>DOCUMENT_ERRATA_OPS.includes(e.op)))throw Error('Errata document operations without an errata document.');
+ // Under the rules-text precedence a printed value kept against a check flag
+ // needs the exception that keeps it (CRE-002).
+ const rulesText=config.precedence.rule==='rules-text';
+ for(const r of config.rulings||[]){
+  const onFlag=r.reasons.some(x=>x.startsWith('check flag ('));
+  if(rulesText&&r.decision==='printed-stands'&&onFlag&&!r.exception)throw Error('Under the rules-text precedence a printed-stands ruling on a check flag names its exception: '+r.id);
+  if(!rulesText&&r.exception)throw Error('An exception belongs to the rules-text precedence: '+r.id);
+ }
  const reading=secondReadingLines(book,config,secondReading);
  const aliases=new Map((config.nameAliases||[]).map(a=>[a.name,a.srdName]));
  const creatures=[],excluded=[],ids=new Set(),usedReviewed=new Set(),usedRulings=new Set(),usedReviews=new Set();
@@ -256,7 +282,7 @@ export function buildCreatureFile({book,compendium,config,secondReading=null}){
   if(second?.required&&!matches.length){excluded.push({name:printedName,pdfPage:block.pdfPage,reason:'no SRD stat block with this name (no second source)'});continue;}
   const s=matches[0]??null;
   // The SRD name where there is one (Monster Manual IDs), else the printed name.
-  const name=s?s.name:printedName;
+  const name=s?s.name:displayName(printedName);
   const id=config.bookId+'.'+slug(name);
   if(ids.has(id))throw Error('Duplicate creature id: '+id);
   ids.add(id);
@@ -267,11 +293,19 @@ export function buildCreatureFile({book,compendium,config,secondReading=null}){
   const differences=s?compareWithSrd(texts,typeLine,s):[];
   // Reviewed corrections (text layer, misprints) change only the text the
   // statistics are read from; the cited lines stay as extracted.
-  const statTexts={...texts};let statTypeLine=typeLine;
+  let statTexts={...texts};let statTypeLine=typeLine;
   for(const d of differences){
    const c=classifyDifference(d,id,config.srdComparison,usedReviewed);
    if(c)d.classification=c;
    if(c?.corrected!==undefined){if(d.line==='Size and Type')statTypeLine=c.corrected;else statTexts[d.line]=c.corrected;}
+  }
+  // Errata from the errata document change the lines the statistics are
+  // read from, before parsing; rulings correct the lines as errata leave them.
+  const docErrata=(config.errata||[]).filter(e=>e.target===id&&DOCUMENT_ERRATA_OPS.includes(e.op));
+  let documentErrata=[];
+  if(docErrata.length){
+   const applied=applyDocumentErrata(statTexts,statTypeLine,docErrata,errataDocument,LINE_LABELS);
+   statTexts=applied.texts;statTypeLine=applied.typeLine;documentErrata=applied.entries;
   }
   const classLevels=CLASS_LEVELS.test(name);
   const unexplained=differences.filter(d=>!d.classification);
@@ -288,7 +322,7 @@ export function buildCreatureFile({book,compendium,config,secondReading=null}){
    // Official errata on top of the printed (and SRD-compared) lines.
    const reasons=new Set();
    const errata=[];
-   for(const e of (config.errata||[]).filter(x=>x.target===id)){
+   for(const e of (config.errata||[]).filter(x=>x.target===id&&!DOCUMENT_ERRATA_OPS.includes(x.op))){
     const applied=applyErratum(stats,e,errataBlocks,book);
     const entry={id:e.id,op:e.op,changes:applied.changes};
     if(applied.lines){entry.lines=applied.lines;entry.source=applied.sourcePage;}
@@ -388,14 +422,14 @@ export function buildCreatureFile({book,compendium,config,secondReading=null}){
    record.secondSource={kind:'srd',entryId:s.entryId,name:s.name,agreement:!differences.length?'match':unexplained.length?'differs':'explained'};
    if(differences.length)record.secondSource.differences=differences;
   }
-  if(errata.length)record.errata=errata;
+  if(documentErrata.length||errata.length)record.errata=[...documentErrata,...errata];
   const textErrata=(config.textErrata||[]).filter(t=>t.targets.includes(id)).map(t=>t.heading);
   if(textErrata.length)record.textErrata=textErrata;
   record.statistics=stats;
   if(unparsed.length)record.unparsed=unparsed;
   record.checks=ev.checks;
   if(reviews.length)record.pageReviews=reviews.map(r=>{const findings=(r.findings||[]).filter(f=>f.target===id).map(({line,note})=>({line,note}));return {id:r.id,reviewedBy:r.reviewedBy,reviewed:r.reviewed,method:r.method,...(findings.length?{findings}:{})};});
-  if(rulings.length)record.rulings=rulings.map(r=>({id:r.id,decision:r.decision,reasons:[...r.reasons].sort(),...(r.corrections?{corrections:r.corrections}:{}),decidedBy:r.decidedBy,...(r.recommendedBy?{recommendedBy:r.recommendedBy}:{}),decided:r.decided,issue:r.issue,rule:r.rule}));
+  if(rulings.length)record.rulings=rulings.map(r=>({id:r.id,decision:r.decision,reasons:[...r.reasons].sort(),...(r.corrections?{corrections:r.corrections}:{}),...(r.exception?{exception:r.exception}:{}),decidedBy:r.decidedBy,...(r.recommendedBy?{recommendedBy:r.recommendedBy}:{}),decided:r.decided,issue:r.issue,rule:r.rule}));
   // Reasons a correction removed are gone from ev.reasons; reasons a
   // correction introduced are not settled and stay open.
   const open=[...ev.reasons].filter(x=>!settled.has(x));
@@ -454,7 +488,7 @@ export function buildCreatureFile({book,compendium,config,secondReading=null}){
  return {
   schemaVersion:CREATURE_SCHEMA_VERSION,kind:'creature-data',bookId:config.bookId,edition:config.edition,format:config.format,
   generatedBy:'scripts/creatures/build-creatures.mjs',
-  inputs:{import:importPath(config.bookId),book:'public/books/'+config.bookId+'.json',...(second?{secondSource:'public/compendium.json (Revised 3.5 SRD)'}:{}),checkRules:'src/rules-data/creature-checks.json'},
+  inputs:{import:importPath(config.bookId),book:'public/books/'+config.bookId+'.json',...(config.errataDocument?{errataDocument:errataDocumentPath(config.errataDocument.id)}:{}),...(second?{secondSource:'public/compendium.json (Revised 3.5 SRD)'}:{}),checkRules:'src/rules-data/creature-checks.json'},
   precedence:config.precedence.rule,
   checkRules:{ruleSet:creatureCheckRules.ruleSet,mode:checkMode},
   summary,creatures,excluded
@@ -472,7 +506,8 @@ export async function loadCreatureInputs(bookId,root=new URL('../../',import.met
  if(config.bookId!==bookId)throw Error(`Import file ${importPath(bookId)} names book ${config.bookId}.`);
  // The second reading is optional: a book without one gets facet none.
  const secondReading=await read(secondReadingPath(bookId)).catch(e=>{if(e.code==='ENOENT')return null;throw e;});
- return {config,book:await read('public/books/'+bookId+'.json'),compendium:config.secondSource?await read('public/compendium.json'):null,secondReading};
+ const errataDocument=config.errataDocument?await read(errataDocumentPath(config.errataDocument.id)):null;
+ return {config,book:await read('public/books/'+bookId+'.json'),compendium:config.secondSource?await read('public/compendium.json'):null,secondReading,errataDocument};
 }
 export const serializeCreatureFile=data=>JSON.stringify(data,null,1)+'\n';
 

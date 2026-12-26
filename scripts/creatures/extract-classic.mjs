@@ -125,6 +125,9 @@ export function extractClassicStatBlocks(book,range={first:1,last:book.pages.len
      current=label;order.push(label);
      fields[label]={parts:[l.text.slice(found.printed.length+1).trim()],refs:[ref(l)],pdfPage:l.pdfPage,printed:found.printed};
      if(label==='Level Adjustment'){
+      // A value the text layer puts on a line of its own (Monster Manual
+      // III, warbound impaler: "Level Adjustment:" / "—").
+      if(!fields[label].parts[0]&&j+1<stream.length&&/^(?:—|[+–-]?\d+)$/.test(stream[j+1].text.trim())){fields[label].parts.push(stream[++j].text);fields[label].refs.push(ref(stream[j]));walked++;}
       // The value can wrap ("+3" / "(cohort)"); the description follows.
       while(j+1<stream.length&&(/^\(/.test(stream[j+1].text.trim())||!balanced(fields[label].parts.join(' ')))){fields[label].parts.push(stream[++j].text);fields[label].refs.push(ref(stream[j]));walked++;}
       done=true;
