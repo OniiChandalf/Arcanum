@@ -4,7 +4,7 @@
  "bookId": "monster-manual",
  "edition": "3.5",
  "format": "classic-3.5",
- "generatedBy": "scripts/creatures/build-monster-pilot.mjs",
+ "generatedBy": "scripts/creatures/build-creatures.mjs",
  "inputs": {
   "import": "src/rules-data/creatures/monster-manual-import.json",
   "book": "public/books/monster-manual.json",

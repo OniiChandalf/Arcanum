@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {buildMonsterPilot,loadPilotInputs,serializePilot,OUTPUT} from '../scripts/creatures/build-monster-pilot.mjs';
+import {buildCreatureFile as buildMonsterPilot,loadCreatureInputs,serializeCreatureFile as serializePilot,outputPath} from '../scripts/creatures/build-creatures.mjs';
+const OUTPUT=outputPath('monster-manual');
 import {validateCreatureFile,validateCreatureImport,validateCreatureRecord,lineOnPages} from '../src/engine/creatures.js';
 
-const inputs=await loadPilotInputs();
+const inputs=await loadCreatureInputs('monster-manual');
 const committed=JSON.parse(await readFile(new URL('../'+OUTPUT,import.meta.url),'utf8'));
 const fresh=buildMonsterPilot(inputs);
 const get=(data,name)=>data.creatures.find(c=>c.name===name);
@@ -224,7 +225,7 @@ test('schema version 2: stat block formats, an optional typed second source', as
  assert.ok(validateCreatureFormats({x:{status:'verified',edition:'3.5',labels:['A'],evidence:'e'}}).some(e=>/quoted sources/.test(e)));
  assert.ok(validateCreatureFormats({x:{status:'provisional',edition:'3.0',labels:['A'],labelsObserved:['A'],evidence:'e'}}).some(e=>/only observed labels/.test(e)));
  // Building or validating a provisional format is refused.
- assert.throws(()=>buildMonsterPilot({...inputs,config:{...inputs.config,format:'classic-3.0'}}),/verified classic-3.5 format/);
+ assert.throws(()=>buildMonsterPilot({...inputs,config:{...inputs.config,format:'classic-3.0'}}),/No stat block reader for this format/);
  assert.match(validateCreatureImport({...inputs.config,format:'statblock-3.5'})[0],/not a verified stat block format/);
  assert.ok(validateCreatureFile({...committed,format:'classic-3.0'}).some(e=>/format/.test(e)));
  // A record without a second source is valid, but not consistent.
@@ -265,4 +266,33 @@ test('senses and defenses in the pilot follow the errata; printing problems go t
   assert.equal(c.status,'review');
   assert.ok(c.unparsed.includes('Special Qualities: '+line));
  }
+});
+
+test('several books: every import file is a book; a book without a second source or errata can be built', async()=>{
+ const {listCreatureBooks,importPath,outputPath:out,EXTRACTORS}=await import('../scripts/creatures/build-creatures.mjs');
+ assert.deepEqual(await listCreatureBooks(),['monster-manual']);
+ assert.equal(importPath('monster-manual-iii'),'src/rules-data/creatures/monster-manual-iii-import.json');
+ assert.equal(out('monster-manual-iii'),'src/rules-data/creatures/monster-manual-iii.json');
+ assert.deepEqual(Object.keys(EXTRACTORS),['classic-3.5']);
+ assert.equal(committed.generatedBy,'scripts/creatures/build-creatures.mjs');
+ // A minimal import file: a few pages, no errata, no second source.
+ const config={schemaVersion:1,kind:'creature-import',bookId:'monster-manual',edition:'3.5',format:'classic-3.5',scope:'test',creaturePages:{first:9,last:11},precedence:inputs.config.precedence,rulings:[]};
+ assert.deepEqual(validateCreatureImport(config),[]);
+ const data=buildMonsterPilot({book:inputs.book,compendium:null,config});
+ assert.deepEqual(validateCreatureFile(data),[]);
+ assert.ok(data.creatures.length>=2);
+ for(const c of data.creatures){
+  assert.equal(c.secondSource,undefined);
+  assert.equal(c.status,'review');
+  assert.ok(c.reviewReasons.includes('no second source'));
+ }
+ assert.equal(data.summary.noSecondSource,data.creatures.length);
+ assert.equal(data.inputs.secondSource,undefined);
+ // Import validation: SRD decisions need an SRD second source; errata
+ // headings need errata pages and a valid heading pattern.
+ assert.ok(validateCreatureImport({...config,srdComparison:{editorial:[],reviewed:[]}}).some(e=>/srdComparison belongs/.test(e)));
+ assert.ok(validateCreatureImport({...config,errataHeadings:[]}).some(e=>/without errata pages/.test(e)));
+ assert.ok(validateCreatureImport({...config,errataPages:{first:329,last:334},errataHeadingPattern:'(',errataHeadings:[{heading:'x',handling:'text',sources:[]}]}).some(e=>/errataHeadingPattern/.test(e)));
+ assert.ok(validateCreatureImport({...config,secondSource:{kind:'srd'}}).some(e=>/secondSource/.test(e)));
+ assert.throws(()=>buildMonsterPilot({book:inputs.book,compendium:null,config:{...config,secondSource:{kind:'srd',required:true}}}),/needs public\/compendium.json/);
 });

@@ -2,7 +2,7 @@ import {validateImportCatalog} from './rule-import/io.mjs';
 import {verifyFeatRuntimeView} from './rule-import/runtime-bindings.mjs';
 validateImportCatalog();
 verifyFeatRuntimeView();
-import {readFile} from 'node:fs/promises';
+import {readFile,readdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {featPrerequisiteRules,validateFeatRules} from '../src/engine/feat-rules.js';
 const errors=validateFeatRules(featPrerequisiteRules);
@@ -366,7 +366,8 @@ if(dclErrors.length){console.error(dclErrors.join('\n'));process.exitCode=1;}els
 import {creatureCheckRules,validateCreatureCheckRules,creatureCheckQuotes,creatureTableRowErrors,baseSaveTableRows} from '../src/engine/creature-checks.js';
 import {validateCreatureFile,validateCreatureImport,collectQuotes,lineOnPages} from '../src/engine/creatures.js';
 import {CREATURE_FORMATS,validateCreatureFormats} from '../src/engine/creature-formats.js';
-import {buildMonsterPilot,loadPilotInputs,serializePilot,OUTPUT as creatureOutput} from './creatures/build-monster-pilot.mjs';
+import {buildCreatureFile,listCreatureBooks,loadCreatureInputs,serializeCreatureFile,outputPath,CREATURE_DIR} from './creatures/build-creatures.mjs';
+import {CATALOGS} from './build/catalog-ids.mjs';
 const creatureErrors=[...validateCreatureCheckRules(creatureCheckRules),...creatureTableRowErrors(creatureCheckRules)];
 const sha=t=>createHash('sha256').update(t).digest('hex');
 async function checkQuote(id,s,errorList){
@@ -378,38 +379,53 @@ const creatureRuleQuotes=creatureCheckQuotes(creatureCheckRules);
 for(const [id,s] of creatureRuleQuotes)await checkQuote(id,s,creatureErrors);
 const phbTable=squash(await pageText('player-s-handbook',22));
 for(const row of baseSaveTableRows(creatureCheckRules))if(!row.pattern.test(phbTable))creatureErrors.push('Base save and base attack progression does not match PHB Table 3-1 at level '+row.level);
-const creatureInputs=await loadPilotInputs();
-creatureErrors.push(...validateCreatureImport(creatureInputs.config));
 // Stat block formats: a verified format carries quoted sources (A3).
 creatureErrors.push(...validateCreatureFormats().map(e=>'Creature format '+e));
 for(const [id,f] of Object.entries(CREATURE_FORMATS))for(const [i,q] of (f.sources||[]).entries())await checkQuote(`creature format ${id} source ${i+1}`,q,creatureErrors);
-// The import file's edition must be the registered edition of the book, so
-// the checks select the right rules (CRE-007, A4).
+const registry=JSON.parse(await readFile(new URL('../src/rules-data/sourcebook-registry.json',import.meta.url),'utf8'));
+// Every book with an import file (CRE-007, A5). Every creature data file has
+// an import file and is a gated catalog, so its creature IDs stay stable.
+const creatureBooks=await listCreatureBooks();
 {
- const registry=JSON.parse(await readFile(new URL('../src/rules-data/sourcebook-registry.json',import.meta.url),'utf8'));
- const book=registry.sources.find(s=>s.id===creatureInputs.config.bookId);
- if(!book)creatureErrors.push('Creature import book is not registered: '+creatureInputs.config.bookId);
+ const files=(await readdir(new URL('../'+CREATURE_DIR,import.meta.url))).filter(f=>f.endsWith('.json')&&!f.endsWith('-import.json'));
+ for(const f of files){
+  const bookId=f.slice(0,-'.json'.length);
+  if(!creatureBooks.includes(bookId))creatureErrors.push('Creature data file without an import file: '+CREATURE_DIR+f);
+  if(!CATALOGS.some(c=>c.file===CREATURE_DIR+f&&c.shape==='creatures'))creatureErrors.push('Creature data file not in the catalog ID gate (scripts/build/catalog-ids.mjs): '+CREATURE_DIR+f);
+ }
+}
+const creatureReports=[];
+for(const bookId of creatureBooks){
+ const errorsBefore=creatureErrors.length;
+ const creatureInputs=await loadCreatureInputs(bookId);
+ creatureErrors.push(...validateCreatureImport(creatureInputs.config).map(e=>bookId+' import: '+e));
+ // The import file's edition must be the registered edition of the book, so
+ // the checks select the right rules (CRE-007, A4).
+ const book=registry.sources.find(s=>s.id===bookId);
+ if(!book)creatureErrors.push('Creature import book is not registered: '+bookId);
  else if(book.edition!==creatureInputs.config.edition)creatureErrors.push(`Creature import edition ${creatureInputs.config.edition} differs from the registered edition ${book.edition} of ${book.id}.`);
-}
-const importQuotes=collectQuotes(creatureInputs.config);
-for(const {path,quote} of importQuotes)await checkQuote('creature import '+path,quote,creatureErrors);
-const creatureFile=JSON.parse(await readFile(new URL('../'+creatureOutput,import.meta.url),'utf8'));
-creatureErrors.push(...validateCreatureFile(creatureFile));
-let creatureLines=0;
-for(const r of creatureFile.creatures){
- const cited=[r.source,...(r.source.continuedOn||[])];
- let pages='';
- for(const p of cited){
-  const text=await pageText(r.source.bookId,p.pdfPage);
-  if(!text||sha(text)!==p.extractedPageSha256)creatureErrors.push('Source page changed; review required: '+r.id+' p. '+p.pdfPage);
-  pages+=' '+(text||'');
+ const importQuotes=collectQuotes(creatureInputs.config);
+ for(const {path,quote} of importQuotes)await checkQuote(bookId+' creature import '+path,quote,creatureErrors);
+ const output=outputPath(bookId);
+ const creatureFile=JSON.parse(await readFile(new URL('../'+output,import.meta.url),'utf8'));
+ creatureErrors.push(...validateCreatureFile(creatureFile).map(e=>bookId+': '+e));
+ let creatureLines=0;
+ for(const r of creatureFile.creatures){
+  const cited=[r.source,...(r.source.continuedOn||[])];
+  let pages='';
+  for(const p of cited){
+   const text=await pageText(r.source.bookId,p.pdfPage);
+   if(!text||sha(text)!==p.extractedPageSha256)creatureErrors.push('Source page changed; review required: '+r.id+' p. '+p.pdfPage);
+   pages+=' '+(text||'');
+  }
+  for(const [label,l] of Object.entries(r.lines)){creatureLines++;if(!lineOnPages(l.text,pages))creatureErrors.push('Printed line not found on cited pages: '+r.id+' '+label);}
+  for(const e of r.errata||[])if(e.source){
+   const text=await pageText(e.source.bookId,e.source.pdfPage);
+   if(!text||sha(text)!==e.source.extractedPageSha256)creatureErrors.push('Errata page changed; review required: '+r.id+' '+e.id);
+   else for(const [label,l] of Object.entries(e.lines||{})){creatureLines++;if(!lineOnPages(l.text,text))creatureErrors.push('Errata line not found on cited page: '+r.id+' '+e.id+' '+label);}
+  }
  }
- for(const [label,l] of Object.entries(r.lines)){creatureLines++;if(!lineOnPages(l.text,pages))creatureErrors.push('Printed line not found on cited pages: '+r.id+' '+label);}
- for(const e of r.errata||[])if(e.source){
-  const text=await pageText(e.source.bookId,e.source.pdfPage);
-  if(!text||sha(text)!==e.source.extractedPageSha256)creatureErrors.push('Errata page changed; review required: '+r.id+' '+e.id);
-  else for(const [label,l] of Object.entries(e.lines||{})){creatureLines++;if(!lineOnPages(l.text,text))creatureErrors.push('Errata line not found on cited page: '+r.id+' '+e.id+' '+label);}
- }
+ if(serializeCreatureFile(buildCreatureFile(creatureInputs))!==serializeCreatureFile(creatureFile))creatureErrors.push(output+' does not match a fresh build from its sources: run node scripts/creatures/build-creatures.mjs and review the diff.');
+ if(creatureErrors.length===errorsBefore)creatureReports.push(`${book?.title||bookId}: ${creatureFile.creatures.length} creature records (${creatureLines} printed lines on fingerprinted pages, regenerated from sources), ${importQuotes.length} quoted errata and adjustment passages, ${(creatureInputs.config.rulings||[]).length} DM rulings, ${creatureFile.summary.review} creatures awaiting DM review`);
 }
-if(serializePilot(buildMonsterPilot(creatureInputs))!==serializePilot(creatureFile))creatureErrors.push(creatureOutput+' does not match a fresh build from its sources: run node scripts/creatures/build-monster-pilot.mjs and review the diff.');
-if(creatureErrors.length){console.error(creatureErrors.join('\n'));process.exitCode=1;}else console.log('Validated '+creatureFile.creatures.length+' Monster Manual creature records ('+creatureLines+' printed lines on fingerprinted pages, regenerated from sources), creature check rules with '+creatureRuleQuotes.length+' quoted source passages and '+importQuotes.length+' quoted errata and adjustment passages; '+(creatureInputs.config.rulings||[]).length+' DM rulings, '+creatureFile.summary.review+' creatures awaiting DM review.');
+if(creatureErrors.length){console.error(creatureErrors.join('\n'));process.exitCode=1;}else console.log('Validated creature check rules with '+creatureRuleQuotes.length+' quoted source passages; '+creatureReports.join('; ')+'.');

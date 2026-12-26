@@ -351,7 +351,15 @@ export function validateCreatureImport(c){
  if(!LINE_LABELS)return ['Creature import format is not a verified stat block format: '+c.format];
  if(!SLUG.test(c.bookId||''))errors.push('bookId');
  if(!CREATURE_EDITIONS.includes(c.edition))errors.push('edition: one of '+CREATURE_EDITIONS.join(', '));
- for(const k of ['creaturePages','errataPages'])if(!isInt(c[k]?.first)||!isInt(c[k]?.last)||c[k].first>c[k].last)errors.push(k);
+ for(const k of ['creaturePages','errataPages'])if((k==='creaturePages'||c[k]!==undefined)&&(!isInt(c[k]?.first)||!isInt(c[k]?.last)||c[k].first>c[k].last))errors.push(k);
+ // Errata printed in the book itself need the heading pattern and index.
+ if(c.errataPages!==undefined){
+  try{if(!nonEmpty(c.errataHeadingPattern))throw 0;new RegExp(c.errataHeadingPattern);}catch{errors.push('errataHeadingPattern');}
+ }else if(c.errataHeadingPattern!==undefined||c.errataHeadings!==undefined)errors.push('errata headings without errata pages');
+ // The second source is optional (schema version 2).
+ const second=c.secondSource;
+ if(second!==undefined&&!(isObj(second)&&SECOND_SOURCE_KINDS.includes(second.kind)&&typeof second.required==='boolean'&&Object.keys(second).every(k=>['kind','required'].includes(k))))errors.push('secondSource: kind and required');
+ if((second===undefined)!==(c.srdComparison===undefined))errors.push('srdComparison belongs to an SRD second source');
  if(!PRECEDENCE_RULES.includes(c.precedence?.rule))errors.push('precedence rule: one of '+PRECEDENCE_RULES.join(', '));
  validateSources(c.precedence?.sources,'precedence',errors);
  const target=t=>isStr(t)&&t.startsWith(c.bookId+'.')&&SLUG.test(t.slice(c.bookId.length+1));
@@ -375,8 +383,8 @@ export function validateCreatureImport(c){
   validateSources(t.sources,'text erratum '+t.heading,errors);
  }
  for(const o of c.outOfScope||[])if(!target(o.target)||!nonEmpty(o.reason))errors.push('out-of-scope entry: '+o.target);
- if(!Array.isArray(c.errataHeadings)||!c.errataHeadings.length)errors.push('errataHeadings missing');
- else for(const h of c.errataHeadings){
+ if(c.errataPages!==undefined&&(!Array.isArray(c.errataHeadings)||!c.errataHeadings.length))errors.push('errataHeadings missing');
+ else for(const h of c.errataHeadings||[]){
   if(!nonEmpty(h.heading)||!ERRATA_HANDLING.includes(h.handling))errors.push('errata heading: '+h.heading);
   if(h.handling==='out-of-scope'&&!nonEmpty(h.reason))errors.push('out-of-scope errata heading without reason: '+h.heading);
   validateSources(h.sources,'errata heading '+h.heading,errors);
@@ -406,8 +414,8 @@ export function validateCreatureImport(c){
   if(!target(r?.target))errors.push(w+': target');
  }
  const cmp=c.srdComparison;
- if(!isObj(cmp)||!Array.isArray(cmp.editorial)||!Array.isArray(cmp.reviewed))errors.push('srdComparison');
- else{
+ if(cmp!==undefined&&(!isObj(cmp)||!Array.isArray(cmp.editorial)||!Array.isArray(cmp.reviewed)))errors.push('srdComparison');
+ else if(cmp!==undefined){
   for(const r of cmp.editorial){
    if(!nonEmpty(r.id)||!nonEmpty(r.note))errors.push('editorial rule: '+r.id);
    const lines=r.lines||[r.line];

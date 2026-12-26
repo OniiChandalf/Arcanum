@@ -14,7 +14,7 @@ Status: schema version 2 (since 26 Dec 2026, review item A3) and the Monster Man
 | `src/engine/creature-roundtrip.js` | Round-trip invariant: renders parsed values back to text and compares them with their lines. |
 | `scripts/creatures/extract-classic.mjs` | Reads single-column stat blocks from a book's extracted page text. |
 | `scripts/creatures/srd-statblocks.mjs` | Reads the stat block tables of the bundled SRD (`public/compendium.json`). |
-| `scripts/creatures/build-monster-pilot.mjs` | Builds the creature file from the book, the SRD and the import file; `--check` compares with the committed file. |
+| `scripts/creatures/build-creatures.mjs` | Builds every book that has an import file (`src/rules-data/creatures/<bookId>-import.json` → `<bookId>.json`; `--book <id>` for one, `--check` compares with the committed files). One stat block reader per verified format (`classic-3.5`: `extract-classic.mjs`). The second source is optional: `secondSource: {kind: srd, required}`; with `required` a creature without an SRD stat block is excluded (Monster Manual pilot), otherwise it is kept without `secondSource` and goes to review ("no second source"). Errata printed in the book are optional (`errataPages`, `errataHeadingPattern`, `errataHeadings`). |
 | `src/rules-data/creatures/monster-manual-import.json` | Reviewed import decisions: pages, precedence, errata, text errata, out-of-scope errata targets, the index of all errata headings, adjustments, SRD difference classification. |
 | `src/rules-data/creatures/monster-manual.json` | Generated creature file (do not edit by hand). |
 
@@ -26,7 +26,7 @@ Decided per the review's recommendation (owner rule of 26 Dec 2026: a recommenda
 2. Every printed line is kept as extracted text. The preflight checks that its words appear in order on the cited pages (contiguous except for at most two short gaps where a footer, running head or caption was removed).
 3. Every quote in the check rules and the import file must occur on its fingerprinted page.
 4. Round trip: every parsed line must render back to its text (up to spacing, commas, periods, hyphens, footnote asterisks and squares); otherwise the line is reported as unparsed and the creature goes to review.
-5. The preflight rebuilds the creature file from the book, the SRD and the import file and fails on any byte difference. A changed page, a changed import decision or a changed parser therefore shows up as a reviewable diff of the generated file.
+5. The preflight rebuilds every creature file from its book, second source and import file and fails on any byte difference; every creature file needs an import file and must be a gated catalog in the catalog ID stability gate. A changed page, a changed import decision or a changed parser therefore shows up as a reviewable diff of the generated file.
 6. A second source: each pilot creature also has a stat block table in the bundled Revised 3.5 SRD, and every line is compared with it.
 
 ## Record fields
