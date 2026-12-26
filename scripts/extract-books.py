@@ -65,19 +65,46 @@ def clean(s):
 
 CACHE = Path('.qa/books-v2')
 
+LIGATURES = '\ufb00\ufb01\ufb02\ufb03\ufb04'
+
+def line_chars(line):
+    """The characters of one text layer line, without the space glyphs that some
+    PDFs (Monster Manual III and V) set inside the box of a ligature: "modiﬁ er"
+    is printed as one word. A space that starts before the ligature's right
+    edge takes no room on the page and is not a word break; a real space
+    starts after it."""
+    out = []
+    for c in (c for span in line['spans'] for c in span['chars']):
+        if c['c'] == ' ' and out and out[-1]['c'] in LIGATURES and c['bbox'][0] < out[-1]['bbox'][2] - 0.3:
+            continue
+        out.append(c)
+    return out
+
+def page_lines(p):
+    """Text layer lines of a page, in the order of get_text('text'), from the
+    character boxes (rawdict): (line, text before clean) per line of a text block."""
+    for block in p.get_text('rawdict')['blocks']:
+        for line in block.get('lines', []):
+            yield line, ''.join(c['c'] for c in line_chars(line))
+
+def page_text(p):
+    """get_text('text') of a page, rebuilt from the character boxes without the
+    ligature spaces. Without such spaces it equals get_text('text') (checked on
+    all pages of Monster Manual I and III, 26 Dec 2026)."""
+    return ''.join(text + '\n' for _, text in page_lines(p))
+
 def extract_text(file, idx):
     with fitz.open(file) as d:
         p = d[idx]
         lines = []
-        for block in p.get_text('dict')['blocks']:
-            for line in block.get('lines', []):
-                spans = line['spans']
-                text = clean(''.join(s['text'] for s in spans)).strip()
-                if text and line.get('dir', (1, 0))[0] > .8:
-                    lines.append({'text': text, 'bbox': [round(v, 1) for v in line['bbox']],
-                                  'size': round(max(s['size'] for s in spans), 1),
-                                  'font': spans[0]['font']})
-        text = clean(p.get_text('text'))
+        for line, raw in page_lines(p):
+            spans = line['spans']
+            text = clean(raw).strip()
+            if text and line.get('dir', (1, 0))[0] > .8:
+                lines.append({'text': text, 'bbox': [round(v, 1) for v in line['bbox']],
+                              'size': round(max(s['size'] for s in spans), 1),
+                              'font': spans[0]['font']})
+        text = clean(page_text(p))
         return {'pdfPage': idx+1, 'text': text, 'lines': lines, 'width': p.rect.width, 'height': p.rect.height,
                 'ocr': False}
 

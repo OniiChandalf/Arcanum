@@ -26,6 +26,7 @@ collapsed) is listed with a reason and not read; nothing is guessed.
 """
 import argparse
 import csv
+import functools
 import hashlib
 import importlib.util
 import io
@@ -50,6 +51,11 @@ def load(name, filename):
     return module
 
 
+@functools.lru_cache(maxsize=None)
+def extract_books():
+    return load('extract_books', 'extract-books.py')
+
+
 def clean(s):
     return s.translate(str.maketrans({'\ufb00': 'ff', '\ufb01': 'fi', '\ufb02': 'fl', '\ufb03': 'ffi', '\ufb04': 'ffl', '\u00ad': ''}))
 
@@ -64,13 +70,13 @@ def reader_lines(text):
 
 
 def layer_lines(page):
-    """Text layer lines with their boxes, in the order get_text('text') gives them."""
+    """Text layer lines with their boxes, in the order get_text('text') gives them,
+    read as the reader files are (scripts/extract-books.py: ligature spaces dropped)."""
     out = []
-    for block in page.get_text('dict')['blocks']:
-        for line in block.get('lines', []):
-            text = clean(''.join(s['text'] for s in line['spans'])).strip()
-            if text:
-                out.append({'text': text, 'bbox': line['bbox']})
+    for line, raw in extract_books().page_lines(page):
+        text = clean(raw).strip()
+        if text:
+            out.append({'text': text, 'bbox': line['bbox']})
     return out
 
 
