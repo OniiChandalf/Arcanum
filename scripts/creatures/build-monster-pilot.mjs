@@ -12,7 +12,7 @@ import {extractClassicStatBlocks} from './extract-classic.mjs';
 import {srdStatBlockTables} from './srd-statblocks.mjs';
 import {CLASSIC_LABELS,joinLines,citationText,parseStatBlock} from '../../src/engine/creature-statblock.js';
 import {runCreatureChecks,checkSummary} from '../../src/engine/creature-checks.js';
-import {DIFFERENCE_KINDS,CORRECTING_KINDS} from '../../src/engine/creatures.js';
+import {DIFFERENCE_KINDS,CORRECTING_KINDS,LINE_LABELS} from '../../src/engine/creatures.js';
 import {roundTripMismatches} from '../../src/engine/creature-roundtrip.js';
 
 export const OUTPUT='src/rules-data/creatures/monster-manual.json';
@@ -30,6 +30,9 @@ export const nameKey=s=>String(s||'').toLowerCase().replace(/[’']/g,'').replac
 export const lineKey=s=>String(s??'—').toLowerCase().replace(/\s+/g,'').replace(/[’‘]/g,"'").replace(/[–−]/g,'-').replace(/([a-z])-([a-z])/g,'$1$2').replace(/\/[×x\uf0d7]?(\d)/g,'/$1').replace(/\.{2,}/g,'.');
 const titleCase=s=>s.toLowerCase().replace(/(^|[\s,(/-])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
 const CLASS_LEVELS=/\d+(?:st|nd|rd|th)-Level/i;
+// The stat block line an unparsed entry belongs to ("Skills: Search 23",
+// "Armor Class", "round-trip: Speed").
+const unparsedLine=u=>{const l=u.replace(/^round-trip: /,'').split(':')[0];return LINE_LABELS.includes(l)?l:'other';};
 
 // The creature's name: the line above the size and type line. A column
 // heading broken over two lines ("Tiefling, 1st-Level" / "Warrior") is joined.
@@ -184,7 +187,7 @@ export function buildMonsterPilot({book,compendium,config}){
  const {blocks:srd,problems:srdProblems}=srdStatBlockTables(compendium);
  checkErrataHeadings(book,config);
  const aliases=new Map(config.nameAliases.map(a=>[a.name,a.srdName]));
- const creatures=[],excluded=[],ids=new Set(),usedReviewed=new Set();
+ const creatures=[],excluded=[],ids=new Set(),usedReviewed=new Set(),usedRulings=new Set();
  for(const s of skipped)excluded.push({name:null,pdfPage:s.pdfPage,reason:s.reason,context:s.context});
  for(const block of blocks){
   const {name:printedName,heading}=blockName(block.nameLines);
@@ -209,10 +212,80 @@ export function buildMonsterPilot({book,compendium,config}){
    if(c)d.classification=c;
    if(c?.corrected!==undefined){if(d.line==='Size and Type')statTypeLine=c.corrected;else statTexts[d.line]=c.corrected;}
   }
-  const {creature:stats,unparsed}=parseStatBlock(statTexts,statTypeLine);
-  // Round-trip invariant: a parsed line that does not render back to its
-  // text lost or changed part of a value.
-  for(const m of roundTripMismatches(stats,statTexts))unparsed.push('round-trip: '+m.label);
+  const classLevels=CLASS_LEVELS.test(name);
+  const unexplained=differences.filter(d=>!d.classification);
+  // Statistics, errata, checks and review reasons, from the texts the
+  // statistics are read from. Run again when a DM ruling corrects a line.
+  const evaluate=(statTexts,statTypeLine)=>{
+   const {creature:stats,unparsed}=parseStatBlock(statTexts,statTypeLine);
+   // Round-trip invariant: a parsed line that does not render back to its
+   // text lost or changed part of a value.
+   for(const m of roundTripMismatches(stats,statTexts))unparsed.push('round-trip: '+m.label);
+   // Official errata on top of the printed (and SRD-compared) lines.
+   const reasons=new Set();
+   const errata=[];
+   for(const e of config.errata.filter(x=>x.target===id)){
+    const applied=applyErratum(stats,e,errataBlocks,book);
+    const entry={id:e.id,op:e.op,changes:applied.changes};
+    if(applied.lines){entry.lines=applied.lines;entry.source=applied.sourcePage;}
+    if(applied.notListed?.length){entry.skillsNotListed=applied.notListed;reasons.add(`errata skill not listed (${e.id})`);}
+    if(e.interpretation){entry.interpretation=e.interpretation;reasons.add(`errata interpretation (${e.id})`);}
+    errata.push(entry);
+   }
+   // Errata printed as text entries: their stat block parts (an added special
+   // quality, a replaced special attack) are applied; the rest is noted.
+   for(const t of config.textErrata.filter(x=>x.targets.includes(id)&&x.changes)){
+    for(const ch of t.changes){
+     const applied=applyTextChange(stats,ch,t.id);
+     errata.push({id:t.id,op:ch.op,changes:applied.changes,...(applied.alreadyListed.length?{alreadyListed:applied.alreadyListed}:{})});
+    }
+   }
+   const adjustments=(config.adjustments||[]).filter(a=>a.targets.includes(id));
+   for(const a of adjustments)if(a.interpretation)reasons.add(`adjustment interpretation (${a.id})`);
+   const checks=runCreatureChecks(stats,{classLevels,adjustments});
+   const checkRecord={summary:checkSummary(checks),pass:checks.filter(c=>c.result==='pass').map(c=>c.id),flags:checks.filter(c=>c.result==='flag').map(({id,expected,actual,detail,adjustments})=>({id,expected,actual,detail,...(adjustments?{adjustments}:{})})),skipped:checks.filter(c=>c.result==='skip').map(({id,detail})=>({id,detail}))};
+   const adjusted=checks.filter(c=>c.adjustments).flatMap(c=>c.adjustments.map(a=>({check:c.id,adjustment:a.id,value:a.value})));
+   if(adjusted.length)checkRecord.adjusted=adjusted;
+   for(const d of unexplained)reasons.add(`SRD difference (${d.line})`);
+   for(const u of unparsed)reasons.add(`unparsed text (${unparsedLine(u)})`);
+   for(const f of checkRecord.flags)reasons.add(`check flag (${f.id})`);
+   return {stats,unparsed,errata,checks:checkRecord,reasons};
+  };
+  let ev=evaluate(statTexts,statTypeLine);
+  // DM rulings on review reasons (campaign rulings): a ruling names the
+  // review reasons it settles. "printed-stands" keeps the printed values;
+  // "corrected" replaces lines of the text the statistics are read from, and
+  // everything is evaluated again. A ruling that names a reason the build no
+  // longer produces fails the build, so a ruling never outlives its question.
+  const rulings=(config.rulings||[]).filter(r=>r.target===id);
+  const settled=new Set();
+  if(rulings.length){
+   const first=ev.reasons;
+   for(const r of rulings){
+    usedRulings.add(r.id);
+    for(const reason of r.reasons){
+     if(!first.has(reason))throw Error('Ruling names a review reason that does not occur: '+r.id+' '+reason);
+     if(settled.has(reason))throw Error('Review reason settled by two rulings: '+id+' '+reason);
+     settled.add(reason);
+    }
+   }
+   const corrected=rulings.filter(r=>r.decision==='corrected');
+   if(corrected.length){
+    const texts2={...statTexts};let typeLine2=statTypeLine;const seen=new Set();
+    for(const r of corrected)for(const c of r.corrections){
+     if(seen.has(c.line))throw Error('Line corrected twice by rulings: '+id+' '+c.line);
+     seen.add(c.line);
+     const current=c.line==='Size and Type'?typeLine2:texts2[c.line];
+     if(current===undefined)throw Error('Ruling corrects a line the stat block does not have: '+r.id+' '+c.line);
+     if(current===c.text)throw Error('Ruling correction does not change the line: '+r.id+' '+c.line);
+     if(c.line==='Size and Type')typeLine2=c.text;else texts2[c.line]=c.text;
+    }
+    ev=evaluate(texts2,typeLine2);
+    for(const r of corrected)for(const reason of r.reasons)if(ev.reasons.has(reason))throw Error('Ruling correction does not settle its review reason: '+r.id+' '+reason);
+    for(const r of rulings.filter(x=>x.decision==='printed-stands'))for(const reason of r.reasons)if(!ev.reasons.has(reason))throw Error('Ruling names a review reason that a correction removed: '+r.id+' '+reason);
+   }
+  }
+  const {stats,unparsed,errata}=ev;
   const record={
    id,name,heading,
    source:{bookId:config.bookId,pdfPage:block.pdfPage,printedPage:page.printedPage,extractedPageSha256:sha(page.text)},
@@ -220,46 +293,21 @@ export function buildMonsterPilot({book,compendium,config}){
   };
   const extraPages=[...new Set(Object.values(lines).map(l=>l.pdfPage).filter(Boolean))];
   if(extraPages.length)record.source.continuedOn=extraPages.map(p=>({pdfPage:p,printedPage:book.pages[p-1].printedPage,extractedPageSha256:sha(book.pages[p-1].text)}));
-  const classLevels=CLASS_LEVELS.test(name);
   if(classLevels)record.classLevels=true;
-  const unexplained=differences.filter(d=>!d.classification);
   record.srd={entryId:s.entryId,name:s.name,agreement:!differences.length?'match':unexplained.length?'differs':'explained'};
   if(differences.length)record.srd.differences=differences;
-  // Official errata on top of the printed (and SRD-compared) lines.
-  const reasons=new Set();
-  const errata=[];
-  for(const e of config.errata.filter(x=>x.target===id)){
-   const applied=applyErratum(stats,e,errataBlocks,book);
-   const entry={id:e.id,op:e.op,changes:applied.changes};
-   if(applied.lines){entry.lines=applied.lines;entry.source=applied.sourcePage;}
-   if(applied.notListed?.length){entry.skillsNotListed=applied.notListed;reasons.add('errata skill not listed');}
-   if(e.interpretation){entry.interpretation=e.interpretation;reasons.add('errata interpretation');}
-   errata.push(entry);
-  }
-  // Errata printed as text entries: their stat block parts (an added special
-  // quality, a replaced special attack) are applied; the rest is noted.
-  for(const t of config.textErrata.filter(x=>x.targets.includes(id)&&x.changes)){
-   for(const ch of t.changes){
-    const applied=applyTextChange(stats,ch,t.id);
-    errata.push({id:t.id,op:ch.op,changes:applied.changes,...(applied.alreadyListed.length?{alreadyListed:applied.alreadyListed}:{})});
-   }
-  }
   if(errata.length)record.errata=errata;
   const textErrata=config.textErrata.filter(t=>t.targets.includes(id)).map(t=>t.heading);
   if(textErrata.length)record.textErrata=textErrata;
   record.statistics=stats;
   if(unparsed.length)record.unparsed=unparsed;
-  const adjustments=(config.adjustments||[]).filter(a=>a.targets.includes(id));
-  for(const a of adjustments)if(a.interpretation)reasons.add(`adjustment interpretation (${a.id})`);
-  const checks=runCreatureChecks(stats,{classLevels,adjustments});
-  record.checks={summary:checkSummary(checks),pass:checks.filter(c=>c.result==='pass').map(c=>c.id),flags:checks.filter(c=>c.result==='flag').map(({id,expected,actual,detail,adjustments})=>({id,expected,actual,detail,...(adjustments?{adjustments}:{})})),skipped:checks.filter(c=>c.result==='skip').map(({id,detail})=>({id,detail}))};
-  const adjusted=checks.filter(c=>c.adjustments).flatMap(c=>c.adjustments.map(a=>({check:c.id,adjustment:a.id,value:a.value})));
-  if(adjusted.length)record.checks.adjusted=adjusted;
-  for(const d of unexplained)reasons.add(`SRD difference (${d.line})`);
-  if(unparsed.length)reasons.add('unparsed text');
-  for(const f of record.checks.flags)reasons.add(`check flag (${f.id})`);
-  record.status=reasons.size?'review':'consistent';
-  if(reasons.size)record.reviewReasons=[...reasons].sort();
+  record.checks=ev.checks;
+  if(rulings.length)record.rulings=rulings.map(r=>({id:r.id,decision:r.decision,reasons:[...r.reasons].sort(),...(r.corrections?{corrections:r.corrections}:{}),decidedBy:r.decidedBy,decided:r.decided,issue:r.issue,rule:r.rule}));
+  // Reasons a correction removed are gone from ev.reasons; reasons a
+  // correction introduced are not settled and stay open.
+  const open=[...ev.reasons].filter(x=>!settled.has(x));
+  record.status=open.length?'review':rulings.length?'ruled':'consistent';
+  if(open.length)record.reviewReasons=open.sort();
   creatures.push(record);
  }
  // Every errata target must be a pilot creature or be listed as out of
@@ -277,6 +325,7 @@ export function buildMonsterPilot({book,compendium,config}){
  for(const p of srdProblems)excluded.push({name:p.heading,pdfPage:null,reason:'SRD table not read as a stat block ('+p.entryId+'): '+p.reason});
  for(const a of config.adjustments||[])for(const target of a.targets)if(!ids.has(target))throw Error('Adjustment target outside the pilot: '+a.id+' '+target);
  for(const r of config.srdComparison.reviewed)if(!usedReviewed.has(r))throw Error('Reviewed SRD difference that no longer occurs: '+r.target+' '+r.line);
+ for(const r of config.rulings||[])if(!usedRulings.has(r.id))throw Error('Ruling target outside the pilot: '+r.id+' '+r.target);
  creatures.sort((a,b)=>a.source.pdfPage-b.source.pdfPage||(a.id<b.id?-1:1));
  const count=f=>creatures.filter(f).length;
  const summary={
@@ -292,6 +341,7 @@ export function buildMonsterPilot({book,compendium,config}){
   textErrataNoted:count(c=>c.textErrata),
   consistent:count(c=>c.status==='consistent'),
   review:count(c=>c.status==='review'),
+  ruled:count(c=>c.status==='ruled'),
   checks:{pass:creatures.reduce((s,c)=>s+c.checks.summary.pass,0),flag:creatures.reduce((s,c)=>s+c.checks.summary.flag,0),skip:creatures.reduce((s,c)=>s+c.checks.summary.skip,0)}
  };
  return {

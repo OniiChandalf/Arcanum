@@ -1390,3 +1390,15 @@ The independent review of 26 Dec 2026 (report `reviews/PR35_CREATURE_DATA_REVIEW
 Result: 269 creatures, 232 consistent, 37 review; checks 4,829 pass, 31 flag, 173 skipped. Full regression on commit `0d5a53b`: **864 passed / 0 failed / 10 skipped** (the `add-book` cases, no pinned book toolchain here), 27.8 min; `npm run build` passed on the final commit (Worker built with 37 reference files). The review's architecture items A1–A6 are recorded as CRE-007 and must be settled before Monster Manual II–V.
 
 Next: the CRE-007 prerequisites (verification without a second source calibrated on Monster Manual I, DM rulings, schema version 2), then the multi-column reader and a read-only monster view (review item 14).
+
+## DM rulings for creature review cases (CRE-007 item A2) · 26 December 2026 (version label assigned at merge)
+
+First prerequisite from the independent review before Monster Manual II–V: a place for the DM's decisions on creature review cases.
+
+- Import file: new `rulings` list (empty; only the owner decides). Each ruling names the creature, the review reasons it settles exactly as the build reports them, the decision (`printed-stands` or `corrected` with corrected lines), and the campaign-ruling fields the other rules data use (`basis`, `decidedBy: owner`, `decided`, `issue`, `rule`).
+- Build (`scripts/creatures/build-monster-pilot.mjs`): reading, errata, adjustments and checks are now one evaluation step; a corrected ruling replaces lines of the text the statistics are read from and evaluates again. New status `ruled` when every review reason is settled; reasons a correction introduces stay open. A ruling that names a reason that does not occur, has an unknown target, corrects nothing or does not settle its reason fails the build; two rulings may not settle the same reason or correct the same line.
+- Review reasons are now precise enough to rule on: `unparsed text (<line>)`, `errata skill not listed (<erratum id>)`, `errata interpretation (<erratum id>)`.
+- Schema (`src/engine/creatures.js`): `RULING_DECISIONS`, `validateRuling`, status `ruled`, record `rulings`, summary `ruled`. The preflight reports the number of rulings and of creatures awaiting review.
+- Tests: two new tests in `tests/creature-pilot.test.js` (printed values stand, a corrected line evaluated again, partial rulings, a correction that raises a new question, stale or ineffective rulings, validation); the example rulings exist only in the tests. Creature tests 14 + 10 + 13 pass; preflight passes.
+
+Data effect: none except the review reason wording (37 review, 0 ruled). Not done: the DM's decisions themselves; A1, A3–A6.

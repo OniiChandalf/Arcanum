@@ -29,6 +29,7 @@
   "textErrataNoted": 21,
   "consistent": 232,
   "review": 37,
+  "ruled": 0,
   "checks": {
    "pass": 4829,
    "flag": 31,
@@ -11365,7 +11366,7 @@
    },
    "status": "review",
    "reviewReasons": [
-    "unparsed text"
+    "unparsed text (Skills)"
    ]
   },
   {
@@ -34694,7 +34695,7 @@
    },
    "status": "review",
    "reviewReasons": [
-    "unparsed text"
+    "unparsed text (Armor Class)"
    ]
   },
   {
@@ -59782,7 +59783,7 @@
    },
    "status": "review",
    "reviewReasons": [
-    "unparsed text"
+    "unparsed text (Full Attack)"
    ]
   },
   {
@@ -60363,7 +60364,7 @@
    "reviewReasons": [
     "check flag (ac-flat-footed)",
     "check flag (ac-touch)",
-    "errata interpretation"
+    "errata interpretation (mm-2006.swarm.bat-swarm)"
    ]
   },
   {
@@ -61557,7 +61558,7 @@
    "status": "review",
    "reviewReasons": [
     "check flag (hp-average)",
-    "errata skill not listed"
+    "errata skill not listed (mm-2006.weapon-finesse.rat-swarm)"
    ]
   },
   {
@@ -63240,7 +63241,8 @@
    },
    "status": "review",
    "reviewReasons": [
-    "unparsed text"
+    "unparsed text (Attack)",
+    "unparsed text (Full Attack)"
    ]
   },
   {
@@ -67890,7 +67892,7 @@
    },
    "status": "review",
    "reviewReasons": [
-    "errata skill not listed"
+    "errata skill not listed (mm-2006.weapon-finesse.badger)"
    ]
   },
   {
@@ -68933,7 +68935,7 @@
    },
    "status": "review",
    "reviewReasons": [
-    "unparsed text"
+    "unparsed text (Attack)"
    ]
   },
   {
@@ -74618,7 +74620,7 @@
    },
    "status": "review",
    "reviewReasons": [
-    "errata skill not listed"
+    "errata skill not listed (mm-2006.weapon-finesse.lizard)"
    ]
   },
   {
@@ -75463,7 +75465,7 @@
    },
    "status": "review",
    "reviewReasons": [
-    "errata skill not listed"
+    "errata skill not listed (mm-2006.weapon-finesse.monkey)"
    ]
   },
   {
@@ -80465,7 +80467,7 @@
    },
    "status": "review",
    "reviewReasons": [
-    "errata skill not listed"
+    "errata skill not listed (mm-2006.weapon-finesse.weasel)"
    ]
   },
   {
@@ -82282,7 +82284,7 @@
    },
    "status": "review",
    "reviewReasons": [
-    "unparsed text"
+    "unparsed text (Space/Reach)"
    ]
   },
   {
