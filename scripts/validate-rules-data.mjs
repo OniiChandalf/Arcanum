@@ -366,6 +366,7 @@ if(dclErrors.length){console.error(dclErrors.join('\n'));process.exitCode=1;}els
 import {creatureCheckRules,validateCreatureCheckRules,creatureCheckQuotes,creatureTableRowErrors,baseSaveTableRows} from '../src/engine/creature-checks.js';
 import {validateCreatureFile,validateCreatureImport,collectQuotes,lineOnPages} from '../src/engine/creatures.js';
 import {CREATURE_FORMATS,validateCreatureFormats} from '../src/engine/creature-formats.js';
+import {validateSecondReading} from '../src/engine/second-reading.js';
 import {buildCreatureFile,listCreatureBooks,loadCreatureInputs,serializeCreatureFile,outputPath,CREATURE_DIR} from './creatures/build-creatures.mjs';
 import {CATALOGS} from './build/catalog-ids.mjs';
 const creatureErrors=[...validateCreatureCheckRules(creatureCheckRules),...creatureTableRowErrors(creatureCheckRules)];
@@ -392,6 +393,22 @@ const creatureBooks=await listCreatureBooks();
   const bookId=f.slice(0,-'.json'.length);
   if(!creatureBooks.includes(bookId))creatureErrors.push('Creature data file without an import file: '+CREATURE_DIR+f);
   if(!CATALOGS.some(c=>c.file===CREATURE_DIR+f&&c.shape==='creatures'))creatureErrors.push('Creature data file not in the catalog ID gate (scripts/build/catalog-ids.mjs): '+CREATURE_DIR+f);
+ }
+}
+// Second readings (CRE-007, A1): OCR of a registered PDF, one line per
+// non-empty reader file line, made from the page text the reader file has.
+{
+ const dir=new URL('../src/rules-data/second-readings/',import.meta.url);
+ const files=await readdir(dir).catch(e=>{if(e.code==='ENOENT')return [];throw e;});
+ for(const f of files.filter(f=>f.endsWith('.json'))){
+  const reading=JSON.parse(await readFile(new URL(f,dir),'utf8'));
+  const bookId=f.slice(0,-'.json'.length),source=registry.sources.find(s=>s.id===bookId);
+  if(reading.bookId!==bookId)creatureErrors.push('Second reading file names another book: '+f);
+  if(!source||!(source.pdfs||[]).some(p=>p.sha256===reading.source?.sha256&&p.pages===reading.source?.pages))creatureErrors.push('Second reading not made from a registered PDF of the book: '+f);
+  const readerBook=JSON.parse(await readFile(new URL('../public/books/'+bookId+'.json',import.meta.url),'utf8').catch(()=>'null'));
+  if(!readerBook){creatureErrors.push('Second reading without a reader file: '+f);continue;}
+  creatureErrors.push(...validateSecondReading(reading,readerBook).map(e=>f+': '+e));
+  for(const p of reading.pages||[])if(sha(readerBook.pages[p.pdfPage-1]?.text??'')!==p.extractedPageSha256)creatureErrors.push('Second reading made from another page text: '+f+' p. '+p.pdfPage);
  }
 }
 const creatureReports=[];
@@ -428,6 +445,6 @@ for(const bookId of creatureBooks){
   }
  }
  if(serializeCreatureFile(buildCreatureFile(creatureInputs))!==serializeCreatureFile(creatureFile))creatureErrors.push(output+' does not match a fresh build from its sources: run node scripts/creatures/build-creatures.mjs and review the diff.');
- if(creatureErrors.length===errorsBefore)creatureReports.push(`${book?.title||bookId}: ${creatureFile.creatures.length} creature records (${creatureLines} printed lines on fingerprinted pages, regenerated from sources), ${importQuotes.length} quoted errata and adjustment passages, ${(creatureInputs.config.rulings||[]).length} DM rulings, ${creatureFile.summary.review} creatures awaiting DM review`);
+ if(creatureErrors.length===errorsBefore)creatureReports.push(`${book?.title||bookId}: ${creatureFile.creatures.length} creature records (${creatureLines} printed lines on fingerprinted pages, regenerated from sources), ${importQuotes.length} quoted errata and adjustment passages, ${(creatureInputs.config.rulings||[]).length} DM rulings, ${creatureFile.summary.review} creatures awaiting DM review${creatureInputs.secondReading?', second reading '+JSON.stringify(creatureFile.summary.verification.secondReading):''}`);
 }
 if(creatureErrors.length){console.error(creatureErrors.join('\n'));process.exitCode=1;}else console.log('Validated creature check rules with '+creatureRuleQuotes.length+' quoted source passages; '+creatureReports.join('; ')+'.');

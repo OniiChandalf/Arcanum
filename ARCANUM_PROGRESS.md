@@ -1457,3 +1457,13 @@ Verification of items A6, A4 and A3 (merged as PR 37): full regression on `a873a
 - Monster Manual result: all 290 blocks account for their lines; the 269 records list 91 removed lines (17 page numbers, 34 running feet or captions before a page number, 33 running heads on the next page, 3 captions inside a field and 4 lines after them: two illustration credits and the caption "Winter" / "wolf"); facets: round trip 269 pass, parse 260 complete, checks 245 pass, second source 212 match and 57 explained, second reading and page review none.
 - Tests: `tests/creature-pilot.test.js` (accounting, removed-line reasons, facets and their validation).
 - Not done (needs the owner's PDFs): the OCR second reading, its calibration on Monster Manual I, the page review record.
+
+## Second reading of stat block lines (CRE-007 item A1, part 2: machinery) · 26 December 2026 (version label assigned at merge)
+
+- `scripts/second-reading.py`: renders the pages of a registered PDF with the pinned toolchain (PyMuPDF 2.3 / MuPDF 1.28.7, 300 dpi, gray), runs Tesseract 5.3.4 (English data pinned by SHA-256), assigns each OCR word to the text layer line whose box holds its centre and writes `src/rules-data/second-readings/<bookId>.json` (per page: SHA-256 of the reader file's page text, per non-empty line the OCR text and its lowest word confidence). Refuses a toolchain that differs from the pin and a PDF that is not registered.
+- `src/engine/second-reading.js`: typesetting-normalized comparison (`agree`, `differs` with kind `numbers` or `text`, `not-read`) and file validation.
+- Reader (`extract-classic.mjs`): every field line and removed line keeps its page and line index, so the build compares exactly the lines of each block.
+- Build: with a second reading, each record gets `secondReading` (lines, not read, differences) and the facet `agree`, `partial` or `differs`; without a second source each differing line is a review reason. A second reading made from other page text stops the build; the preflight checks second reading files against the registry and the reader files.
+- No second reading is committed yet, so the data file is unchanged (229 consistent, 40 review).
+- Tests: `tests/second-reading.test.js` (normalization, file validation, build comparison with agree/differs/partial/none, SRD books record but do not review, line positions of all 290 blocks, OCR of an invented rendered page landing on the right lines; the last needs the pinned toolchain).
+- Not done (needs the owner's PDF): the Monster Manual I run and its calibration, when an agreeing second reading may stand in for the second source, the page review record.
