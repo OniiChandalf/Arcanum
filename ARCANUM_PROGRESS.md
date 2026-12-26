@@ -1489,7 +1489,7 @@ Verification of A1 part 3 (merged as PR 40): full regression on `02460a9`: 895 p
 - Left open, because "printed value" does not answer them: the nine printing problems in the wording (how the line is to be read) and the errata interpretations (skills the Weapon Finesse errata raise but the block does not list; bat swarm immunity versus half damage). These go back to the owner as concrete questions.
 - Tests: `tests/creature-pilot.test.js` (the recorded rulings and their form, statuses with and without them).
 
-PR41_REGRESSION
+Verification of the owner rulings (merged as PR 41): full regression on `a5462ca`: 895 passed / 0 failed / 0 skipped, 24.4 min; `npm run build` passed (catalog IDs stable: 17,428; Worker built with 37 reference files).
 
 ## Recommended rulings for the remaining Monster Manual review cases (CRE-003) · 26 December 2026 (version label assigned at merge)
 
