@@ -118,7 +118,7 @@ test('archmage: skills, Skill Focus (Spellcraft), Spell Focus in two schools, 7t
  assert.deepEqual(labels(R.classEntryReport(wizard13({ranks:{'knowledge-arcana':14,spellcraft:16}}),'archmage',[],CATALOG)),['Knowledge (arcana) 15 ranks']);
 });
 
-test('archmage: a whole class list is a DM decision, not recorded knowledge',()=>{
+test('without a ruling, a whole class list is a DM decision, not recorded knowledge',()=>{
  const node={op:'spellSchools',name:'five schools',minimumLevel:5,minimumSchools:5};
  const facts=(spells,wholeList=[])=>({spellKnowledge:{spells,wholeList,domainsUnknown:[]}});
  const s=(name,school,level=5,verified=true)=>({key:name,name,level,schools:school?[school]:null,verified,via:'recorded',castable:true});
@@ -128,6 +128,41 @@ test('archmage: a whole class list is a DM decision, not recorded knowledge',()=
  // An unknown spell could add one school at most.
  assert.equal(evaluatePrerequisite(node,facts([s('a','evocation'),s('b','illusion'),s('c','abjuration'),s('d','divination'),s('e',null)])).status,'review');
  assert.equal(evaluatePrerequisite(node,facts([s('a','evocation'),s('b','illusion'),s('c','abjuration'),s('e',null)])).status,'unmet');
+});
+
+test('archmage ruling (ENTRY-008): a cleric or druid class list counts as knowledge',()=>{
+ const record=classEntryRequirements.records.find(r=>r.classId==='archmage');
+ const node=record.requirements.children.find(c=>c.op==='spellSchools');
+ assert.deepEqual(node.classListKnowledge.classes,['cleric','druid']);
+ assert.equal(node.classListKnowledge.basis,'campaign-ruling');
+ assert.equal(classEntryRequirements.records.find(r=>r.classId==='loremaster').requirements.children.some(c=>c.classListKnowledge),false,'the ruling is archmage only');
+ const facts=(spells,wholeList=[])=>({spellKnowledge:{spells,wholeList,domainsUnknown:[]}});
+ const s=(name,school,via='recorded',classId='wizard',level=5)=>({key:name,name,classId,level,schools:[school],verified:true,via,castable:true});
+ const two=[s('a','evocation'),s('b','illusion')],list=['abjuration','conjuration','divination'].map(x=>s('c-'+x,x,'class-list','cleric'));
+ const met=evaluatePrerequisite(node,facts([...two,...list],[{classId:'cleric',name:'Cleric',highestLevel:5}]));
+ assert.equal(met.status,'met');
+ assert.match(met.reason,/Includes the cleric class list by DM ruling \(ENTRY-008\)/);
+ // Only the named classes, only up to the levels they can cast, never domain spells.
+ assert.equal(evaluatePrerequisite(node,facts([...two,...list.map(x=>({...x,classId:'paladin'}))])).status,'unmet');
+ assert.equal(evaluatePrerequisite(node,facts([...two,...list.map(x=>({...x,level:4}))])).status,'unmet');
+ assert.equal(evaluatePrerequisite(node,facts([...two,...list.map(x=>({...x,via:'domain'}))])).status,'unmet');
+ // The same node without the ruling keeps the DM review.
+ const {classListKnowledge,...plain}=node;
+ assert.equal(evaluatePrerequisite(plain,facts([...two,...list],[{classId:'cleric',name:'Cleric',highestLevel:5}])).status,'review');
+ // Invalid rulings are rejected.
+ assert.deepEqual(validateRequirement(node),[]);
+ assert.ok(validateRequirement({...node,classListKnowledge:{...node.classListKnowledge,basis:'book'}}).length);
+ assert.ok(validateRequirement({...node,classListKnowledge:{...node.classListKnowledge,extra:1}}).length);
+});
+
+test('archmage with cleric levels: the cleric list closes the five schools at level-up',()=>{
+ // Wizard 13 with four schools recorded, plus cleric 9 (5th-level cleric spells).
+ const ch=wizard13({classes:[['wizard',13],['cleric',9]],abilities:{int:18,wis:16},spells:FIVE.slice(0,4)});
+ const report=R.classEntryReport(ch,'archmage',[],CATALOG);
+ assert.equal(child(report,'spellSchools').status,'met',child(report,'spellSchools').reason);
+ assert.match(child(report,'spellSchools').reason,/DM ruling/);
+ // Without cleric levels the same four schools stay unmet.
+ assert.equal(child(R.classEntryReport(wizard13({spells:FIVE.slice(0,4)}),'archmage',[],CATALOG),'spellSchools').status,'unmet');
 });
 
 const DIVINATIONS=[['spell-read-magic',0],['spell-detect-magic',0],['spell-comprehend-languages',1],['spell-detect-secret-doors',1],['player-s-handbook-spell-identify',1],['spell-see-invisibility',2],['spell-arcane-sight',3]].map(([id,l])=>spell(id,'wizard',l));

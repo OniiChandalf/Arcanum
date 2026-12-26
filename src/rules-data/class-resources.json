@@ -896,13 +896,13 @@
  "interpretations": [
   {
    "id": "RES-001",
-   "rule": "Turning uses from cleric and paladin levels form one pool of 3 + Charisma modifier (+4 per Extra Turning): the class entries and the Rules Compendium (p. 146) describe a single number of attempts per day, not one per class. A character with a negative pool gets 0.",
-   "status": "interpretation"
+   "rule": "Turning uses from cleric and paladin levels form one pool of 3 + Charisma modifier (+4 per Extra Turning). This is a DM ruling by the owner (25 Dec 2026), not a sourced rule: the class entries (PHB pp. 33, 44), PHB p. 159, the Rules Compendium (p. 146) and the Main 3.5 FAQ (2008) speak of one number of attempts per character but do not settle whether two turning classes share it. A character with a negative pool gets 0.",
+   "status": "decided · owner"
   },
   {
    "id": "RES-002",
-   "rule": "Uses are derived from the current Charisma modifier (temporary changes included). Whether a temporary Charisma change during the day changes the uses left is not stated; the sheet shows the current maximum and keeps uses spent.",
-   "status": "open · DM review"
+   "rule": "Uses are derived from the current Charisma modifier (temporary changes included), and uses already spent keep counting. The Main 3.5 FAQ (2008), \"turn attempts\", answers this the same way: the current Charisma sets the daily limit, and uses gained during a temporary boost such as eagle's splendor are lost when it ends (reported by the book check of 25 Dec 2026; the FAQ is not among the stored source texts, so it is not quoted here).",
+   "status": "resolved"
   },
   {
    "id": "RES-003",

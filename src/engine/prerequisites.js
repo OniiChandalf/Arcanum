@@ -11,7 +11,7 @@ export function validateRequirement(root){
  function visit(node,depth=0){
   if(++nodes>128||depth>12){errors.push('Requirement tree exceeds supported limits.');return;}
   if(!node||typeof node!=='object'||Array.isArray(node)){errors.push('Requirement must be an object.');return;}
-  const fields={all:['op','children'],any:['op','children'],ability:['op','ability','minimum'],bab:['op','minimum'],feat:['op','name','ids','choice','choices','choiceLabel','reviewChoices'],race:['op','name','ids','reviewNames'],skill:['op','skill','name','minimum'],spellcasting:['op','tradition','minimumLevel'],martialWeapons:['op'],alignment:['op','name','allowed'],special:['op','text'],featType:['op','name','type','minimum'],sneakAttack:['op','minimumDice'],castSpell:['op','name','ids','classLevels'],spontaneousArcane:['op'],skillCategory:['op','skill','category','name','minimum'],skillCount:['op','name','skills','reviewSkills','minimum','count'],featChoices:['op','name','feat','ids','choices','minimum'],spellSchools:['op','name','minimumLevel','minimumSchools'],schoolSpells:['op','name','school','minimum','highLevel']};
+  const fields={all:['op','children'],any:['op','children'],ability:['op','ability','minimum'],bab:['op','minimum'],feat:['op','name','ids','choice','choices','choiceLabel','reviewChoices'],race:['op','name','ids','reviewNames'],skill:['op','skill','name','minimum'],spellcasting:['op','tradition','minimumLevel'],martialWeapons:['op'],alignment:['op','name','allowed'],special:['op','text'],featType:['op','name','type','minimum'],sneakAttack:['op','minimumDice'],castSpell:['op','name','ids','classLevels'],spontaneousArcane:['op'],skillCategory:['op','skill','category','name','minimum'],skillCount:['op','name','skills','reviewSkills','minimum','count'],featChoices:['op','name','feat','ids','choices','minimum'],spellSchools:['op','name','minimumLevel','minimumSchools','classListKnowledge'],schoolSpells:['op','name','school','minimum','highLevel']};
   const keys=Object.hasOwn(fields,node.op)?fields[node.op]:null;
   if(keys&&Object.keys(node).some(k=>!keys.includes(k)))errors.push('Unsupported requirement field.');
   if(['all','any'].includes(node.op)){
@@ -51,6 +51,8 @@ export function validateRequirement(root){
    if(typeof node.name!=='string'||!node.name.trim()||typeof node.feat!=='string'||!node.feat.trim()||!Array.isArray(node.ids)||!node.ids.length||node.ids.some(id=>typeof id!=='string'||!id)||!Array.isArray(node.choices)||!node.choices.length||node.choices.some(c=>typeof c!=='string'||!c.trim())||!Number.isInteger(node.minimum)||node.minimum<1||node.minimum>node.choices.length)errors.push('Feat choice count requirement needs a name, feat identity, allowed choices and a reachable minimum.');
   }else if(node.op==='spellSchools'){
    if(typeof node.name!=='string'||!node.name.trim()||!Number.isInteger(node.minimumLevel)||node.minimumLevel<0||node.minimumLevel>9||!Number.isInteger(node.minimumSchools)||node.minimumSchools<1||node.minimumSchools>SCHOOLS.length)errors.push('Spell school requirement needs a name, a spell level and 1–8 schools.');
+   const r=node.classListKnowledge;
+   if(r!==undefined&&!(r&&typeof r==='object'&&r.basis==='campaign-ruling'&&r.decidedBy==='owner'&&/^\d{4}-\d{2}-\d{2}$/.test(r.decided||'')&&typeof r.issue==='string'&&r.issue&&typeof r.rule==='string'&&r.rule.trim()&&Array.isArray(r.classes)&&r.classes.length&&r.classes.every(c=>typeof c==='string'&&c)&&Object.keys(r).every(k=>['basis','decidedBy','decided','issue','rule','classes'].includes(k))))errors.push('A class list knowledge ruling needs basis, owner, date, issue, rule text and classes.');
   }else if(node.op==='schoolSpells'){
    if(typeof node.name!=='string'||!node.name.trim()||!SCHOOLS.includes(node.school)||!Number.isInteger(node.minimum)||node.minimum<1||(node.highLevel!==undefined&&(!Number.isInteger(node.highLevel)||node.highLevel<0||node.highLevel>9)))errors.push('School spell requirement needs a name, a school, a positive count and a valid spell level.');
   }else if(node.op==='special'){
@@ -257,11 +259,16 @@ function evaluateFeatChoices(node,facts){
 // spells that could close the gap lead to review.
 const noSpellDetails=base=>({...base,status:'review',reason:'Spell details are not loaded, so spell schools cannot be checked. Your DM decides.'});
 // "Knowledge of <level>th-level or higher spells from at least <n> schools":
-// the spells recorded on the sheet (spellbook or spells known).
+// the spells recorded on the sheet (spellbook or spells known). A node may
+// carry classListKnowledge, an owner's campaign ruling that the whole class
+// list of the named classes (cleric, druid) counts as knowledge too; the
+// books leave this open (ENTRY-008).
 function evaluateSpellSchools(node,facts){
  const label=node.name,base={op:node.op,label,required:node.minimumSchools},f=facts.spellKnowledge;
  if(!f||!Array.isArray(f.spells))return noSpellDetails(base);
- const known=f.spells.filter(s=>s&&s.via==='recorded'&&Number.isInteger(s.level)&&s.level>=node.minimumLevel);
+ const ruling=node.classListKnowledge,byRuling=s=>!!ruling&&s.via==='class-list'&&ruling.classes.includes(s.classId);
+ const known=f.spells.filter(s=>s&&(s.via==='recorded'||byRuling(s))&&Number.isInteger(s.level)&&s.level>=node.minimumLevel);
+ const rulingNote=known.some(byRuling)?' Includes the '+[...new Set(known.filter(byRuling).map(s=>s.classId))].join(' and ')+' class list by DM ruling ('+ruling.issue+').':'';
  // A spell with an unknown school could add at most one school.
  const verified=new Set(),possible=new Set(),unverified=new Set();let unknownSchools=0;
  for(const s of known){
@@ -269,10 +276,10 @@ function evaluateSpellSchools(node,facts){
   for(const school of s.schools){possible.add(school);if(s.verified)verified.add(school);}
   if(!s.verified&&s.schools.length)unverified.add(s.name);
  }
- const names=[...verified].sort(),reason=(names.length?'Schools with recorded spells of level '+node.minimumLevel+' or higher: '+names.join(', '):'No recorded spells of level '+node.minimumLevel+' or higher with a verified school')+'.';
+ const names=[...verified].sort(),reason=(names.length?'Schools with known spells of level '+node.minimumLevel+' or higher: '+names.join(', '):'No known spells of level '+node.minimumLevel+' or higher with a verified school')+'.'+rulingNote;
  if(verified.size>=node.minimumSchools)return {...base,actual:verified.size,status:'met',reason};
  if(possible.size+unknownSchools>=node.minimumSchools)return {...base,actual:verified.size,status:'review',reason:reason+' Schools not verified yet: '+[...unverified].join(', ')+'. Your DM decides.'};
- const listCasters=(f.wholeList||[]).filter(c=>c.highestLevel>=node.minimumLevel);
+ const listCasters=(f.wholeList||[]).filter(c=>c.highestLevel>=node.minimumLevel&&!ruling?.classes.includes(c.classId));
  if(listCasters.length)return {...base,actual:verified.size,status:'review',reason:reason+' '+listCasters.map(c=>c.name).join(', ')+' can cast any spell of its class list without recording it; whether that counts as knowledge of those spells is a DM decision.'};
  return {...base,actual:verified.size,status:'unmet',reason};
 }
