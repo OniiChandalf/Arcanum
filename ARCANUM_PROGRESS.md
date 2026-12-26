@@ -1354,4 +1354,4 @@ What changed:
 
 Effect on saved characters: only characters with a level of a deleted custom class or of a class missing from the catalog change. Their base attack, saves and maximum hit points drop by what those levels used to give as Fighter; current hit points, the stored levels, hit die rolls and DM overrides are unchanged, and restoring the class restores every value. Custom classes that are still defined no longer receive Fighter bonus feat slots.
 
-Tests: `tests/unknown-class.test.js` rewritten for the decision (13 cases, one through the bundled app: sheet, Features, Edit character save and Level up). Full regression 817/817 (one serialized run, 1200 s per-file limit); `npm run build` passed. No browser check beyond the jsdom app test.
+Tests: `tests/unknown-class.test.js` rewritten for the decision (13 cases, one through the bundled app: sheet, Features, Edit character save and Level up). Full regression 817/817 on the branch, and 839/839 after merging main with PR 31, 33 and 34 (one serialized run each, 1200 s per-file limit); `npm run build` passed both times. No browser check beyond the jsdom app test.
