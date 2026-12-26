@@ -379,6 +379,14 @@ const phbTable=squash(await pageText('player-s-handbook',22));
 for(const row of baseSaveTableRows(creatureCheckRules))if(!row.pattern.test(phbTable))creatureErrors.push('Base save and base attack progression does not match PHB Table 3-1 at level '+row.level);
 const creatureInputs=await loadPilotInputs();
 creatureErrors.push(...validateCreatureImport(creatureInputs.config));
+// The import file's edition must be the registered edition of the book, so
+// the checks select the right rules (CRE-007, A4).
+{
+ const registry=JSON.parse(await readFile(new URL('../src/rules-data/sourcebook-registry.json',import.meta.url),'utf8'));
+ const book=registry.sources.find(s=>s.id===creatureInputs.config.bookId);
+ if(!book)creatureErrors.push('Creature import book is not registered: '+creatureInputs.config.bookId);
+ else if(book.edition!==creatureInputs.config.edition)creatureErrors.push(`Creature import edition ${creatureInputs.config.edition} differs from the registered edition ${book.edition} of ${book.id}.`);
+}
 const importQuotes=collectQuotes(creatureInputs.config);
 for(const {path,quote} of importQuotes)await checkQuote('creature import '+path,quote,creatureErrors);
 const creatureFile=JSON.parse(await readFile(new URL('../'+creatureOutput,import.meta.url),'utf8'));

@@ -200,3 +200,14 @@ test('a precedence rule that is not implemented stops the build; an unknown rule
  assert.deepEqual(validateCreatureImport({...inputs.config,precedence}),[]);
  assert.ok(validateCreatureImport({...inputs.config,precedence:{...precedence,rule:'text'}}).some(e=>/precedence rule/.test(e)));
 });
+
+test('the creature file names its check rules; edition and format must fit', ()=>{
+ assert.deepEqual(committed.checkRules,{ruleSet:'dnd-3.5',mode:'rules'});
+ assert.throws(()=>buildMonsterPilot({...inputs,config:{...inputs.config,edition:'3.0'}}),/classic 3.5 stat block format belongs to a 3.5 book/);
+ assert.throws(()=>buildMonsterPilot({...inputs,config:{...inputs.config,edition:'4e'}}),/Unknown edition/);
+ assert.ok(validateCreatureImport({...inputs.config,edition:'4e'}).some(e=>/edition/.test(e)));
+ assert.ok(validateCreatureFile({...committed,checkRules:{ruleSet:'dnd-3.5',mode:'conversion-hints'}}).some(e=>/checkRules/.test(e)));
+ const hinted=structuredClone(committed);
+ hinted.creatures[0].checks.hints=[];
+ assert.ok(validateCreatureFile(hinted).some(e=>/conversion hints in a book checked by its own edition rules/.test(e)));
+});

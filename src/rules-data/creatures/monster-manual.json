@@ -12,6 +12,10 @@
   "checkRules": "src/rules-data/creature-checks.json"
  },
  "precedence": "statistics-block",
+ "checkRules": {
+  "ruleSet": "dnd-3.5",
+  "mode": "rules"
+ },
  "summary": {
   "statBlocksFound": 376,
   "singleColumnRead": 290,

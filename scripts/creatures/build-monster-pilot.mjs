@@ -11,7 +11,7 @@ import {fileURLToPath} from 'node:url';
 import {extractClassicStatBlocks} from './extract-classic.mjs';
 import {srdStatBlockTables} from './srd-statblocks.mjs';
 import {CLASSIC_LABELS,joinLines,citationText,parseStatBlock} from '../../src/engine/creature-statblock.js';
-import {runCreatureChecks,checkSummary} from '../../src/engine/creature-checks.js';
+import {runCreatureChecks,checkSummary,checkModeFor,creatureCheckRules} from '../../src/engine/creature-checks.js';
 import {DIFFERENCE_KINDS,CORRECTING_KINDS,LINE_LABELS,IMPLEMENTED_PRECEDENCE} from '../../src/engine/creatures.js';
 import {roundTripMismatches} from '../../src/engine/creature-roundtrip.js';
 
@@ -185,6 +185,10 @@ export function buildMonsterPilot({book,compendium,config}){
  // A book whose errata make the rules text win (Monster Manual III) needs the
  // precedence workflow first; it is not silently read like the Monster Manual.
  if(!IMPLEMENTED_PRECEDENCE.includes(config.precedence?.rule))throw Error('Precedence rule not implemented yet (CRE-002): '+config.precedence?.rule);
+ // Check rules are selected by the book's edition (CRE-007, A4).
+ const checkMode=checkModeFor(config.edition);
+ if(!checkMode)throw Error('Unknown edition: '+config.edition);
+ if(config.format==='classic-3.5'&&config.edition!=='3.5')throw Error('The classic 3.5 stat block format belongs to a 3.5 book: '+config.edition);
  const {blocks,skipped}=extractClassicStatBlocks(book,config.creaturePages);
  const errataBlocks=extractClassicStatBlocks(book,config.errataPages).blocks;
  const {blocks:srd,problems:srdProblems}=srdStatBlockTables(compendium);
@@ -245,13 +249,15 @@ export function buildMonsterPilot({book,compendium,config}){
    }
    const adjustments=(config.adjustments||[]).filter(a=>a.targets.includes(id));
    for(const a of adjustments)if(a.interpretation)reasons.add(`adjustment interpretation (${a.id})`);
-   const checks=runCreatureChecks(stats,{classLevels,adjustments});
-   const checkRecord={summary:checkSummary(checks),pass:checks.filter(c=>c.result==='pass').map(c=>c.id),flags:checks.filter(c=>c.result==='flag').map(({id,expected,actual,detail,adjustments})=>({id,expected,actual,detail,...(adjustments?{adjustments}:{})})),skipped:checks.filter(c=>c.result==='skip').map(({id,detail})=>({id,detail}))};
+   const checks=runCreatureChecks(stats,{classLevels,adjustments,edition:config.edition});
+   const checkRecord={summary:checkSummary(checks),pass:checks.filter(c=>c.result==='pass').map(c=>c.id),flags:checks.filter(c=>c.result==='flag').map(({id,expected,actual,detail,adjustments})=>({id,expected,actual,detail,...(adjustments?{adjustments}:{})})),...(checkMode==='conversion-hints'?{hints:checks.filter(c=>c.result==='hint').map(({id,expected,actual,detail})=>({id,expected,actual,detail}))}:{}),skipped:checks.filter(c=>c.result==='skip').map(({id,detail})=>({id,detail}))};
    const adjusted=checks.filter(c=>c.adjustments).flatMap(c=>c.adjustments.map(a=>({check:c.id,adjustment:a.id,value:a.value})));
    if(adjusted.length)checkRecord.adjusted=adjusted;
    for(const d of unexplained)reasons.add(`SRD difference (${d.line})`);
    for(const u of unparsed)reasons.add(`unparsed text (${unparsedLine(u)})`);
    for(const f of checkRecord.flags)reasons.add(`check flag (${f.id})`);
+   // Without check rules for its edition a creature is not consistent.
+   if(checkMode!=='rules')reasons.add(`no check rules for edition ${config.edition}`);
    return {stats,unparsed,errata,checks:checkRecord,reasons};
   };
   let ev=evaluate(statTexts,statTypeLine);
@@ -352,6 +358,7 @@ export function buildMonsterPilot({book,compendium,config}){
   generatedBy:'scripts/creatures/build-monster-pilot.mjs',
   inputs:{import:CONFIG,book:'public/books/'+config.bookId+'.json',secondSource:'public/compendium.json (Revised 3.5 SRD)',checkRules:'src/rules-data/creature-checks.json'},
   precedence:config.precedence.rule,
+  checkRules:{ruleSet:creatureCheckRules.ruleSet,mode:checkMode},
   summary,creatures,excluded
  };
 }

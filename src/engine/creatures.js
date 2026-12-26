@@ -14,6 +14,7 @@
 // path.
 
 import {CLASSIC_LABELS,SIZES,TYPES,ABILITIES,MOVEMENT_MODES,MANEUVERABILITY,AC_COMPONENTS} from './creature-statblock.js';
+import {CREATURE_EDITIONS,checkModeFor} from './creature-checks.js';
 
 export const CREATURE_SCHEMA_VERSION=1;
 export const LINE_LABELS=['Size and Type',...CLASSIC_LABELS];
@@ -152,14 +153,16 @@ export function validateCreatureStatistics(s,where='statistics'){
 
 function validateChecks(c,where,errors){
  if(!isObj(c)){errors.push(where+': missing');return;}
- only(c,['summary','pass','flags','skipped','adjusted'],where,errors);
+ only(c,['summary','pass','flags','hints','skipped','adjusted'],where,errors);
  if(!Array.isArray(c.pass)||!c.pass.every(nonEmpty))errors.push(where+': pass');
  if(!Array.isArray(c.flags)||!c.flags.every(f=>nonEmpty(f.id)&&'expected' in f&&'actual' in f))errors.push(where+': flags');
  if(!Array.isArray(c.skipped)||!c.skipped.every(s=>nonEmpty(s.id)&&nonEmpty(s.detail)))errors.push(where+': skipped');
+ if(c.hints!==undefined&&!(Array.isArray(c.hints)&&c.hints.every(f=>nonEmpty(f.id)&&'expected' in f&&'actual' in f)))errors.push(where+': hints');
+ if(c.hints!==undefined&&c.flags?.length)errors.push(where+': conversion hints and flags do not mix');
  if(c.adjusted!==undefined&&!(Array.isArray(c.adjusted)&&c.adjusted.length&&c.adjusted.every(a=>nonEmpty(a.check)&&nonEmpty(a.adjustment)&&isInt(a.value))))errors.push(where+': adjusted');
  const sum=c.summary;
- if(!isObj(sum)||sum.pass!==c.pass?.length||sum.flag!==c.flags?.length||sum.skip!==c.skipped?.length)errors.push(where+': summary does not match the lists');
- const ids=[...(c.pass||[]),...(c.flags||[]).map(f=>f.id),...(c.skipped||[]).map(s=>s.id)];
+ if(!isObj(sum)||sum.pass!==c.pass?.length||sum.flag!==c.flags?.length||sum.skip!==c.skipped?.length||(sum.hint??0)!==(c.hints?.length??0))errors.push(where+': summary does not match the lists');
+ const ids=[...(c.pass||[]),...(c.flags||[]).map(f=>f.id),...(c.hints||[]).map(f=>f.id),...(c.skipped||[]).map(s=>s.id)];
  if(new Set(ids).size!==ids.length)errors.push(where+': a check is listed twice');
 }
 
@@ -235,7 +238,14 @@ export function validateCreatureFile(file){
  const errors=[];
  if(file?.kind!=='creature-data'||file.schemaVersion!==CREATURE_SCHEMA_VERSION)return ['Unexpected creature data schema.'];
  if(!SLUG.test(file.bookId||''))errors.push('bookId');
+ if(!CREATURE_EDITIONS.includes(file.edition))errors.push('edition');
+ const mode=checkModeFor(file.edition);
+ if(!nonEmpty(file.checkRules?.ruleSet)||file.checkRules?.mode!==mode)errors.push('checkRules: rule set and the check mode of the edition ('+mode+')');
  if(!Array.isArray(file.creatures)||!file.creatures.length)return [...errors,'No creatures.'];
+ for(const r of file.creatures){
+  if(mode==='rules'&&r?.checks?.hints!==undefined)errors.push((r.id||'creature')+': conversion hints in a book checked by its own edition rules');
+  if(mode==='conversion-hints'&&(r?.checks?.flags?.length||r?.checks?.hints===undefined))errors.push((r.id||'creature')+': a book without check rules for its edition has conversion hints, not flags');
+ }
  const ids=new Set();
  for(const r of file.creatures){
   errors.push(...validateCreatureRecord(r,file.bookId));
@@ -289,6 +299,7 @@ export function validateCreatureImport(c){
  const errors=[];
  if(c?.kind!=='creature-import'||c.schemaVersion!==1)return ['Unexpected creature import schema.'];
  if(!SLUG.test(c.bookId||''))errors.push('bookId');
+ if(!CREATURE_EDITIONS.includes(c.edition))errors.push('edition: one of '+CREATURE_EDITIONS.join(', '));
  for(const k of ['creaturePages','errataPages'])if(!isInt(c[k]?.first)||!isInt(c[k]?.last)||c[k].first>c[k].last)errors.push(k);
  if(!PRECEDENCE_RULES.includes(c.precedence?.rule))errors.push('precedence rule: one of '+PRECEDENCE_RULES.join(', '));
  validateSources(c.precedence?.sources,'precedence',errors);
