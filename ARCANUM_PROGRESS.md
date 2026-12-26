@@ -1355,3 +1355,23 @@ What changed:
 Effect on saved characters: only characters with a level of a deleted custom class or of a class missing from the catalog change. Their base attack, saves and maximum hit points drop by what those levels used to give as Fighter; current hit points, the stored levels, hit die rolls and DM overrides are unchanged, and restoring the class restores every value. Custom classes that are still defined no longer receive Fighter bonus feat slots.
 
 Tests: `tests/unknown-class.test.js` rewritten for the decision (13 cases, one through the bundled app: sheet, Features, Edit character save and Level up). Full regression 817/817 on the branch, and 839/839 after merging main with PR 31, 33 and 34 (one serialized run each, 1200 s per-file limit); `npm run build` passed both times. No browser check beyond the jsdom app test.
+
+## Creature data schema and Monster Manual pilot · 26 December 2026 (version label assigned at merge)
+
+Owner request (25/26 Dec 2026, "zu allem ja"): the creature data schema first, then the Monster Manual I pilot (items 10–13 of `ARCANUM_MONSTER_IMPORT_REVIEW.md`). Item 13 was decided as the review recommended, under the owner's rule of 26 Dec 2026 that a recommendation is carried out unless the owner is technically needed: generated, reviewed data files with page fingerprints. Field reference and verification path: `ARCANUM_CREATURE_DATA.md`. Nothing reaches the app and nothing was deployed.
+
+What changed:
+
+- Schema and parser: `src/engine/creatures.js` (schema version 1 for creature records, creature files and import files; line-on-page verifier) and `src/engine/creature-statblock.js` (classic 3.5 stat block: 21 labelled lines into typed statistics).
+- Checks: `src/engine/creature-checks.js` with `src/rules-data/creature-checks.json` (Monster Manual Tables 4–1 and 7–1, PHB Table 3–1 and 59 quoted passages in all). Hit points, hit die, base attack, grapple (with Improved Grapple), armor class, initiative, saves, feat count, natural attacks (primary and secondary, Multiattack, Weapon Finesse, Weapon Focus, herbivore footnotes), space and reach (swarms). A flag never changes a value.
+- Pilot: `scripts/creatures/` (extraction from the extracted page text, SRD stat block tables, build) and `src/rules-data/creatures/monster-manual-import.json` (precedence with the errata quote, 22 errata operations, 20 text errata, 7 adjustments, SRD difference classification). Output `src/rules-data/creatures/monster-manual.json`: 266 creatures, 227 consistent, 39 for DM review (CRE-003).
+- Errata: the owner's Monster Manual PDF carries the official errata as pages 329–334; their extracted text is identical (whitespace aside) to `MM_Errata02172006.pdf` from the collected errata archive (archive SHA-256 `7434bcc9…`, member `ad018247…aa0f`), so errata are quoted from those fingerprinted pages.
+- Preflight (`scripts/validate-rules-data.mjs`): check rules and quotes, table rows, PHB Table 3-1 rows, every import quote, page fingerprints and the 5,777 printed lines of all records, and a fresh build that must equal the committed creature file.
+
+Sources verified: Monster Manual pp. 5–7 (stat block lines), 268 (herbivores), 290 (Table 4–1), 291 (saves), 307 (constructs), 310 (humanoid warriors), 312 (natural weapons), 314 (Table 7–1), 315 (swarms), 329–334 (errata), and the creature pages quoted by adjustments (35, 49, 195, 198, 281); PHB pp. 22, 94–97, 101–102, 136–137, 304. Every quote is checked by the build preflight against its fingerprinted page.
+
+Tests: `tests/creature-statblock.test.js` (10), `tests/creature-checks.test.js` (10), `tests/creature-pilot.test.js` (9), all passing. Full regression and production build: see the pull request.
+
+Not verified or not covered: text-layer corrections were taken from the SRD line, not compared with page images; 71 multi-column and 9 interleaved blocks, true dragons and 24 creatures without an SRD stat block are not read (CRE-004); damage dice, skills, CR and level adjustment are not checked (CRE-006); interpretations are listed as CRE-005. The master plan is unchanged (it holds the owner's directive, not a milestone list).
+
+Next: an independent review of the schema and verification path (recommended by the review for item 13) before Monster Manual II–V; then the multi-column reader and a read-only monster view (review item 14).
