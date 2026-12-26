@@ -79,7 +79,8 @@ test('official errata: replaced stat blocks, bonus feats and interpretations', (
  assert.ok(erratum.changes.length);
  const pseudodragon=get(committed,'Pseudodragon');
  assert.ok(pseudodragon.statistics.feats.some(f=>f.name==='Weapon Finesse'&&f.bonus));
- assert.ok(get(committed,'Bat Swarm').reviewReasons.includes('errata interpretation (mm-2006.swarm.bat-swarm)'));
+ assert.ok(get(unruled(),'Bat Swarm').reviewReasons.includes('errata interpretation (mm-2006.swarm.bat-swarm)'));
+ assert.ok(get(committed,'Bat Swarm').rulings.some(r=>r.id==='cre-003.bat-swarm.errata'&&r.decidedBy==='owner-general-rule'));
  assert.ok(committed.excluded.some(e=>e.name==='monster-manual.gelatinous-cube'&&/errata target out of scope/.test(e.reason)));
 });
 
@@ -158,14 +159,23 @@ const unruled=()=>unruledFile??=withRulings([]);
 
 test('DM rulings: printed values stand, corrected lines are evaluated again, and the status follows', ()=>{
  // The recorded rulings: the owner's answer of 26 Dec 2026 ("Die gedruckten
- // Werte") on the review groups 1 to 4; printing and errata questions stay open.
- assert.equal(inputs.config.rulings.length,27);
- for(const r of inputs.config.rulings){
-  assert.deepEqual([r.decision,r.basis,r.decidedBy,r.decided,r.issue],['printed-stands','campaign-ruling','owner','2026-12-26','CRE-003'],r.id);
+ // Werte") on the review groups 1 to 4, and the recommendations carried out
+ // under the owner's general rule for the printing and errata questions.
+ const byOwner=inputs.config.rulings.filter(r=>r.decidedBy==='owner');
+ const delegated=inputs.config.rulings.filter(r=>r.decidedBy==='owner-general-rule');
+ assert.equal(byOwner.length,27);
+ assert.equal(delegated.length,15);
+ for(const r of byOwner){
+  assert.deepEqual([r.decision,r.basis,r.decided,r.issue,r.recommendedBy],['printed-stands','campaign-ruling','2026-12-26','CRE-003',undefined],r.id);
   assert.ok(r.rule.includes('"Die gedruckten Werte"'),r.id);
   assert.ok(r.reasons.every(x=>x.startsWith('check flag (')||x.startsWith('adjustment interpretation (')),r.id);
  }
- assert.equal(committed.summary.ruled,25);
+ for(const r of delegated){
+  assert.deepEqual([r.basis,r.decided,r.issue,r.recommendedBy],['campaign-ruling','2026-12-26','CRE-003','claude'],r.id);
+  assert.ok(r.rule.includes('not an individual owner decision'),r.id);
+ }
+ assert.equal(committed.summary.ruled,40);
+ assert.equal(committed.summary.review,0);
  assert.deepEqual(committed.creatures.filter(c=>c.status==='review').flatMap(c=>c.reviewReasons).filter(x=>x.startsWith('check flag')),[]);
  const stands=withRulings([ruling()]);
  const gorgon=get(stands,'Gorgon');
@@ -204,6 +214,9 @@ test('DM rulings: stale, unknown or ineffective rulings fail the build; incomple
  assert.deepEqual(errors(ruling()),[]);
  assert.ok(errors(ruling({decided:'26.12.2026'})).some(e=>/decided/.test(e)));
  assert.ok(errors(ruling({decidedBy:'claude'})).some(e=>/decidedBy/.test(e)));
+ assert.deepEqual(errors(ruling({decidedBy:'owner-general-rule',recommendedBy:'claude'})),[]);
+ assert.ok(errors(ruling({decidedBy:'owner-general-rule'})).some(e=>/recommendedBy/.test(e)));
+ assert.ok(errors(ruling({recommendedBy:'claude'})).some(e=>/recommendedBy/.test(e)));
  assert.ok(errors(ruling({corrections:[{line:'Hit Dice',text:'x'}]})).some(e=>/corrections belong/.test(e)));
  assert.ok(errors(ruling({decision:'corrected'})).some(e=>/corrections belong/.test(e)));
  assert.ok(errors(ruling({decision:'corrected',corrections:[{line:'Hit Points',text:'x'}]})).some(e=>/correction/.test(e)));
@@ -280,10 +293,16 @@ test('senses and defenses in the pilot follow the errata; printing problems go t
  // The bat swarm erratum replaces half damage with immunity to weapon damage.
  assert.ok(get(committed,'Bat Swarm').statistics.defenses.immunities.includes('weapon damage'));
  for(const [name,line] of [['Derro','spell resistance 15 vulnerability to sunlight'],['Rust Monster','Darkvision']]){
-  const c=get(committed,name);
+  const c=get(unruled(),name);
   assert.equal(c.status,'review');
   assert.ok(c.unparsed.includes('Special Qualities: '+line));
  }
+ // Corrected by rulings: the printed line stays cited, the statistics read the correction.
+ const rust=get(committed,'Rust Monster');
+ assert.equal(rust.status,'ruled');
+ assert.equal(rust.lines['Special Qualities'].text,'Darkvision, scent');
+ assert.ok(rust.statistics.senses.some(s=>s.sense==='darkvision'&&s.range===60));
+ assert.equal(get(committed,'Derro').statistics.defenses.spellResistance,15);
 });
 
 test('several books: every import file is a book; a book without a second source or errata can be built', async()=>{
@@ -340,11 +359,13 @@ test('verification facets state what each kind of evidence shows', ()=>{
  const s=committed.summary.verification;
  assert.equal(s.roundTrip.pass,committed.creatures.length);
  assert.equal(s.secondReading.none,committed.creatures.length);
- assert.equal(s.parse.unparsed,committed.creatures.filter(c=>c.unparsed).length);
+ assert.equal(s.parse.unparsed||0,committed.creatures.filter(c=>c.unparsed).length);
+ assert.equal(unruled().summary.verification.parse.unparsed,9);
  const gorgon=get(committed,'Gorgon');
  assert.deepEqual(gorgon.verification,{extraction:'complete',parse:'complete',roundTrip:'pass',checks:'flag',secondSource:'match',secondReading:'none',pageReview:'none',rulings:'all'});
  assert.equal(get(unruled(),'Gorgon').verification.rulings,'none');
- assert.equal(get(committed,'Rat Swarm').verification.rulings,'some');
+ assert.equal(get(committed,'Rat Swarm').verification.rulings,'all');
+ assert.equal(get(withRulings(inputs.config.rulings.filter(r=>r.decidedBy==='owner')),'Rat Swarm').verification.rulings,'some');
  const wrong=structuredClone(gorgon);wrong.verification.checks='pass';
  assert.ok(validateCreatureRecord(wrong,'monster-manual').some(e=>/verification facet checks/.test(e)));
  const missing=structuredClone(gorgon);delete missing.verification.pageReview;

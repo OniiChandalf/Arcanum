@@ -1479,6 +1479,8 @@ Verification of A1 part 2 (merged as PR 39): full regression on `5b48688`: 894 p
 - Data unchanged (the import file gains the empty `pageReviews` list and its note).
 - Tests: `tests/creature-pilot.test.js` (page reviews: facet, record, findings as review reasons settled by a ruling, validation, unknown creature).
 
+Verification of A1 part 3 (merged as PR 40): full regression on `02460a9`: 895 passed / 0 failed / 0 skipped, 27.4 min; `npm run build` passed.
+
 ## Owner rulings on the Monster Manual review cases (CRE-003) · 26 December 2026 (version label assigned at merge)
 
 - Question (project chat, with the grouped overview "Monster Manual I: offene DM-Entscheidungen"): whether the printed value or the rules value applies, one answer per group where possible. The owner's answer: "Die gedruckten Werte".
@@ -1486,3 +1488,13 @@ Verification of A1 part 2 (merged as PR 39): full regression on `5b48688`: 894 p
 - Result: 229 consistent, 25 ruled, 15 review. The flags stay recorded in the records; the values were always the printed ones.
 - Left open, because "printed value" does not answer them: the nine printing problems in the wording (how the line is to be read) and the errata interpretations (skills the Weapon Finesse errata raise but the block does not list; bat swarm immunity versus half damage). These go back to the owner as concrete questions.
 - Tests: `tests/creature-pilot.test.js` (the recorded rulings and their form, statuses with and without them).
+
+PR41_REGRESSION
+
+## Recommended rulings for the remaining Monster Manual review cases (CRE-003) · 26 December 2026 (version label assigned at merge)
+
+- The owner's general rule of 26 Dec 2026: "Wenn du etwas ausdrücklich empfiehlst, frag mich nur, wenn du technisch an mich gebunden bist. Ansonsten einfach ausführen". The 15 cases that "Die gedruckten Werte" does not answer had explicit recommendations; they are recorded as carried out under that rule, not as individual owner decisions, so that they are easy to change.
+- New ruling authority: `decidedBy: owner-general-rule` with the required `recommendedBy` (here `claude`); `owner` rulings carry no `recommendedBy` (`RULING_AUTHORITIES` and `validateRuling` in `src/engine/creatures.js`; the build copies `recommendedBy` into the record).
+- 15 rulings: `corrected` for the printing problems (Marilith "Search +23"; Titan and Polar Bear attacks with "melee"; Pixie longbow "(1d6–2/×3)"; Giant Praying Mantis "10 ft./5 ft."; Derro and Ghaele commas; Leonal touch 13 and flat-footed 24 from +3 Dex and +14 natural; Rust Monster "Darkvision 60 ft." with the aberration type traits as source, MM p. 305 "Darkvision out to 60 feet" unless the entry says otherwise); `printed-stands` for the errata questions (Badger, Lizard, Monkey, Rat Swarm, Weasel: the raised skill stays unlisted, its +2 applies untrained; Bat Swarm: the errata immunity replaces half damage). Each correction is read and checked again by the build; the cited lines keep the printed text.
+- Result: 229 consistent, 40 ruled, 0 review; 42 rulings.
+- Tests: `tests/creature-pilot.test.js` (both authorities and their form, `recommendedBy` validation, corrected lines evaluated, statuses without the rulings).

@@ -32,16 +32,15 @@
   "errataApplied": 32,
   "textErrataNoted": 21,
   "consistent": 229,
-  "review": 15,
-  "ruled": 25,
+  "review": 0,
+  "ruled": 40,
   "verification": {
    "extraction": {
     "complete": 266,
     "lines-removed-after-caption": 3
    },
    "parse": {
-    "complete": 260,
-    "unparsed": 9
+    "complete": 269
    },
    "roundTrip": {
     "pass": 269
@@ -61,15 +60,14 @@
     "none": 269
    },
    "rulings": {
-    "all": 25,
-    "none": 242,
-    "some": 2
+    "all": 40,
+    "none": 229
    }
   },
   "checks": {
-   "pass": 4829,
+   "pass": 4837,
    "flag": 31,
-   "skip": 173
+   "skip": 170
   }
  },
  "creatures": [
@@ -14415,7 +14413,8 @@
       "bonus": 23
      },
      {
-      "raw": "Search 23"
+      "name": "Search",
+      "bonus": 23
      },
      {
       "name": "Sense Motive",
@@ -14493,9 +14492,6 @@
      "value": null
     }
    },
-   "unparsed": [
-    "Skills: Search 23"
-   ],
    "checks": {
     "summary": {
      "pass": 20,
@@ -14532,19 +14528,36 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "unparsed text (Skills)"
+   "rulings": [
+    {
+     "id": "cre-003.marilith",
+     "decision": "corrected",
+     "reasons": [
+      "unparsed text (Skills)"
+     ],
+     "corrections": [
+      {
+       "line": "Skills",
+       "text": "Bluff +26, Concentration +28, Diplomacy +30, Disguise +7 (+9 acting), Hide +19, Intimidate +28, Listen +31, Move Silently +23, Search +23, Sense Motive +23, Spellcraft +23 (+25 scrolls), Spot +31, Survival +4 (+6 following tracks), Use Magic Device +26 (+28 scrolls)"
+      }
+     ],
+     "decidedBy": "owner-general-rule",
+     "recommendedBy": "claude",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Recommendation carried out under the owner's general rule of 26 Dec 2026 (\"Wenn du etwas ausdrücklich empfiehlst, frag mich nur, wenn du technisch an mich gebunden bist. Ansonsten einfach ausführen\"); not an individual owner decision, open to change. Line read as the obvious reading of a misprint; the values are unchanged. Printed \"Search 23\" is read as \"Search +23\"."
+    }
    ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
-    "parse": "unparsed",
+    "parse": "complete",
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "all"
    }
   },
   {
@@ -17078,16 +17091,19 @@
     ],
     "specialQualities": [
      "Madness",
-     "spell resistance 15 vulnerability to sunlight"
+     "spell resistance 15",
+     "vulnerability to sunlight"
     ],
     "senses": [],
     "telepathy": null,
     "defenses": {
      "damageReduction": [],
-     "spellResistance": null,
+     "spellResistance": 15,
      "immunities": [],
      "resistances": [],
-     "vulnerabilities": [],
+     "vulnerabilities": [
+      "sunlight"
+     ],
      "fastHealing": null,
      "regeneration": null,
      "turnResistance": null
@@ -17153,9 +17169,6 @@
      "note": "+2 if sane"
     }
    },
-   "unparsed": [
-    "Special Qualities: spell resistance 15 vulnerability to sunlight"
-   ],
    "checks": {
     "summary": {
      "pass": 16,
@@ -17199,19 +17212,36 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "unparsed text (Special Qualities)"
+   "rulings": [
+    {
+     "id": "cre-003.derro",
+     "decision": "corrected",
+     "reasons": [
+      "unparsed text (Special Qualities)"
+     ],
+     "corrections": [
+      {
+       "line": "Special Qualities",
+       "text": "Madness, spell resistance 15, vulnerability to sunlight"
+      }
+     ],
+     "decidedBy": "owner-general-rule",
+     "recommendedBy": "claude",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Recommendation carried out under the owner's general rule of 26 Dec 2026 (\"Wenn du etwas ausdrücklich empfiehlst, frag mich nur, wenn du technisch an mich gebunden bist. Ansonsten einfach ausführen\"); not an individual owner decision, open to change. Line read as the obvious reading of a misprint; the values are unchanged. The comma after \"spell resistance 15\" is missing in print."
+    }
    ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
-    "parse": "unparsed",
+    "parse": "complete",
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "all"
    }
   },
   {
@@ -33668,7 +33698,8 @@
      "immunity to electricity and petrification",
      "low-light vision",
      "protective aura",
-     "resistance to cold 10 and fire 10 spell resistance 28",
+     "resistance to cold 10 and fire 10",
+     "spell resistance 28",
      "tongues"
     ],
     "senses": [
@@ -33692,12 +33723,21 @@
        "combine": "and"
       }
      ],
-     "spellResistance": null,
+     "spellResistance": 28,
      "immunities": [
       "electricity",
       "petrification"
      ],
-     "resistances": [],
+     "resistances": [
+      {
+       "type": "cold",
+       "amount": 10
+      },
+      {
+       "type": "fire",
+       "amount": 10
+      }
+     ],
      "vulnerabilities": [],
      "fastHealing": null,
      "regeneration": null,
@@ -33811,9 +33851,6 @@
      "value": null
     }
    },
-   "unparsed": [
-    "Special Qualities: resistance to cold 10 and fire 10 spell resistance 28"
-   ],
    "checks": {
     "summary": {
      "pass": 16,
@@ -33850,19 +33887,36 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "unparsed text (Special Qualities)"
+   "rulings": [
+    {
+     "id": "cre-003.ghaele",
+     "decision": "corrected",
+     "reasons": [
+      "unparsed text (Special Qualities)"
+     ],
+     "corrections": [
+      {
+       "line": "Special Qualities",
+       "text": "Alternate form, damage reduction 10/evil and cold iron, darkvision 60 ft., immunity to electricity and petrification, low-light vision, protective aura, resistance to cold 10 and fire 10, spell resistance 28, tongues"
+      }
+     ],
+     "decidedBy": "owner-general-rule",
+     "recommendedBy": "claude",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Recommendation carried out under the owner's general rule of 26 Dec 2026 (\"Wenn du etwas ausdrücklich empfiehlst, frag mich nur, wenn du technisch an mich gebunden bist. Ansonsten einfach ausführen\"); not an individual owner decision, open to change. Line read as the obvious reading of a misprint; the values are unchanged. The comma before \"spell resistance 28\" is missing in print."
+    }
    ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
-    "parse": "unparsed",
+    "parse": "complete",
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "all"
    }
   },
   {
@@ -44207,7 +44261,23 @@
      ],
      "notes": []
     },
-    "armorClass": null,
+    "armorClass": {
+     "total": 27,
+     "components": [
+      {
+       "type": "dex",
+       "value": 3,
+       "label": "Dex"
+      },
+      {
+       "type": "natural",
+       "value": 14,
+       "label": "natural"
+      }
+     ],
+     "touch": 13,
+     "flatFooted": 24
+    },
     "baseAttack": 12,
     "grapple": 20,
     "attack": [
@@ -44461,14 +44531,11 @@
      "value": null
     }
    },
-   "unparsed": [
-    "Armor Class"
-   ],
    "checks": {
     "summary": {
-     "pass": 15,
+     "pass": 20,
      "flag": 0,
-     "skip": 1
+     "skip": 0
     },
     "pass": [
      "hp-average",
@@ -44476,6 +44543,11 @@
      "hit-die",
      "base-attack",
      "grapple",
+     "ac-total",
+     "ac-size",
+     "ac-dex",
+     "ac-touch",
+     "ac-flat-footed",
      "initiative",
      "save-fort",
      "save-ref",
@@ -44488,26 +44560,38 @@
      "space-reach"
     ],
     "flags": [],
-    "skipped": [
-     {
-      "id": "ac-total",
-      "detail": "Armor Class not read"
-     }
-    ]
+    "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "unparsed text (Armor Class)"
+   "rulings": [
+    {
+     "id": "cre-003.leonal",
+     "decision": "corrected",
+     "reasons": [
+      "unparsed text (Armor Class)"
+     ],
+     "corrections": [
+      {
+       "line": "Armor Class",
+       "text": "27 (+3 Dex, +14 natural), touch 13, flat-footed 24"
+      }
+     ],
+     "decidedBy": "owner-general-rule",
+     "recommendedBy": "claude",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Recommendation carried out under the owner's general rule of 26 Dec 2026 (\"Wenn du etwas ausdrücklich empfiehlst, frag mich nur, wenn du technisch an mich gebunden bist. Ansonsten einfach ausführen\"); not an individual owner decision, open to change. The printed armor class gives no touch or flat-footed value; both are computed from the printed components (+3 Dex, +14 natural)."
+    }
    ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
-    "parse": "unparsed",
+    "parse": "complete",
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "all"
    }
   },
   {
@@ -69725,10 +69809,14 @@
      "Rust"
     ],
     "specialQualities": [
-     "Darkvision",
+     "Darkvision 60 ft.",
      "scent"
     ],
     "senses": [
+     {
+      "sense": "darkvision",
+      "range": 60
+     },
      {
       "sense": "scent"
      }
@@ -69803,9 +69891,6 @@
      "value": null
     }
    },
-   "unparsed": [
-    "Special Qualities: Darkvision"
-   ],
    "checks": {
     "summary": {
      "pass": 16,
@@ -69838,19 +69923,36 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "unparsed text (Special Qualities)"
+   "rulings": [
+    {
+     "id": "cre-003.rust-monster",
+     "decision": "corrected",
+     "reasons": [
+      "unparsed text (Special Qualities)"
+     ],
+     "corrections": [
+      {
+       "line": "Special Qualities",
+       "text": "Darkvision 60 ft., scent"
+      }
+     ],
+     "decidedBy": "owner-general-rule",
+     "recommendedBy": "claude",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Recommendation carried out under the owner's general rule of 26 Dec 2026 (\"Wenn du etwas ausdrücklich empfiehlst, frag mich nur, wenn du technisch an mich gebunden bist. Ansonsten einfach ausführen\"); not an individual owner decision, open to change. The printed \"Darkvision\" has no range (the SRD neither). The rust monster is an aberration, and the aberration type gives darkvision out to 60 feet unless the entry says otherwise (Monster Manual p. 305)."
+    }
    ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
-    "parse": "unparsed",
+    "parse": "complete",
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "all"
    }
   },
   {
@@ -76101,7 +76203,29 @@
      ],
      [
       {
-       "raw": "longbow +5 ranged (1d6–2)/×3"
+       "count": 1,
+       "weapon": "longbow",
+       "bonuses": [
+        5
+       ],
+       "kind": "ranged",
+       "damage": "1d6–2/×3",
+       "damageParts": [
+        {
+         "components": [
+          {
+           "dice": {
+            "count": 1,
+            "die": 6
+           },
+           "bonus": -2
+          }
+         ],
+         "critical": {
+          "multiplier": 3
+         }
+        }
+       ]
       }
      ]
     ],
@@ -76234,9 +76358,6 @@
      "note": "+6 with Otto’s irresistible dance"
     }
    },
-   "unparsed": [
-    "Full Attack: longbow +5 ranged (1d6–2)/×3"
-   ],
    "checks": {
     "summary": {
      "pass": 16,
@@ -76269,23 +76390,40 @@
      },
      {
       "id": "attack-2",
-      "detail": "attack not read or without an attack roll"
+      "detail": "manufactured or unrecognised weapon"
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "unparsed text (Full Attack)"
+   "rulings": [
+    {
+     "id": "cre-003.pixie",
+     "decision": "corrected",
+     "reasons": [
+      "unparsed text (Full Attack)"
+     ],
+     "corrections": [
+      {
+       "line": "Full Attack",
+       "text": "Short sword +5 melee (1d4–2/19–20) or longbow +5 ranged (1d6–2/×3)"
+      }
+     ],
+     "decidedBy": "owner-general-rule",
+     "recommendedBy": "claude",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Recommendation carried out under the owner's general rule of 26 Dec 2026 (\"Wenn du etwas ausdrücklich empfiehlst, frag mich nur, wenn du technisch an mich gebunden bist. Ansonsten einfach ausführen\"); not an individual owner decision, open to change. Line read as the obvious reading of a misprint; the values are unchanged. Printed \"(1d6–2)/×3\" is read as \"(1d6–2/×3)\", as in the Attack line."
+    }
    ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
-    "parse": "unparsed",
+    "parse": "complete",
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "all"
    }
   },
   {
@@ -76995,12 +77133,21 @@
      "decided": "2026-12-26",
      "issue": "CRE-003",
      "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on touch and flat-footed armor class: \"Die gedruckten Werte\"). The printed touch armor class 14 and flat-footed armor class 12 stand; the printed components give 16 and 14. The errata question (immunity to weapon damage) is not part of this ruling."
+    },
+    {
+     "id": "cre-003.bat-swarm.errata",
+     "decision": "printed-stands",
+     "reasons": [
+      "errata interpretation (mm-2006.swarm.bat-swarm)"
+     ],
+     "decidedBy": "owner-general-rule",
+     "recommendedBy": "claude",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Recommendation carried out under the owner's general rule of 26 Dec 2026 (\"Wenn du etwas ausdrücklich empfiehlst, frag mich nur, wenn du technisch an mich gebunden bist. Ansonsten einfach ausführen\"); not an individual owner decision, open to change. The errata immunity to weapon damage replaces the printed \"half damage from slashing and piercing\", which the immunity makes meaningless; the build keeps this reading."
     }
    ],
-   "status": "review",
-   "reviewReasons": [
-    "errata interpretation (mm-2006.swarm.bat-swarm)"
-   ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
     "parse": "complete",
@@ -77009,7 +77156,7 @@
     "secondSource": "match",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "some"
+    "rulings": "all"
    }
   },
   {
@@ -78480,12 +78627,21 @@
      "decided": "2026-12-26",
      "issue": "CRE-003",
      "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on calculation errors with a clear rules value: \"Die gedruckten Werte\"). The printed 13 hit points stand; 4d8 averages 18."
+    },
+    {
+     "id": "cre-003.rat-swarm.errata",
+     "decision": "printed-stands",
+     "reasons": [
+      "errata skill not listed (mm-2006.weapon-finesse.rat-swarm)"
+     ],
+     "decidedBy": "owner-general-rule",
+     "recommendedBy": "claude",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Recommendation carried out under the owner's general rule of 26 Dec 2026 (\"Wenn du etwas ausdrücklich empfiehlst, frag mich nur, wenn du technisch an mich gebunden bist. Ansonsten einfach ausführen\"); not an individual owner decision, open to change. The skill the errata feat raises stays unlisted, as printed (Move Silently from Stealthy); its +2 applies when the skill is used untrained."
     }
    ],
-   "status": "review",
-   "reviewReasons": [
-    "errata skill not listed (mm-2006.weapon-finesse.rat-swarm)"
-   ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
     "parse": "complete",
@@ -78494,7 +78650,7 @@
     "secondSource": "match",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "some"
+    "rulings": "all"
    }
   },
   {
@@ -80341,7 +80497,26 @@
      ],
      [
       {
-       "raw": "slam +34 (1d8+16)"
+       "count": 1,
+       "weapon": "slam",
+       "bonuses": [
+        34
+       ],
+       "kind": "melee",
+       "damage": "1d8+16",
+       "damageParts": [
+        {
+         "components": [
+          {
+           "dice": {
+            "count": 1,
+            "die": 8
+           },
+           "bonus": 16
+          }
+         ]
+        }
+       ]
       }
      ]
     ],
@@ -80402,7 +80577,26 @@
      ],
      [
       {
-       "raw": "2 slams +34 (1d8+16)"
+       "count": 2,
+       "weapon": "slams",
+       "bonuses": [
+        34
+       ],
+       "kind": "melee",
+       "damage": "1d8+16",
+       "damageParts": [
+        {
+         "components": [
+          {
+           "dice": {
+            "count": 1,
+            "die": 8
+           },
+           "bonus": 16
+          }
+         ]
+        }
+       ]
       }
      ]
     ],
@@ -80593,15 +80787,11 @@
      "value": null
     }
    },
-   "unparsed": [
-    "Attack: slam +34 (1d8+16)",
-    "Full Attack: 2 slams +34 (1d8+16)"
-   ],
    "checks": {
     "summary": {
-     "pass": 16,
+     "pass": 18,
      "flag": 0,
-     "skip": 3
+     "skip": 2
     },
     "pass": [
      "hp-average",
@@ -80619,6 +80809,8 @@
      "save-ref",
      "save-will",
      "feat-count",
+     "attack-3-1-bonus",
+     "attack-3-1-damage",
      "space-reach"
     ],
     "flags": [],
@@ -80630,27 +80822,44 @@
      {
       "id": "attack-2",
       "detail": "manufactured or unrecognised weapon"
-     },
-     {
-      "id": "attack-3",
-      "detail": "attack not read or without an attack roll"
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "unparsed text (Attack)",
-    "unparsed text (Full Attack)"
+   "rulings": [
+    {
+     "id": "cre-003.titan",
+     "decision": "corrected",
+     "reasons": [
+      "unparsed text (Attack)",
+      "unparsed text (Full Attack)"
+     ],
+     "corrections": [
+      {
+       "line": "Attack",
+       "text": "Gargantuan +3 adamantine warhammer +37 melee (4d6+27/×3) or +3 javelin +22 ranged (2d6+19) or slam +34 melee (1d8+16)"
+      },
+      {
+       "line": "Full Attack",
+       "text": "Gargantuan +3 adamantine warhammer +37/+32/+27/+22 melee (4d6+27/×3) or +3 javelin +22 ranged (2d6+19) or 2 slams +34 melee (1d8+16)"
+      }
+     ],
+     "decidedBy": "owner-general-rule",
+     "recommendedBy": "claude",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Recommendation carried out under the owner's general rule of 26 Dec 2026 (\"Wenn du etwas ausdrücklich empfiehlst, frag mich nur, wenn du technisch an mich gebunden bist. Ansonsten einfach ausführen\"); not an individual owner decision, open to change. Line read as the obvious reading of a misprint; the values are unchanged. The slam attacks lack \"melee\" in print."
+    }
    ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
-    "parse": "unparsed",
+    "parse": "complete",
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "all"
    }
   },
   {
@@ -86717,10 +86926,21 @@
     "flags": [],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "errata skill not listed (mm-2006.weapon-finesse.badger)"
+   "rulings": [
+    {
+     "id": "cre-003.badger",
+     "decision": "printed-stands",
+     "reasons": [
+      "errata skill not listed (mm-2006.weapon-finesse.badger)"
+     ],
+     "decidedBy": "owner-general-rule",
+     "recommendedBy": "claude",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Recommendation carried out under the owner's general rule of 26 Dec 2026 (\"Wenn du etwas ausdrücklich empfiehlst, frag mich nur, wenn du technisch an mich gebunden bist. Ansonsten einfach ausführen\"); not an individual owner decision, open to change. The skill the errata feat raises stays unlisted, as printed (Balance from Agile); its +2 applies when the skill is used untrained."
+    }
    ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
     "parse": "complete",
@@ -86729,7 +86949,7 @@
     "secondSource": "match",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "all"
    }
   },
   {
@@ -87831,7 +88051,26 @@
     "attack": [
      [
       {
-       "raw": "Claw +13 (1d8+8)"
+       "count": 1,
+       "weapon": "Claw",
+       "bonuses": [
+        13
+       ],
+       "kind": "melee",
+       "damage": "1d8+8",
+       "damageParts": [
+        {
+         "components": [
+          {
+           "dice": {
+            "count": 1,
+            "die": 8
+           },
+           "bonus": 8
+          }
+         ]
+        }
+       ]
       }
      ]
     ],
@@ -87980,9 +88219,6 @@
      "value": null
     }
    },
-   "unparsed": [
-    "Attack: Claw +13 (1d8+8)"
-   ],
    "checks": {
     "summary": {
      "pass": 20,
@@ -88014,19 +88250,36 @@
     "flags": [],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "unparsed text (Attack)"
+   "rulings": [
+    {
+     "id": "cre-003.bear-polar",
+     "decision": "corrected",
+     "reasons": [
+      "unparsed text (Attack)"
+     ],
+     "corrections": [
+      {
+       "line": "Attack",
+       "text": "Claw +13 melee (1d8+8)"
+      }
+     ],
+     "decidedBy": "owner-general-rule",
+     "recommendedBy": "claude",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Recommendation carried out under the owner's general rule of 26 Dec 2026 (\"Wenn du etwas ausdrücklich empfiehlst, frag mich nur, wenn du technisch an mich gebunden bist. Ansonsten einfach ausführen\"); not an individual owner decision, open to change. Line read as the obvious reading of a misprint; the values are unchanged. The claw attack lacks \"melee\" in print."
+    }
    ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
-    "parse": "unparsed",
+    "parse": "complete",
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "all"
    }
   },
   {
@@ -95119,10 +95372,21 @@
     "flags": [],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "errata skill not listed (mm-2006.weapon-finesse.lizard)"
+   "rulings": [
+    {
+     "id": "cre-003.lizard",
+     "decision": "printed-stands",
+     "reasons": [
+      "errata skill not listed (mm-2006.weapon-finesse.lizard)"
+     ],
+     "decidedBy": "owner-general-rule",
+     "recommendedBy": "claude",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Recommendation carried out under the owner's general rule of 26 Dec 2026 (\"Wenn du etwas ausdrücklich empfiehlst, frag mich nur, wenn du technisch an mich gebunden bist. Ansonsten einfach ausführen\"); not an individual owner decision, open to change. The skill the errata feat raises stays unlisted, as printed (Move Silently from Stealthy); its +2 applies when the skill is used untrained."
+    }
    ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
     "parse": "complete",
@@ -95131,7 +95395,7 @@
     "secondSource": "match",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "all"
    }
   },
   {
@@ -96132,10 +96396,21 @@
     "flags": [],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "errata skill not listed (mm-2006.weapon-finesse.monkey)"
+   "rulings": [
+    {
+     "id": "cre-003.monkey",
+     "decision": "printed-stands",
+     "reasons": [
+      "errata skill not listed (mm-2006.weapon-finesse.monkey)"
+     ],
+     "decidedBy": "owner-general-rule",
+     "recommendedBy": "claude",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Recommendation carried out under the owner's general rule of 26 Dec 2026 (\"Wenn du etwas ausdrücklich empfiehlst, frag mich nur, wenn du technisch an mich gebunden bist. Ansonsten einfach ausführen\"); not an individual owner decision, open to change. The skill the errata feat raises stays unlisted, as printed (Escape Artist from Agile); its +2 applies when the skill is used untrained."
+    }
    ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
     "parse": "complete",
@@ -96144,7 +96419,7 @@
     "secondSource": "match",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "all"
    }
   },
   {
@@ -102271,10 +102546,21 @@
     "flags": [],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "errata skill not listed (mm-2006.weapon-finesse.weasel)"
+   "rulings": [
+    {
+     "id": "cre-003.weasel",
+     "decision": "printed-stands",
+     "reasons": [
+      "errata skill not listed (mm-2006.weapon-finesse.weasel)"
+     ],
+     "decidedBy": "owner-general-rule",
+     "recommendedBy": "claude",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Recommendation carried out under the owner's general rule of 26 Dec 2026 (\"Wenn du etwas ausdrücklich empfiehlst, frag mich nur, wenn du technisch an mich gebunden bist. Ansonsten einfach ausführen\"); not an individual owner decision, open to change. The skill the errata feat raises stays unlisted, as printed (Escape Artist from Agile); its +2 applies when the skill is used untrained."
+    }
    ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
     "parse": "complete",
@@ -102283,7 +102569,7 @@
     "secondSource": "match",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "all"
    }
   },
   {
@@ -104430,7 +104716,10 @@
       }
      ]
     ],
-    "spaceReach": null,
+    "spaceReach": {
+     "space": 10,
+     "reach": 5
+    },
     "specialAttacks": [
      "Improved grab"
     ],
@@ -104506,14 +104795,11 @@
      "value": null
     }
    },
-   "unparsed": [
-    "Space/Reach"
-   ],
    "checks": {
     "summary": {
-     "pass": 19,
+     "pass": 20,
      "flag": 0,
-     "skip": 1
+     "skip": 0
     },
     "pass": [
      "hp-average",
@@ -104534,29 +104820,42 @@
      "attack-1-1-bonus",
      "attack-1-1-damage",
      "attack-1-2-bonus",
-     "attack-1-2-damage"
+     "attack-1-2-damage",
+     "space-reach"
     ],
     "flags": [],
-    "skipped": [
-     {
-      "id": "space-reach",
-      "detail": "Space/Reach not read"
-     }
-    ]
+    "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "unparsed text (Space/Reach)"
+   "rulings": [
+    {
+     "id": "cre-003.giant-praying-mantis",
+     "decision": "corrected",
+     "reasons": [
+      "unparsed text (Space/Reach)"
+     ],
+     "corrections": [
+      {
+       "line": "Space/Reach",
+       "text": "10 ft./5 ft."
+      }
+     ],
+     "decidedBy": "owner-general-rule",
+     "recommendedBy": "claude",
+     "decided": "2026-12-26",
+     "issue": "CRE-003",
+     "rule": "Recommendation carried out under the owner's general rule of 26 Dec 2026 (\"Wenn du etwas ausdrücklich empfiehlst, frag mich nur, wenn du technisch an mich gebunden bist. Ansonsten einfach ausführen\"); not an individual owner decision, open to change. Line read as the obvious reading of a misprint; the values are unchanged. Printed \"10 ft (4 squares)./5 ft.\" is read as \"10 ft./5 ft.\"."
+    }
    ],
+   "status": "ruled",
    "verification": {
     "extraction": "complete",
-    "parse": "unparsed",
+    "parse": "complete",
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
     "secondReading": "none",
     "pageReview": "none",
-    "rulings": "none"
+    "rulings": "all"
    }
   },
   {

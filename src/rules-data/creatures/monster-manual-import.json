@@ -2044,7 +2044,7 @@
    }
   ]
  },
- "rulingsNote": "DM rulings on review reasons (ARCANUM_RULES_ISSUES.md, CRE-003). Each entry: id, target, the review reasons it settles exactly as the build reports them, decision printed-stands (the printed values stand) or corrected (corrections replace lines of the text the statistics are read from), basis campaign-ruling, decidedBy owner, decided date, issue, rule (the decision in words), optional sources. Only the owner decides; an entry is recorded here only from the owner's own decision. A ruling that names a review reason the build no longer produces fails the build.",
+ "rulingsNote": "DM rulings on review reasons (ARCANUM_RULES_ISSUES.md, CRE-003). Each entry: id, target, the review reasons it settles exactly as the build reports them, decision printed-stands (the printed values stand) or corrected (corrections replace lines of the text the statistics are read from), basis campaign-ruling, decidedBy, decided date, issue, rule (the decision in words), optional sources. Only the owner decides: decidedBy owner is an individual decision recorded from the owner's own words; decidedBy owner-general-rule (with recommendedBy) is a recommendation carried out under the owner's general rule of 26 Dec 2026 to carry out explicit recommendations without asking, not an individual owner decision and open to change. A ruling that names a review reason the build no longer produces fails the build.",
  "rulings": [
   {
    "id": "cre-003.gorgon",
@@ -2403,6 +2403,285 @@
    "decided": "2026-12-26",
    "issue": "CRE-003",
    "rule": "Printed values stand (the owner's answer of 26 Dec 2026 for the review cases on grapple and reach: \"Die gedruckten Werte\"). The printed grapple +28 stands; it includes the +2 the desecrating aura gives on attack rolls."
+  },
+  {
+   "id": "cre-003.marilith",
+   "target": "monster-manual.marilith",
+   "reasons": [
+    "unparsed text (Skills)"
+   ],
+   "decision": "corrected",
+   "corrections": [
+    {
+     "line": "Skills",
+     "text": "Bluff +26, Concentration +28, Diplomacy +30, Disguise +7 (+9 acting), Hide +19, Intimidate +28, Listen +31, Move Silently +23, Search +23, Sense Motive +23, Spellcraft +23 (+25 scrolls), Spot +31, Survival +4 (+6 following tracks), Use Magic Device +26 (+28 scrolls)"
+    }
+   ],
+   "basis": "campaign-ruling",
+   "decidedBy": "owner-general-rule",
+   "recommendedBy": "claude",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Recommendation carried out under the owner's general rule of 26 Dec 2026 (\"Wenn du etwas ausdrücklich empfiehlst, frag mich nur, wenn du technisch an mich gebunden bist. Ansonsten einfach ausführen\"); not an individual owner decision, open to change. Line read as the obvious reading of a misprint; the values are unchanged. Printed \"Search 23\" is read as \"Search +23\"."
+  },
+  {
+   "id": "cre-003.titan",
+   "target": "monster-manual.titan",
+   "reasons": [
+    "unparsed text (Attack)",
+    "unparsed text (Full Attack)"
+   ],
+   "decision": "corrected",
+   "corrections": [
+    {
+     "line": "Attack",
+     "text": "Gargantuan +3 adamantine warhammer +37 melee (4d6+27/×3) or +3 javelin +22 ranged (2d6+19) or slam +34 melee (1d8+16)"
+    },
+    {
+     "line": "Full Attack",
+     "text": "Gargantuan +3 adamantine warhammer +37/+32/+27/+22 melee (4d6+27/×3) or +3 javelin +22 ranged (2d6+19) or 2 slams +34 melee (1d8+16)"
+    }
+   ],
+   "basis": "campaign-ruling",
+   "decidedBy": "owner-general-rule",
+   "recommendedBy": "claude",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Recommendation carried out under the owner's general rule of 26 Dec 2026 (\"Wenn du etwas ausdrücklich empfiehlst, frag mich nur, wenn du technisch an mich gebunden bist. Ansonsten einfach ausführen\"); not an individual owner decision, open to change. Line read as the obvious reading of a misprint; the values are unchanged. The slam attacks lack \"melee\" in print."
+  },
+  {
+   "id": "cre-003.bear-polar",
+   "target": "monster-manual.bear-polar",
+   "reasons": [
+    "unparsed text (Attack)"
+   ],
+   "decision": "corrected",
+   "corrections": [
+    {
+     "line": "Attack",
+     "text": "Claw +13 melee (1d8+8)"
+    }
+   ],
+   "basis": "campaign-ruling",
+   "decidedBy": "owner-general-rule",
+   "recommendedBy": "claude",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Recommendation carried out under the owner's general rule of 26 Dec 2026 (\"Wenn du etwas ausdrücklich empfiehlst, frag mich nur, wenn du technisch an mich gebunden bist. Ansonsten einfach ausführen\"); not an individual owner decision, open to change. Line read as the obvious reading of a misprint; the values are unchanged. The claw attack lacks \"melee\" in print."
+  },
+  {
+   "id": "cre-003.pixie",
+   "target": "monster-manual.pixie",
+   "reasons": [
+    "unparsed text (Full Attack)"
+   ],
+   "decision": "corrected",
+   "corrections": [
+    {
+     "line": "Full Attack",
+     "text": "Short sword +5 melee (1d4–2/19–20) or longbow +5 ranged (1d6–2/×3)"
+    }
+   ],
+   "basis": "campaign-ruling",
+   "decidedBy": "owner-general-rule",
+   "recommendedBy": "claude",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Recommendation carried out under the owner's general rule of 26 Dec 2026 (\"Wenn du etwas ausdrücklich empfiehlst, frag mich nur, wenn du technisch an mich gebunden bist. Ansonsten einfach ausführen\"); not an individual owner decision, open to change. Line read as the obvious reading of a misprint; the values are unchanged. Printed \"(1d6–2)/×3\" is read as \"(1d6–2/×3)\", as in the Attack line."
+  },
+  {
+   "id": "cre-003.giant-praying-mantis",
+   "target": "monster-manual.giant-praying-mantis",
+   "reasons": [
+    "unparsed text (Space/Reach)"
+   ],
+   "decision": "corrected",
+   "corrections": [
+    {
+     "line": "Space/Reach",
+     "text": "10 ft./5 ft."
+    }
+   ],
+   "basis": "campaign-ruling",
+   "decidedBy": "owner-general-rule",
+   "recommendedBy": "claude",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Recommendation carried out under the owner's general rule of 26 Dec 2026 (\"Wenn du etwas ausdrücklich empfiehlst, frag mich nur, wenn du technisch an mich gebunden bist. Ansonsten einfach ausführen\"); not an individual owner decision, open to change. Line read as the obvious reading of a misprint; the values are unchanged. Printed \"10 ft (4 squares)./5 ft.\" is read as \"10 ft./5 ft.\"."
+  },
+  {
+   "id": "cre-003.derro",
+   "target": "monster-manual.derro",
+   "reasons": [
+    "unparsed text (Special Qualities)"
+   ],
+   "decision": "corrected",
+   "corrections": [
+    {
+     "line": "Special Qualities",
+     "text": "Madness, spell resistance 15, vulnerability to sunlight"
+    }
+   ],
+   "basis": "campaign-ruling",
+   "decidedBy": "owner-general-rule",
+   "recommendedBy": "claude",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Recommendation carried out under the owner's general rule of 26 Dec 2026 (\"Wenn du etwas ausdrücklich empfiehlst, frag mich nur, wenn du technisch an mich gebunden bist. Ansonsten einfach ausführen\"); not an individual owner decision, open to change. Line read as the obvious reading of a misprint; the values are unchanged. The comma after \"spell resistance 15\" is missing in print."
+  },
+  {
+   "id": "cre-003.ghaele",
+   "target": "monster-manual.ghaele",
+   "reasons": [
+    "unparsed text (Special Qualities)"
+   ],
+   "decision": "corrected",
+   "corrections": [
+    {
+     "line": "Special Qualities",
+     "text": "Alternate form, damage reduction 10/evil and cold iron, darkvision 60 ft., immunity to electricity and petrification, low-light vision, protective aura, resistance to cold 10 and fire 10, spell resistance 28, tongues"
+    }
+   ],
+   "basis": "campaign-ruling",
+   "decidedBy": "owner-general-rule",
+   "recommendedBy": "claude",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Recommendation carried out under the owner's general rule of 26 Dec 2026 (\"Wenn du etwas ausdrücklich empfiehlst, frag mich nur, wenn du technisch an mich gebunden bist. Ansonsten einfach ausführen\"); not an individual owner decision, open to change. Line read as the obvious reading of a misprint; the values are unchanged. The comma before \"spell resistance 28\" is missing in print."
+  },
+  {
+   "id": "cre-003.leonal",
+   "target": "monster-manual.leonal",
+   "reasons": [
+    "unparsed text (Armor Class)"
+   ],
+   "decision": "corrected",
+   "corrections": [
+    {
+     "line": "Armor Class",
+     "text": "27 (+3 Dex, +14 natural), touch 13, flat-footed 24"
+    }
+   ],
+   "basis": "campaign-ruling",
+   "decidedBy": "owner-general-rule",
+   "recommendedBy": "claude",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Recommendation carried out under the owner's general rule of 26 Dec 2026 (\"Wenn du etwas ausdrücklich empfiehlst, frag mich nur, wenn du technisch an mich gebunden bist. Ansonsten einfach ausführen\"); not an individual owner decision, open to change. The printed armor class gives no touch or flat-footed value; both are computed from the printed components (+3 Dex, +14 natural)."
+  },
+  {
+   "id": "cre-003.rust-monster",
+   "target": "monster-manual.rust-monster",
+   "reasons": [
+    "unparsed text (Special Qualities)"
+   ],
+   "decision": "corrected",
+   "corrections": [
+    {
+     "line": "Special Qualities",
+     "text": "Darkvision 60 ft., scent"
+    }
+   ],
+   "basis": "campaign-ruling",
+   "decidedBy": "owner-general-rule",
+   "recommendedBy": "claude",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Recommendation carried out under the owner's general rule of 26 Dec 2026 (\"Wenn du etwas ausdrücklich empfiehlst, frag mich nur, wenn du technisch an mich gebunden bist. Ansonsten einfach ausführen\"); not an individual owner decision, open to change. The printed \"Darkvision\" has no range (the SRD neither). The rust monster is an aberration, and the aberration type gives darkvision out to 60 feet unless the entry says otherwise (Monster Manual p. 305).",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 305,
+     "printedPage": 305,
+     "extractedPageSha256": "5f31f43a32bfb3eb340dae145bb0ad5e34f3d1d8ce267abceaf053a2df787579",
+     "quote": "Traits: An aberration possesses the following traits (unless oth- erwise noted in a creature’s entry). —Darkvision out to 60 feet.",
+     "section": "Glossary · Aberration Type"
+    }
+   ]
+  },
+  {
+   "id": "cre-003.badger",
+   "target": "monster-manual.badger",
+   "reasons": [
+    "errata skill not listed (mm-2006.weapon-finesse.badger)"
+   ],
+   "decision": "printed-stands",
+   "basis": "campaign-ruling",
+   "decidedBy": "owner-general-rule",
+   "recommendedBy": "claude",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Recommendation carried out under the owner's general rule of 26 Dec 2026 (\"Wenn du etwas ausdrücklich empfiehlst, frag mich nur, wenn du technisch an mich gebunden bist. Ansonsten einfach ausführen\"); not an individual owner decision, open to change. The skill the errata feat raises stays unlisted, as printed (Balance from Agile); its +2 applies when the skill is used untrained."
+  },
+  {
+   "id": "cre-003.monkey",
+   "target": "monster-manual.monkey",
+   "reasons": [
+    "errata skill not listed (mm-2006.weapon-finesse.monkey)"
+   ],
+   "decision": "printed-stands",
+   "basis": "campaign-ruling",
+   "decidedBy": "owner-general-rule",
+   "recommendedBy": "claude",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Recommendation carried out under the owner's general rule of 26 Dec 2026 (\"Wenn du etwas ausdrücklich empfiehlst, frag mich nur, wenn du technisch an mich gebunden bist. Ansonsten einfach ausführen\"); not an individual owner decision, open to change. The skill the errata feat raises stays unlisted, as printed (Escape Artist from Agile); its +2 applies when the skill is used untrained."
+  },
+  {
+   "id": "cre-003.weasel",
+   "target": "monster-manual.weasel",
+   "reasons": [
+    "errata skill not listed (mm-2006.weapon-finesse.weasel)"
+   ],
+   "decision": "printed-stands",
+   "basis": "campaign-ruling",
+   "decidedBy": "owner-general-rule",
+   "recommendedBy": "claude",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Recommendation carried out under the owner's general rule of 26 Dec 2026 (\"Wenn du etwas ausdrücklich empfiehlst, frag mich nur, wenn du technisch an mich gebunden bist. Ansonsten einfach ausführen\"); not an individual owner decision, open to change. The skill the errata feat raises stays unlisted, as printed (Escape Artist from Agile); its +2 applies when the skill is used untrained."
+  },
+  {
+   "id": "cre-003.lizard",
+   "target": "monster-manual.lizard",
+   "reasons": [
+    "errata skill not listed (mm-2006.weapon-finesse.lizard)"
+   ],
+   "decision": "printed-stands",
+   "basis": "campaign-ruling",
+   "decidedBy": "owner-general-rule",
+   "recommendedBy": "claude",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Recommendation carried out under the owner's general rule of 26 Dec 2026 (\"Wenn du etwas ausdrücklich empfiehlst, frag mich nur, wenn du technisch an mich gebunden bist. Ansonsten einfach ausführen\"); not an individual owner decision, open to change. The skill the errata feat raises stays unlisted, as printed (Move Silently from Stealthy); its +2 applies when the skill is used untrained."
+  },
+  {
+   "id": "cre-003.rat-swarm.errata",
+   "target": "monster-manual.rat-swarm",
+   "reasons": [
+    "errata skill not listed (mm-2006.weapon-finesse.rat-swarm)"
+   ],
+   "decision": "printed-stands",
+   "basis": "campaign-ruling",
+   "decidedBy": "owner-general-rule",
+   "recommendedBy": "claude",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Recommendation carried out under the owner's general rule of 26 Dec 2026 (\"Wenn du etwas ausdrücklich empfiehlst, frag mich nur, wenn du technisch an mich gebunden bist. Ansonsten einfach ausführen\"); not an individual owner decision, open to change. The skill the errata feat raises stays unlisted, as printed (Move Silently from Stealthy); its +2 applies when the skill is used untrained."
+  },
+  {
+   "id": "cre-003.bat-swarm.errata",
+   "target": "monster-manual.bat-swarm",
+   "reasons": [
+    "errata interpretation (mm-2006.swarm.bat-swarm)"
+   ],
+   "decision": "printed-stands",
+   "basis": "campaign-ruling",
+   "decidedBy": "owner-general-rule",
+   "recommendedBy": "claude",
+   "decided": "2026-12-26",
+   "issue": "CRE-003",
+   "rule": "Recommendation carried out under the owner's general rule of 26 Dec 2026 (\"Wenn du etwas ausdrücklich empfiehlst, frag mich nur, wenn du technisch an mich gebunden bist. Ansonsten einfach ausführen\"); not an individual owner decision, open to change. The errata immunity to weapon damage replaces the printed \"half damage from slashing and piercing\", which the immunity makes meaningless; the build keeps this reading."
   }
  ],
  "pageReviewsNote": "Page reviews (CRE-007 item A1): the owner or DM compared the stat block lines of the listed creatures with the printed page. Each entry: id, reviewedBy owner or dm, reviewed date, method (what was compared, how), creatures (ids), optional findings (target, line, note: what the page shows). A finding is a review reason until a ruling settles it. Recorded only from the reviewer's own words.",

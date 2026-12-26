@@ -372,12 +372,19 @@ export function validatePageReview(x,where,errors=[],{record=false,format='class
  return errors;
 }
 
+// Who decided a ruling: the owner in person (owner), or a recommendation
+// carried out under the owner's general rule of 26 Dec 2026 ("Wenn du etwas
+// ausdrücklich empfiehlst, frag mich nur, wenn du technisch an mich gebunden
+// bist. Ansonsten einfach ausführen"): owner-general-rule, with recommendedBy.
+// The second kind is not an individual owner decision and is meant to be easy
+// to change.
+export const RULING_AUTHORITIES=['owner','owner-general-rule'];
 // A DM ruling on review reasons of one creature: a dated campaign ruling by
 // the owner, in the form the other rules data use for campaign rulings.
 export function validateRuling(x,where,errors=[],{record=false,format='classic-3.5'}={}){
  const LINE_LABELS=formatLabels(format)||[];
  if(!isObj(x)){errors.push(where+': not an object');return errors;}
- only(x,record?['id','decision','reasons','corrections','decidedBy','decided','issue','rule']:['id','target','decision','reasons','corrections','basis','decidedBy','decided','issue','rule','sources'],where,errors);
+ only(x,record?['id','decision','reasons','corrections','decidedBy','recommendedBy','decided','issue','rule']:['id','target','decision','reasons','corrections','basis','decidedBy','recommendedBy','decided','issue','rule','sources'],where,errors);
  if(!nonEmpty(x.id))errors.push(where+': id');
  if(!RULING_DECISIONS.includes(x.decision))errors.push(where+': decision');
  if(!Array.isArray(x.reasons)||!x.reasons.length||!x.reasons.every(nonEmpty)||new Set(x.reasons).size!==x.reasons.length)errors.push(where+': reasons');
@@ -389,7 +396,10 @@ export function validateRuling(x,where,errors=[],{record=false,format='classic-3
   }
  }
  if(!record&&x.basis!=='campaign-ruling')errors.push(where+': basis must be campaign-ruling');
- if(x.decidedBy!=='owner')errors.push(where+': decidedBy');
+ if(!RULING_AUTHORITIES.includes(x.decidedBy))errors.push(where+': decidedBy');
+ // A recommendation carried out under the owner's general rule names who
+ // recommended it; an owner decision does not.
+ if((x.decidedBy==='owner-general-rule')!==nonEmpty(x.recommendedBy))errors.push(where+': recommendedBy belongs to owner-general-rule rulings');
  if(!DATE.test(x.decided||''))errors.push(where+': decided');
  if(!nonEmpty(x.issue)||!nonEmpty(x.rule))errors.push(where+': issue and rule');
  if(!record&&x.sources!==undefined)validateSources(x.sources,where,errors);
