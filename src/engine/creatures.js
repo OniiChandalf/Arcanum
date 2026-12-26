@@ -22,6 +22,18 @@ import {formatLabels} from './creature-formats.js';
 // (src/engine/creature-formats.js).
 export const CREATURE_SCHEMA_VERSION=2;
 export const SECOND_SOURCE_KINDS=['srd'];
+// Verification facets (review item A1) and their values.
+export const VERIFICATION_FACETS={
+ extraction:['complete','lines-removed-after-caption'],
+ parse:['complete','unparsed'],
+ roundTrip:['pass','fail'],
+ checks:['pass','flag','hints'],
+ secondSource:['match','explained','differs','none'],
+ secondReading:['none'],
+ pageReview:['none'],
+ rulings:['none','some','all']
+};
+export const REMOVED_LINE_REASONS=['page number','running foot or caption before the page number','running head on the next page','running head or page number on the next page','caption inside a field','after a caption inside a field'];
 // consistent: no review reason; review: at least one review reason without a
 // DM ruling; ruled: every review reason settled by a DM ruling.
 export const CREATURE_STATUSES=['consistent','review','ruled'];
@@ -214,7 +226,7 @@ export function validateCreatureRecord(r,bookId,format='classic-3.5'){
  const LINE_LABELS=formatLabels(format)||[];
  const where=r?.id||'creature';
  if(!isObj(r))return ['creature: not an object'];
- only(r,['id','name','heading','source','lines','classLevels','secondSource','errata','textErrata','statistics','unparsed','checks','rulings','status','reviewReasons'],where,errors);
+ only(r,['id','name','heading','source','lines','extraction','classLevels','secondSource','errata','textErrata','statistics','unparsed','checks','rulings','status','reviewReasons','verification'],where,errors);
  if(!isStr(r.id)||!r.id.startsWith(bookId+'.')||!SLUG.test(r.id.slice(bookId.length+1)))errors.push(where+': id must be <bookId>.<slug>');
  if(!nonEmpty(r.name)||!nonEmpty(r.heading))errors.push(where+': name/heading');
  validatePageCitation(r.source,where+' source',errors);
@@ -234,6 +246,8 @@ export function validateCreatureRecord(r,bookId,format='classic-3.5'){
   }
  }
  if(r.classLevels!==undefined&&r.classLevels!==true)errors.push(where+': classLevels');
+ const ex=r.extraction;
+ if(!isObj(ex)||!isInt(ex.lines)||ex.lines<1||(ex.removed!==undefined&&!(Array.isArray(ex.removed)&&ex.removed.length&&ex.removed.every(x=>isObj(x)&&nonEmpty(x.text)&&isInt(x.pdfPage)&&REMOVED_LINE_REASONS.includes(x.reason)))))errors.push(where+': extraction');
  const srd=r.secondSource;
  if(srd!==undefined&&(!isObj(srd)||!SECOND_SOURCE_KINDS.includes(srd.kind)||!nonEmpty(srd.entryId)||!nonEmpty(srd.name)||!SRD_AGREEMENTS.includes(srd.agreement)))errors.push(where+': secondSource');
  else if(srd!==undefined){
@@ -270,6 +284,14 @@ export function validateCreatureRecord(r,bookId,format='classic-3.5'){
   if(!Array.isArray(r.rulings)||!r.rulings.length)errors.push(where+': rulings');
   else for(const x of r.rulings)validateRuling(x,where+' ruling '+(x?.id||''),errors,{record:true,format});
  }
+ const v=r.verification;
+ if(!isObj(v)||Object.keys(v).length!==Object.keys(VERIFICATION_FACETS).length||!Object.entries(VERIFICATION_FACETS).every(([k,vals])=>vals.includes(v[k])))errors.push(where+': verification facets');
+ else{
+  // Each facet must say what the record shows.
+  const cut=(ex?.removed||[]).some(x=>x.reason==='after a caption inside a field');
+  const expected={extraction:cut?'lines-removed-after-caption':'complete',parse:r.unparsed?'unparsed':'complete',roundTrip:(r.unparsed||[]).some(u=>u.startsWith('round-trip: '))?'fail':'pass',checks:r.checks?.flags?.length?'flag':r.checks?.hints?'hints':'pass',secondSource:srd?.agreement??'none',rulings:!r.rulings?'none':r.status==='ruled'?'all':'some'};
+  for(const [k,want] of Object.entries(expected))if(v[k]!==want)errors.push(where+': verification facet '+k+' says '+v[k]+', the record shows '+want);
+ }
  if(r.status==='ruled'&&(reasons!==undefined||r.rulings===undefined))errors.push(where+': ruled needs rulings and no open review reasons');
  if(r.status==='consistent'){
   if(reasons!==undefined||r.rulings!==undefined)errors.push(where+': consistent with review reasons or rulings');
@@ -304,6 +326,7 @@ export function validateCreatureFile(file){
  const count=f=>file.creatures.filter(f).length;
  if(s.creatures!==file.creatures.length)errors.push('Summary: creature count');
  if(s.consistent!==count(c=>c.status==='consistent')||s.review!==count(c=>c.status==='review')||s.ruled!==count(c=>c.status==='ruled'))errors.push('Summary: status counts');
+ for(const [k,vals] of Object.entries(s.verification||{}))for(const [val,n] of Object.entries(vals))if(n!==count(c=>c.verification?.[k]===val))errors.push('Summary: verification '+k+' '+val);
  if(!Array.isArray(file.excluded))errors.push('excluded must be a list');
  else for(const e of file.excluded)if(!nonEmpty(e.reason))errors.push('Excluded entry without reason');
  return errors;

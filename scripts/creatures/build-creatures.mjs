@@ -284,7 +284,11 @@ export function buildCreatureFile({book,compendium,config}){
    if(adjusted.length)checkRecord.adjusted=adjusted;
    for(const d of unexplained)reasons.add(`SRD difference (${d.line})`);
    // Without a second source the printed text is not yet verified (A1).
-   if(!s)reasons.add('no second source');
+   if(!s){
+    reasons.add('no second source');
+    // Without a second source, text cut after a caption is not covered.
+    if(block.removed.some(r=>r.reason==='after a caption inside a field'))reasons.add('lines removed after a caption');
+   }
    for(const u of unparsed)reasons.add(`unparsed text (${unparsedLine(u)})`);
    for(const f of checkRecord.flags)reasons.add(`check flag (${f.id})`);
    // Without check rules for its edition a creature is not consistent.
@@ -329,7 +333,10 @@ export function buildCreatureFile({book,compendium,config}){
   const record={
    id,name,heading,
    source:{bookId:config.bookId,pdfPage:block.pdfPage,printedPage:page.printedPage,extractedPageSha256:sha(page.text)},
-   lines
+   lines,
+   // Completeness accounting (review item A1): the lines the block spans
+   // and every removed line with its reason.
+   extraction:{lines:block.lines,...(block.removed.length?{removed:block.removed}:{})}
   };
   const extraPages=[...new Set(Object.values(lines).map(l=>l.pdfPage).filter(Boolean))];
   if(extraPages.length)record.source.continuedOn=extraPages.map(p=>({pdfPage:p,printedPage:book.pages[p-1].printedPage,extractedPageSha256:sha(book.pages[p-1].text)}));
@@ -350,6 +357,19 @@ export function buildCreatureFile({book,compendium,config}){
   const open=[...ev.reasons].filter(x=>!settled.has(x));
   record.status=open.length?'review':rulings.length?'ruled':'consistent';
   if(open.length)record.reviewReasons=open.sort();
+  // Verification facets (review item A1): what each kind of evidence says,
+  // beside the single status. Second reading (OCR of the page image) and
+  // page review do not exist yet.
+  record.verification={
+   extraction:block.removed.some(r=>r.reason==='after a caption inside a field')?'lines-removed-after-caption':'complete',
+   parse:unparsed.length?'unparsed':'complete',
+   roundTrip:unparsed.some(u=>u.startsWith('round-trip: '))?'fail':'pass',
+   checks:ev.checks.flags.length?'flag':ev.checks.hints?'hints':'pass',
+   secondSource:s?record.secondSource.agreement:'none',
+   secondReading:'none',
+   pageReview:'none',
+   rulings:!rulings.length?'none':open.length?'some':'all'
+  };
   creatures.push(record);
  }
  // Every errata target must be a pilot creature or be listed as out of
@@ -384,6 +404,7 @@ export function buildCreatureFile({book,compendium,config}){
   consistent:count(c=>c.status==='consistent'),
   review:count(c=>c.status==='review'),
   ruled:count(c=>c.status==='ruled'),
+  verification:Object.fromEntries(Object.keys(creatures[0]?.verification||{}).map(k=>[k,Object.fromEntries([...new Set(creatures.map(c=>c.verification[k]))].sort().map(v=>[v,count(c=>c.verification[k]===v)]))])),
   checks:{pass:creatures.reduce((s,c)=>s+c.checks.summary.pass,0),flag:creatures.reduce((s,c)=>s+c.checks.summary.flag,0),skip:creatures.reduce((s,c)=>s+c.checks.summary.skip,0)}
  };
  return {

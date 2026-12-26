@@ -744,7 +744,9 @@ Conflicts: stat block versus descriptive text precedence differs between the Mon
 | Independent review | — | done 26 Dec 2026: approach sound; findings B1–B5 and R1–R6 fixed; A1–A6 open before Monster Manual II–V (CRE-007) |
 | Structured data (schema version 2) | — | stat block formats (`classic-3.5` verified), optional typed second source, attack damage in parts (808 of 808), senses and defenses from the special qualities |
 | DM rulings | — | `rulings` list in the import file, applied by the build (status `ruled`); none recorded yet (CRE-003) |
-| Automated evidence | — | `tests/creature-statblock.test.js` (14), `tests/creature-checks.test.js` (10), `tests/creature-pilot.test.js` (13); preflight regenerates the creature file and fails on any difference |
+| Several books (CRE-007 A5) | — | `scripts/creatures/build-creatures.mjs` builds every book with an import file (stat block reader per verified format, optional second source, optional book errata); the preflight checks every creature file, its import file and its catalog entry |
+| Verification without a second source (CRE-007 A1) | — | every line a block spans is a field line or a removed line with a reason (91 removed lines in the 269 records); verification facets per record (extraction, parse, round trip, checks, second source, second reading, page review, rulings), counted in the summary; OCR second reading and page review not yet built (need the owner's PDFs) |
+| Automated evidence | — | `tests/creature-statblock.test.js` (16), `tests/creature-checks.test.js` (11), `tests/creature-pilot.test.js` (21); preflight regenerates the creature file and fails on any difference |
 | App | — | unchanged: no creature data is shipped or shown yet |
 
-Unsupported (CRE-004, CRE-006, CRE-007): multi-column and interleaved blocks, creatures without an SRD stat block, templates, true dragons, damage dice structure, skill, CR and level adjustment checks, special attack and quality mechanics, Monster Manual II–V.
+Unsupported (CRE-004, CRE-006, CRE-007): multi-column and interleaved blocks, templates, true dragons, skill, CR and level adjustment checks, special attack and quality mechanics, OCR second reading and page review, Monster Manual II–V. (Attack damage is structured since schema version 2; creatures without a second source can be built since A5 but never become consistent.)

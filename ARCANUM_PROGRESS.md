@@ -1447,3 +1447,11 @@ Data effect: none except the review reason wording (37 review, 0 ruled). Full re
 - Preflight: loops over every book; every creature data file needs an import file and must be a gated catalog in `scripts/build/catalog-ids.mjs`.
 - Monster Manual: import file gains `secondSource: {kind: srd, required: true}` and `errataHeadingPattern`; the creature file changes only in `generatedBy`.
 - Tests: `tests/creature-pilot.test.js` (book list, paths, a minimal import file without second source or errata builds valid records that stay in review, import validation).
+
+## Block completeness accounting and verification facets (CRE-007 item A1, part 1) · 26 December 2026 (version label assigned at merge)
+
+- `scripts/creatures/extract-classic.mjs`: every line a stat block spans is counted; the field lines plus the removed lines (page numbers, running feet and heads, captions inside a field and the lines after them, each with its reason) must equal the lines walked, or the reader fails. Before, `stripCaptions` and `stripFooter` dropped such lines silently.
+- Records: `extraction` (`lines`, `removed`) and `verification` facets (extraction, parse, round trip, checks, second source, second reading, page review, rulings); the file summary counts the facets. Validation checks every facet against the record; the preflight checks that removed lines are on the cited pages. Without a second source, lines removed after a caption send a creature to review.
+- Monster Manual result: all 290 blocks account for their lines; the 269 records list 91 removed lines (17 page numbers, 34 running feet or captions before a page number, 33 running heads on the next page, 3 captions inside a field and 4 lines after them: two illustration credits and the caption "Winter" / "wolf"); facets: round trip 269 pass, parse 260 complete, checks 245 pass, second source 212 match and 57 explained, second reading and page review none.
+- Tests: `tests/creature-pilot.test.js` (accounting, removed-line reasons, facets and their validation).
+- Not done (needs the owner's PDFs): the OCR second reading, its calibration on Monster Manual I, the page review record.

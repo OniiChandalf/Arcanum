@@ -419,6 +419,8 @@ for(const bookId of creatureBooks){
    pages+=' '+(text||'');
   }
   for(const [label,l] of Object.entries(r.lines)){creatureLines++;if(!lineOnPages(l.text,pages))creatureErrors.push('Printed line not found on cited pages: '+r.id+' '+label);}
+  // Removed lines (page furniture, captions) must be on the cited pages too.
+  for(const x of r.extraction.removed||[])if(!lineOnPages(x.text,pages))creatureErrors.push('Removed line not found on cited pages: '+r.id+' '+x.text);
   for(const e of r.errata||[])if(e.source){
    const text=await pageText(e.source.bookId,e.source.pdfPage);
    if(!text||sha(text)!==e.source.extractedPageSha256)creatureErrors.push('Errata page changed; review required: '+r.id+' '+e.id);

@@ -34,6 +34,36 @@
   "consistent": 229,
   "review": 40,
   "ruled": 0,
+  "verification": {
+   "extraction": {
+    "complete": 266,
+    "lines-removed-after-caption": 3
+   },
+   "parse": {
+    "complete": 260,
+    "unparsed": 9
+   },
+   "roundTrip": {
+    "pass": 269
+   },
+   "checks": {
+    "flag": 24,
+    "pass": 245
+   },
+   "secondSource": {
+    "explained": 57,
+    "match": 212
+   },
+   "secondReading": {
+    "none": 269
+   },
+   "pageReview": {
+    "none": 269
+   },
+   "rulings": {
+    "none": 269
+   }
+  },
   "checks": {
    "pass": 4829,
    "flag": 31,
@@ -118,6 +148,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 25
    },
    "secondSource": {
     "kind": "srd",
@@ -415,7 +448,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.allip",
@@ -494,6 +537,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 24
    },
    "secondSource": {
     "kind": "srd",
@@ -740,7 +786,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.angel-astral-deva",
@@ -819,6 +875,9 @@
     "Level Adjustment": {
      "text": "+8"
     }
+   },
+   "extraction": {
+    "lines": 31
    },
    "secondSource": {
     "kind": "srd",
@@ -1231,7 +1290,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.angel-planetar",
@@ -1310,6 +1379,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 32
    },
    "secondSource": {
     "kind": "srd",
@@ -1729,7 +1801,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.angel-solar",
@@ -1808,6 +1890,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 36
    },
    "secondSource": {
     "kind": "srd",
@@ -2316,7 +2401,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.ankheg",
@@ -2395,6 +2490,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 23
    },
    "secondSource": {
     "kind": "srd",
@@ -2649,7 +2747,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.aranea",
@@ -2728,6 +2836,9 @@
     "Level Adjustment": {
      "text": "+4"
     }
+   },
+   "extraction": {
+    "lines": 23
    },
    "secondSource": {
     "kind": "srd",
@@ -3003,7 +3114,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.lantern-archon",
@@ -3082,6 +3203,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 25
    },
    "secondSource": {
     "kind": "srd",
@@ -3350,7 +3474,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.trumpet-archon",
@@ -3429,6 +3563,9 @@
     "Level Adjustment": {
      "text": "+8"
     }
+   },
+   "extraction": {
+    "lines": 46
    },
    "secondSource": {
     "kind": "srd",
@@ -3756,7 +3893,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.assassin-vine",
@@ -3829,6 +3976,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 31
    },
    "secondSource": {
     "kind": "srd",
@@ -4060,7 +4210,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.athach",
@@ -4139,6 +4299,9 @@
     "Level Adjustment": {
      "text": "+5"
     }
+   },
+   "extraction": {
+    "lines": 29
    },
    "secondSource": {
     "kind": "srd",
@@ -4535,7 +4698,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.azer",
@@ -4614,6 +4787,9 @@
     "Level Adjustment": {
      "text": "+4"
     }
+   },
+   "extraction": {
+    "lines": 37
    },
    "secondSource": {
     "kind": "srd",
@@ -4960,7 +5136,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.behir",
@@ -5039,6 +5225,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 25
    },
    "secondSource": {
     "kind": "srd",
@@ -5302,7 +5491,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.belker",
@@ -5381,6 +5580,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 25
    },
    "secondSource": {
     "kind": "srd",
@@ -5685,7 +5887,17 @@
    "reviewReasons": [
     "check flag (attack-1-2-bonus)",
     "check flag (attack-1-3-bonus)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "flag",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.blink-dog",
@@ -5764,6 +5976,9 @@
     "Level Adjustment": {
      "text": "+2 (cohort)"
     }
+   },
+   "extraction": {
+    "lines": 37
    },
    "secondSource": {
     "kind": "srd",
@@ -6007,7 +6222,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.bodak",
@@ -6086,6 +6311,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 32
    },
    "secondSource": {
     "kind": "srd",
@@ -6356,7 +6584,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.bugbear",
@@ -6435,6 +6673,9 @@
     "Level Adjustment": {
      "text": "+1"
     }
+   },
+   "extraction": {
+    "lines": 27
    },
    "secondSource": {
     "kind": "srd",
@@ -6723,7 +6964,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.bulette",
@@ -6802,6 +7053,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 30
    },
    "secondSource": {
     "kind": "srd",
@@ -7078,7 +7332,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.centaur",
@@ -7157,6 +7421,9 @@
     "Level Adjustment": {
      "text": "+2"
     }
+   },
+   "extraction": {
+    "lines": 36
    },
    "secondSource": {
     "kind": "srd",
@@ -7464,7 +7731,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.chaos-beast",
@@ -7543,6 +7820,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 26
    },
    "secondSource": {
     "kind": "srd",
@@ -7815,7 +8095,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.chimera",
@@ -7894,6 +8184,9 @@
     "Level Adjustment": {
      "text": "+2 (cohort)"
     }
+   },
+   "extraction": {
+    "lines": 24
    },
    "secondSource": {
     "kind": "srd",
@@ -8216,7 +8509,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.choker",
@@ -8295,6 +8598,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 23
    },
    "secondSource": {
     "kind": "srd",
@@ -8548,7 +8854,17 @@
    "status": "review",
    "reviewReasons": [
     "check flag (space-reach)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "flag",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.chuul",
@@ -8627,6 +8943,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 32
    },
    "secondSource": {
     "kind": "srd",
@@ -8878,7 +9197,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.cloaker",
@@ -8957,6 +9286,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 34
    },
    "secondSource": {
     "kind": "srd",
@@ -9224,7 +9556,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.cockatrice",
@@ -9303,6 +9645,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 22
    },
    "secondSource": {
     "kind": "srd",
@@ -9542,7 +9887,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.couatl",
@@ -9621,6 +9976,9 @@
     "Level Adjustment": {
      "text": "+7"
     }
+   },
+   "extraction": {
+    "lines": 29
    },
    "secondSource": {
     "kind": "srd",
@@ -9946,7 +10304,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.darkmantle",
@@ -10025,6 +10393,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 36
    },
    "secondSource": {
     "kind": "srd",
@@ -10247,7 +10618,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.delver",
@@ -10326,6 +10707,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 27
    },
    "secondSource": {
     "kind": "srd",
@@ -10613,7 +10997,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.babau",
@@ -10692,6 +11086,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 29
    },
    "secondSource": {
     "kind": "srd",
@@ -11062,7 +11459,17 @@
    "status": "review",
    "reviewReasons": [
     "check flag (attack-1-2-bonus)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "flag",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.balor",
@@ -11141,6 +11548,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 37
    },
    "secondSource": {
     "kind": "srd",
@@ -11602,7 +12012,17 @@
    "status": "review",
    "reviewReasons": [
     "check flag (attack-2-1-damage)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "flag",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.bebilith",
@@ -11681,6 +12101,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 30
    },
    "secondSource": {
     "kind": "srd",
@@ -12054,7 +12477,17 @@
    "status": "review",
    "reviewReasons": [
     "check flag (grapple)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "flag",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.dretch",
@@ -12142,6 +12575,31 @@
      "text": "+2",
      "pdfPage": 43
     }
+   },
+   "extraction": {
+    "lines": 30,
+    "removed": [
+     {
+      "text": "Bebilith",
+      "pdfPage": 42,
+      "reason": "running foot or caption before the page number"
+     },
+     {
+      "text": "42",
+      "pdfPage": 42,
+      "reason": "page number"
+     },
+     {
+      "text": "DEMON",
+      "pdfPage": 42,
+      "reason": "caption inside a field"
+     },
+     {
+      "text": "Illus. by D . K nutson",
+      "pdfPage": 42,
+      "reason": "after a caption inside a field"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -12462,7 +12920,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "lines-removed-after-caption",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.glabrezu",
@@ -12541,6 +13009,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 39
    },
    "secondSource": {
     "kind": "srd",
@@ -12936,7 +13407,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.hezrou",
@@ -13015,6 +13496,9 @@
     "Level Adjustment": {
      "text": "+9"
     }
+   },
+   "extraction": {
+    "lines": 28
    },
    "secondSource": {
     "kind": "srd",
@@ -13378,7 +13862,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.marilith",
@@ -13457,6 +13951,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 37
    },
    "secondSource": {
     "kind": "srd",
@@ -13986,7 +14483,17 @@
    "status": "review",
    "reviewReasons": [
     "unparsed text (Skills)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "unparsed",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.nalfeshnee",
@@ -14065,6 +14572,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 39
    },
    "secondSource": {
     "kind": "srd",
@@ -14456,7 +14966,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.quasit",
@@ -14535,6 +15055,9 @@
     "Level Adjustment": {
      "text": "— (Improved Familiar)"
     }
+   },
+   "extraction": {
+    "lines": 28
    },
    "secondSource": {
     "kind": "srd",
@@ -14870,7 +15393,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.retriever",
@@ -14949,6 +15482,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 25
    },
    "secondSource": {
     "kind": "srd",
@@ -15229,7 +15765,17 @@
    "status": "review",
    "reviewReasons": [
     "check flag (hp-bonus)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "flag",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.succubus",
@@ -15308,6 +15854,9 @@
     "Level Adjustment": {
      "text": "+6"
     }
+   },
+   "extraction": {
+    "lines": 30
    },
    "secondSource": {
     "kind": "srd",
@@ -15689,7 +16238,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.vrock",
@@ -15768,6 +16327,9 @@
     "Level Adjustment": {
      "text": "+8"
     }
+   },
+   "extraction": {
+    "lines": 43
    },
    "secondSource": {
     "kind": "srd",
@@ -16165,7 +16727,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.derro",
@@ -16244,6 +16816,9 @@
     "Level Adjustment": {
      "text": "— (+2 if sane)"
     }
+   },
+   "extraction": {
+    "lines": 29
    },
    "secondSource": {
     "kind": "srd",
@@ -16565,7 +17140,17 @@
    "status": "review",
    "reviewReasons": [
     "unparsed text (Special Qualities)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "unparsed",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.destrachan",
@@ -16644,6 +17229,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 24
    },
    "secondSource": {
     "kind": "srd",
@@ -16881,7 +17469,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.barbed-devil",
@@ -16960,6 +17558,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 33
    },
    "secondSource": {
     "kind": "srd",
@@ -17305,7 +17906,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.bearded-devil",
@@ -17384,6 +17995,9 @@
     "Level Adjustment": {
      "text": "+6"
     }
+   },
+   "extraction": {
+    "lines": 29
    },
    "secondSource": {
     "kind": "srd",
@@ -17759,7 +18373,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.bone-devil",
@@ -17861,6 +18485,36 @@
      "text": "—",
      "pdfPage": 53
     }
+   },
+   "extraction": {
+    "lines": 35,
+    "removed": [
+     {
+      "text": "DEVIL",
+      "pdfPage": 52,
+      "reason": "running foot or caption before the page number"
+     },
+     {
+      "text": "Bearded devil",
+      "pdfPage": 52,
+      "reason": "running foot or caption before the page number"
+     },
+     {
+      "text": "Horned devil",
+      "pdfPage": 52,
+      "reason": "running foot or caption before the page number"
+     },
+     {
+      "text": "Erinyes",
+      "pdfPage": 52,
+      "reason": "running foot or caption before the page number"
+     },
+     {
+      "text": "52",
+      "pdfPage": 52,
+      "reason": "page number"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -18258,7 +18912,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.chain-devil",
@@ -18337,6 +19001,9 @@
     "Level Adjustment": {
      "text": "+6"
     }
+   },
+   "extraction": {
+    "lines": 27
    },
    "secondSource": {
     "kind": "srd",
@@ -18618,7 +19285,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.erinyes",
@@ -18697,6 +19374,9 @@
     "Level Adjustment": {
      "text": "+7"
     }
+   },
+   "extraction": {
+    "lines": 34
    },
    "secondSource": {
     "kind": "srd",
@@ -19172,7 +19852,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.hellcat",
@@ -19251,6 +19941,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 27
    },
    "secondSource": {
     "kind": "srd",
@@ -19566,7 +20259,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.horned-devil",
@@ -19645,6 +20348,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 37
    },
    "secondSource": {
     "kind": "srd",
@@ -20199,7 +20905,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.ice-devil",
@@ -20278,6 +20994,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 36
    },
    "secondSource": {
     "kind": "srd",
@@ -20805,7 +21524,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.imp",
@@ -20884,6 +21613,9 @@
     "Level Adjustment": {
      "text": "— (Improved Familiar)"
     }
+   },
+   "extraction": {
+    "lines": 27
    },
    "secondSource": {
     "kind": "srd",
@@ -21187,7 +21919,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.lemure",
@@ -21260,6 +22002,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 31
    },
    "secondSource": {
     "kind": "srd",
@@ -21508,7 +22253,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.pit-fiend",
@@ -21588,6 +22343,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 55
    },
    "secondSource": {
     "kind": "srd",
@@ -22062,7 +22820,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.devourer",
@@ -22141,6 +22909,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 30
    },
    "secondSource": {
     "kind": "srd",
@@ -22423,7 +23194,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.digester",
@@ -22502,6 +23283,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 23
    },
    "secondSource": {
     "kind": "srd",
@@ -22743,7 +23527,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.deinonychus",
@@ -22822,6 +23616,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 24
    },
    "secondSource": {
     "kind": "srd",
@@ -23533,7 +24330,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.elasmosaurus",
@@ -23612,6 +24419,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 23
    },
    "secondSource": {
     "kind": "srd",
@@ -23853,7 +24663,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.megaraptor",
@@ -23947,6 +24767,21 @@
      "text": "—",
      "pdfPage": 61
     }
+   },
+   "extraction": {
+    "lines": 26,
+    "removed": [
+     {
+      "text": "DINOSAUR",
+      "pdfPage": 60,
+      "reason": "running foot or caption before the page number"
+     },
+     {
+      "text": "60",
+      "pdfPage": 60,
+      "reason": "page number"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -24696,7 +25531,17 @@
    "status": "review",
    "reviewReasons": [
     "check flag (save-fort)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "flag",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.triceratops",
@@ -24775,6 +25620,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 23
    },
    "secondSource": {
     "kind": "srd",
@@ -25006,7 +25854,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.tyrannosaurus",
@@ -25085,6 +25943,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 24
    },
    "secondSource": {
     "kind": "srd",
@@ -25328,7 +26189,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.dire-ape",
@@ -25407,6 +26278,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 23
    },
    "secondSource": {
     "kind": "srd",
@@ -25664,7 +26538,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.dire-badger",
@@ -25743,6 +26627,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 22
    },
    "secondSource": {
     "kind": "srd",
@@ -25991,7 +26878,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.dire-bat",
@@ -26070,6 +26967,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 23
    },
    "secondSource": {
     "kind": "srd",
@@ -26301,7 +27201,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.dire-bear",
@@ -26380,6 +27290,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 30
    },
    "secondSource": {
     "kind": "srd",
@@ -26646,7 +27559,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.dire-boar",
@@ -26725,6 +27648,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 23
    },
    "secondSource": {
     "kind": "srd",
@@ -26950,7 +27876,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.dire-lion",
@@ -27042,6 +27978,31 @@
      "text": "—",
      "pdfPage": 64
     }
+   },
+   "extraction": {
+    "lines": 27,
+    "removed": [
+     {
+      "text": "DIRE",
+      "pdfPage": 63,
+      "reason": "running foot or caption before the page number"
+     },
+     {
+      "text": "ANIMAL",
+      "pdfPage": 63,
+      "reason": "running foot or caption before the page number"
+     },
+     {
+      "text": "Dire bear",
+      "pdfPage": 63,
+      "reason": "running foot or caption before the page number"
+     },
+     {
+      "text": "63",
+      "pdfPage": 63,
+      "reason": "page number"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -27307,7 +28268,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.dire-rat",
@@ -27386,6 +28357,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 24
    },
    "secondSource": {
     "kind": "srd",
@@ -27640,7 +28614,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.dire-shark",
@@ -27719,6 +28703,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 24
    },
    "secondSource": {
     "kind": "srd",
@@ -27957,7 +28944,17 @@
    "status": "review",
    "reviewReasons": [
     "check flag (feat-count)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "flag",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.dire-tiger",
@@ -28036,6 +29033,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 26
    },
    "secondSource": {
     "kind": "srd",
@@ -28321,7 +29321,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.dire-weasel",
@@ -28400,6 +29410,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 22
    },
    "secondSource": {
     "kind": "srd",
@@ -28634,7 +29647,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.dire-wolf",
@@ -28713,6 +29736,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 24
    },
    "secondSource": {
     "kind": "srd",
@@ -28955,7 +29981,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.dire-wolverine",
@@ -29034,6 +30070,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 23
    },
    "secondSource": {
     "kind": "srd",
@@ -29291,7 +30330,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.doppelganger",
@@ -29370,6 +30419,9 @@
     "Level Adjustment": {
      "text": "+4"
     }
+   },
+   "extraction": {
+    "lines": 28
    },
    "secondSource": {
     "kind": "srd",
@@ -29601,7 +30653,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.dragon-turtle",
@@ -29680,6 +30742,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 27
    },
    "secondSource": {
     "kind": "srd",
@@ -29985,7 +31050,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.dragonne",
@@ -30064,6 +31139,9 @@
     "Level Adjustment": {
      "text": "+4 (cohort)"
     }
+   },
+   "extraction": {
+    "lines": 25
    },
    "secondSource": {
     "kind": "srd",
@@ -30334,7 +31412,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.drider",
@@ -30413,6 +31501,9 @@
     "Level Adjustment": {
      "text": "+4"
     }
+   },
+   "extraction": {
+    "lines": 28
    },
    "secondSource": {
     "kind": "srd",
@@ -30787,7 +31878,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.dryad",
@@ -30866,6 +31967,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 29
    },
    "secondSource": {
     "kind": "srd",
@@ -31177,7 +32281,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.bralani",
@@ -31280,6 +32394,31 @@
      "text": "+5",
      "pdfPage": 94
     }
+   },
+   "extraction": {
+    "lines": 37,
+    "removed": [
+     {
+      "text": "Giant eagle",
+      "pdfPage": 93,
+      "reason": "running foot or caption before the page number"
+     },
+     {
+      "text": "93",
+      "pdfPage": 93,
+      "reason": "page number"
+     },
+     {
+      "text": "ELADRIN",
+      "pdfPage": 93,
+      "reason": "caption inside a field"
+     },
+     {
+      "text": "Illus. by T. Lockwood",
+      "pdfPage": 93,
+      "reason": "after a caption inside a field"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -31741,7 +32880,17 @@
    "status": "review",
    "reviewReasons": [
     "check flag (attack-3-1-damage)"
-   ]
+   ],
+   "verification": {
+    "extraction": "lines-removed-after-caption",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "flag",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.eagle-giant",
@@ -31820,6 +32969,9 @@
     "Level Adjustment": {
      "text": "+2 (cohort)"
     }
+   },
+   "extraction": {
+    "lines": 24
    },
    "secondSource": {
     "kind": "srd",
@@ -32083,7 +33235,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.ghaele",
@@ -32180,6 +33342,31 @@
      "text": "—",
      "pdfPage": 95
     }
+   },
+   "extraction": {
+    "lines": 40,
+    "removed": [
+     {
+      "text": "ELADRIN",
+      "pdfPage": 94,
+      "reason": "running foot or caption before the page number"
+     },
+     {
+      "text": "Ghaele",
+      "pdfPage": 94,
+      "reason": "running foot or caption before the page number"
+     },
+     {
+      "text": "Bralani",
+      "pdfPage": 94,
+      "reason": "running foot or caption before the page number"
+     },
+     {
+      "text": "94",
+      "pdfPage": 94,
+      "reason": "page number"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -32574,7 +33761,17 @@
    "status": "review",
    "reviewReasons": [
     "unparsed text (Special Qualities)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "unparsed",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.ethereal-filcher",
@@ -32653,6 +33850,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 26
    },
    "secondSource": {
     "kind": "srd",
@@ -32875,7 +34075,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.ethereal-marauder",
@@ -32954,6 +34164,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 22
    },
    "secondSource": {
     "kind": "srd",
@@ -33173,7 +34386,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.ettin",
@@ -33273,6 +34496,26 @@
      "text": "+5",
      "pdfPage": 107
     }
+   },
+   "extraction": {
+    "lines": 43,
+    "removed": [
+     {
+      "text": "ETTERCAP",
+      "pdfPage": 106,
+      "reason": "running foot or caption before the page number"
+     },
+     {
+      "text": "Ettercap",
+      "pdfPage": 106,
+      "reason": "running foot or caption before the page number"
+     },
+     {
+      "text": "106",
+      "pdfPage": 106,
+      "reason": "page number"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -33563,7 +34806,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.frost-worm",
@@ -33642,6 +34895,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 27
    },
    "secondSource": {
     "kind": "srd",
@@ -33914,7 +35170,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.gargoyle",
@@ -33993,6 +35259,9 @@
     "Level Adjustment": {
      "text": "+5"
     }
+   },
+   "extraction": {
+    "lines": 24
    },
    "secondSource": {
     "kind": "srd",
@@ -34278,7 +35547,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.djinni",
@@ -34357,6 +35636,9 @@
     "Level Adjustment": {
      "text": "+6"
     }
+   },
+   "extraction": {
+    "lines": 28
    },
    "secondSource": {
     "kind": "srd",
@@ -34645,7 +35927,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.efreeti",
@@ -34724,6 +36016,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 51
    },
    "secondSource": {
     "kind": "srd",
@@ -35062,7 +36357,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.janni",
@@ -35141,6 +36446,9 @@
     "Level Adjustment": {
      "text": "+5"
     }
+   },
+   "extraction": {
+    "lines": 30
    },
    "secondSource": {
     "kind": "srd",
@@ -35507,7 +36815,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.cloud-giant",
@@ -35586,6 +36904,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 32
    },
    "secondSource": {
     "kind": "srd",
@@ -35969,7 +37290,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.fire-giant",
@@ -36048,6 +37379,9 @@
     "Level Adjustment": {
      "text": "+4"
     }
+   },
+   "extraction": {
+    "lines": 45
    },
    "secondSource": {
     "kind": "srd",
@@ -36433,7 +37767,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.hill-giant",
@@ -36512,6 +37856,9 @@
     "Level Adjustment": {
      "text": "+4"
     }
+   },
+   "extraction": {
+    "lines": 36
    },
    "secondSource": {
     "kind": "srd",
@@ -36862,7 +38209,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.stone-giant",
@@ -36941,6 +38298,9 @@
     "Level Adjustment": {
      "text": "+4 (elder +6)"
     }
+   },
+   "extraction": {
+    "lines": 30
    },
    "secondSource": {
     "kind": "srd",
@@ -37301,7 +38661,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.storm-giant",
@@ -37380,6 +38750,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 34
    },
    "secondSource": {
     "kind": "srd",
@@ -37795,7 +39168,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.gibbering-mouther",
@@ -37874,6 +39257,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 28
    },
    "secondSource": {
     "kind": "srd",
@@ -38194,7 +39580,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.girallon",
@@ -38293,6 +39689,31 @@
      "text": "—",
      "pdfPage": 127
     }
+   },
+   "extraction": {
+    "lines": 28,
+    "removed": [
+     {
+      "text": "G I B B E R I N G",
+      "pdfPage": 126,
+      "reason": "running foot or caption before the page number"
+     },
+     {
+      "text": "M O U T H E R",
+      "pdfPage": 126,
+      "reason": "running foot or caption before the page number"
+     },
+     {
+      "text": "Gibbering mouther",
+      "pdfPage": 126,
+      "reason": "running foot or caption before the page number"
+     },
+     {
+      "text": "126",
+      "pdfPage": 126,
+      "reason": "page number"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -38565,7 +39986,17 @@
    "status": "review",
    "reviewReasons": [
     "check flag (ac-flat-footed)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "flag",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.gnoll",
@@ -38644,6 +40075,9 @@
     "Level Adjustment": {
      "text": "+1"
     }
+   },
+   "extraction": {
+    "lines": 40
    },
    "secondSource": {
     "kind": "srd",
@@ -38919,7 +40353,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.goblin-1st-level-warrior",
@@ -38998,6 +40442,9 @@
     "Level Adjustment": {
      "text": "+0"
     }
+   },
+   "extraction": {
+    "lines": 45
    },
    "classLevels": true,
    "secondSource": {
@@ -39289,7 +40736,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.clay-golem",
@@ -39368,6 +40825,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 25
    },
    "secondSource": {
     "kind": "srd",
@@ -39601,7 +41061,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.flesh-golem",
@@ -39680,6 +41150,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 26
    },
    "secondSource": {
     "kind": "srd",
@@ -39901,7 +41374,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.iron-golem",
@@ -39980,6 +41463,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 24
    },
    "secondSource": {
     "kind": "srd",
@@ -40225,7 +41711,17 @@
     "check flag (attack-1-1-bonus)",
     "check flag (base-attack)",
     "check flag (grapple)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "flag",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.gorgon",
@@ -40304,6 +41800,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 29
    },
    "secondSource": {
     "kind": "srd",
@@ -40543,7 +42042,17 @@
    "status": "review",
    "reviewReasons": [
     "check flag (hp-average)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "flag",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.gray-render",
@@ -40622,6 +42131,9 @@
     "Level Adjustment": {
      "text": "+5 (cohort)"
     }
+   },
+   "extraction": {
+    "lines": 22
    },
    "secondSource": {
     "kind": "srd",
@@ -40886,7 +42398,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.grick",
@@ -40965,6 +42487,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 23
    },
    "secondSource": {
     "kind": "srd",
@@ -41230,7 +42755,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.griffon",
@@ -41309,6 +42844,9 @@
     "Level Adjustment": {
      "text": "+3 (cohort)"
     }
+   },
+   "extraction": {
+    "lines": 24
    },
    "secondSource": {
     "kind": "srd",
@@ -41579,7 +43117,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.grimlock",
@@ -41658,6 +43206,9 @@
     "Level Adjustment": {
      "text": "+2"
     }
+   },
+   "extraction": {
+    "lines": 26
    },
    "secondSource": {
     "kind": "srd",
@@ -41897,7 +43448,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.avoral",
@@ -41976,6 +43537,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 36
    },
    "secondSource": {
     "kind": "srd",
@@ -42366,7 +43930,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.leonal",
@@ -42445,6 +44019,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 46
    },
    "secondSource": {
     "kind": "srd",
@@ -42799,7 +44376,17 @@
    "status": "review",
    "reviewReasons": [
     "unparsed text (Armor Class)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "unparsed",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.annis",
@@ -42878,6 +44465,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 32
    },
    "secondSource": {
     "kind": "srd",
@@ -43154,7 +44744,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.green-hag",
@@ -43233,6 +44833,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 29
    },
    "secondSource": {
     "kind": "srd",
@@ -43470,7 +45073,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.sea-hag",
@@ -43549,6 +45162,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 24
    },
    "secondSource": {
     "kind": "srd",
@@ -43786,7 +45402,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.halfling-1st-level-warrior",
@@ -43865,6 +45491,9 @@
     "Level Adjustment": {
      "text": "+0"
     }
+   },
+   "extraction": {
+    "lines": 31
    },
    "classLevels": true,
    "secondSource": {
@@ -44176,7 +45805,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.hippogriff",
@@ -44255,6 +45894,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 23
    },
    "secondSource": {
     "kind": "srd",
@@ -44513,7 +46155,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.hobgoblin-1st-level-warrior",
@@ -44592,6 +46244,9 @@
     "Level Adjustment": {
      "text": "+1"
     }
+   },
+   "extraction": {
+    "lines": 35
    },
    "classLevels": true,
    "secondSource": {
@@ -44891,7 +46546,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.homunculus",
@@ -44970,6 +46635,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 32
    },
    "secondSource": {
     "kind": "srd",
@@ -45201,7 +46869,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.howler",
@@ -45294,6 +46972,26 @@
      "text": "+3 (cohort)",
      "pdfPage": 155
     }
+   },
+   "extraction": {
+    "lines": 30,
+    "removed": [
+     {
+      "text": "HOMUNCULUS",
+      "pdfPage": 154,
+      "reason": "running foot or caption before the page number"
+     },
+     {
+      "text": "Homunculus",
+      "pdfPage": 154,
+      "reason": "running foot or caption before the page number"
+     },
+     {
+      "text": "154",
+      "pdfPage": 154,
+      "reason": "page number"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -45586,7 +47284,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.kolyarut",
@@ -45665,6 +47373,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 33
    },
    "secondSource": {
     "kind": "srd",
@@ -46125,7 +47836,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.marut",
@@ -46204,6 +47925,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 31
    },
    "secondSource": {
     "kind": "srd",
@@ -46554,7 +48278,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.invisible-stalker",
@@ -46633,6 +48367,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 25
    },
    "secondSource": {
     "kind": "srd",
@@ -46882,7 +48619,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.zelekhut",
@@ -46961,6 +48708,9 @@
     "Level Adjustment": {
      "text": "+7"
     }
+   },
+   "extraction": {
+    "lines": 28
    },
    "secondSource": {
     "kind": "srd",
@@ -47274,7 +49024,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.kobold-1st-level-warrior",
@@ -47353,6 +49113,9 @@
     "Level Adjustment": {
      "text": "+0"
     }
+   },
+   "extraction": {
+    "lines": 32
    },
    "classLevels": true,
    "secondSource": {
@@ -47670,7 +49433,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.kraken",
@@ -47749,6 +49522,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 31
    },
    "secondSource": {
     "kind": "srd",
@@ -48119,7 +49895,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.krenshar",
@@ -48198,6 +49984,9 @@
     "Level Adjustment": {
      "text": "+2"
     }
+   },
+   "extraction": {
+    "lines": 22
    },
    "secondSource": {
     "kind": "srd",
@@ -48456,7 +50245,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.lamia",
@@ -48535,6 +50334,9 @@
     "Level Adjustment": {
      "text": "+4"
     }
+   },
+   "extraction": {
+    "lines": 33
    },
    "secondSource": {
     "kind": "srd",
@@ -48902,7 +50704,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.lillend",
@@ -48981,6 +50793,9 @@
     "Level Adjustment": {
      "text": "+6"
     }
+   },
+   "extraction": {
+    "lines": 29
    },
    "secondSource": {
     "kind": "srd",
@@ -49306,7 +51121,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.magmin",
@@ -49385,6 +51210,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 32
    },
    "secondSource": {
     "kind": "srd",
@@ -49690,7 +51518,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.manticore",
@@ -49769,6 +51607,9 @@
     "Level Adjustment": {
      "text": "+3 (cohort)"
     }
+   },
+   "extraction": {
+    "lines": 38
    },
    "secondSource": {
     "kind": "srd",
@@ -50101,7 +51942,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.medusa",
@@ -50180,6 +52031,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 25
    },
    "secondSource": {
     "kind": "srd",
@@ -50532,7 +52386,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.air-mephit",
@@ -50611,6 +52475,9 @@
     "Level Adjustment": {
      "text": "+3 (cohort)"
     }
+   },
+   "extraction": {
+    "lines": 33
    },
    "secondSource": {
     "kind": "srd",
@@ -50888,7 +52755,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.dust-mephit",
@@ -50967,6 +52844,9 @@
     "Level Adjustment": {
      "text": "+3 (cohort)"
     }
+   },
+   "extraction": {
+    "lines": 34
    },
    "secondSource": {
     "kind": "srd",
@@ -51244,7 +53124,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.earth-mephit",
@@ -51323,6 +53213,9 @@
     "Level Adjustment": {
      "text": "+3 (cohort)"
     }
+   },
+   "extraction": {
+    "lines": 27
    },
    "secondSource": {
     "kind": "srd",
@@ -51601,7 +53494,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.fire-mephit",
@@ -51680,6 +53583,9 @@
     "Level Adjustment": {
      "text": "+3 (cohort)"
     }
+   },
+   "extraction": {
+    "lines": 28
    },
    "secondSource": {
     "kind": "srd",
@@ -51977,7 +53883,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.ice-mephit",
@@ -52056,6 +53972,9 @@
     "Level Adjustment": {
      "text": "+3 (cohort)"
     }
+   },
+   "extraction": {
+    "lines": 27
    },
    "secondSource": {
     "kind": "srd",
@@ -52354,7 +54273,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.magma-mephit",
@@ -52433,6 +54362,9 @@
     "Level Adjustment": {
      "text": "+3 (cohort)"
     }
+   },
+   "extraction": {
+    "lines": 36
    },
    "secondSource": {
     "kind": "srd",
@@ -52760,7 +54692,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.ooze-mephit",
@@ -52839,6 +54781,9 @@
     "Level Adjustment": {
      "text": "+3 (cohort)"
     }
+   },
+   "extraction": {
+    "lines": 35
    },
    "secondSource": {
     "kind": "srd",
@@ -53115,7 +55060,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.salt-mephit",
@@ -53194,6 +55149,9 @@
     "Level Adjustment": {
      "text": "+3 (cohort)"
     }
+   },
+   "extraction": {
+    "lines": 28
    },
    "secondSource": {
     "kind": "srd",
@@ -53467,7 +55425,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.steam-mephit",
@@ -53546,6 +55514,9 @@
     "Level Adjustment": {
      "text": "+3 (cohort)"
     }
+   },
+   "extraction": {
+    "lines": 28
    },
    "secondSource": {
     "kind": "srd",
@@ -53843,7 +55814,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.merfolk-1st-level-warrior",
@@ -53922,6 +55903,9 @@
     "Level Adjustment": {
      "text": "+1"
     }
+   },
+   "extraction": {
+    "lines": 30
    },
    "classLevels": true,
    "secondSource": {
@@ -54217,7 +56201,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.water-mephit",
@@ -54296,6 +56290,9 @@
     "Level Adjustment": {
      "text": "+3 (cohort)"
     }
+   },
+   "extraction": {
+    "lines": 32
    },
    "secondSource": {
     "kind": "srd",
@@ -54572,7 +56569,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.mimic",
@@ -54651,6 +56658,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 26
    },
    "secondSource": {
     "kind": "srd",
@@ -54902,7 +56912,17 @@
    "status": "review",
    "reviewReasons": [
     "check flag (ac-flat-footed)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "flag",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.minotaur",
@@ -54992,6 +57012,36 @@
      "text": "+2",
      "pdfPage": 189
     }
+   },
+   "extraction": {
+    "lines": 31,
+    "removed": [
+     {
+      "text": "MOHR G",
+      "pdfPage": 189,
+      "reason": "running head on the next page"
+     },
+     {
+      "text": "M oh rg il lus. b y B . S noddy",
+      "pdfPage": 189,
+      "reason": "running head on the next page"
+     },
+     {
+      "text": "Mohrg",
+      "pdfPage": 189,
+      "reason": "running head on the next page"
+     },
+     {
+      "text": "Minotaur",
+      "pdfPage": 189,
+      "reason": "running head on the next page"
+     },
+     {
+      "text": "189",
+      "pdfPage": 189,
+      "reason": "running head on the next page"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -55276,7 +57326,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.mohrg",
@@ -55355,6 +57415,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 30
    },
    "secondSource": {
     "kind": "srd",
@@ -55660,7 +57723,17 @@
    "reviewReasons": [
     "check flag (ac-flat-footed)",
     "check flag (initiative)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "flag",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.dark-naga",
@@ -55739,6 +57812,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 40
    },
    "secondSource": {
     "kind": "srd",
@@ -56042,7 +58118,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.guardian-naga",
@@ -56121,6 +58207,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 28
    },
    "secondSource": {
     "kind": "srd",
@@ -56440,7 +58529,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.spirit-naga",
@@ -56519,6 +58618,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 24
    },
    "secondSource": {
     "kind": "srd",
@@ -56772,7 +58874,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.night-hag",
@@ -56851,6 +58963,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 38
    },
    "secondSource": {
     "kind": "srd",
@@ -57186,7 +59301,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.water-naga",
@@ -57265,6 +59390,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 36
    },
    "secondSource": {
     "kind": "srd",
@@ -57523,7 +59651,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.nightcrawler",
@@ -57602,6 +59740,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 32
    },
    "secondSource": {
     "kind": "srd",
@@ -57997,7 +60138,17 @@
    "status": "review",
    "reviewReasons": [
     "adjustment interpretation (nightshade-desecrating-aura-grapple)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.nightwalker",
@@ -58076,6 +60227,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 39
    },
    "secondSource": {
     "kind": "srd",
@@ -58429,7 +60583,17 @@
    "status": "review",
    "reviewReasons": [
     "adjustment interpretation (nightshade-desecrating-aura-grapple)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.nightwing",
@@ -58508,6 +60672,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 29
    },
    "secondSource": {
     "kind": "srd",
@@ -58862,7 +61029,17 @@
    "status": "review",
    "reviewReasons": [
     "adjustment interpretation (nightshade-desecrating-aura-grapple)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.nymph",
@@ -58941,6 +61118,9 @@
     "Level Adjustment": {
      "text": "+7"
     }
+   },
+   "extraction": {
+    "lines": 27
    },
    "secondSource": {
     "kind": "srd",
@@ -59245,7 +61425,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.ogre-mage",
@@ -59324,6 +61514,9 @@
     "Level Adjustment": {
      "text": "+7"
     }
+   },
+   "extraction": {
+    "lines": 31
    },
    "secondSource": {
     "kind": "srd",
@@ -59650,7 +61843,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.gray-ooze",
@@ -59729,6 +61932,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 24
    },
    "secondSource": {
     "kind": "srd",
@@ -59950,7 +62156,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.ochre-jelly",
@@ -60041,6 +62257,21 @@
      "text": "—",
      "pdfPage": 203
     }
+   },
+   "extraction": {
+    "lines": 25,
+    "removed": [
+     {
+      "text": "OOZE",
+      "pdfPage": 202,
+      "reason": "running foot or caption before the page number"
+     },
+     {
+      "text": "202",
+      "pdfPage": 202,
+      "reason": "page number"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -60272,7 +62503,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.orc-1st-level-warrior",
@@ -60351,6 +62592,9 @@
     "Level Adjustment": {
      "text": "+0"
     }
+   },
+   "extraction": {
+    "lines": 28
    },
    "classLevels": true,
    "secondSource": {
@@ -60622,7 +62866,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.otyugh",
@@ -60701,6 +62955,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 22
    },
    "secondSource": {
     "kind": "srd",
@@ -60959,7 +63216,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.owl-giant",
@@ -61038,6 +63305,9 @@
     "Level Adjustment": {
      "text": "+2 (cohort)"
     }
+   },
+   "extraction": {
+    "lines": 28
    },
    "secondSource": {
     "kind": "srd",
@@ -61293,7 +63563,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.owlbear",
@@ -61372,6 +63652,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 29
    },
    "secondSource": {
     "kind": "srd",
@@ -61618,7 +63901,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.pegasus",
@@ -61697,6 +63990,9 @@
     "Level Adjustment": {
      "text": "+2 (cohort)"
     }
+   },
+   "extraction": {
+    "lines": 31
    },
    "secondSource": {
     "kind": "srd",
@@ -61960,7 +64256,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.phantom-fungus",
@@ -62039,6 +64345,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 27
    },
    "secondSource": {
     "kind": "srd",
@@ -62251,7 +64560,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.phase-spider",
@@ -62331,6 +64650,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 32
    },
    "secondSource": {
     "kind": "srd",
@@ -62575,7 +64897,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.phasm",
@@ -62654,6 +64986,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 29
    },
    "secondSource": {
     "kind": "srd",
@@ -62945,7 +65280,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.aasimar-1st-level-warrior",
@@ -63024,6 +65369,9 @@
     "Level Adjustment": {
      "text": "+1"
     }
+   },
+   "extraction": {
+    "lines": 31
    },
    "classLevels": true,
    "secondSource": {
@@ -63340,7 +65688,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.tiefling-1st-level-warrior",
@@ -63435,6 +65793,26 @@
      "text": "+1",
      "pdfPage": 210
     }
+   },
+   "extraction": {
+    "lines": 42,
+    "removed": [
+     {
+      "text": "PSEUDOGRAGON",
+      "pdfPage": 210,
+      "reason": "running head on the next page"
+     },
+     {
+      "text": "Pseudodragon",
+      "pdfPage": 210,
+      "reason": "running head on the next page"
+     },
+     {
+      "text": "210",
+      "pdfPage": 210,
+      "reason": "running head on the next page"
+     }
+    ]
    },
    "classLevels": true,
    "secondSource": {
@@ -63757,7 +66135,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.pseudodragon",
@@ -63836,6 +66224,9 @@
     "Level Adjustment": {
      "text": "+3"
     }
+   },
+   "extraction": {
+    "lines": 27
    },
    "secondSource": {
     "kind": "srd",
@@ -64238,7 +66629,17 @@
    "reviewReasons": [
     "check flag (attack-1-1-bonus)",
     "check flag (attack-1-2-bonus)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "flag",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.purple-worm",
@@ -64317,6 +66718,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 31
    },
    "secondSource": {
     "kind": "srd",
@@ -64594,7 +66998,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.rakshasa",
@@ -64689,6 +67103,26 @@
      "text": "+7",
      "pdfPage": 212
     }
+   },
+   "extraction": {
+    "lines": 29,
+    "removed": [
+     {
+      "text": "RAKSHASA",
+      "pdfPage": 211,
+      "reason": "running foot or caption before the page number"
+     },
+     {
+      "text": "Purple worm",
+      "pdfPage": 211,
+      "reason": "running foot or caption before the page number"
+     },
+     {
+      "text": "211",
+      "pdfPage": 211,
+      "reason": "page number"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -64978,7 +67412,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.rast",
@@ -65057,6 +67501,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 23
    },
    "secondSource": {
     "kind": "srd",
@@ -65350,7 +67797,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.ravid",
@@ -65429,6 +67886,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 27
    },
    "secondSource": {
     "kind": "srd",
@@ -65774,7 +68234,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.remorhaz",
@@ -65853,6 +68323,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 27
    },
    "secondSource": {
     "kind": "srd",
@@ -66095,7 +68568,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.roc",
@@ -66174,6 +68657,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 28
    },
    "secondSource": {
     "kind": "srd",
@@ -66447,7 +68933,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.roper",
@@ -66526,6 +69022,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 28
    },
    "secondSource": {
     "kind": "srd",
@@ -66827,7 +69326,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.rust-monster",
@@ -66906,6 +69415,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 25
    },
    "secondSource": {
     "kind": "srd",
@@ -67147,7 +69659,17 @@
    "status": "review",
    "reviewReasons": [
     "unparsed text (Special Qualities)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "unparsed",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.sahuagin",
@@ -67226,6 +69748,9 @@
     "Level Adjustment": {
      "text": "+2 (+3 if four-armed)"
     }
+   },
+   "extraction": {
+    "lines": 35
    },
    "secondSource": {
     "kind": "srd",
@@ -67644,7 +70169,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.sea-cat",
@@ -67723,6 +70258,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 27
    },
    "secondSource": {
     "kind": "srd",
@@ -67991,7 +70529,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.shadow-mastiff",
@@ -68070,6 +70618,9 @@
     "Level Adjustment": {
      "text": "+3 (cohort)"
     }
+   },
+   "extraction": {
+    "lines": 22
    },
    "secondSource": {
     "kind": "srd",
@@ -68314,7 +70865,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.shambling-mound",
@@ -68393,6 +70954,9 @@
     "Level Adjustment": {
      "text": "+6"
     }
+   },
+   "extraction": {
+    "lines": 30
    },
    "secondSource": {
     "kind": "srd",
@@ -68639,7 +71203,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.shield-guardian",
@@ -68712,6 +71286,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 22
    },
    "secondSource": {
     "kind": "srd",
@@ -68924,7 +71501,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.shocker-lizard",
@@ -69025,6 +71612,26 @@
      "text": "—",
      "pdfPage": 225
     }
+   },
+   "extraction": {
+    "lines": 30,
+    "removed": [
+     {
+      "text": "SHOCKER",
+      "pdfPage": 224,
+      "reason": "running foot or caption before the page number"
+     },
+     {
+      "text": "LIZARD",
+      "pdfPage": 224,
+      "reason": "running foot or caption before the page number"
+     },
+     {
+      "text": "224",
+      "pdfPage": 224,
+      "reason": "page number"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -69277,7 +71884,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.skum",
@@ -69356,6 +71973,9 @@
     "Level Adjustment": {
      "text": "+3"
     }
+   },
+   "extraction": {
+    "lines": 35
    },
    "secondSource": {
     "kind": "srd",
@@ -69616,7 +72236,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.androsphinx",
@@ -69695,6 +72325,9 @@
     "Level Adjustment": {
      "text": "+5 (cohort)"
     }
+   },
+   "extraction": {
+    "lines": 29
    },
    "secondSource": {
     "kind": "srd",
@@ -69963,7 +72596,17 @@
    "status": "review",
    "reviewReasons": [
     "check flag (feat-count)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "flag",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.spectre",
@@ -70042,6 +72685,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 27
    },
    "secondSource": {
     "kind": "srd",
@@ -70316,7 +72962,17 @@
    "status": "review",
    "reviewReasons": [
     "check flag (ac-flat-footed)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "flag",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.criosphinx",
@@ -70395,6 +73051,9 @@
     "Level Adjustment": {
      "text": "+3 (cohort)"
     }
+   },
+   "extraction": {
+    "lines": 23
    },
    "secondSource": {
     "kind": "srd",
@@ -70660,7 +73319,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.gynosphinx",
@@ -70739,6 +73408,9 @@
     "Level Adjustment": {
      "text": "+4 (cohort)"
     }
+   },
+   "extraction": {
+    "lines": 29
    },
    "secondSource": {
     "kind": "srd",
@@ -71003,7 +73675,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.hieracosphinx",
@@ -71082,6 +73764,9 @@
     "Level Adjustment": {
      "text": "+3 (cohort)"
     }
+   },
+   "extraction": {
+    "lines": 28
    },
    "secondSource": {
     "kind": "srd",
@@ -71348,7 +74033,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.spider-eater",
@@ -71427,6 +74122,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 25
    },
    "secondSource": {
     "kind": "srd",
@@ -71692,7 +74390,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.grig",
@@ -71771,6 +74479,9 @@
     "Level Adjustment": {
      "text": "+3"
     }
+   },
+   "extraction": {
+    "lines": 33
    },
    "secondSource": {
     "kind": "srd",
@@ -72228,7 +74939,17 @@
    "status": "review",
    "reviewReasons": [
     "check flag (ac-flat-footed)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "flag",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.nixie",
@@ -72307,6 +75028,9 @@
     "Level Adjustment": {
      "text": "+3"
     }
+   },
+   "extraction": {
+    "lines": 36
    },
    "secondSource": {
     "kind": "srd",
@@ -72777,7 +75501,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.pixie",
@@ -72856,6 +75590,9 @@
     "Level Adjustment": {
      "text": "+4 (+6 with Otto’s irresistible dance)"
     }
+   },
+   "extraction": {
+    "lines": 28
    },
    "secondSource": {
     "kind": "srd",
@@ -73327,7 +76064,17 @@
    "status": "review",
    "reviewReasons": [
     "unparsed text (Full Attack)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "unparsed",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.stirge",
@@ -73424,6 +76171,9 @@
      "text": "—",
      "pdfPage": 237
     }
+   },
+   "extraction": {
+    "lines": 22
    },
    "secondSource": {
     "kind": "srd",
@@ -73641,7 +76391,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.bat-swarm",
@@ -73731,6 +76491,26 @@
      "text": "—",
      "pdfPage": 238
     }
+   },
+   "extraction": {
+    "lines": 27,
+    "removed": [
+     {
+      "text": "SWARM",
+      "pdfPage": 237,
+      "reason": "running foot or caption before the page number"
+     },
+     {
+      "text": "Stirge",
+      "pdfPage": 237,
+      "reason": "running foot or caption before the page number"
+     },
+     {
+      "text": "237",
+      "pdfPage": 237,
+      "reason": "page number"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -73996,7 +76776,17 @@
     "check flag (ac-flat-footed)",
     "check flag (ac-touch)",
     "errata interpretation (mm-2006.swarm.bat-swarm)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "flag",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.centipede-swarm",
@@ -74075,6 +76865,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 24
    },
    "secondSource": {
     "kind": "srd",
@@ -74305,7 +77098,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.hellwasp-swarm",
@@ -74384,6 +77187,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 26
    },
    "secondSource": {
     "kind": "srd",
@@ -74696,7 +77502,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.locust-swarm",
@@ -74775,6 +77591,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 24
    },
    "secondSource": {
     "kind": "srd",
@@ -74987,7 +77806,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.rat-swarm",
@@ -75066,6 +77895,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 25
    },
    "secondSource": {
     "kind": "srd",
@@ -75417,7 +78249,17 @@
    "reviewReasons": [
     "check flag (hp-average)",
     "errata skill not listed (mm-2006.weapon-finesse.rat-swarm)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "flag",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.spider-swarm",
@@ -75517,6 +78359,21 @@
      "text": "—",
      "pdfPage": 240
     }
+   },
+   "extraction": {
+    "lines": 25,
+    "removed": [
+     {
+      "text": "SWARM",
+      "pdfPage": 239,
+      "reason": "running foot or caption before the page number"
+     },
+     {
+      "text": "239",
+      "pdfPage": 239,
+      "reason": "page number"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -75773,7 +78630,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.tarrasque",
@@ -75852,6 +78719,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 37
    },
    "secondSource": {
     "kind": "srd",
@@ -76217,7 +79087,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.tendriculos",
@@ -76296,6 +79176,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 34
    },
    "secondSource": {
     "kind": "srd",
@@ -76597,7 +79480,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.thoqqua",
@@ -76676,6 +79569,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 25
    },
    "secondSource": {
     "kind": "srd",
@@ -76932,7 +79828,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.titan",
@@ -77026,6 +79932,21 @@
      "text": "—",
      "pdfPage": 243
     }
+   },
+   "extraction": {
+    "lines": 53,
+    "removed": [
+     {
+      "text": "TOHANIDA",
+      "pdfPage": 243,
+      "reason": "running head on the next page"
+     },
+     {
+      "text": "243",
+      "pdfPage": 243,
+      "reason": "running head on the next page"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -77484,7 +80405,17 @@
    "reviewReasons": [
     "unparsed text (Attack)",
     "unparsed text (Full Attack)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "unparsed",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.triton",
@@ -77563,6 +80494,9 @@
     "Level Adjustment": {
      "text": "+2"
     }
+   },
+   "extraction": {
+    "lines": 35
    },
    "secondSource": {
     "kind": "srd",
@@ -77876,7 +80810,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.troglodyte",
@@ -77955,6 +80899,9 @@
     "Level Adjustment": {
      "text": "+2"
     }
+   },
+   "extraction": {
+    "lines": 34
    },
    "secondSource": {
     "kind": "srd",
@@ -78338,7 +81285,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.vampire-spawn",
@@ -78417,6 +81374,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 35
    },
    "secondSource": {
     "kind": "srd",
@@ -78705,7 +81665,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.vargouille",
@@ -78784,6 +81754,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 23
    },
    "secondSource": {
     "kind": "srd",
@@ -79119,7 +82092,17 @@
    "status": "review",
    "reviewReasons": [
     "check flag (ac-touch)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "flag",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.wight",
@@ -79198,6 +82181,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 33
    },
    "secondSource": {
     "kind": "srd",
@@ -79429,7 +82415,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.will-o-wisp",
@@ -79508,6 +82504,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 32
    },
    "secondSource": {
     "kind": "srd",
@@ -79774,7 +82773,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.winter-wolf",
@@ -79853,6 +82862,9 @@
     "Level Adjustment": {
      "text": "+3 (cohort)"
     }
+   },
+   "extraction": {
+    "lines": 25
    },
    "secondSource": {
     "kind": "srd",
@@ -80131,7 +83143,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.worg",
@@ -80225,6 +83247,31 @@
      "text": "+1 (cohort)",
      "pdfPage": 257
     }
+   },
+   "extraction": {
+    "lines": 27,
+    "removed": [
+     {
+      "text": "256",
+      "pdfPage": 256,
+      "reason": "page number"
+     },
+     {
+      "text": "WINTER WOLF",
+      "pdfPage": 256,
+      "reason": "caption inside a field"
+     },
+     {
+      "text": "Winter",
+      "pdfPage": 256,
+      "reason": "after a caption inside a field"
+     },
+     {
+      "text": "wolf",
+      "pdfPage": 256,
+      "reason": "after a caption inside a field"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -80465,7 +83512,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "lines-removed-after-caption",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.wyvern",
@@ -80544,6 +83601,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 45
    },
    "secondSource": {
     "kind": "srd",
@@ -80944,7 +84004,17 @@
    "reviewReasons": [
     "check flag (attack-1-2-damage)",
     "check flag (attack-1-4-damage)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "flag",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.xill",
@@ -81037,6 +84107,36 @@
      "text": "+4",
      "pdfPage": 260
     }
+   },
+   "extraction": {
+    "lines": 40,
+    "removed": [
+     {
+      "text": "Fighting",
+      "pdfPage": 259,
+      "reason": "running foot or caption before the page number"
+     },
+     {
+      "text": "XILL",
+      "pdfPage": 259,
+      "reason": "running foot or caption before the page number"
+     },
+     {
+      "text": "Xill",
+      "pdfPage": 259,
+      "reason": "running foot or caption before the page number"
+     },
+     {
+      "text": "Wyvern",
+      "pdfPage": 259,
+      "reason": "running foot or caption before the page number"
+     },
+     {
+      "text": "259",
+      "pdfPage": 259,
+      "reason": "page number"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -81487,7 +84587,17 @@
    "status": "review",
    "reviewReasons": [
     "check flag (attack-2-1-bonus)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "flag",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.yeth-hound",
@@ -81580,6 +84690,36 @@
      "text": "+3 (cohort)",
      "pdfPage": 261
     }
+   },
+   "extraction": {
+    "lines": 29,
+    "removed": [
+     {
+      "text": "XORN",
+      "pdfPage": 260,
+      "reason": "running foot or caption before the page number"
+     },
+     {
+      "text": "Xorn",
+      "pdfPage": 260,
+      "reason": "running foot or caption before the page number"
+     },
+     {
+      "text": "260",
+      "pdfPage": 260,
+      "reason": "page number"
+     },
+     {
+      "text": "YETH HOUND",
+      "pdfPage": 261,
+      "reason": "running head on the next page"
+     },
+     {
+      "text": "261",
+      "pdfPage": 261,
+      "reason": "running head on the next page"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -81844,7 +84984,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.yrthak",
@@ -81923,6 +85073,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 34
    },
    "secondSource": {
     "kind": "srd",
@@ -82245,7 +85398,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.ape",
@@ -82318,6 +85481,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 21
    },
    "secondSource": {
     "kind": "srd",
@@ -82569,7 +85735,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.baboon",
@@ -82642,6 +85818,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 20
    },
    "secondSource": {
     "kind": "srd",
@@ -82860,7 +86039,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.badger",
@@ -82933,6 +86122,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 21
    },
    "secondSource": {
     "kind": "srd",
@@ -83262,7 +86454,17 @@
    "status": "review",
    "reviewReasons": [
     "errata skill not listed (mm-2006.weapon-finesse.badger)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.bat",
@@ -83355,6 +86557,26 @@
      "text": "—",
      "pdfPage": 269
     }
+   },
+   "extraction": {
+    "lines": 23,
+    "removed": [
+     {
+      "text": "CHAPTER 2:",
+      "pdfPage": 269,
+      "reason": "running head on the next page"
+     },
+     {
+      "text": "ANIMALS",
+      "pdfPage": 269,
+      "reason": "running head on the next page"
+     },
+     {
+      "text": "269",
+      "pdfPage": 269,
+      "reason": "running head on the next page"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -83523,7 +86745,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.bear-black",
@@ -83596,6 +86828,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 20
    },
    "secondSource": {
     "kind": "srd",
@@ -83842,7 +87077,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.bear-brown",
@@ -83915,6 +87160,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 21
    },
    "secondSource": {
     "kind": "srd",
@@ -84168,7 +87416,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.bear-polar",
@@ -84241,6 +87499,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 21
    },
    "secondSource": {
     "kind": "srd",
@@ -84490,7 +87751,17 @@
    "status": "review",
    "reviewReasons": [
     "unparsed text (Attack)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "unparsed",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.bison",
@@ -84586,6 +87857,26 @@
      "text": "—",
      "pdfPage": 270
     }
+   },
+   "extraction": {
+    "lines": 23,
+    "removed": [
+     {
+      "text": "CHAPTER 2:",
+      "pdfPage": 270,
+      "reason": "running head on the next page"
+     },
+     {
+      "text": "ANIMALS",
+      "pdfPage": 270,
+      "reason": "running head on the next page"
+     },
+     {
+      "text": "270",
+      "pdfPage": 270,
+      "reason": "running head on the next page"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -84802,7 +88093,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.boar",
@@ -84875,6 +88176,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 20
    },
    "secondSource": {
     "kind": "srd",
@@ -85086,7 +88390,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.camel",
@@ -85159,6 +88473,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 21
    },
    "secondSource": {
     "kind": "srd",
@@ -85376,7 +88693,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.cat",
@@ -85449,6 +88776,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 21
    },
    "secondSource": {
     "kind": "srd",
@@ -85794,7 +89124,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.cheetah",
@@ -85867,6 +89207,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 20
    },
    "secondSource": {
     "kind": "srd",
@@ -86103,7 +89446,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.crocodile",
@@ -86176,6 +89529,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 20
    },
    "secondSource": {
     "kind": "srd",
@@ -86452,7 +89808,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.crocodile-giant",
@@ -86525,6 +89891,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 22
    },
    "secondSource": {
     "kind": "srd",
@@ -86810,7 +90179,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.dog",
@@ -86883,6 +90262,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 21
    },
    "secondSource": {
     "kind": "srd",
@@ -87105,7 +90487,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.dog-riding",
@@ -87178,6 +90570,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 20
    },
    "secondSource": {
     "kind": "srd",
@@ -87399,7 +90794,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.donkey",
@@ -87472,6 +90877,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 20
    },
    "secondSource": {
     "kind": "srd",
@@ -87680,7 +91088,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.eagle",
@@ -87753,6 +91171,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 21
    },
    "secondSource": {
     "kind": "srd",
@@ -88047,7 +91468,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.elephant",
@@ -88120,6 +91551,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 21
    },
    "secondSource": {
     "kind": "srd",
@@ -88395,7 +91829,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.hawk",
@@ -88468,6 +91912,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 21
    },
    "secondSource": {
     "kind": "srd",
@@ -88732,7 +92179,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.horse-heavy",
@@ -88805,6 +92262,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 21
    },
    "secondSource": {
     "kind": "srd",
@@ -89022,7 +92482,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.horse-light",
@@ -89095,6 +92565,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 21
    },
    "secondSource": {
     "kind": "srd",
@@ -89312,7 +92785,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.warhorse-heavy",
@@ -89385,6 +92868,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 22
    },
    "secondSource": {
     "kind": "srd",
@@ -89622,7 +93108,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.hyena",
@@ -89695,6 +93191,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 20
    },
    "secondSource": {
     "kind": "srd",
@@ -89917,7 +93416,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.leopard",
@@ -89990,6 +93499,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 21
    },
    "secondSource": {
     "kind": "srd",
@@ -90257,7 +93769,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.lion",
@@ -90345,6 +93867,26 @@
      "text": "—",
      "pdfPage": 275
     }
+   },
+   "extraction": {
+    "lines": 25,
+    "removed": [
+     {
+      "text": "CHAPTER 2:",
+      "pdfPage": 275,
+      "reason": "running head on the next page"
+     },
+     {
+      "text": "ANIMALS",
+      "pdfPage": 275,
+      "reason": "running head on the next page"
+     },
+     {
+      "text": "275",
+      "pdfPage": 275,
+      "reason": "running head on the next page"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -90605,7 +94147,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.warhorse-light",
@@ -90678,6 +94230,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 22
    },
    "secondSource": {
     "kind": "srd",
@@ -90915,7 +94470,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.lizard",
@@ -90988,6 +94553,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 20
    },
    "secondSource": {
     "kind": "srd",
@@ -91288,7 +94856,17 @@
    "status": "review",
    "reviewReasons": [
     "errata skill not listed (mm-2006.weapon-finesse.lizard)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.lizard-monitor",
@@ -91361,6 +94939,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 21
    },
    "secondSource": {
     "kind": "srd",
@@ -91592,7 +95173,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.manta-ray",
@@ -91665,6 +95256,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 20
    },
    "secondSource": {
     "kind": "srd",
@@ -91883,7 +95477,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.monkey",
@@ -91956,6 +95560,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 20
    },
    "secondSource": {
     "kind": "srd",
@@ -92262,7 +95869,17 @@
    "status": "review",
    "reviewReasons": [
     "errata skill not listed (mm-2006.weapon-finesse.monkey)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.mule",
@@ -92335,6 +95952,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 21
    },
    "secondSource": {
     "kind": "srd",
@@ -92548,7 +96168,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.octopus",
@@ -92621,6 +96251,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 21
    },
    "secondSource": {
     "kind": "srd",
@@ -92883,7 +96516,17 @@
    "status": "review",
    "reviewReasons": [
     "check flag (grapple)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "flag",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.octopus-giant",
@@ -92968,6 +96611,26 @@
      "text": "—",
      "pdfPage": 277
     }
+   },
+   "extraction": {
+    "lines": 25,
+    "removed": [
+     {
+      "text": "CHAPTER 2:",
+      "pdfPage": 277,
+      "reason": "running head on the next page"
+     },
+     {
+      "text": "ANIMALS",
+      "pdfPage": 277,
+      "reason": "running head on the next page"
+     },
+     {
+      "text": "277",
+      "pdfPage": 277,
+      "reason": "running head on the next page"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -93240,7 +96903,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.owl",
@@ -93313,6 +96986,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 21
    },
    "secondSource": {
     "kind": "srd",
@@ -93598,7 +97274,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.pony",
@@ -93671,6 +97357,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 20
    },
    "secondSource": {
     "kind": "srd",
@@ -93879,7 +97568,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.pony-war",
@@ -93952,6 +97651,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 20
    },
    "secondSource": {
     "kind": "srd",
@@ -94156,7 +97858,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.porpoise",
@@ -94229,6 +97941,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 21
    },
    "secondSource": {
     "kind": "srd",
@@ -94452,7 +98167,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.rat",
@@ -94525,6 +98250,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 21
    },
    "secondSource": {
     "kind": "srd",
@@ -94827,7 +98555,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.raven",
@@ -94900,6 +98638,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 20
    },
    "secondSource": {
     "kind": "srd",
@@ -95159,7 +98900,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.rhinoceros",
@@ -95246,6 +98997,26 @@
      "text": "—",
      "pdfPage": 279
     }
+   },
+   "extraction": {
+    "lines": 23,
+    "removed": [
+     {
+      "text": "CHAPTER 2:",
+      "pdfPage": 279,
+      "reason": "running head on the next page"
+     },
+     {
+      "text": "ANIMALS",
+      "pdfPage": 279,
+      "reason": "running head on the next page"
+     },
+     {
+      "text": "279",
+      "pdfPage": 279,
+      "reason": "running head on the next page"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -95467,7 +99238,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.constrictor-snake",
@@ -95540,6 +99321,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 21
    },
    "secondSource": {
     "kind": "srd",
@@ -95782,7 +99566,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.constrictor-snake-giant",
@@ -95855,6 +99649,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 21
    },
    "secondSource": {
     "kind": "srd",
@@ -96110,7 +99907,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.squid",
@@ -96183,6 +99990,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 20
    },
    "secondSource": {
     "kind": "srd",
@@ -96436,7 +100246,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.squid-giant",
@@ -96509,6 +100329,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 22
    },
    "secondSource": {
     "kind": "srd",
@@ -96780,7 +100603,17 @@
      }
     ]
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.tiger",
@@ -96874,6 +100707,26 @@
      "text": "—",
      "pdfPage": 282
     }
+   },
+   "extraction": {
+    "lines": 26,
+    "removed": [
+     {
+      "text": "CHAPTER 2:",
+      "pdfPage": 282,
+      "reason": "running head on the next page"
+     },
+     {
+      "text": "ANIMALS",
+      "pdfPage": 282,
+      "reason": "running head on the next page"
+     },
+     {
+      "text": "282",
+      "pdfPage": 282,
+      "reason": "running head on the next page"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -97158,7 +101011,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "explained",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.baleen-whale",
@@ -97244,6 +101107,26 @@
      "text": "—",
      "pdfPage": 283
     }
+   },
+   "extraction": {
+    "lines": 25,
+    "removed": [
+     {
+      "text": "CHAPTER 2:",
+      "pdfPage": 283,
+      "reason": "running head on the next page"
+     },
+     {
+      "text": "ANIMALS",
+      "pdfPage": 283,
+      "reason": "running head on the next page"
+     },
+     {
+      "text": "283",
+      "pdfPage": 283,
+      "reason": "running head on the next page"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -97484,7 +101367,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.toad",
@@ -97557,6 +101450,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 20
    },
    "secondSource": {
     "kind": "srd",
@@ -97710,7 +101606,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.weasel",
@@ -97783,6 +101689,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 20
    },
    "secondSource": {
     "kind": "srd",
@@ -98089,7 +101998,17 @@
    "status": "review",
    "reviewReasons": [
     "errata skill not listed (mm-2006.weapon-finesse.weasel)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.cachalot-whale",
@@ -98162,6 +102081,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 24
    },
    "secondSource": {
     "kind": "srd",
@@ -98430,7 +102352,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.orca",
@@ -98503,6 +102435,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 22
    },
    "secondSource": {
     "kind": "srd",
@@ -98743,7 +102678,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.wolf",
@@ -98816,6 +102761,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 20
    },
    "secondSource": {
     "kind": "srd",
@@ -99050,7 +102998,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.wolverine",
@@ -99123,6 +103081,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 20
    },
    "secondSource": {
     "kind": "srd",
@@ -99379,7 +103340,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.giant-bee",
@@ -99455,6 +103426,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 21
    },
    "secondSource": {
     "kind": "srd",
@@ -99679,7 +103653,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.giant-fire-beetle",
@@ -99752,6 +103736,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 20
    },
    "secondSource": {
     "kind": "srd",
@@ -99946,7 +103933,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.giant-praying-mantis",
@@ -100019,6 +104016,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 21
    },
    "secondSource": {
     "kind": "srd",
@@ -100271,7 +104271,17 @@
    "status": "review",
    "reviewReasons": [
     "unparsed text (Space/Reach)"
-   ]
+   ],
+   "verification": {
+    "extraction": "complete",
+    "parse": "unparsed",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.giant-stag-beetle",
@@ -100347,6 +104357,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 21
    },
    "secondSource": {
     "kind": "srd",
@@ -100548,7 +104561,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   },
   {
    "id": "monster-manual.giant-wasp",
@@ -100621,6 +104644,9 @@
     "Level Adjustment": {
      "text": "—"
     }
+   },
+   "extraction": {
+    "lines": 20
    },
    "secondSource": {
     "kind": "srd",
@@ -100850,7 +104876,17 @@
     "flags": [],
     "skipped": []
    },
-   "status": "consistent"
+   "status": "consistent",
+   "verification": {
+    "extraction": "complete",
+    "parse": "complete",
+    "roundTrip": "pass",
+    "checks": "pass",
+    "secondSource": "match",
+    "secondReading": "none",
+    "pageReview": "none",
+    "rulings": "none"
+   }
   }
  ],
  "excluded": [

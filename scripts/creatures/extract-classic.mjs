@@ -31,14 +31,20 @@ const footerLine=text=>/^[A-Z][A-Z ,’'()-]+$/.test(text)||/^[A-Z][a-z’'-]+(?
 // between two stat block lines; it and the rest of that field's lines are not
 // part of the value. The first part (the text after the label) is never cut.
 const captionLine=text=>/^[A-Z][A-Z ’'-]*[A-Z]$/.test(text)&&/[A-Z]{3}/.test(text)||/\bIllus\. by\b/.test(text);
-function stripCaptions(parts){
+// Both strip functions record every line they remove, with the reason, so
+// that each block accounts for all page lines it spans (review item A1).
+function stripCaptions(parts,removed,pdfPage){
  const at=parts.findIndex((p,i)=>i>0&&captionLine(p));
- return at<0?parts:parts.slice(0,at);
+ if(at<0)return parts;
+ removed.push({text:parts[at],pdfPage,reason:'caption inside a field'});
+ for(const text of parts.slice(at+1))removed.push({text,pdfPage,reason:'after a caption inside a field'});
+ return parts.slice(0,at);
 }
-function stripFooter(parts,page){
+function stripFooter(parts,page,removed){
  if(parts.length<2||!pageNumberLine(parts[parts.length-1],page))return parts;
  let end=parts.length-1;
  while(end>1&&footerLine(parts[end-1]))end--;
+ for(const [k,text] of parts.slice(end).entries())removed.push({text,pdfPage:page.pdfPage,reason:end+k===parts.length-1?'page number':'running foot or caption before the page number'});
  return parts.slice(0,end);
 }
 
@@ -82,29 +88,39 @@ export function extractClassicStatBlocks(book,range={first:1,last:book.pages.len
    const nameLines=lines.slice(Math.max(0,typeLine.firstLine-2),typeLine.firstLine).map(l=>l.text);
    // Field values: from each label to the next label, in printed order. The
    // walk may continue on the next page when the block is split.
-   const fields={},order=[];
+   const fields={},order=[],removed=[];
+   // Completeness accounting: every line the walk passes is either part of
+   // a field or recorded as removed with a reason.
+   let walked=0;
    let current=null,j=i,pageNo=page.pdfPage,stream=lines,crossed=false,done=false,interleaved=false;
    while(!done){
     if(j>=stream.length){
      if(crossed)break;
-     if(current)fields[current].parts=stripFooter(fields[current].parts,book.pages[pageNo-1]);
+     if(current){const f=fields[current];f.parts=stripFooter(f.parts,book.pages[pageNo-1],removed);}
      crossed=true;pageNo++;stream=pageLines(book,pageNo);j=0;
      // Lines before the next label are running heads and page numbers,
      // except when the field broke off mid-line ("cold iron, dark-" /
      // "vision 60 ft., …"): then the prose lines continue it.
      const head=[];
      while(j<stream.length&&!labelAt(stream[j].text))head.push(stream[j++].text);
+     walked+=head.length;
      const last=current?fields[current].parts.at(-1)||'':'';
-     if(current&&/[-,]$/.test(last.trim()))fields[current].parts.push(...head.filter(x=>!pageNumberLine(x,book.pages[pageNo-1])&&!footerLine(x)));
+     const continues=current&&/[-,]$/.test(last.trim());
+     for(const x of head){
+      const skip=pageNumberLine(x,book.pages[pageNo-1])||footerLine(x);
+      if(continues&&!skip)fields[current].parts.push(x);
+      else removed.push({text:x,pdfPage:pageNo,reason:continues?'running head or page number on the next page':'running head on the next page'});
+     }
      continue;
     }
     const l=stream[j],found=printedLabelAt(l.text),label=found?.label;
+    walked++;
     if(label&&!fields[label]&&(!current||CLASSIC_LABELS.indexOf(label)>CLASSIC_LABELS.indexOf(current))){
      current=label;order.push(label);
      fields[label]={parts:[l.text.slice(found.printed.length+1).trim()],pdfPage:l.pdfPage,printed:found.printed};
      if(label==='Level Adjustment'){
       // The value can wrap ("+3" / "(cohort)"); the description follows.
-      while(j+1<stream.length&&(/^\(/.test(stream[j+1].text.trim())||!balanced(fields[label].parts.join(' '))))fields[label].parts.push(stream[++j].text);
+      while(j+1<stream.length&&(/^\(/.test(stream[j+1].text.trim())||!balanced(fields[label].parts.join(' ')))){fields[label].parts.push(stream[++j].text);walked++;}
       done=true;
      }
     }else if(current){
@@ -118,13 +134,18 @@ export function extractClassicStatBlocks(book,range={first:1,last:book.pages.len
    if(interleaved){skipped.push({pdfPage:page.pdfPage,reason:'stat block interleaved with another stat block in the text layer',context:[...nameLines,typeLine.text]});return;}
    if(!fields['Level Adjustment']){skipped.push({pdfPage:page.pdfPage,reason:'stat block end (Level Adjustment) not found',context:[...nameLines,typeLine.text]});return;}
    const out={};
+   let consumed=0;
    for(const label of order){
     const f=fields[label];
-    f.parts=stripCaptions(f.parts);
+    f.parts=stripCaptions(f.parts,removed,f.pdfPage);
+    consumed+=f.parts.length;
     out[label]={raw:f.parts.filter(Boolean),pdfPage:f.pdfPage};
     if(f.printed!==label)out[label].printedLabel=f.printed;
    }
-   blocks.push({pdfPage:page.pdfPage,nameLines,typeLine:{raw:lines.slice(typeLine.firstLine,i).map(l=>l.text),pdfPage:page.pdfPage},fields:out,order});
+   // From Hit Dice to the end of Level Adjustment, every line walked is a
+   // field line or a removed line; a mismatch is a reader error.
+   if(consumed+removed.length!==walked)throw Error(`Stat block line accounting failed on PDF page ${page.pdfPage}: ${walked} lines walked, ${consumed} in fields, ${removed.length} removed`);
+   blocks.push({pdfPage:page.pdfPage,nameLines,typeLine:{raw:lines.slice(typeLine.firstLine,i).map(l=>l.text),pdfPage:page.pdfPage},fields:out,order,lines:walked+(i-typeLine.firstLine),removed});
   });
  }
  return {blocks,skipped};

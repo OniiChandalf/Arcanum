@@ -233,7 +233,7 @@ test('schema version 2: stat block formats, an optional typed second source', as
  assert.equal(ape.status,'consistent');
  delete ape.secondSource;
  assert.ok(validateCreatureRecord(ape,'monster-manual').some(e=>/consistent without a second source/.test(e)));
- const reviewed={...structuredClone(gorgon)};delete reviewed.secondSource;
+ const reviewed={...structuredClone(gorgon)};delete reviewed.secondSource;reviewed.verification.secondSource='none';
  assert.deepEqual(validateCreatureRecord(reviewed,'monster-manual'),[]);
  const wrongKind=structuredClone(gorgon);wrongKind.secondSource.kind='wikipedia';
  assert.ok(validateCreatureRecord(wrongKind,'monster-manual').some(e=>/secondSource/.test(e)));
@@ -295,4 +295,40 @@ test('several books: every import file is a book; a book without a second source
  assert.ok(validateCreatureImport({...config,errataPages:{first:329,last:334},errataHeadingPattern:'(',errataHeadings:[{heading:'x',handling:'text',sources:[]}]}).some(e=>/errataHeadingPattern/.test(e)));
  assert.ok(validateCreatureImport({...config,secondSource:{kind:'srd'}}).some(e=>/secondSource/.test(e)));
  assert.throws(()=>buildMonsterPilot({book:inputs.book,compendium:null,config:{...config,secondSource:{kind:'srd',required:true}}}),/needs public\/compendium.json/);
+});
+
+test('every stat block accounts for all lines it spans; removed lines carry a reason', async()=>{
+ const {extractClassicStatBlocks}=await import('../scripts/creatures/extract-classic.mjs');
+ const reasons=new Set();
+ for(const c of committed.creatures){
+  assert.ok(c.extraction.lines>=Object.keys(c.lines).length);
+  for(const r of c.extraction.removed||[])reasons.add(r.reason);
+ }
+ assert.ok(reasons.has('page number')&&reasons.has('running head on the next page'));
+ // A caption inside a field: the caption and what follows it are listed.
+ const wolf=committed.creatures.find(c=>(c.extraction.removed||[]).some(r=>r.text==='wolf'));
+ assert.ok(wolf.extraction.removed.some(r=>r.reason==='after a caption inside a field'));
+ assert.equal(wolf.verification.extraction,'lines-removed-after-caption');
+ // The reader's own accounting: the lines a block spans are its name-free
+ // type line, its field lines (including empty first parts) and its removed lines.
+ for(const b of extractClassicStatBlocks(inputs.book,inputs.config.creaturePages).blocks){
+  const fieldLines=b.order.reduce((n,l)=>n+Math.max(1,b.fields[l].raw.length),0);
+  assert.ok(b.lines>=b.typeLine.raw.length+fieldLines,'page '+b.pdfPage);
+  assert.equal(b.lines-b.typeLine.raw.length-b.removed.length>=b.order.length,true);
+ }
+});
+
+test('verification facets state what each kind of evidence shows', ()=>{
+ const s=committed.summary.verification;
+ assert.equal(s.roundTrip.pass,committed.creatures.length);
+ assert.equal(s.secondReading.none,committed.creatures.length);
+ assert.equal(s.parse.unparsed,committed.creatures.filter(c=>c.unparsed).length);
+ const gorgon=get(committed,'Gorgon');
+ assert.deepEqual(gorgon.verification,{extraction:'complete',parse:'complete',roundTrip:'pass',checks:'flag',secondSource:'match',secondReading:'none',pageReview:'none',rulings:'none'});
+ const wrong=structuredClone(gorgon);wrong.verification.checks='pass';
+ assert.ok(validateCreatureRecord(wrong,'monster-manual').some(e=>/verification facet checks/.test(e)));
+ const missing=structuredClone(gorgon);delete missing.verification.pageReview;
+ assert.ok(validateCreatureRecord(missing,'monster-manual').some(e=>/verification facets/.test(e)));
+ const ruled=get(withRulings([ruling()]),'Gorgon');
+ assert.equal(ruled.verification.rulings,'all');
 });
