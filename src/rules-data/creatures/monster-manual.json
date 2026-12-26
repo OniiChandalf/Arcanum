@@ -54,7 +54,8 @@
     "match": 212
    },
    "secondReading": {
-    "none": 269
+    "agree": 251,
+    "differs": 18
    },
    "pageReview": {
     "none": 269
@@ -150,6 +151,9 @@
     }
    },
    "extraction": {
+    "lines": 25
+   },
+   "secondReading": {
     "lines": 25
    },
    "secondSource": {
@@ -455,7 +459,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -539,6 +543,9 @@
     }
    },
    "extraction": {
+    "lines": 24
+   },
+   "secondReading": {
     "lines": 24
    },
    "secondSource": {
@@ -793,7 +800,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -877,6 +884,9 @@
     }
    },
    "extraction": {
+    "lines": 31
+   },
+   "secondReading": {
     "lines": 31
    },
    "secondSource": {
@@ -1297,7 +1307,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -1381,6 +1391,9 @@
     }
    },
    "extraction": {
+    "lines": 32
+   },
+   "secondReading": {
     "lines": 32
    },
    "secondSource": {
@@ -1808,7 +1821,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -1892,6 +1905,9 @@
     }
    },
    "extraction": {
+    "lines": 36
+   },
+   "secondReading": {
     "lines": 36
    },
    "secondSource": {
@@ -2408,7 +2424,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -2492,6 +2508,9 @@
     }
    },
    "extraction": {
+    "lines": 23
+   },
+   "secondReading": {
     "lines": 23
    },
    "secondSource": {
@@ -2754,7 +2773,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -2838,6 +2857,9 @@
     }
    },
    "extraction": {
+    "lines": 23
+   },
+   "secondReading": {
     "lines": 23
    },
    "secondSource": {
@@ -3121,7 +3143,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -3205,6 +3227,9 @@
     }
    },
    "extraction": {
+    "lines": 25
+   },
+   "secondReading": {
     "lines": 25
    },
    "secondSource": {
@@ -3481,7 +3506,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -3566,6 +3591,21 @@
    },
    "extraction": {
     "lines": 46
+   },
+   "secondReading": {
+    "lines": 46,
+    "differs": [
+     {
+      "line": "Base Attack/Grapple",
+      "pdfPage": 18,
+      "text": "+12/+17",
+      "read": [
+       "412/417",
+       "412/417"
+      ],
+      "kind": "numbers"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -3900,7 +3940,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "differs",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -3978,6 +4018,9 @@
     }
    },
    "extraction": {
+    "lines": 31
+   },
+   "secondReading": {
     "lines": 31
    },
    "secondSource": {
@@ -4217,7 +4260,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -4301,6 +4344,9 @@
     }
    },
    "extraction": {
+    "lines": 29
+   },
+   "secondReading": {
     "lines": 29
    },
    "secondSource": {
@@ -4705,7 +4751,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -4789,6 +4835,9 @@
     }
    },
    "extraction": {
+    "lines": 37
+   },
+   "secondReading": {
     "lines": 37
    },
    "secondSource": {
@@ -5143,7 +5192,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -5227,6 +5276,9 @@
     }
    },
    "extraction": {
+    "lines": 25
+   },
+   "secondReading": {
     "lines": 25
    },
    "secondSource": {
@@ -5498,7 +5550,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -5582,6 +5634,9 @@
     }
    },
    "extraction": {
+    "lines": 25
+   },
+   "secondReading": {
     "lines": 25
    },
    "secondSource": {
@@ -5904,7 +5959,7 @@
     "roundTrip": "pass",
     "checks": "flag",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -5988,6 +6043,9 @@
     }
    },
    "extraction": {
+    "lines": 37
+   },
+   "secondReading": {
     "lines": 37
    },
    "secondSource": {
@@ -6239,7 +6297,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -6323,6 +6381,9 @@
     }
    },
    "extraction": {
+    "lines": 32
+   },
+   "secondReading": {
     "lines": 32
    },
    "secondSource": {
@@ -6601,7 +6662,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -6685,6 +6746,9 @@
     }
    },
    "extraction": {
+    "lines": 27
+   },
+   "secondReading": {
     "lines": 27
    },
    "secondSource": {
@@ -6981,7 +7045,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -7065,6 +7129,9 @@
     }
    },
    "extraction": {
+    "lines": 30
+   },
+   "secondReading": {
     "lines": 30
    },
    "secondSource": {
@@ -7349,7 +7416,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -7433,6 +7500,9 @@
     }
    },
    "extraction": {
+    "lines": 36
+   },
+   "secondReading": {
     "lines": 36
    },
    "secondSource": {
@@ -7748,7 +7818,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -7832,6 +7902,9 @@
     }
    },
    "extraction": {
+    "lines": 26
+   },
+   "secondReading": {
     "lines": 26
    },
    "secondSource": {
@@ -8112,7 +8185,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -8196,6 +8269,9 @@
     }
    },
    "extraction": {
+    "lines": 24
+   },
+   "secondReading": {
     "lines": 24
    },
    "secondSource": {
@@ -8526,7 +8602,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -8610,6 +8686,9 @@
     }
    },
    "extraction": {
+    "lines": 23
+   },
+   "secondReading": {
     "lines": 23
    },
    "secondSource": {
@@ -8881,7 +8960,7 @@
     "roundTrip": "pass",
     "checks": "flag",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -8965,6 +9044,9 @@
     }
    },
    "extraction": {
+    "lines": 32
+   },
+   "secondReading": {
     "lines": 32
    },
    "secondSource": {
@@ -9224,7 +9306,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -9308,6 +9390,9 @@
     }
    },
    "extraction": {
+    "lines": 34
+   },
+   "secondReading": {
     "lines": 34
    },
    "secondSource": {
@@ -9583,7 +9668,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -9667,6 +9752,9 @@
     }
    },
    "extraction": {
+    "lines": 22
+   },
+   "secondReading": {
     "lines": 22
    },
    "secondSource": {
@@ -9914,7 +10002,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -9998,6 +10086,9 @@
     }
    },
    "extraction": {
+    "lines": 29
+   },
+   "secondReading": {
     "lines": 29
    },
    "secondSource": {
@@ -10331,7 +10422,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -10415,6 +10506,9 @@
     }
    },
    "extraction": {
+    "lines": 36
+   },
+   "secondReading": {
     "lines": 36
    },
    "secondSource": {
@@ -10645,7 +10739,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -10729,6 +10823,9 @@
     }
    },
    "extraction": {
+    "lines": 27
+   },
+   "secondReading": {
     "lines": 27
    },
    "secondSource": {
@@ -11024,7 +11121,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -11109,6 +11206,21 @@
    },
    "extraction": {
     "lines": 29
+   },
+   "secondReading": {
+    "lines": 29,
+    "differs": [
+     {
+      "line": "Special Attacks",
+      "pdfPage": 40,
+      "text": "tanar’ri",
+      "read": [
+       "tanar’vi",
+       "tanar’vi"
+      ],
+      "kind": "text"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -11496,7 +11608,7 @@
     "roundTrip": "pass",
     "checks": "flag",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "differs",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -11580,6 +11692,9 @@
     }
    },
    "extraction": {
+    "lines": 37
+   },
+   "secondReading": {
     "lines": 37
    },
    "secondSource": {
@@ -12059,7 +12174,7 @@
     "roundTrip": "pass",
     "checks": "flag",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -12143,6 +12258,9 @@
     }
    },
    "extraction": {
+    "lines": 30
+   },
+   "secondReading": {
     "lines": 30
    },
    "secondSource": {
@@ -12534,7 +12652,7 @@
     "roundTrip": "pass",
     "checks": "flag",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -12650,6 +12768,9 @@
       "reason": "after a caption inside a field"
      }
     ]
+   },
+   "secondReading": {
+    "lines": 26
    },
    "secondSource": {
     "kind": "srd",
@@ -12977,7 +13098,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -13061,6 +13182,9 @@
     }
    },
    "extraction": {
+    "lines": 39
+   },
+   "secondReading": {
     "lines": 39
    },
    "secondSource": {
@@ -13464,7 +13588,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -13548,6 +13672,9 @@
     }
    },
    "extraction": {
+    "lines": 28
+   },
+   "secondReading": {
     "lines": 28
    },
    "secondSource": {
@@ -13919,7 +14046,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -14003,6 +14130,9 @@
     }
    },
    "extraction": {
+    "lines": 37
+   },
+   "secondReading": {
     "lines": 37
    },
    "secondSource": {
@@ -14555,7 +14685,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -14640,6 +14770,21 @@
    },
    "extraction": {
     "lines": 39
+   },
+   "secondReading": {
+    "lines": 39,
+    "differs": [
+     {
+      "line": "Special Attacks",
+      "pdfPage": 45,
+      "text": "tanar’ri",
+      "read": [
+       "tanar’vi",
+       "tanar’'ri"
+      ],
+      "kind": "text"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -15038,7 +15183,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "differs",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -15122,6 +15267,9 @@
     }
    },
    "extraction": {
+    "lines": 28
+   },
+   "secondReading": {
     "lines": 28
    },
    "secondSource": {
@@ -15465,7 +15613,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -15549,6 +15697,9 @@
     }
    },
    "extraction": {
+    "lines": 25
+   },
+   "secondReading": {
     "lines": 25
    },
    "secondSource": {
@@ -15847,7 +15998,7 @@
     "roundTrip": "pass",
     "checks": "flag",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -15932,6 +16083,21 @@
    },
    "extraction": {
     "lines": 30
+   },
+   "secondReading": {
+    "lines": 30,
+    "differs": [
+     {
+      "line": "Special Attacks",
+      "pdfPage": 47,
+      "text": "tanar’ri",
+      "read": [
+       "tanar’vi",
+       "tanar’vi"
+      ],
+      "kind": "text"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -16320,7 +16486,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "differs",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -16404,6 +16570,9 @@
     }
    },
    "extraction": {
+    "lines": 43
+   },
+   "secondReading": {
     "lines": 43
    },
    "secondSource": {
@@ -16809,7 +16978,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -16893,6 +17062,9 @@
     }
    },
    "extraction": {
+    "lines": 29
+   },
+   "secondReading": {
     "lines": 29
    },
    "secondSource": {
@@ -17239,7 +17411,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -17323,6 +17495,9 @@
     }
    },
    "extraction": {
+    "lines": 24
+   },
+   "secondReading": {
     "lines": 24
    },
    "secondSource": {
@@ -17568,7 +17743,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -17652,6 +17827,9 @@
     }
    },
    "extraction": {
+    "lines": 33
+   },
+   "secondReading": {
     "lines": 33
    },
    "secondSource": {
@@ -18005,7 +18183,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -18089,6 +18267,9 @@
     }
    },
    "extraction": {
+    "lines": 29
+   },
+   "secondReading": {
     "lines": 29
    },
    "secondSource": {
@@ -18472,7 +18653,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -18607,6 +18788,9 @@
       "reason": "page number"
      }
     ]
+   },
+   "secondReading": {
+    "lines": 30
    },
    "secondSource": {
     "kind": "srd",
@@ -19011,7 +19195,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -19095,6 +19279,9 @@
     }
    },
    "extraction": {
+    "lines": 27
+   },
+   "secondReading": {
     "lines": 27
    },
    "secondSource": {
@@ -19384,7 +19571,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -19468,6 +19655,9 @@
     }
    },
    "extraction": {
+    "lines": 34
+   },
+   "secondReading": {
     "lines": 34
    },
    "secondSource": {
@@ -19951,7 +20141,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -20035,6 +20225,9 @@
     }
    },
    "extraction": {
+    "lines": 27
+   },
+   "secondReading": {
     "lines": 27
    },
    "secondSource": {
@@ -20358,7 +20551,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -20442,6 +20635,9 @@
     }
    },
    "extraction": {
+    "lines": 37
+   },
+   "secondReading": {
     "lines": 37
    },
    "secondSource": {
@@ -21004,7 +21200,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -21088,6 +21284,9 @@
     }
    },
    "extraction": {
+    "lines": 36
+   },
+   "secondReading": {
     "lines": 36
    },
    "secondSource": {
@@ -21623,7 +21822,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -21707,6 +21906,9 @@
     }
    },
    "extraction": {
+    "lines": 27
+   },
+   "secondReading": {
     "lines": 27
    },
    "secondSource": {
@@ -22018,7 +22220,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -22096,6 +22298,9 @@
     }
    },
    "extraction": {
+    "lines": 31
+   },
+   "secondReading": {
     "lines": 31
    },
    "secondSource": {
@@ -22352,7 +22557,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -22437,6 +22642,9 @@
     }
    },
    "extraction": {
+    "lines": 55
+   },
+   "secondReading": {
     "lines": 55
    },
    "secondSource": {
@@ -22919,7 +23127,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -23003,6 +23211,9 @@
     }
    },
    "extraction": {
+    "lines": 30
+   },
+   "secondReading": {
     "lines": 30
    },
    "secondSource": {
@@ -23293,7 +23504,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -23377,6 +23588,9 @@
     }
    },
    "extraction": {
+    "lines": 23
+   },
+   "secondReading": {
     "lines": 23
    },
    "secondSource": {
@@ -23626,7 +23840,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -23710,6 +23924,9 @@
     }
    },
    "extraction": {
+    "lines": 24
+   },
+   "secondReading": {
     "lines": 24
    },
    "secondSource": {
@@ -24429,7 +24646,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -24513,6 +24730,9 @@
     }
    },
    "extraction": {
+    "lines": 23
+   },
+   "secondReading": {
     "lines": 23
    },
    "secondSource": {
@@ -24762,7 +24982,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -24874,6 +25094,9 @@
       "reason": "page number"
      }
     ]
+   },
+   "secondReading": {
+    "lines": 24
    },
    "secondSource": {
     "kind": "srd",
@@ -25640,7 +25863,7 @@
     "roundTrip": "pass",
     "checks": "flag",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -25724,6 +25947,9 @@
     }
    },
    "extraction": {
+    "lines": 23
+   },
+   "secondReading": {
     "lines": 23
    },
    "secondSource": {
@@ -25963,7 +26189,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -26047,6 +26273,9 @@
     }
    },
    "extraction": {
+    "lines": 24
+   },
+   "secondReading": {
     "lines": 24
    },
    "secondSource": {
@@ -26298,7 +26527,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -26382,6 +26611,9 @@
     }
    },
    "extraction": {
+    "lines": 23
+   },
+   "secondReading": {
     "lines": 23
    },
    "secondSource": {
@@ -26647,7 +26879,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -26731,6 +26963,9 @@
     }
    },
    "extraction": {
+    "lines": 22
+   },
+   "secondReading": {
     "lines": 22
    },
    "secondSource": {
@@ -26987,7 +27222,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -27071,6 +27306,9 @@
     }
    },
    "extraction": {
+    "lines": 23
+   },
+   "secondReading": {
     "lines": 23
    },
    "secondSource": {
@@ -27310,7 +27548,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -27394,6 +27632,9 @@
     }
    },
    "extraction": {
+    "lines": 30
+   },
+   "secondReading": {
     "lines": 30
    },
    "secondSource": {
@@ -27668,7 +27909,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -27752,6 +27993,9 @@
     }
    },
    "extraction": {
+    "lines": 23
+   },
+   "secondReading": {
     "lines": 23
    },
    "secondSource": {
@@ -27985,7 +28229,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -28105,6 +28349,9 @@
       "reason": "page number"
      }
     ]
+   },
+   "secondReading": {
+    "lines": 23
    },
    "secondSource": {
     "kind": "srd",
@@ -28377,7 +28624,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -28461,6 +28708,9 @@
     }
    },
    "extraction": {
+    "lines": 24
+   },
+   "secondReading": {
     "lines": 24
    },
    "secondSource": {
@@ -28723,7 +28973,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -28807,6 +29057,9 @@
     }
    },
    "extraction": {
+    "lines": 24
+   },
+   "secondReading": {
     "lines": 24
    },
    "secondSource": {
@@ -29063,7 +29316,7 @@
     "roundTrip": "pass",
     "checks": "flag",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -29147,6 +29400,9 @@
     }
    },
    "extraction": {
+    "lines": 26
+   },
+   "secondReading": {
     "lines": 26
    },
    "secondSource": {
@@ -29440,7 +29696,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -29524,6 +29780,9 @@
     }
    },
    "extraction": {
+    "lines": 22
+   },
+   "secondReading": {
     "lines": 22
    },
    "secondSource": {
@@ -29766,7 +30025,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -29850,6 +30109,9 @@
     }
    },
    "extraction": {
+    "lines": 24
+   },
+   "secondReading": {
     "lines": 24
    },
    "secondSource": {
@@ -30100,7 +30362,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -30184,6 +30446,9 @@
     }
    },
    "extraction": {
+    "lines": 23
+   },
+   "secondReading": {
     "lines": 23
    },
    "secondSource": {
@@ -30449,7 +30714,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -30533,6 +30798,9 @@
     }
    },
    "extraction": {
+    "lines": 28
+   },
+   "secondReading": {
     "lines": 28
    },
    "secondSource": {
@@ -30772,7 +31040,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -30856,6 +31124,9 @@
     }
    },
    "extraction": {
+    "lines": 27
+   },
+   "secondReading": {
     "lines": 27
    },
    "secondSource": {
@@ -31169,7 +31440,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -31253,6 +31524,9 @@
     }
    },
    "extraction": {
+    "lines": 25
+   },
+   "secondReading": {
     "lines": 25
    },
    "secondSource": {
@@ -31531,7 +31805,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -31615,6 +31889,9 @@
     }
    },
    "extraction": {
+    "lines": 28
+   },
+   "secondReading": {
     "lines": 28
    },
    "secondSource": {
@@ -31997,7 +32274,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -32081,6 +32358,9 @@
     }
    },
    "extraction": {
+    "lines": 29
+   },
+   "secondReading": {
     "lines": 29
    },
    "secondSource": {
@@ -32400,7 +32680,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -32531,6 +32811,9 @@
       "reason": "after a caption inside a field"
      }
     ]
+   },
+   "secondReading": {
+    "lines": 33
    },
    "secondSource": {
     "kind": "srd",
@@ -33009,7 +33292,7 @@
     "roundTrip": "pass",
     "checks": "flag",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -33093,6 +33376,9 @@
     }
    },
    "extraction": {
+    "lines": 24
+   },
+   "secondReading": {
     "lines": 24
    },
    "secondSource": {
@@ -33364,7 +33650,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -33489,6 +33775,9 @@
       "reason": "page number"
      }
     ]
+   },
+   "secondReading": {
+    "lines": 36
    },
    "secondSource": {
     "kind": "srd",
@@ -33914,7 +34203,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -33998,6 +34287,9 @@
     }
    },
    "extraction": {
+    "lines": 26
+   },
+   "secondReading": {
     "lines": 26
    },
    "secondSource": {
@@ -34228,7 +34520,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -34312,6 +34604,9 @@
     }
    },
    "extraction": {
+    "lines": 22
+   },
+   "secondReading": {
     "lines": 22
    },
    "secondSource": {
@@ -34539,7 +34834,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -34662,6 +34957,9 @@
       "reason": "page number"
      }
     ]
+   },
+   "secondReading": {
+    "lines": 40
    },
    "secondSource": {
     "kind": "srd",
@@ -34959,7 +35257,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -35043,6 +35341,9 @@
     }
    },
    "extraction": {
+    "lines": 27
+   },
+   "secondReading": {
     "lines": 27
    },
    "secondSource": {
@@ -35323,7 +35624,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -35407,6 +35708,9 @@
     }
    },
    "extraction": {
+    "lines": 24
+   },
+   "secondReading": {
     "lines": 24
    },
    "secondSource": {
@@ -35700,7 +36004,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -35784,6 +36088,9 @@
     }
    },
    "extraction": {
+    "lines": 28
+   },
+   "secondReading": {
     "lines": 28
    },
    "secondSource": {
@@ -36080,7 +36387,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -36165,6 +36472,21 @@
    },
    "extraction": {
     "lines": 51
+   },
+   "secondReading": {
+    "lines": 51,
+    "differs": [
+     {
+      "line": "Hit Dice",
+      "pdfPage": 115,
+      "text": "Hit Dice: 10d8+20 (65 hp)",
+      "read": [
+       "Hit Dice: 10d8+20 (65 hp",
+       "Hit Dice: 10d8+20 (65 hp"
+      ],
+      "kind": "text"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -36510,7 +36832,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "differs",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -36594,6 +36916,9 @@
     }
    },
    "extraction": {
+    "lines": 30
+   },
+   "secondReading": {
     "lines": 30
    },
    "secondSource": {
@@ -36968,7 +37293,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -37052,6 +37377,9 @@
     }
    },
    "extraction": {
+    "lines": 32
+   },
+   "secondReading": {
     "lines": 32
    },
    "secondSource": {
@@ -37443,7 +37771,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -37528,6 +37856,21 @@
    },
    "extraction": {
     "lines": 45
+   },
+   "secondReading": {
+    "lines": 45,
+    "differs": [
+     {
+      "line": "Base Attack/Grapple",
+      "pdfPage": 121,
+      "text": "+11/+25",
+      "read": [
+       "411/425",
+       "411/425"
+      ],
+      "kind": "numbers"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -37920,7 +38263,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "differs",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -38005,6 +38348,9 @@
    },
    "extraction": {
     "lines": 36
+   },
+   "secondReading": {
+    "lines": 37
    },
    "secondSource": {
     "kind": "srd",
@@ -38362,7 +38708,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -38446,6 +38792,9 @@
     }
    },
    "extraction": {
+    "lines": 30
+   },
+   "secondReading": {
     "lines": 30
    },
    "secondSource": {
@@ -38814,7 +39163,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -38898,6 +39247,9 @@
     }
    },
    "extraction": {
+    "lines": 34
+   },
+   "secondReading": {
     "lines": 34
    },
    "secondSource": {
@@ -39321,7 +39673,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -39405,6 +39757,9 @@
     }
    },
    "extraction": {
+    "lines": 28
+   },
+   "secondReading": {
     "lines": 28
    },
    "secondSource": {
@@ -39733,7 +40088,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -39860,6 +40215,9 @@
       "reason": "page number"
      }
     ]
+   },
+   "secondReading": {
+    "lines": 24
    },
    "secondSource": {
     "kind": "srd",
@@ -40149,7 +40507,7 @@
     "roundTrip": "pass",
     "checks": "flag",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -40233,6 +40591,9 @@
     }
    },
    "extraction": {
+    "lines": 40
+   },
+   "secondReading": {
     "lines": 40
    },
    "secondSource": {
@@ -40516,7 +40877,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -40600,6 +40961,9 @@
     }
    },
    "extraction": {
+    "lines": 45
+   },
+   "secondReading": {
     "lines": 45
    },
    "classLevels": true,
@@ -40899,7 +41263,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -40983,6 +41347,9 @@
     }
    },
    "extraction": {
+    "lines": 25
+   },
+   "secondReading": {
     "lines": 25
    },
    "secondSource": {
@@ -41224,7 +41591,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -41308,6 +41675,9 @@
     }
    },
    "extraction": {
+    "lines": 26
+   },
+   "secondReading": {
     "lines": 26
    },
    "secondSource": {
@@ -41537,7 +41907,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -41621,6 +41991,9 @@
     }
    },
    "extraction": {
+    "lines": 24
+   },
+   "secondReading": {
     "lines": 24
    },
    "secondSource": {
@@ -41884,7 +42257,7 @@
     "roundTrip": "pass",
     "checks": "flag",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -41968,6 +42341,9 @@
     }
    },
    "extraction": {
+    "lines": 29
+   },
+   "secondReading": {
     "lines": 29
    },
    "secondSource": {
@@ -42225,7 +42601,7 @@
     "roundTrip": "pass",
     "checks": "flag",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -42309,6 +42685,9 @@
     }
    },
    "extraction": {
+    "lines": 22
+   },
+   "secondReading": {
     "lines": 22
    },
    "secondSource": {
@@ -42581,7 +42960,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -42665,6 +43044,9 @@
     }
    },
    "extraction": {
+    "lines": 23
+   },
+   "secondReading": {
     "lines": 23
    },
    "secondSource": {
@@ -42938,7 +43320,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -43022,6 +43404,9 @@
     }
    },
    "extraction": {
+    "lines": 24
+   },
+   "secondReading": {
     "lines": 24
    },
    "secondSource": {
@@ -43300,7 +43685,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -43384,6 +43769,9 @@
     }
    },
    "extraction": {
+    "lines": 26
+   },
+   "secondReading": {
     "lines": 26
    },
    "secondSource": {
@@ -43631,7 +44019,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -43715,6 +44103,9 @@
     }
    },
    "extraction": {
+    "lines": 36
+   },
+   "secondReading": {
     "lines": 36
    },
    "secondSource": {
@@ -44113,7 +44504,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -44197,6 +44588,9 @@
     }
    },
    "extraction": {
+    "lines": 46
+   },
+   "secondReading": {
     "lines": 46
    },
    "secondSource": {
@@ -44589,7 +44983,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -44673,6 +45067,9 @@
     }
    },
    "extraction": {
+    "lines": 32
+   },
+   "secondReading": {
     "lines": 32
    },
    "secondSource": {
@@ -44957,7 +45354,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -45041,6 +45438,9 @@
     }
    },
    "extraction": {
+    "lines": 29
+   },
+   "secondReading": {
     "lines": 29
    },
    "secondSource": {
@@ -45286,7 +45686,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -45370,6 +45770,9 @@
     }
    },
    "extraction": {
+    "lines": 24
+   },
+   "secondReading": {
     "lines": 24
    },
    "secondSource": {
@@ -45615,7 +46018,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -45699,6 +46102,9 @@
     }
    },
    "extraction": {
+    "lines": 31
+   },
+   "secondReading": {
     "lines": 31
    },
    "classLevels": true,
@@ -46018,7 +46424,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -46102,6 +46508,9 @@
     }
    },
    "extraction": {
+    "lines": 23
+   },
+   "secondReading": {
     "lines": 23
    },
    "secondSource": {
@@ -46368,7 +46777,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -46452,6 +46861,9 @@
     }
    },
    "extraction": {
+    "lines": 35
+   },
+   "secondReading": {
     "lines": 35
    },
    "classLevels": true,
@@ -46759,7 +47171,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -46843,6 +47255,9 @@
     }
    },
    "extraction": {
+    "lines": 32
+   },
+   "secondReading": {
     "lines": 32
    },
    "secondSource": {
@@ -47082,7 +47497,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -47198,6 +47613,9 @@
       "reason": "page number"
      }
     ]
+   },
+   "secondReading": {
+    "lines": 27
    },
    "secondSource": {
     "kind": "srd",
@@ -47497,7 +47915,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -47581,6 +47999,9 @@
     }
    },
    "extraction": {
+    "lines": 33
+   },
+   "secondReading": {
     "lines": 33
    },
    "secondSource": {
@@ -48049,7 +48470,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -48133,6 +48554,9 @@
     }
    },
    "extraction": {
+    "lines": 31
+   },
+   "secondReading": {
     "lines": 31
    },
    "secondSource": {
@@ -48491,7 +48915,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -48575,6 +48999,9 @@
     }
    },
    "extraction": {
+    "lines": 25
+   },
+   "secondReading": {
     "lines": 25
    },
    "secondSource": {
@@ -48832,7 +49259,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -48916,6 +49343,9 @@
     }
    },
    "extraction": {
+    "lines": 28
+   },
+   "secondReading": {
     "lines": 28
    },
    "secondSource": {
@@ -49237,7 +49667,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -49321,6 +49751,9 @@
     }
    },
    "extraction": {
+    "lines": 32
+   },
+   "secondReading": {
     "lines": 32
    },
    "classLevels": true,
@@ -49646,7 +50079,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -49730,6 +50163,9 @@
     }
    },
    "extraction": {
+    "lines": 31
+   },
+   "secondReading": {
     "lines": 31
    },
    "secondSource": {
@@ -50108,7 +50544,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -50192,6 +50628,9 @@
     }
    },
    "extraction": {
+    "lines": 22
+   },
+   "secondReading": {
     "lines": 22
    },
    "secondSource": {
@@ -50458,7 +50897,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -50543,6 +50982,9 @@
    },
    "extraction": {
     "lines": 33
+   },
+   "secondReading": {
+    "lines": 34
    },
    "secondSource": {
     "kind": "srd",
@@ -50917,7 +51359,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -51001,6 +51443,9 @@
     }
    },
    "extraction": {
+    "lines": 29
+   },
+   "secondReading": {
     "lines": 29
    },
    "secondSource": {
@@ -51334,7 +51779,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -51418,6 +51863,9 @@
     }
    },
    "extraction": {
+    "lines": 32
+   },
+   "secondReading": {
     "lines": 32
    },
    "secondSource": {
@@ -51731,7 +52179,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -51816,6 +52264,21 @@
    },
    "extraction": {
     "lines": 38
+   },
+   "secondReading": {
+    "lines": 38,
+    "differs": [
+     {
+      "line": "Skills",
+      "pdfPage": 179,
+      "text": "Survival +1",
+      "read": [
+       "Survival +4",
+       "Survival +4"
+      ],
+      "kind": "numbers"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -52155,7 +52618,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "differs",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -52239,6 +52702,9 @@
     }
    },
    "extraction": {
+    "lines": 25
+   },
+   "secondReading": {
     "lines": 25
    },
    "secondSource": {
@@ -52599,7 +53065,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -52684,6 +53150,21 @@
    },
    "extraction": {
     "lines": 33
+   },
+   "secondReading": {
+    "lines": 33,
+    "differs": [
+     {
+      "line": "Armor Class",
+      "pdfPage": 181,
+      "text": "Armor Class: 17 (+1 size, +3 Dex, +3 natu-",
+      "read": [
+       "Armor Class: 17 (+1 size, +3 Dex, +3 nat f",
+       "Armor Class: 17 (+1 size, +3 Dex, +3 natu- ——_—"
+      ],
+      "kind": "text"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -52968,7 +53449,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "differs",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -53052,6 +53533,9 @@
     }
    },
    "extraction": {
+    "lines": 34
+   },
+   "secondReading": {
     "lines": 34
    },
    "secondSource": {
@@ -53337,7 +53821,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -53421,6 +53905,9 @@
     }
    },
    "extraction": {
+    "lines": 27
+   },
+   "secondReading": {
     "lines": 27
    },
    "secondSource": {
@@ -53707,7 +54194,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -53791,6 +54278,9 @@
     }
    },
    "extraction": {
+    "lines": 28
+   },
+   "secondReading": {
     "lines": 28
    },
    "secondSource": {
@@ -54096,7 +54586,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -54180,6 +54670,9 @@
     }
    },
    "extraction": {
+    "lines": 27
+   },
+   "secondReading": {
     "lines": 27
    },
    "secondSource": {
@@ -54486,7 +54979,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -54570,6 +55063,9 @@
     }
    },
    "extraction": {
+    "lines": 36
+   },
+   "secondReading": {
     "lines": 36
    },
    "secondSource": {
@@ -54905,7 +55401,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -54989,6 +55485,9 @@
     }
    },
    "extraction": {
+    "lines": 35
+   },
+   "secondReading": {
     "lines": 35
    },
    "secondSource": {
@@ -55273,7 +55772,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -55357,6 +55856,9 @@
     }
    },
    "extraction": {
+    "lines": 28
+   },
+   "secondReading": {
     "lines": 28
    },
    "secondSource": {
@@ -55638,7 +56140,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -55722,6 +56224,9 @@
     }
    },
    "extraction": {
+    "lines": 28
+   },
+   "secondReading": {
     "lines": 28
    },
    "secondSource": {
@@ -56027,7 +56532,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -56111,6 +56616,9 @@
     }
    },
    "extraction": {
+    "lines": 30
+   },
+   "secondReading": {
     "lines": 30
    },
    "classLevels": true,
@@ -56414,7 +56922,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -56498,6 +57006,9 @@
     }
    },
    "extraction": {
+    "lines": 32
+   },
+   "secondReading": {
     "lines": 32
    },
    "secondSource": {
@@ -56782,7 +57293,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -56866,6 +57377,9 @@
     }
    },
    "extraction": {
+    "lines": 26
+   },
+   "secondReading": {
     "lines": 26
    },
    "secondSource": {
@@ -57135,7 +57649,7 @@
     "roundTrip": "pass",
     "checks": "flag",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -57258,6 +57772,9 @@
       "reason": "running head on the next page"
      }
     ]
+   },
+   "secondReading": {
+    "lines": 26
    },
    "secondSource": {
     "kind": "srd",
@@ -57549,7 +58066,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -57633,6 +58150,9 @@
     }
    },
    "extraction": {
+    "lines": 30
+   },
+   "secondReading": {
     "lines": 30
    },
    "secondSource": {
@@ -57956,7 +58476,7 @@
     "roundTrip": "pass",
     "checks": "flag",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -58040,6 +58560,9 @@
     }
    },
    "extraction": {
+    "lines": 40
+   },
+   "secondReading": {
     "lines": 40
    },
    "secondSource": {
@@ -58351,7 +58874,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -58435,6 +58958,9 @@
     }
    },
    "extraction": {
+    "lines": 28
+   },
+   "secondReading": {
     "lines": 28
    },
    "secondSource": {
@@ -58762,7 +59288,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -58846,6 +59372,9 @@
     }
    },
    "extraction": {
+    "lines": 24
+   },
+   "secondReading": {
     "lines": 24
    },
    "secondSource": {
@@ -59107,7 +59636,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -59191,6 +59720,9 @@
     }
    },
    "extraction": {
+    "lines": 38
+   },
+   "secondReading": {
     "lines": 38
    },
    "secondSource": {
@@ -59534,7 +60066,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -59618,6 +60150,9 @@
     }
    },
    "extraction": {
+    "lines": 36
+   },
+   "secondReading": {
     "lines": 36
    },
    "secondSource": {
@@ -59884,7 +60419,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -59968,6 +60503,9 @@
     }
    },
    "extraction": {
+    "lines": 32
+   },
+   "secondReading": {
     "lines": 32
    },
    "secondSource": {
@@ -60381,7 +60919,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -60466,6 +61004,21 @@
    },
    "extraction": {
     "lines": 39
+   },
+   "secondReading": {
+    "lines": 39,
+    "differs": [
+     {
+      "line": "Organization",
+      "pdfPage": 196,
+      "text": "(3–4)",
+      "read": [
+       "G4)",
+       "G4)"
+      ],
+      "kind": "numbers"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -60836,7 +61389,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "differs",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -60920,6 +61473,9 @@
     }
    },
    "extraction": {
+    "lines": 29
+   },
+   "secondReading": {
     "lines": 29
    },
    "secondSource": {
@@ -61292,7 +61848,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -61376,6 +61932,9 @@
     }
    },
    "extraction": {
+    "lines": 27
+   },
+   "secondReading": {
     "lines": 27
    },
    "secondSource": {
@@ -61688,7 +62247,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -61772,6 +62331,9 @@
     }
    },
    "extraction": {
+    "lines": 31
+   },
+   "secondReading": {
     "lines": 31
    },
    "secondSource": {
@@ -62106,7 +62668,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -62190,6 +62752,9 @@
     }
    },
    "extraction": {
+    "lines": 24
+   },
+   "secondReading": {
     "lines": 24
    },
    "secondSource": {
@@ -62419,7 +62984,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -62528,6 +63093,9 @@
       "reason": "page number"
      }
     ]
+   },
+   "secondReading": {
+    "lines": 23
    },
    "secondSource": {
     "kind": "srd",
@@ -62766,7 +63334,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -62851,6 +63419,21 @@
    },
    "extraction": {
     "lines": 28
+   },
+   "secondReading": {
+    "lines": 28,
+    "differs": [
+     {
+      "line": "Attack",
+      "pdfPage": 203,
+      "text": "Attack: Falchion +4 melee (2d4+4/18–20) or javelin +1",
+      "read": [
+       "Attack: Falchion +4 melee (2d4+4/18-20) or javelin +4",
+       "Attack: Falchion +4 melee (2d4+4/18—20) or javelin +4"
+      ],
+      "kind": "numbers"
+     }
+    ]
    },
    "classLevels": true,
    "secondSource": {
@@ -63129,7 +63712,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "differs",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -63213,6 +63796,9 @@
     }
    },
    "extraction": {
+    "lines": 22
+   },
+   "secondReading": {
     "lines": 22
    },
    "secondSource": {
@@ -63479,7 +64065,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -63563,6 +64149,9 @@
     }
    },
    "extraction": {
+    "lines": 28
+   },
+   "secondReading": {
     "lines": 28
    },
    "secondSource": {
@@ -63826,7 +64415,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -63910,6 +64499,9 @@
     }
    },
    "extraction": {
+    "lines": 29
+   },
+   "secondReading": {
     "lines": 29
    },
    "secondSource": {
@@ -64164,7 +64756,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -64248,6 +64840,9 @@
     }
    },
    "extraction": {
+    "lines": 31
+   },
+   "secondReading": {
     "lines": 31
    },
    "secondSource": {
@@ -64519,7 +65114,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -64604,6 +65199,21 @@
    },
    "extraction": {
     "lines": 27
+   },
+   "secondReading": {
+    "lines": 27,
+    "differs": [
+     {
+      "line": "Armor Class",
+      "pdfPage": 207,
+      "text": "Armor Class: 14 (+4 natural), touch",
+      "read": [
+       "Armor Class: 14 (+4 natural),",
+       "Armor Class: 14 (+4 natural), ="
+      ],
+      "kind": "text"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -64823,7 +65433,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "differs",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -64909,6 +65519,31 @@
    },
    "extraction": {
     "lines": 32
+   },
+   "secondReading": {
+    "lines": 32,
+    "differs": [
+     {
+      "line": "Speed",
+      "pdfPage": 207,
+      "text": "Speed: 40 ft. (8 squares), climb 20 ft.",
+      "read": [
+       "Speed: 40 ft (8 squares), climb 20 ft.",
+       "Speed: 40 fe (8 squares), climb 20 ft."
+      ],
+      "kind": "text"
+     },
+     {
+      "line": "Challenge Rating",
+      "pdfPage": 207,
+      "text": "5",
+      "read": [
+       "YS",
+       ""
+      ],
+      "kind": "numbers"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -65160,7 +65795,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "differs",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -65244,6 +65879,9 @@
     }
    },
    "extraction": {
+    "lines": 29
+   },
+   "secondReading": {
     "lines": 29
    },
    "secondSource": {
@@ -65543,7 +66181,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -65627,6 +66265,9 @@
     }
    },
    "extraction": {
+    "lines": 31
+   },
+   "secondReading": {
     "lines": 31
    },
    "classLevels": true,
@@ -65951,7 +66592,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -66069,6 +66710,9 @@
       "reason": "running head on the next page"
      }
     ]
+   },
+   "secondReading": {
+    "lines": 39
    },
    "classLevels": true,
    "secondSource": {
@@ -66398,7 +67042,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -66483,6 +67127,21 @@
    },
    "extraction": {
     "lines": 27
+   },
+   "secondReading": {
+    "lines": 27,
+    "differs": [
+     {
+      "line": "Size and Type",
+      "pdfPage": 210,
+      "text": "Tiny Dragon",
+      "read": [
+       "|",
+       "|"
+      ],
+      "kind": "text"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -66902,7 +67561,7 @@
     "roundTrip": "pass",
     "checks": "flag",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "differs",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -66986,6 +67645,9 @@
     }
    },
    "extraction": {
+    "lines": 31
+   },
+   "secondReading": {
     "lines": 31
    },
    "secondSource": {
@@ -67271,7 +67933,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -67389,6 +68051,9 @@
       "reason": "page number"
      }
     ]
+   },
+   "secondReading": {
+    "lines": 26
    },
    "secondSource": {
     "kind": "srd",
@@ -67685,7 +68350,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -67769,6 +68434,9 @@
     }
    },
    "extraction": {
+    "lines": 23
+   },
+   "secondReading": {
     "lines": 23
    },
    "secondSource": {
@@ -68070,7 +68738,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -68154,6 +68822,9 @@
     }
    },
    "extraction": {
+    "lines": 27
+   },
+   "secondReading": {
     "lines": 27
    },
    "secondSource": {
@@ -68507,7 +69178,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -68591,6 +69262,9 @@
     }
    },
    "extraction": {
+    "lines": 27
+   },
+   "secondReading": {
     "lines": 27
    },
    "secondSource": {
@@ -68841,7 +69515,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -68925,6 +69599,9 @@
     }
    },
    "extraction": {
+    "lines": 28
+   },
+   "secondReading": {
     "lines": 28
    },
    "secondSource": {
@@ -69206,7 +69883,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -69290,6 +69967,9 @@
     }
    },
    "extraction": {
+    "lines": 28
+   },
+   "secondReading": {
     "lines": 28
    },
    "secondSource": {
@@ -69599,7 +70279,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -69683,6 +70363,9 @@
     }
    },
    "extraction": {
+    "lines": 25
+   },
+   "secondReading": {
     "lines": 25
    },
    "secondSource": {
@@ -69950,7 +70633,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -70034,6 +70717,9 @@
     }
    },
    "extraction": {
+    "lines": 35
+   },
+   "secondReading": {
     "lines": 35
    },
    "secondSource": {
@@ -70460,7 +71146,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -70545,6 +71231,21 @@
    },
    "extraction": {
     "lines": 27
+   },
+   "secondReading": {
+    "lines": 27,
+    "differs": [
+     {
+      "line": "Armor Class",
+      "pdfPage": 220,
+      "text": "Armor Class: 18 (–1 size, +1",
+      "read": [
+       "Armor Class: 18 (—1 size, +4",
+       "Armor Class: 18 (—1 size, +4"
+      ],
+      "kind": "numbers"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -70820,7 +71521,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "differs",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -70904,6 +71605,9 @@
     }
    },
    "extraction": {
+    "lines": 22
+   },
+   "secondReading": {
     "lines": 22
    },
    "secondSource": {
@@ -71156,7 +71860,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -71240,6 +71944,9 @@
     }
    },
    "extraction": {
+    "lines": 30
+   },
+   "secondReading": {
     "lines": 30
    },
    "secondSource": {
@@ -71494,7 +72201,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -71572,6 +72279,9 @@
     }
    },
    "extraction": {
+    "lines": 22
+   },
+   "secondReading": {
     "lines": 22
    },
    "secondSource": {
@@ -71792,7 +72502,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -71916,6 +72626,9 @@
       "reason": "page number"
      }
     ]
+   },
+   "secondReading": {
+    "lines": 27
    },
    "secondSource": {
     "kind": "srd",
@@ -72175,7 +72888,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -72259,6 +72972,9 @@
     }
    },
    "extraction": {
+    "lines": 35
+   },
+   "secondReading": {
     "lines": 35
    },
    "secondSource": {
@@ -72527,7 +73243,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -72611,6 +73327,9 @@
     }
    },
    "extraction": {
+    "lines": 29
+   },
+   "secondReading": {
     "lines": 29
    },
    "secondSource": {
@@ -72897,7 +73616,7 @@
     "roundTrip": "pass",
     "checks": "flag",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -72981,6 +73700,9 @@
     }
    },
    "extraction": {
+    "lines": 27
+   },
+   "secondReading": {
     "lines": 27
    },
    "secondSource": {
@@ -73273,7 +73995,7 @@
     "roundTrip": "pass",
     "checks": "flag",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -73357,6 +74079,9 @@
     }
    },
    "extraction": {
+    "lines": 23
+   },
+   "secondReading": {
     "lines": 23
    },
    "secondSource": {
@@ -73630,7 +74355,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -73714,6 +74439,9 @@
     }
    },
    "extraction": {
+    "lines": 29
+   },
+   "secondReading": {
     "lines": 29
    },
    "secondSource": {
@@ -73986,7 +74714,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -74070,6 +74798,9 @@
     }
    },
    "extraction": {
+    "lines": 28
+   },
+   "secondReading": {
     "lines": 28
    },
    "secondSource": {
@@ -74344,7 +75075,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -74428,6 +75159,9 @@
     }
    },
    "extraction": {
+    "lines": 25
+   },
+   "secondReading": {
     "lines": 25
    },
    "secondSource": {
@@ -74701,7 +75435,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -74785,6 +75519,9 @@
     }
    },
    "extraction": {
+    "lines": 33
+   },
+   "secondReading": {
     "lines": 33
    },
    "secondSource": {
@@ -75260,7 +75997,7 @@
     "roundTrip": "pass",
     "checks": "flag",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -75344,6 +76081,9 @@
     }
    },
    "extraction": {
+    "lines": 36
+   },
+   "secondReading": {
     "lines": 36
    },
    "secondSource": {
@@ -75822,7 +76562,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -75906,6 +76646,9 @@
     }
    },
    "extraction": {
+    "lines": 28
+   },
+   "secondReading": {
     "lines": 28
    },
    "secondSource": {
@@ -76421,7 +77164,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -76523,6 +77266,9 @@
     }
    },
    "extraction": {
+    "lines": 22
+   },
+   "secondReading": {
     "lines": 22
    },
    "secondSource": {
@@ -76748,7 +77494,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -76861,6 +77607,9 @@
       "reason": "page number"
      }
     ]
+   },
+   "secondReading": {
+    "lines": 24
    },
    "secondSource": {
     "kind": "srd",
@@ -77154,7 +77903,7 @@
     "roundTrip": "pass",
     "checks": "flag",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -77238,6 +77987,9 @@
     }
    },
    "extraction": {
+    "lines": 24
+   },
+   "secondReading": {
     "lines": 24
    },
    "secondSource": {
@@ -77476,7 +78228,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -77560,6 +78312,9 @@
     }
    },
    "extraction": {
+    "lines": 26
+   },
+   "secondReading": {
     "lines": 26
    },
    "secondSource": {
@@ -77880,7 +78635,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -77964,6 +78719,9 @@
     }
    },
    "extraction": {
+    "lines": 24
+   },
+   "secondReading": {
     "lines": 24
    },
    "secondSource": {
@@ -78184,7 +78942,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -78268,6 +79026,9 @@
     }
    },
    "extraction": {
+    "lines": 25
+   },
+   "secondReading": {
     "lines": 25
    },
    "secondSource": {
@@ -78648,7 +79409,7 @@
     "roundTrip": "pass",
     "checks": "flag",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -78766,6 +79527,9 @@
       "reason": "page number"
      }
     ]
+   },
+   "secondReading": {
+    "lines": 23
    },
    "secondSource": {
     "kind": "srd",
@@ -79029,7 +79793,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -79113,6 +79877,9 @@
     }
    },
    "extraction": {
+    "lines": 37
+   },
+   "secondReading": {
     "lines": 37
    },
    "secondSource": {
@@ -79486,7 +80253,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -79570,6 +80337,9 @@
     }
    },
    "extraction": {
+    "lines": 34
+   },
+   "secondReading": {
     "lines": 34
    },
    "secondSource": {
@@ -79879,7 +80649,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -79963,6 +80733,9 @@
     }
    },
    "extraction": {
+    "lines": 25
+   },
+   "secondReading": {
     "lines": 25
    },
    "secondSource": {
@@ -80227,7 +81000,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -80339,6 +81112,9 @@
       "reason": "running head on the next page"
      }
     ]
+   },
+   "secondReading": {
+    "lines": 51
    },
    "secondSource": {
     "kind": "srd",
@@ -80857,7 +81633,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -80941,6 +81717,9 @@
     }
    },
    "extraction": {
+    "lines": 35
+   },
+   "secondReading": {
     "lines": 35
    },
    "secondSource": {
@@ -81262,7 +82041,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -81347,6 +82126,21 @@
    },
    "extraction": {
     "lines": 34
+   },
+   "secondReading": {
+    "lines": 34,
+    "differs": [
+     {
+      "line": "Attack",
+      "pdfPage": 246,
+      "text": "(1d4) or javelin +1",
+      "read": [
+       "(1d4) or javelin +4",
+       "(1d4) or javelin +4"
+      ],
+      "kind": "numbers"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -81737,7 +82531,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "differs",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -81822,6 +82616,21 @@
    },
    "extraction": {
     "lines": 35
+   },
+   "secondReading": {
+    "lines": 35,
+    "differs": [
+     {
+      "line": "Size and Type",
+      "pdfPage": 253,
+      "text": "Medium Undead",
+      "read": [
+       "———",
+       "—"
+      ],
+      "kind": "numbers"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -82117,7 +82926,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "differs",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -82201,6 +83010,9 @@
     }
    },
    "extraction": {
+    "lines": 23
+   },
+   "secondReading": {
     "lines": 23
    },
    "secondSource": {
@@ -82554,7 +83366,7 @@
     "roundTrip": "pass",
     "checks": "flag",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -82638,6 +83450,9 @@
     }
    },
    "extraction": {
+    "lines": 33
+   },
+   "secondReading": {
     "lines": 33
    },
    "secondSource": {
@@ -82877,7 +83692,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -82961,6 +83776,9 @@
     }
    },
    "extraction": {
+    "lines": 32
+   },
+   "secondReading": {
     "lines": 32
    },
    "secondSource": {
@@ -83235,7 +84053,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -83319,6 +84137,9 @@
     }
    },
    "extraction": {
+    "lines": 25
+   },
+   "secondReading": {
     "lines": 25
    },
    "secondSource": {
@@ -83605,7 +84426,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -83727,6 +84548,9 @@
       "reason": "after a caption inside a field"
      }
     ]
+   },
+   "secondReading": {
+    "lines": 23
    },
    "secondSource": {
     "kind": "srd",
@@ -83974,7 +84798,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -84058,6 +84882,9 @@
     }
    },
    "extraction": {
+    "lines": 45
+   },
+   "secondReading": {
     "lines": 45
    },
    "secondSource": {
@@ -84476,7 +85303,7 @@
     "roundTrip": "pass",
     "checks": "flag",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -84602,6 +85429,9 @@
       "reason": "page number"
      }
     ]
+   },
+   "secondReading": {
+    "lines": 35
    },
    "secondSource": {
     "kind": "srd",
@@ -85069,7 +85899,7 @@
     "roundTrip": "pass",
     "checks": "flag",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -85195,6 +86025,9 @@
       "reason": "running head on the next page"
      }
     ]
+   },
+   "secondReading": {
+    "lines": 24
    },
    "secondSource": {
     "kind": "srd",
@@ -85466,7 +86299,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -85551,6 +86384,21 @@
    },
    "extraction": {
     "lines": 34
+   },
+   "secondReading": {
+    "lines": 34,
+    "differs": [
+     {
+      "line": "Base Attack/Grapple",
+      "pdfPage": 262,
+      "text": "+12/+25",
+      "read": [
+       "412/425",
+       "412/425"
+      ],
+      "kind": "numbers"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -85880,7 +86728,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "differs",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -85958,6 +86806,9 @@
     }
    },
    "extraction": {
+    "lines": 21
+   },
+   "secondReading": {
     "lines": 21
    },
    "secondSource": {
@@ -86217,7 +87068,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -86295,6 +87146,9 @@
     }
    },
    "extraction": {
+    "lines": 20
+   },
+   "secondReading": {
     "lines": 20
    },
    "secondSource": {
@@ -86521,7 +87375,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -86599,6 +87453,9 @@
     }
    },
    "extraction": {
+    "lines": 21
+   },
+   "secondReading": {
     "lines": 21
    },
    "secondSource": {
@@ -86947,7 +87804,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -87063,6 +87920,9 @@
       "reason": "running head on the next page"
      }
     ]
+   },
+   "secondReading": {
+    "lines": 20
    },
    "secondSource": {
     "kind": "srd",
@@ -87238,7 +88098,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -87316,6 +88176,9 @@
     }
    },
    "extraction": {
+    "lines": 20
+   },
+   "secondReading": {
     "lines": 20
    },
    "secondSource": {
@@ -87570,7 +88433,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -87648,6 +88511,9 @@
     }
    },
    "extraction": {
+    "lines": 21
+   },
+   "secondReading": {
     "lines": 21
    },
    "secondSource": {
@@ -87909,7 +88775,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -87987,6 +88853,9 @@
     }
    },
    "extraction": {
+    "lines": 21
+   },
+   "secondReading": {
     "lines": 21
    },
    "secondSource": {
@@ -88277,7 +89146,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -88396,6 +89265,9 @@
       "reason": "running head on the next page"
      }
     ]
+   },
+   "secondReading": {
+    "lines": 20
    },
    "secondSource": {
     "kind": "srd",
@@ -88619,7 +89491,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -88697,6 +89569,9 @@
     }
    },
    "extraction": {
+    "lines": 20
+   },
+   "secondReading": {
     "lines": 20
    },
    "secondSource": {
@@ -88916,7 +89791,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -88995,6 +89870,21 @@
    },
    "extraction": {
     "lines": 21
+   },
+   "secondReading": {
+    "lines": 21,
+    "differs": [
+     {
+      "line": "Saves",
+      "pdfPage": 270,
+      "text": "Saves: Fort +5, Ref +6, Will +1",
+      "read": [
+       "Saves: Fort +5, Ref +6, Will +4",
+       "Saves: Fort +5, Ref +6, Will +4"
+      ],
+      "kind": "numbers"
+     }
+    ]
    },
    "secondSource": {
     "kind": "srd",
@@ -89219,7 +90109,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "differs",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -89297,6 +90187,9 @@
     }
    },
    "extraction": {
+    "lines": 21
+   },
+   "secondReading": {
     "lines": 21
    },
    "secondSource": {
@@ -89650,7 +90543,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -89728,6 +90621,9 @@
     }
    },
    "extraction": {
+    "lines": 20
+   },
+   "secondReading": {
     "lines": 20
    },
    "secondSource": {
@@ -89972,7 +90868,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -90050,6 +90946,9 @@
     }
    },
    "extraction": {
+    "lines": 20
+   },
+   "secondReading": {
     "lines": 20
    },
    "secondSource": {
@@ -90334,7 +91233,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -90412,6 +91311,9 @@
     }
    },
    "extraction": {
+    "lines": 22
+   },
+   "secondReading": {
     "lines": 22
    },
    "secondSource": {
@@ -90705,7 +91607,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -90783,6 +91685,9 @@
     }
    },
    "extraction": {
+    "lines": 21
+   },
+   "secondReading": {
     "lines": 21
    },
    "secondSource": {
@@ -91013,7 +91918,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -91091,6 +91996,9 @@
     }
    },
    "extraction": {
+    "lines": 20
+   },
+   "secondReading": {
     "lines": 20
    },
    "secondSource": {
@@ -91320,7 +92228,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -91398,6 +92306,9 @@
     }
    },
    "extraction": {
+    "lines": 20
+   },
+   "secondReading": {
     "lines": 20
    },
    "secondSource": {
@@ -91614,7 +92525,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -91692,6 +92603,9 @@
     }
    },
    "extraction": {
+    "lines": 21
+   },
+   "secondReading": {
     "lines": 21
    },
    "secondSource": {
@@ -91994,7 +92908,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -92072,6 +92986,9 @@
     }
    },
    "extraction": {
+    "lines": 21
+   },
+   "secondReading": {
     "lines": 21
    },
    "secondSource": {
@@ -92355,7 +93272,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -92433,6 +93350,9 @@
     }
    },
    "extraction": {
+    "lines": 21
+   },
+   "secondReading": {
     "lines": 21
    },
    "secondSource": {
@@ -92705,7 +93625,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -92783,6 +93703,9 @@
     }
    },
    "extraction": {
+    "lines": 21
+   },
+   "secondReading": {
     "lines": 21
    },
    "secondSource": {
@@ -93008,7 +93931,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -93086,6 +94009,9 @@
     }
    },
    "extraction": {
+    "lines": 21
+   },
+   "secondReading": {
     "lines": 21
    },
    "secondSource": {
@@ -93311,7 +94237,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -93389,6 +94315,9 @@
     }
    },
    "extraction": {
+    "lines": 22
+   },
+   "secondReading": {
     "lines": 22
    },
    "secondSource": {
@@ -93634,7 +94563,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -93712,6 +94641,9 @@
     }
    },
    "extraction": {
+    "lines": 20
+   },
+   "secondReading": {
     "lines": 20
    },
    "secondSource": {
@@ -93942,7 +94874,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -94020,6 +94952,9 @@
     }
    },
    "extraction": {
+    "lines": 21
+   },
+   "secondReading": {
     "lines": 21
    },
    "secondSource": {
@@ -94295,7 +95230,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -94406,6 +95341,9 @@
       "reason": "running head on the next page"
      }
     ]
+   },
+   "secondReading": {
+    "lines": 22
    },
    "secondSource": {
     "kind": "srd",
@@ -94673,7 +95611,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -94751,6 +95689,9 @@
     }
    },
    "extraction": {
+    "lines": 22
+   },
+   "secondReading": {
     "lines": 22
    },
    "secondSource": {
@@ -94996,7 +95937,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -95074,6 +96015,9 @@
     }
    },
    "extraction": {
+    "lines": 20
+   },
+   "secondReading": {
     "lines": 20
    },
    "secondSource": {
@@ -95393,7 +96337,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -95471,6 +96415,9 @@
     }
    },
    "extraction": {
+    "lines": 21
+   },
+   "secondReading": {
     "lines": 21
    },
    "secondSource": {
@@ -95710,7 +96657,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -95788,6 +96735,9 @@
     }
    },
    "extraction": {
+    "lines": 20
+   },
+   "secondReading": {
     "lines": 20
    },
    "secondSource": {
@@ -96014,7 +96964,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -96092,6 +97042,9 @@
     }
    },
    "extraction": {
+    "lines": 20
+   },
+   "secondReading": {
     "lines": 20
    },
    "secondSource": {
@@ -96417,7 +97370,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -96495,6 +97448,9 @@
     }
    },
    "extraction": {
+    "lines": 21
+   },
+   "secondReading": {
     "lines": 21
    },
    "secondSource": {
@@ -96716,7 +97672,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -96794,6 +97750,9 @@
     }
    },
    "extraction": {
+    "lines": 21
+   },
+   "secondReading": {
     "lines": 21
    },
    "secondSource": {
@@ -97074,7 +98033,7 @@
     "roundTrip": "pass",
     "checks": "flag",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -97182,6 +98141,9 @@
       "reason": "running head on the next page"
      }
     ]
+   },
+   "secondReading": {
+    "lines": 22
    },
    "secondSource": {
     "kind": "srd",
@@ -97461,7 +98423,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -97539,6 +98501,9 @@
     }
    },
    "extraction": {
+    "lines": 21
+   },
+   "secondReading": {
     "lines": 21
    },
    "secondSource": {
@@ -97832,7 +98797,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -97910,6 +98875,9 @@
     }
    },
    "extraction": {
+    "lines": 20
+   },
+   "secondReading": {
     "lines": 20
    },
    "secondSource": {
@@ -98126,7 +99094,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -98204,6 +99172,9 @@
     }
    },
    "extraction": {
+    "lines": 20
+   },
+   "secondReading": {
     "lines": 20
    },
    "secondSource": {
@@ -98416,7 +99387,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -98494,6 +99465,9 @@
     }
    },
    "extraction": {
+    "lines": 21
+   },
+   "secondReading": {
     "lines": 21
    },
    "secondSource": {
@@ -98725,7 +99699,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -98803,6 +99777,9 @@
     }
    },
    "extraction": {
+    "lines": 21
+   },
+   "secondReading": {
     "lines": 21
    },
    "secondSource": {
@@ -99113,7 +100090,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -99191,6 +100168,9 @@
     }
    },
    "extraction": {
+    "lines": 20
+   },
+   "secondReading": {
     "lines": 20
    },
    "secondSource": {
@@ -99458,7 +100438,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -99568,6 +100548,9 @@
       "reason": "running head on the next page"
      }
     ]
+   },
+   "secondReading": {
+    "lines": 20
    },
    "secondSource": {
     "kind": "srd",
@@ -99796,7 +100779,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -99874,6 +100857,9 @@
     }
    },
    "extraction": {
+    "lines": 21
+   },
+   "secondReading": {
     "lines": 21
    },
    "secondSource": {
@@ -100124,7 +101110,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -100202,6 +101188,9 @@
     }
    },
    "extraction": {
+    "lines": 21
+   },
+   "secondReading": {
     "lines": 21
    },
    "secondSource": {
@@ -100465,7 +101454,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -100543,6 +101532,9 @@
     }
    },
    "extraction": {
+    "lines": 20
+   },
+   "secondReading": {
     "lines": 20
    },
    "secondSource": {
@@ -100804,7 +101796,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -100882,6 +101874,9 @@
     }
    },
    "extraction": {
+    "lines": 22
+   },
+   "secondReading": {
     "lines": 22
    },
    "secondSource": {
@@ -101161,7 +102156,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -101278,6 +102273,9 @@
       "reason": "running head on the next page"
      }
     ]
+   },
+   "secondReading": {
+    "lines": 23
    },
    "secondSource": {
     "kind": "srd",
@@ -101569,7 +102567,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "explained",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -101678,6 +102676,9 @@
       "reason": "running head on the next page"
      }
     ]
+   },
+   "secondReading": {
+    "lines": 22
    },
    "secondSource": {
     "kind": "srd",
@@ -101925,7 +102926,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -102003,6 +103004,9 @@
     }
    },
    "extraction": {
+    "lines": 20
+   },
+   "secondReading": {
     "lines": 20
    },
    "secondSource": {
@@ -102164,7 +103168,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -102242,6 +103246,9 @@
     }
    },
    "extraction": {
+    "lines": 20
+   },
+   "secondReading": {
     "lines": 20
    },
    "secondSource": {
@@ -102567,7 +103574,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -102645,6 +103652,9 @@
     }
    },
    "extraction": {
+    "lines": 24
+   },
+   "secondReading": {
     "lines": 24
    },
    "secondSource": {
@@ -102921,7 +103931,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -102999,6 +104009,9 @@
     }
    },
    "extraction": {
+    "lines": 22
+   },
+   "secondReading": {
     "lines": 22
    },
    "secondSource": {
@@ -103247,7 +104260,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -103325,6 +104338,9 @@
     }
    },
    "extraction": {
+    "lines": 20
+   },
+   "secondReading": {
     "lines": 20
    },
    "secondSource": {
@@ -103567,7 +104583,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -103645,6 +104661,9 @@
     }
    },
    "extraction": {
+    "lines": 20
+   },
+   "secondReading": {
     "lines": 20
    },
    "secondSource": {
@@ -103909,7 +104928,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -103990,6 +105009,9 @@
     }
    },
    "extraction": {
+    "lines": 21
+   },
+   "secondReading": {
     "lines": 21
    },
    "secondSource": {
@@ -104222,7 +105244,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -104300,6 +105322,9 @@
     }
    },
    "extraction": {
+    "lines": 20
+   },
+   "secondReading": {
     "lines": 20
    },
    "secondSource": {
@@ -104502,7 +105527,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -104580,6 +105605,9 @@
     }
    },
    "extraction": {
+    "lines": 21
+   },
+   "secondReading": {
     "lines": 21
    },
    "secondSource": {
@@ -104853,7 +105881,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "all"
    }
@@ -104934,6 +105962,9 @@
     }
    },
    "extraction": {
+    "lines": 21
+   },
+   "secondReading": {
     "lines": 21
    },
    "secondSource": {
@@ -105143,7 +106174,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }
@@ -105221,6 +106252,9 @@
     }
    },
    "extraction": {
+    "lines": 20
+   },
+   "secondReading": {
     "lines": 20
    },
    "secondSource": {
@@ -105458,7 +106492,7 @@
     "roundTrip": "pass",
     "checks": "pass",
     "secondSource": "match",
-    "secondReading": "none",
+    "secondReading": "agree",
     "pageReview": "none",
     "rulings": "none"
    }

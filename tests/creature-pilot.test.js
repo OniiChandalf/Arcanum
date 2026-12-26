@@ -259,10 +259,14 @@ test('schema version 2: stat block formats, an optional typed second source', as
  assert.throws(()=>buildMonsterPilot({...inputs,config:{...inputs.config,format:'classic-3.0'}}),/No stat block reader for this format/);
  assert.match(validateCreatureImport({...inputs.config,format:'statblock-3.5'})[0],/not a verified stat block format/);
  assert.ok(validateCreatureFile({...committed,format:'classic-3.0'}).some(e=>/format/.test(e)));
- // A record without a second source is valid, but not consistent.
+ // A record without a second source is valid, but consistent only with an
+ // agreeing second reading of every line.
  const gorgon=get(committed,'Gorgon'),ape=structuredClone(get(committed,'Ape'));
  assert.equal(ape.status,'consistent');
- delete ape.secondSource;
+ delete ape.secondSource;ape.verification.secondSource='none';
+ assert.equal(ape.verification.secondReading,'agree');
+ assert.deepEqual(validateCreatureRecord(ape,'monster-manual'),[]);
+ delete ape.secondReading;ape.verification.secondReading='none';
  assert.ok(validateCreatureRecord(ape,'monster-manual').some(e=>/consistent without a second source/.test(e)));
  const reviewed={...structuredClone(gorgon)};delete reviewed.secondSource;reviewed.verification.secondSource='none';
  assert.deepEqual(validateCreatureRecord(reviewed,'monster-manual'),[]);
@@ -358,11 +362,15 @@ test('every stat block accounts for all lines it spans; removed lines carry a re
 test('verification facets state what each kind of evidence shows', ()=>{
  const s=committed.summary.verification;
  assert.equal(s.roundTrip.pass,committed.creatures.length);
- assert.equal(s.secondReading.none,committed.creatures.length);
+ // The committed second reading (two OCR passes of the owner's PDF) covers every block.
+ assert.deepEqual(s.secondReading,{agree:251,differs:18});
+ assert.ok(committed.creatures.every(c=>c.secondReading&&!c.secondReading.notRead));
+ // With the SRD as second source, a differing line is recorded, not a review reason.
+ assert.ok(committed.creatures.filter(c=>c.secondReading.differs).every(c=>c.status!=='review'));
  assert.equal(s.parse.unparsed||0,committed.creatures.filter(c=>c.unparsed).length);
  assert.equal(unruled().summary.verification.parse.unparsed,9);
  const gorgon=get(committed,'Gorgon');
- assert.deepEqual(gorgon.verification,{extraction:'complete',parse:'complete',roundTrip:'pass',checks:'flag',secondSource:'match',secondReading:'none',pageReview:'none',rulings:'all'});
+ assert.deepEqual(gorgon.verification,{extraction:'complete',parse:'complete',roundTrip:'pass',checks:'flag',secondSource:'match',secondReading:'agree',pageReview:'none',rulings:'all'});
  assert.equal(get(unruled(),'Gorgon').verification.rulings,'none');
  assert.equal(get(committed,'Rat Swarm').verification.rulings,'all');
  assert.equal(get(withRulings(inputs.config.rulings.filter(r=>r.decidedBy==='owner')),'Rat Swarm').verification.rulings,'some');
