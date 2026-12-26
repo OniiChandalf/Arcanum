@@ -2039,6 +2039,8 @@
    }
   ]
  },
+ "rulingsNote": "DM rulings on review reasons (ARCANUM_RULES_ISSUES.md, CRE-003). Each entry: id, target, the review reasons it settles exactly as the build reports them, decision printed-stands (the printed values stand) or corrected (corrections replace lines of the text the statistics are read from), basis campaign-ruling, decidedBy owner, decided date, issue, rule (the decision in words), optional sources. Only the owner decides; an entry is recorded here only from the owner's own decision. A ruling that names a review reason the build no longer produces fails the build.",
+ "rulings": [],
  "generalErrata": [
   {
    "id": "damage-reduction",

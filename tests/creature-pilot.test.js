@@ -77,7 +77,7 @@ test('official errata: replaced stat blocks, bonus feats and interpretations', (
  assert.ok(erratum.changes.length);
  const pseudodragon=get(committed,'Pseudodragon');
  assert.ok(pseudodragon.statistics.feats.some(f=>f.name==='Weapon Finesse'&&f.bonus));
- assert.ok(get(committed,'Bat Swarm').reviewReasons.includes('errata interpretation'));
+ assert.ok(get(committed,'Bat Swarm').reviewReasons.includes('errata interpretation (mm-2006.swarm.bat-swarm)'));
  assert.ok(committed.excluded.some(e=>e.name==='monster-manual.gelatinous-cube'&&/errata target out of scope/.test(e.reason)));
 });
 
@@ -138,4 +138,58 @@ test('review fixes: advancement, special ability enumerations, armored speeds an
  const storm=get(committed,'Storm Giant').statistics.speed;
  assert.deepEqual([storm.condition,storm.modes.map(m=>m.mode+' '+m.feet),storm.base.map(m=>m.mode+' '+m.feet)],['in breastplate',['land 35','swim 30'],['land 50','swim 40']]);
  for(const name of ['Lantern Archon','Lemure','Kolyarut'])assert.equal(get(committed,name).status,'consistent',name);
+});
+
+// Example rulings for the tests only. Real rulings are the owner's decisions
+// and are recorded in the import file only from the owner's own words.
+const ruling=(over)=>({id:'test.ruling',target:'monster-manual.gorgon',reasons:['check flag (hp-average)'],decision:'printed-stands',basis:'campaign-ruling',decidedBy:'owner',decided:'2026-12-26',issue:'CRE-003',rule:'Test ruling.',...over});
+const withRulings=list=>buildMonsterPilot({...inputs,config:{...inputs.config,rulings:list}});
+
+test('DM rulings: printed values stand, corrected lines are evaluated again, and the status follows', ()=>{
+ assert.deepEqual(inputs.config.rulings,[],'no ruling is recorded without the owner');
+ const stands=withRulings([ruling()]);
+ const gorgon=get(stands,'Gorgon');
+ assert.equal(gorgon.status,'ruled');
+ assert.equal(gorgon.reviewReasons,undefined);
+ assert.equal(gorgon.checks.flags[0].id,'hp-average','the flag stays recorded');
+ assert.deepEqual(gorgon.rulings.map(r=>[r.id,r.decision]),[['test.ruling','printed-stands']]);
+ assert.equal(stands.summary.ruled,1);
+ assert.equal(stands.summary.review,fresh.summary.review-1);
+ assert.deepEqual(validateCreatureFile(stands),[]);
+ // A correction replaces the line the statistics are read from; the cited
+ // line keeps the printed text.
+ const golem=get(withRulings([ruling({id:'test.golem',target:'monster-manual.iron-golem',decision:'corrected',corrections:[{line:'Base Attack/Grapple',text:'+13/+28'}],reasons:['check flag (base-attack)','check flag (grapple)','check flag (attack-1-1-bonus)']})]),'Iron Golem');
+ assert.equal(golem.status,'ruled');
+ assert.equal(golem.statistics.baseAttack,13);
+ assert.equal(golem.lines['Base Attack/Grapple'].text,'+12/+28');
+ assert.deepEqual(golem.checks.flags,[]);
+ // Settling one of several reasons leaves the creature in review.
+ const partial=get(withRulings([ruling({id:'test.golem',target:'monster-manual.iron-golem',reasons:['check flag (base-attack)']})]),'Iron Golem');
+ assert.equal(partial.status,'review');
+ assert.deepEqual(partial.reviewReasons,['check flag (attack-1-1-bonus)','check flag (grapple)']);
+ // A correction that raises a new question keeps the creature in review.
+ const shifted=get(withRulings([ruling({decision:'corrected',corrections:[{line:'Hit Dice',text:'8d10+30 (74 hp)'}]})]),'Gorgon');
+ assert.equal(shifted.status,'review');
+ assert.deepEqual(shifted.reviewReasons,['check flag (hp-bonus)']);
+ assert.equal(shifted.statistics.hitDice.hp,74);
+});
+
+test('DM rulings: stale, unknown or ineffective rulings fail the build; incomplete rulings fail validation', ()=>{
+ assert.throws(()=>withRulings([ruling({reasons:['check flag (save-fort)']})]),/does not occur/);
+ assert.throws(()=>withRulings([ruling({target:'monster-manual.tarrasque-2'})]),/outside the pilot/);
+ assert.throws(()=>withRulings([ruling({decision:'corrected',corrections:[{line:'Hit Dice',text:'8d10+40 (86 hp)'}]})]),/does not settle/);
+ assert.throws(()=>withRulings([ruling({decision:'corrected',corrections:[{line:'Hit Dice',text:'8d10+40 (85 hp)'}]})]),/does not change/);
+ assert.throws(()=>withRulings([ruling(),ruling({id:'test.twice'})]),/two rulings/);
+ const errors=r=>validateCreatureImport({...inputs.config,rulings:[r]});
+ assert.deepEqual(errors(ruling()),[]);
+ assert.ok(errors(ruling({decided:'26.12.2026'})).some(e=>/decided/.test(e)));
+ assert.ok(errors(ruling({decidedBy:'claude'})).some(e=>/decidedBy/.test(e)));
+ assert.ok(errors(ruling({corrections:[{line:'Hit Dice',text:'x'}]})).some(e=>/corrections belong/.test(e)));
+ assert.ok(errors(ruling({decision:'corrected'})).some(e=>/corrections belong/.test(e)));
+ assert.ok(errors(ruling({decision:'corrected',corrections:[{line:'Hit Points',text:'x'}]})).some(e=>/correction/.test(e)));
+ assert.ok(errors(ruling({basis:'book-rule'})).some(e=>/basis/.test(e)));
+ assert.ok(errors(ruling({target:'gorgon'})).some(e=>/target/.test(e)));
+ const record={...get(fresh,'Gorgon'),status:'ruled'};
+ delete record.reviewReasons;
+ assert.ok(validateCreatureRecord(record,'monster-manual').some(e=>/ruled needs rulings/.test(e)));
 });

@@ -742,7 +742,8 @@ Conflicts: stat block versus descriptive text precedence differs between the Mon
 | Source verification | — | second source: every line compared with the bundled Revised 3.5 SRD; 212 identical, 57 with classified differences only; 61 quoted rule passages (MM Tables 4–1 and 7–1, PHB Table 3–1, Rules Compendium p. 101 and others) and 118 quoted errata, heading and adjustment passages checked by the build preflight; round-trip invariant on every parsed line |
 | Deterministic support | — | consistency checks for hit points, hit die, base attack, grapple, armor class, initiative, saves, feat count, natural attacks, space and reach: 4,829 pass, 31 flag, 173 skipped; 232 creatures consistent, 37 for DM review (CRE-003) |
 | Independent review | — | done 26 Dec 2026: approach sound; findings B1–B5 and R1–R6 fixed; A1–A6 open before Monster Manual II–V (CRE-007) |
-| Automated evidence | — | `tests/creature-statblock.test.js` (14), `tests/creature-checks.test.js` (10), `tests/creature-pilot.test.js` (11); preflight regenerates the creature file and fails on any difference |
+| DM rulings | — | `rulings` list in the import file, applied by the build (status `ruled`); none recorded yet (CRE-003) |
+| Automated evidence | — | `tests/creature-statblock.test.js` (14), `tests/creature-checks.test.js` (10), `tests/creature-pilot.test.js` (13); preflight regenerates the creature file and fails on any difference |
 | App | — | unchanged: no creature data is shipped or shown yet |
 
-Unsupported (CRE-004, CRE-006, CRE-007): multi-column and interleaved blocks, creatures without an SRD stat block, templates, true dragons, damage dice structure, skill, CR and level adjustment checks, special attack and quality mechanics, DM rulings, Monster Manual II–V.
+Unsupported (CRE-004, CRE-006, CRE-007): multi-column and interleaved blocks, creatures without an SRD stat block, templates, true dragons, damage dice structure, skill, CR and level adjustment checks, special attack and quality mechanics, Monster Manual II–V.

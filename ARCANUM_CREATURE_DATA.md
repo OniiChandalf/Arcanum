@@ -40,7 +40,8 @@ Decided per the review's recommendation (owner rule of 26 Dec 2026: a recommenda
 - `statistics`: size, type, subtypes, augmented type, hit dice (`dice`, `bonus`, `hp`), initiative, speed modes with maneuverability (with an armor `condition` and the `base` modes where armor lowers the speed), armor class (total, typed components, touch, flat-footed or null), base attack, grapple (null for "—"), attack and full attack options (each a list of attacks: count, weapon, bonuses, kind, damage text, footnote), space and reach in feet, special attacks and qualities (an enumeration after "immunity to", "resistance to" or "vulnerability to" stays one entry), saves, abilities (null for "—"), skills, feats (with bonus-feat marker), environment, organization, challenge rating, treasure, alignment, advancement ranges (`max` null for an open-ended range such as "49+ HD"), level adjustment.
 - `unparsed`: parts the parser could not read (sends the creature to review).
 - `checks`: `summary`, `pass` (check ids), `flags` (`id`, `expected`, `actual`, `detail`), `skipped` (`id`, `detail`), `adjusted` (check, adjustment id, value).
-- `status`: `consistent` (no flag, nothing unparsed, every SRD difference explained) or `review` with `reviewReasons` naming the line or check.
+- `rulings`: DM rulings that settle review reasons of this creature (see DM rulings).
+- `status`: `consistent` (no flag, nothing unparsed, every SRD difference explained), `review` with `reviewReasons` naming the line, check, erratum or adjustment, or `ruled` (every review reason settled by a DM ruling).
 
 Damage dice are kept as printed text and are not yet structured; skills, challenge rating and level adjustment are not checked.
 
@@ -51,6 +52,27 @@ Each check states expected and printed values and the rule keys it used; every r
 Interpretations recorded in code: "the primary weapon or weapons is given first" is read as the leading attacks that share the first attack's bonus; an elemental with two element subtypes uses the good save of one of them, chosen jointly; manufactured weapon attacks and attacks with a footnote (other than animals) are skipped.
 
 **Adjustments** are reviewed, creature-specific modifiers that the creature's own description says are already included in its statistics block. Each cites its page and changes only the expected value of the named checks: racial grapple bonuses (choker, squid, giant squid), the nightshades' desecrating aura (+2 on attacks, damage and saves, +2 hit points per HD), the nymph's unearthly grace, the derro's madness, the phasm's resilient and the night hag's heartstone. An adjustment marked as an interpretation sends the creature to review: the nightshades' printed grapple bonuses also carry the aura's +2, which the text does not name; "A grapple check is like a melee attack roll" (PHB p. 156) supports it, and the DM rules.
+
+## DM rulings (CRE-003, review item A2)
+
+Review cases are the DM's to decide. A decision is recorded in the `rulings` list of the import file, in the form the other rules data use for campaign rulings:
+
+```json
+{"id": "mm.ruling.iron-golem.base-attack", "target": "monster-manual.iron-golem",
+ "reasons": ["check flag (base-attack)", "check flag (grapple)", "check flag (attack-1-1-bonus)"],
+ "decision": "corrected", "corrections": [{"line": "Base Attack/Grapple", "text": "+13/+28"}],
+ "basis": "campaign-ruling", "decidedBy": "owner", "decided": "2026-12-26", "issue": "CRE-003",
+ "rule": "The decision in words."}
+```
+
+(The example shows the shape only; it is not a ruling.)
+
+- `reasons` are the review reasons exactly as the build reports them in `reviewReasons`.
+- `printed-stands`: the printed values stand; the flags stay recorded in `checks`.
+- `corrected`: each correction replaces a line of the text the statistics are read from (the cited line keeps the printed text); the build reads, applies errata and checks again. The named reasons must be gone afterwards; a reason the correction introduces stays open.
+- The status is `ruled` when every review reason is settled, otherwise `review` with the open reasons. The rulings are copied into the record.
+- A ruling whose reason no longer occurs (a changed page, parser or erratum), whose target is not a pilot creature, or whose correction changes nothing or does not settle its reason fails the build; two rulings may not settle the same reason or correct the same line.
+- Only the owner decides; an entry is recorded only from the owner's own words. The list is empty until then.
 
 ## Precedence (CRE-002)
 
@@ -74,8 +96,8 @@ Every heading of the form "<creature> Monster Manual, page N" on the errata page
 
 ## Monster Manual pilot result (review item 12)
 
-376 stat blocks found on pages 8–289; 290 single-column blocks read; 71 multi-column blocks, 9 blocks interleaved with another block in the text layer and 6 template or rules blocks not read. 269 creatures with an SRD stat block; 21 without one in the bundled SRD (excluded, listed in the file). 212 match the SRD line by line, 57 have only classified differences. Errata applied to 32 creatures (16 Weapon Finesse bonus feats, 2 replaced stat blocks, bat and spider swarm immunity, hellwasp swarm maneuverability, Change Shape for 10 creatures, the gibbering mouther's swallow whole); remaining descriptive-text errata noted for 21. **232 consistent, 37 review.** Checks: 4,829 pass, 31 flag, 173 skipped. The review cases are listed in `ARCANUM_RULES_ISSUES.md` (CRE-003). "Consistent" means no flag, nothing unparsed and every SRD difference explained; damage dice, skills, CR, LA, speed and special abilities are not checked, so it does not mean "verified".
+376 stat blocks found on pages 8–289; 290 single-column blocks read; 71 multi-column blocks, 9 blocks interleaved with another block in the text layer and 6 template or rules blocks not read. 269 creatures with an SRD stat block; 21 without one in the bundled SRD (excluded, listed in the file). 212 match the SRD line by line, 57 have only classified differences. Errata applied to 32 creatures (16 Weapon Finesse bonus feats, 2 replaced stat blocks, bat and spider swarm immunity, hellwasp swarm maneuverability, Change Shape for 10 creatures, the gibbering mouther's swallow whole); remaining descriptive-text errata noted for 21. **232 consistent, 37 review, 0 ruled.** Checks: 4,829 pass, 31 flag, 173 skipped. The review cases are listed in `ARCANUM_RULES_ISSUES.md` (CRE-003). "Consistent" means no flag, nothing unparsed and every SRD difference explained; damage dice, skills, CR, LA, speed and special abilities are not checked, so it does not mean "verified".
 
 ## Not covered yet
 
-Multi-column and interleaved blocks; creatures without a second source; templates; DM rulings on review cases (no place to record them yet); Monster Manual II–V, which first need the review's items A1–A6 (verification without a second source, DM rulings, schema version 2, edition-specific check rules, a generalized build, creature IDs in the catalog stability gate; CRE-007) (MM II is D&D 3.0 and needs the Accessory Update, SRC-007; MM IV needs OCR normalization, SRC-008; MM III precedence differs, CRE-002); damage dice structure, skill totals, challenge rating and level adjustment checks; special attack and quality mechanics; any use in the app (DM combat tracker, companions, summoning, wild shape).
+Multi-column and interleaved blocks; creatures without a second source; templates; the DM's decisions on the 37 review cases (the place for them exists, none is recorded yet); Monster Manual II–V, which first need the review's items A1, A3–A6 (verification without a second source, schema version 2, edition-specific check rules, a generalized build, creature IDs in the catalog stability gate; CRE-007) (MM II is D&D 3.0 and needs the Accessory Update, SRC-007; MM IV needs OCR normalization, SRC-008; MM III precedence differs, CRE-002); damage dice structure, skill totals, challenge rating and level adjustment checks; special attack and quality mechanics; any use in the app (DM combat tracker, companions, summoning, wild shape).

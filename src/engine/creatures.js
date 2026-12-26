@@ -7,7 +7,8 @@
 //  - the comparison with a second source (srd),
 //  - official errata applied on top of the printed lines (errata),
 //  - the structured statistics read from the lines (statistics),
-//  - deterministic consistency checks (checks) and a status.
+//  - deterministic consistency checks (checks),
+//  - DM rulings on review reasons (rulings) and a status.
 // Values are never changed by a check: a flag sends the creature to review.
 // See ARCANUM_CREATURE_DATA.md for the field reference and the verification
 // path.
@@ -16,7 +17,13 @@ import {CLASSIC_LABELS,SIZES,TYPES,ABILITIES,MOVEMENT_MODES,MANEUVERABILITY,AC_C
 
 export const CREATURE_SCHEMA_VERSION=1;
 export const LINE_LABELS=['Size and Type',...CLASSIC_LABELS];
-export const CREATURE_STATUSES=['consistent','review'];
+// consistent: no review reason; review: at least one review reason without a
+// DM ruling; ruled: every review reason settled by a DM ruling.
+export const CREATURE_STATUSES=['consistent','review','ruled'];
+// printed-stands keeps the printed values; corrected replaces lines of the
+// text the statistics are read from.
+export const RULING_DECISIONS=['printed-stands','corrected'];
+const DATE=/^\d{4}-\d{2}-\d{2}$/;
 export const SRD_AGREEMENTS=['match','explained','differs'];
 // srd-editorial, srd-wording and srd-defect keep the printed line;
 // text-layer and printing read the statistics from the corrected text.
@@ -154,7 +161,7 @@ export function validateCreatureRecord(r,bookId){
  const errors=[];
  const where=r?.id||'creature';
  if(!isObj(r))return ['creature: not an object'];
- only(r,['id','name','heading','source','lines','classLevels','srd','errata','textErrata','statistics','unparsed','checks','status','reviewReasons'],where,errors);
+ only(r,['id','name','heading','source','lines','classLevels','srd','errata','textErrata','statistics','unparsed','checks','rulings','status','reviewReasons'],where,errors);
  if(!isStr(r.id)||!r.id.startsWith(bookId+'.')||!SLUG.test(r.id.slice(bookId.length+1)))errors.push(where+': id must be <bookId>.<slug>');
  if(!nonEmpty(r.name)||!nonEmpty(r.heading))errors.push(where+': name/heading');
  validatePageCitation(r.source,where+' source',errors);
@@ -206,8 +213,13 @@ export function validateCreatureRecord(r,bookId){
  if(!CREATURE_STATUSES.includes(r.status))errors.push(where+': status');
  const reasons=r.reviewReasons;
  if(r.status==='review'&&!(Array.isArray(reasons)&&reasons.length&&reasons.every(nonEmpty)))errors.push(where+': review needs reasons');
+ if(r.rulings!==undefined){
+  if(!Array.isArray(r.rulings)||!r.rulings.length)errors.push(where+': rulings');
+  else for(const x of r.rulings)validateRuling(x,where+' ruling '+(x?.id||''),errors,{record:true});
+ }
+ if(r.status==='ruled'&&(reasons!==undefined||r.rulings===undefined))errors.push(where+': ruled needs rulings and no open review reasons');
  if(r.status==='consistent'){
-  if(reasons!==undefined)errors.push(where+': consistent with review reasons');
+  if(reasons!==undefined||r.rulings!==undefined)errors.push(where+': consistent with review reasons or rulings');
   if(r.checks?.flags?.length||r.unparsed||srd?.agreement==='differs')errors.push(where+': consistent despite a flag, unparsed text or an unexplained SRD difference');
  }
  return errors;
@@ -227,7 +239,7 @@ export function validateCreatureFile(file){
  const s=file.summary||{};
  const count=f=>file.creatures.filter(f).length;
  if(s.creatures!==file.creatures.length)errors.push('Summary: creature count');
- if(s.consistent!==count(c=>c.status==='consistent')||s.review!==count(c=>c.status==='review'))errors.push('Summary: status counts');
+ if(s.consistent!==count(c=>c.status==='consistent')||s.review!==count(c=>c.status==='review')||s.ruled!==count(c=>c.status==='ruled'))errors.push('Summary: status counts');
  if(!Array.isArray(file.excluded))errors.push('excluded must be a list');
  else for(const e of file.excluded)if(!nonEmpty(e.reason))errors.push('Excluded entry without reason');
  return errors;
@@ -241,6 +253,29 @@ export function collectQuotes(value,path='',out=[]){
   else for(const [k,v] of Object.entries(value))collectQuotes(v,path?`${path}.${k}`:k,out);
  }
  return out;
+}
+
+// A DM ruling on review reasons of one creature: a dated campaign ruling by
+// the owner, in the form the other rules data use for campaign rulings.
+export function validateRuling(x,where,errors=[],{record=false}={}){
+ if(!isObj(x)){errors.push(where+': not an object');return errors;}
+ only(x,record?['id','decision','reasons','corrections','decidedBy','decided','issue','rule']:['id','target','decision','reasons','corrections','basis','decidedBy','decided','issue','rule','sources'],where,errors);
+ if(!nonEmpty(x.id))errors.push(where+': id');
+ if(!RULING_DECISIONS.includes(x.decision))errors.push(where+': decision');
+ if(!Array.isArray(x.reasons)||!x.reasons.length||!x.reasons.every(nonEmpty)||new Set(x.reasons).size!==x.reasons.length)errors.push(where+': reasons');
+ if((x.decision==='corrected')!==(x.corrections!==undefined))errors.push(where+': corrections belong to corrected rulings');
+ if(x.corrections!==undefined){
+  if(!Array.isArray(x.corrections)||!x.corrections.length)errors.push(where+': corrections');
+  else for(const c of x.corrections){
+   if(!isObj(c)||!LINE_LABELS.includes(c.line)||!nonEmpty(c.text)||Object.keys(c).some(k=>k!=='line'&&k!=='text'))errors.push(where+': correction');
+  }
+ }
+ if(!record&&x.basis!=='campaign-ruling')errors.push(where+': basis must be campaign-ruling');
+ if(x.decidedBy!=='owner')errors.push(where+': decidedBy');
+ if(!DATE.test(x.decided||''))errors.push(where+': decided');
+ if(!nonEmpty(x.issue)||!nonEmpty(x.rule))errors.push(where+': issue and rule');
+ if(!record&&x.sources!==undefined)validateSources(x.sources,where,errors);
+ return errors;
 }
 
 const ADJUSTMENT_VALUES=['value','perHitDie','addAbility','replaceAbility'];
@@ -293,6 +328,14 @@ export function validateCreatureImport(c){
   if(!nonEmpty(a.reason))errors.push(w+': reason');
   if(a.interpretation!==undefined&&!nonEmpty(a.interpretation))errors.push(w+': interpretation');
   validateSources(a.sources,w,errors);
+ }
+ if(c.rulings!==undefined&&!Array.isArray(c.rulings))errors.push('rulings must be a list');
+ for(const r of c.rulings||[]){
+  const w='ruling '+(r?.id||'');
+  validateRuling(r,w,errors);
+  if(ids.has(r?.id))errors.push(w+': id');
+  ids.add(r?.id);
+  if(!target(r?.target))errors.push(w+': target');
  }
  const cmp=c.srdComparison;
  if(!isObj(cmp)||!Array.isArray(cmp.editorial)||!Array.isArray(cmp.reviewed))errors.push('srdComparison');
