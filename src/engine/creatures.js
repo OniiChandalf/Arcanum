@@ -30,7 +30,7 @@ export const VERIFICATION_FACETS={
  checks:['pass','flag','hints'],
  secondSource:['match','explained','differs','none'],
  secondReading:['none','agree','partial','differs'],
- pageReview:['none'],
+ pageReview:['none','reviewed','findings'],
  rulings:['none','some','all']
 };
 export const REMOVED_LINE_REASONS=['page number','running foot or caption before the page number','running head on the next page','running head or page number on the next page','caption inside a field','after a caption inside a field'];
@@ -226,7 +226,7 @@ export function validateCreatureRecord(r,bookId,format='classic-3.5'){
  const LINE_LABELS=formatLabels(format)||[];
  const where=r?.id||'creature';
  if(!isObj(r))return ['creature: not an object'];
- only(r,['id','name','heading','source','lines','extraction','secondReading','classLevels','secondSource','errata','textErrata','statistics','unparsed','checks','rulings','status','reviewReasons','verification'],where,errors);
+ only(r,['id','name','heading','source','lines','extraction','secondReading','classLevels','secondSource','errata','textErrata','statistics','unparsed','checks','pageReviews','rulings','status','reviewReasons','verification'],where,errors);
  if(!isStr(r.id)||!r.id.startsWith(bookId+'.')||!SLUG.test(r.id.slice(bookId.length+1)))errors.push(where+': id must be <bookId>.<slug>');
  if(!nonEmpty(r.name)||!nonEmpty(r.heading))errors.push(where+': name/heading');
  validatePageCitation(r.source,where+' source',errors);
@@ -280,6 +280,10 @@ export function validateCreatureRecord(r,bookId,format='classic-3.5'){
  if(!CREATURE_STATUSES.includes(r.status))errors.push(where+': status');
  const reasons=r.reviewReasons;
  if(r.status==='review'&&!(Array.isArray(reasons)&&reasons.length&&reasons.every(nonEmpty)))errors.push(where+': review needs reasons');
+ if(r.pageReviews!==undefined){
+  if(!Array.isArray(r.pageReviews)||!r.pageReviews.length)errors.push(where+': pageReviews');
+  else for(const x of r.pageReviews)validatePageReview(x,where+' page review '+(x?.id||''),errors,{record:true,format});
+ }
  if(r.rulings!==undefined){
   if(!Array.isArray(r.rulings)||!r.rulings.length)errors.push(where+': rulings');
   else for(const x of r.rulings)validateRuling(x,where+' ruling '+(x?.id||''),errors,{record:true,format});
@@ -292,7 +296,7 @@ export function validateCreatureRecord(r,bookId,format='classic-3.5'){
  else{
   // Each facet must say what the record shows.
   const cut=(ex?.removed||[]).some(x=>x.reason==='after a caption inside a field');
-  const expected={extraction:cut?'lines-removed-after-caption':'complete',parse:r.unparsed?'unparsed':'complete',roundTrip:(r.unparsed||[]).some(u=>u.startsWith('round-trip: '))?'fail':'pass',checks:r.checks?.flags?.length?'flag':r.checks?.hints?'hints':'pass',secondSource:srd?.agreement??'none',secondReading:!r.secondReading?'none':r.secondReading.differs?'differs':r.secondReading.notRead?'partial':'agree',rulings:!r.rulings?'none':r.status==='ruled'?'all':'some'};
+  const expected={extraction:cut?'lines-removed-after-caption':'complete',parse:r.unparsed?'unparsed':'complete',roundTrip:(r.unparsed||[]).some(u=>u.startsWith('round-trip: '))?'fail':'pass',checks:r.checks?.flags?.length?'flag':r.checks?.hints?'hints':'pass',secondSource:srd?.agreement??'none',secondReading:!r.secondReading?'none':r.secondReading.differs?'differs':r.secondReading.notRead?'partial':'agree',pageReview:!r.pageReviews?'none':r.pageReviews.some(x=>x.findings)?'findings':'reviewed',rulings:!r.rulings?'none':r.status==='ruled'?'all':'some'};
   for(const [k,want] of Object.entries(expected))if(v[k]!==want)errors.push(where+': verification facet '+k+' says '+v[k]+', the record shows '+want);
  }
  if(r.status==='ruled'&&(reasons!==undefined||r.rulings===undefined))errors.push(where+': ruled needs rulings and no open review reasons');
@@ -343,6 +347,29 @@ export function collectQuotes(value,path='',out=[]){
   else for(const [k,v] of Object.entries(value))collectQuotes(v,path?`${path}.${k}`:k,out);
  }
  return out;
+}
+
+// A page review (review item A1): the owner or DM compared the stat block
+// lines of the listed creatures with the printed page. Findings name a line
+// and what the page shows; each is a review reason until a ruling settles it.
+// Recorded only from the reviewer's own words, like rulings.
+export const PAGE_REVIEWERS=['owner','dm'];
+export function validatePageReview(x,where,errors=[],{record=false,format='classic-3.5'}={}){
+ const LINE_LABELS=formatLabels(format)||[];
+ if(!isObj(x)){errors.push(where+': not an object');return errors;}
+ only(x,record?['id','reviewedBy','reviewed','method','findings']:['id','reviewedBy','reviewed','method','creatures','findings'],where,errors);
+ if(!nonEmpty(x.id))errors.push(where+': id');
+ if(!PAGE_REVIEWERS.includes(x.reviewedBy))errors.push(where+': reviewedBy');
+ if(!DATE.test(x.reviewed||''))errors.push(where+': reviewed');
+ if(!nonEmpty(x.method))errors.push(where+': method');
+ if(!record&&!(Array.isArray(x.creatures)&&x.creatures.length&&x.creatures.every(nonEmpty)&&new Set(x.creatures).size===x.creatures.length))errors.push(where+': creatures');
+ if(x.findings!==undefined){
+  if(!Array.isArray(x.findings)||!x.findings.length)errors.push(where+': findings');
+  else for(const f of x.findings){
+   if(!isObj(f)||!LINE_LABELS.includes(f.line)||!nonEmpty(f.note)||(record?f.target!==undefined:!(x.creatures||[]).includes(f.target))||Object.keys(f).some(k=>!['target','line','note'].includes(k)))errors.push(where+': finding');
+  }
+ }
+ return errors;
 }
 
 // A DM ruling on review reasons of one creature: a dated campaign ruling by
@@ -438,6 +465,14 @@ export function validateCreatureImport(c){
   if(ids.has(r?.id))errors.push(w+': id');
   ids.add(r?.id);
   if(!target(r?.target))errors.push(w+': target');
+ }
+ if(c.pageReviews!==undefined&&!Array.isArray(c.pageReviews))errors.push('pageReviews must be a list');
+ for(const r of c.pageReviews||[]){
+  const w='page review '+(r?.id||'');
+  validatePageReview(r,w,errors,{format:c.format});
+  if(ids.has(r?.id))errors.push(w+': id');
+  ids.add(r?.id);
+  if(!(r?.creatures||[]).every(target))errors.push(w+': creatures');
  }
  const cmp=c.srdComparison;
  if(cmp!==undefined&&(!isObj(cmp)||!Array.isArray(cmp.editorial)||!Array.isArray(cmp.reviewed)))errors.push('srdComparison');

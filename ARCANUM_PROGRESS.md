@@ -1469,3 +1469,12 @@ Verification of items A5 and A1 part 1 (merged as PR 38): full regression on `36
 - No second reading is committed yet, so the data file is unchanged (229 consistent, 40 review).
 - Tests: `tests/second-reading.test.js` (normalization, file validation, build comparison with agree/differs/partial/none, SRD books record but do not review, line positions of all 290 blocks, OCR of an invented rendered page landing on the right lines; the last needs the pinned toolchain).
 - Not done (needs the owner's PDF): the Monster Manual I run and its calibration, when an agreeing second reading may stand in for the second source, the page review record.
+
+Verification of A1 part 2 (merged as PR 39): full regression on `5b48688`: 894 passed / 0 failed / 0 skipped, 27.3 min; with the pinned book toolchain now installed in the environment the 10 `add-book` tests ran and passed for the first time; `npm run build` passed (catalog IDs stable: 17,428; Worker built with 37 reference files).
+
+## Page review records and the second reading calibration report (CRE-007 item A1, part 3) · 26 December 2026 (version label assigned at merge)
+
+- Page reviews: `pageReviews` in the import file (`id`, `reviewedBy` owner or dm, `reviewed`, `method`, `creatures`, optional `findings` with `target`, `line`, `note`), validated by `validatePageReview` in `src/engine/creatures.js`. The build adds each review to its creatures (`pageReviews`, facet `reviewed`); a finding is the review reason "page review finding (<line>)" (facet `findings`) until a DM ruling settles it; a review naming a creature outside the book file fails the build. The preflight reports the number of page reviews. None is recorded: entries come only from the reviewer's own words.
+- `scripts/creatures/calibrate-second-reading.mjs`: for a book with an SRD second source and a second reading, reports OCR differences on lines the SRD confirms (noise, split into numbers and text), whether OCR differs on the lines of each kind of reviewed SRD difference (above all the four text layer errors), and the second reading of the creatures without an SRD stat block (a second build without `required`). Tried on a synthetic reading; the real run needs the owner's PDF.
+- Data unchanged (the import file gains the empty `pageReviews` list and its note).
+- Tests: `tests/creature-pilot.test.js` (page reviews: facet, record, findings as review reasons settled by a ruling, validation, unknown creature).

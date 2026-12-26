@@ -246,7 +246,7 @@ export function buildCreatureFile({book,compendium,config,secondReading=null}){
  checkErrataHeadings(book,config);
  const reading=secondReadingLines(book,config,secondReading);
  const aliases=new Map((config.nameAliases||[]).map(a=>[a.name,a.srdName]));
- const creatures=[],excluded=[],ids=new Set(),usedReviewed=new Set(),usedRulings=new Set();
+ const creatures=[],excluded=[],ids=new Set(),usedReviewed=new Set(),usedRulings=new Set(),usedReviews=new Set();
  for(const s of skipped)excluded.push({name:null,pdfPage:s.pdfPage,reason:s.reason,context:s.context});
  for(const block of blocks){
   const {name:printedName,heading}=blockName(block.nameLines);
@@ -276,6 +276,8 @@ export function buildCreatureFile({book,compendium,config,secondReading=null}){
   const classLevels=CLASS_LEVELS.test(name);
   const unexplained=differences.filter(d=>!d.classification);
   const read=reading(block);
+  const reviews=(config.pageReviews||[]).filter(r=>r.creatures.includes(id));
+  for(const r of reviews)usedReviews.add(r.id+' '+id);
   // Statistics, errata, checks and review reasons, from the texts the
   // statistics are read from. Run again when a DM ruling corrects a line.
   const evaluate=(statTexts,statTypeLine)=>{
@@ -324,6 +326,8 @@ export function buildCreatureFile({book,compendium,config,secondReading=null}){
     // is in doubt.
     for(const d of read?.differs||[])reasons.add(`second reading differs (${d.line})`);
    }
+   // What a page review found on the printed page is open until a ruling.
+   for(const r of reviews)for(const f of r.findings||[])if(f.target===id)reasons.add(`page review finding (${f.line})`);
    for(const u of unparsed)reasons.add(`unparsed text (${unparsedLine(u)})`);
    for(const f of checkRecord.flags)reasons.add(`check flag (${f.id})`);
    // Without check rules for its edition a creature is not consistent.
@@ -387,6 +391,7 @@ export function buildCreatureFile({book,compendium,config,secondReading=null}){
   record.statistics=stats;
   if(unparsed.length)record.unparsed=unparsed;
   record.checks=ev.checks;
+  if(reviews.length)record.pageReviews=reviews.map(r=>{const findings=(r.findings||[]).filter(f=>f.target===id).map(({line,note})=>({line,note}));return {id:r.id,reviewedBy:r.reviewedBy,reviewed:r.reviewed,method:r.method,...(findings.length?{findings}:{})};});
   if(rulings.length)record.rulings=rulings.map(r=>({id:r.id,decision:r.decision,reasons:[...r.reasons].sort(),...(r.corrections?{corrections:r.corrections}:{}),decidedBy:r.decidedBy,decided:r.decided,issue:r.issue,rule:r.rule}));
   // Reasons a correction removed are gone from ev.reasons; reasons a
   // correction introduced are not settled and stay open.
@@ -394,7 +399,7 @@ export function buildCreatureFile({book,compendium,config,secondReading=null}){
   record.status=open.length?'review':rulings.length?'ruled':'consistent';
   if(open.length)record.reviewReasons=open.sort();
   // Verification facets (review item A1): what each kind of evidence says,
-  // beside the single status. Page review does not exist yet.
+  // beside the single status.
   record.verification={
    extraction:block.removed.some(r=>r.reason==='after a caption inside a field')?'lines-removed-after-caption':'complete',
    parse:unparsed.length?'unparsed':'complete',
@@ -402,7 +407,7 @@ export function buildCreatureFile({book,compendium,config,secondReading=null}){
    checks:ev.checks.flags.length?'flag':ev.checks.hints?'hints':'pass',
    secondSource:s?record.secondSource.agreement:'none',
    secondReading:!read?'none':read.differs?'differs':read.notRead?'partial':'agree',
-   pageReview:'none',
+   pageReview:!reviews.length?'none':record.pageReviews.some(x=>x.findings)?'findings':'reviewed',
    rulings:!rulings.length?'none':open.length?'some':'all'
   };
   creatures.push(record);
@@ -422,6 +427,7 @@ export function buildCreatureFile({book,compendium,config,secondReading=null}){
  for(const p of srdProblems)excluded.push({name:p.heading,pdfPage:null,reason:'SRD table not read as a stat block ('+p.entryId+'): '+p.reason});
  for(const a of config.adjustments||[])for(const target of a.targets)if(!ids.has(target))throw Error('Adjustment target outside the pilot: '+a.id+' '+target);
  for(const r of config.srdComparison?.reviewed||[])if(!usedReviewed.has(r))throw Error('Reviewed SRD difference that no longer occurs: '+r.target+' '+r.line);
+ for(const r of config.pageReviews||[])for(const c of r.creatures)if(!usedReviews.has(r.id+' '+c))throw Error('Page review names a creature that is not in the book file: '+r.id+' '+c);
  for(const r of config.rulings||[])if(!usedRulings.has(r.id))throw Error('Ruling target outside the pilot: '+r.id+' '+r.target);
  creatures.sort((a,b)=>a.source.pdfPage-b.source.pdfPage||(a.id<b.id?-1:1));
  const count=f=>creatures.filter(f).length;

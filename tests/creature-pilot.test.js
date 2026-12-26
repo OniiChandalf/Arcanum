@@ -332,3 +332,35 @@ test('verification facets state what each kind of evidence shows', ()=>{
  const ruled=get(withRulings([ruling()]),'Gorgon');
  assert.equal(ruled.verification.rulings,'all');
 });
+
+test('page reviews: the facet follows the record; a finding is a review reason a ruling can settle', ()=>{
+ assert.deepEqual(inputs.config.pageReviews,[],'no page review is recorded without the reviewer');
+ const review=over=>({id:'test.page-review',reviewedBy:'owner',reviewed:'2026-12-27',method:'Each stat block line compared with the printed page.',creatures:['monster-manual.gorgon','monster-manual.ankheg'],...over});
+ const build=(reviews,rulings=[])=>buildMonsterPilot({...inputs,config:{...inputs.config,pageReviews:reviews,rulings}});
+ assert.deepEqual(validateCreatureImport({...inputs.config,pageReviews:[review()]}),[]);
+ const clean=build([review()]);
+ assert.deepEqual(validateCreatureFile(clean),[]);
+ const ankheg=get(clean,'Ankheg');
+ assert.equal(ankheg.verification.pageReview,'reviewed');
+ assert.equal(ankheg.status,'consistent');
+ assert.deepEqual(ankheg.pageReviews,[{id:'test.page-review',reviewedBy:'owner',reviewed:'2026-12-27',method:'Each stat block line compared with the printed page.'}]);
+ assert.equal(get(clean,'Gorgon').verification.pageReview,'reviewed');
+ assert.equal(clean.summary.verification.pageReview.reviewed,2);
+ // A finding: the creature goes to review until a ruling settles it.
+ const finding={target:'monster-manual.ankheg',line:'Hit Dice',note:'Test finding.'};
+ const found=get(build([review({findings:[finding]})]),'Ankheg');
+ assert.equal(found.verification.pageReview,'findings');
+ assert.deepEqual(found.reviewReasons,['page review finding (Hit Dice)']);
+ assert.deepEqual(found.pageReviews[0].findings,[{line:'Hit Dice',note:'Test finding.'}]);
+ const settled=get(build([review({findings:[finding]})],[ruling({id:'test.finding',target:'monster-manual.ankheg',reasons:['page review finding (Hit Dice)']})]),'Ankheg');
+ assert.equal(settled.status,'ruled');
+ // Validation: reviewer, date, creatures, findings on listed creatures only; record facet must fit.
+ assert.ok(validateCreatureImport({...inputs.config,pageReviews:[review({reviewedBy:'claude'})]}).some(e=>/reviewedBy/.test(e)));
+ assert.ok(validateCreatureImport({...inputs.config,pageReviews:[review({reviewed:'27.12.2026'})]}).some(e=>/reviewed/.test(e)));
+ assert.ok(validateCreatureImport({...inputs.config,pageReviews:[review({creatures:[]})]}).some(e=>/creatures/.test(e)));
+ assert.ok(validateCreatureImport({...inputs.config,pageReviews:[review({findings:[{...finding,target:'monster-manual.owlbear'}]})]}).some(e=>/finding/.test(e)));
+ assert.ok(validateCreatureImport({...inputs.config,pageReviews:[review({findings:[{...finding,line:'Hitpoints'}]})]}).some(e=>/finding/.test(e)));
+ assert.throws(()=>build([review({creatures:['monster-manual.no-such-creature']})]),/not in the book file/);
+ const wrong=structuredClone(ankheg);wrong.verification.pageReview='none';
+ assert.ok(validateCreatureRecord(wrong,'monster-manual').some(e=>/facet pageReview/.test(e)));
+});
