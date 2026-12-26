@@ -597,6 +597,22 @@
     "extractedPageSha256": "e2686f7abcdd4dbed275204a151298d8d524909226763e5ad02b200816cf80a0",
     "quote": "A creature’s primary attack damage includes its full Strength modifier (1-1/2 times its Strength bonus if the attack is with the creature’s sole natural weapon) and is given first. Secondary attacks add only 1/2 the creature’s Strength bonus and are given second in the parentheses.",
     "section": "Reading the Entries · Full Attack"
+   },
+   {
+    "bookId": "rules-compendium",
+    "pdfPage": 101,
+    "printedPage": 100,
+    "extractedPageSha256": "5b2e2b039d4752b2f605ae605317bb4972d38ec6d37dda8e883bb51e9df59b98",
+    "quote": "A Strength penalty on damage rolls applies whenever a creature uses a natural weapon, but it isn’t multiplied.",
+    "section": "Natural Weapons"
+   },
+   {
+    "bookId": "rules-compendium",
+    "pdfPage": 101,
+    "printedPage": 100,
+    "extractedPageSha256": "5b2e2b039d4752b2f605ae605317bb4972d38ec6d37dda8e883bb51e9df59b98",
+    "quote": "A creature applies 1/2 its Strength bonus to damage dealt by a secondary natural weapon (but its full Strength penalty)",
+    "section": "Natural Weapons"
    }
   ],
   "initiative": [
