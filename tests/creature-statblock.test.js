@@ -134,3 +134,48 @@ test('round trip: parsed values render back to their lines; a dropped value is f
  split.specialQualities=['Darkvision 60 ft.','immunity to acid'];
  assert.deepEqual(roundTripMismatches(split,texts).map(m=>m.label),['Special Qualities']);
 });
+
+test('attack damage is read into parts that render back exactly; anything else stays text and is reported', async()=>{
+ const {parseDamage,renderDamage}=await import('../src/engine/creature-statblock.js');
+ const p=t=>parseDamage(t);
+ assert.deepEqual(p('2d6+4'),[{components:[{dice:{count:2,die:6},bonus:4}]}]);
+ assert.deepEqual(p('1d4–1')[0].components[0].bonus,-1);
+ assert.deepEqual(p('3d6+13/19–20')[0].critical,{threat:19});
+ assert.deepEqual(p('4d8+17/ 18–20/×3')[0].critical,{threat:18,multiplier:3});
+ assert.deepEqual(p('1d8+1/×3 plus 1 fire')[0].components,[{dice:{count:1,die:8},bonus:1},{fixed:1,type:'fire',join:'plus'}]);
+ assert.deepEqual(p('1d4 Wisdom drain')[0].components[0].type,'Wisdom drain');
+ assert.deepEqual(p('1d3 and 1d4 fire')[0].components[1],{dice:{count:1,die:4},bonus:0,type:'fire',join:'and'});
+ assert.deepEqual(p('2d6+12 plus 3d6 sonic or 3d6 electricity')[0].components[1].alternatives.map(a=>a.type),['sonic','electricity']);
+ assert.deepEqual(p('1d4+4 plus 1d6 fire plus entangle')[0].components[2],{effect:'entangle',join:'plus'});
+ assert.deepEqual(p('positive energy'),[{components:[{effect:'positive energy'}]}]);
+ assert.equal(p('1d6+2/19–20, 1d6+1/19–20').length,2);
+ assert.deepEqual(p('1d4+2*')[0].components[0].footnote,true);
+ for(const t of ['2d6+7 plus 1d4 acid','1','1d6/19–20 plus poison','2d6+9/×3 plus slow'])assert.equal(renderDamage(p(t)),t);
+ // Unknown damage types and stray numbers are not guessed.
+ assert.equal(p('2d6 bogus'),null);
+ assert.equal(p('1d6+2 plus 3 negative levels'),null);
+ const unparsed=[];
+ const [[attack]]=parseAttackLine('Claw +5 melee (1d6+2 plus 2d4 holy)','Attack',unparsed);
+ assert.equal(attack.damage,'1d6+2 plus 2d4 holy');
+ assert.equal(attack.damageParts,undefined);
+ assert.deepEqual(unparsed,['Attack: damage 1d6+2 plus 2d4 holy']);
+});
+
+test('senses and defenses are structured from the special qualities; misfits are reported, not guessed', async()=>{
+ const {parseQualities}=await import('../src/engine/creature-statblock.js');
+ const unparsed=[];
+ const q=parseQualities(['Darkvision 60 ft.','low-light vision','scent','Blindsight 30 ft.','telepathy 100 ft','Damage reduction 10/good and cold iron','damage reduction 5/silver or good','damage reduction 10/—','spell resistance 28','immunity to acid, cold, and petrification','immune to weapon damage','resistance to acid 10, cold 10, and fire 10','resistance to charm','vulnerability to cold','fast healing 5','regeneration 10','+2 turn resistance','change shape'],unparsed);
+ assert.deepEqual(q.senses,[{sense:'darkvision',range:60},{sense:'low-light vision'},{sense:'scent'},{sense:'blindsight',range:30}]);
+ assert.equal(q.telepathy,100);
+ assert.deepEqual(q.defenses.damageReduction,[{amount:10,bypass:['good','cold iron'],combine:'and'},{amount:5,bypass:['silver','good'],combine:'or'},{amount:10,bypass:[]}]);
+ assert.equal(q.defenses.spellResistance,28);
+ assert.deepEqual(q.defenses.immunities,['acid','cold','petrification','weapon damage']);
+ assert.deepEqual(q.defenses.resistances,[{type:'acid',amount:10},{type:'cold',amount:10},{type:'fire',amount:10}]);
+ assert.deepEqual(q.defenses.vulnerabilities,['cold']);
+ assert.deepEqual([q.defenses.fastHealing,q.defenses.regeneration,q.defenses.turnResistance],[5,10,2]);
+ assert.deepEqual(unparsed,[]);
+ // A missing comma or a missing range is a printing problem for the DM.
+ const bad=[];
+ parseQualities(['Darkvision','spell resistance 15 vulnerability to sunlight','resistance to cold 10 and fire 10 spell resistance 28','damage reduction 10/magic and good or evil'],bad);
+ assert.equal(bad.length,4);
+});

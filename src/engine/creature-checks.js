@@ -12,6 +12,19 @@ import {SIZES,TYPES} from './creature-statblock.js';
 // A check never changes a value. Precedence between a statistics block and
 // the descriptive text is a per-book rule (CRE-002) recorded with the data.
 export const creatureCheckRules=rules;
+// Check rules by edition (CRE-007, review item A4). The quoted rules are the
+// D&D 3.5 rules (ruleSet dnd-3.5). A creature of another known edition (the
+// Monster Manual II is a D&D 3.0 book) is not checked against them as if they
+// applied: its results are conversion hints (what would differ under the 3.5
+// rules), never flags.
+export const CREATURE_EDITIONS=['3.0','3.5'];
+export const CHECK_RULE_SETS={'3.5':rules.ruleSet};
+export const CHECK_MODES=['rules','conversion-hints'];
+export function checkModeFor(edition){
+ if(Object.hasOwn(CHECK_RULE_SETS,edition))return 'rules';
+ if(CREATURE_EDITIONS.includes(edition))return 'conversion-hints';
+ return null;
+}
 const sizeRow=size=>rules.sizes.find(s=>s.size===size);
 const typeRow=type=>rules.types.find(t=>t.type===type);
 export const abilityModifier=score=>score===null||score===undefined?0:Math.floor((score-10)/2);
@@ -74,6 +87,8 @@ function applyAdjustments(c,out,adjustments){
 // context: {classLevels: true when the block includes character class levels,
 // adjustments: reviewed creature-specific modifiers (see applyAdjustments)}
 export function runCreatureChecks(c,context={}){
+ const mode=checkModeFor(context.edition??'3.5');
+ if(!mode)throw Error('No creature check rules for edition '+context.edition);
  const out=[];
  const size=sizeRow(c.size),featureType=c.augmented||c.type,tr=typeRow(featureType);
  const ab=c.abilities||{},mod=k=>abilityModifier(ab[k]);
@@ -229,11 +244,13 @@ export function runCreatureChecks(c,context={}){
   out.push(result('space-reach',ok,`${size.space}/${reaches.join(' or ')}`,`${c.spaceReach.space}/${c.spaceReach.reach}`,c.size,['sizeTable']));
  }
  if(context.adjustments?.length)applyAdjustments(c,out,context.adjustments);
+ if(mode==='conversion-hints')for(const r of out)if(r.result==='flag')r.result='hint';
  return out;
 }
 
 export function checkSummary(checks){
- return {pass:checks.filter(c=>c.result==='pass').length,flag:checks.filter(c=>c.result==='flag').length,skip:checks.filter(c=>c.result==='skip').length};
+ const n=r=>checks.filter(c=>c.result===r).length;
+ return {pass:n('pass'),flag:n('flag'),skip:n('skip'),...(n('hint')?{hint:n('hint')}:{})};
 }
 
 export function validateCreatureCheckRules(r=rules){

@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {parseStatBlock,CLASSIC_LABELS} from '../src/engine/creature-statblock.js';
 import {
  runCreatureChecks,checkSummary,abilityModifier,featCount,adjustmentDelta,
- creatureCheckRules,validateCreatureCheckRules,creatureTableRowErrors,baseSaveTableRows,creatureCheckQuotes
+ creatureCheckRules,validateCreatureCheckRules,creatureTableRowErrors,baseSaveTableRows,creatureCheckQuotes,
+ checkModeFor,CHECK_RULE_SETS
 } from '../src/engine/creature-checks.js';
 
 // Builds parsed statistics from stat block lines (defaults: a Medium animal).
@@ -124,4 +125,18 @@ test('check rules: schema, quoted table rows and PHB Table 3-1 patterns', ()=>{
  const checks=runCreatureChecks(creature('Medium Animal',{'Feats':'Improved Grapple, Toughness'}));
  for(const c of checks)for(const k of c.rules)assert.ok(keys.has(k),k);
  assert.ok(creatureCheckQuotes(creatureCheckRules).every(([,s])=>s.quote&&s.extractedPageSha256));
+});
+
+test('check rules are selected by edition: 3.5 rules flag, a 3.0 creature gets conversion hints only', ()=>{
+ assert.equal(checkModeFor('3.5'),'rules');
+ assert.equal(checkModeFor('3.0'),'conversion-hints');
+ assert.equal(checkModeFor('pathfinder'),null);
+ assert.deepEqual(CHECK_RULE_SETS,{'3.5':'dnd-3.5'});
+ const wrong=creature('Medium Animal',{'Hit Dice':'2d8+2 (12 hp)'});
+ assert.equal(byId(runCreatureChecks(wrong,{edition:'3.5'}),'hp-average').result,'flag');
+ const hints=runCreatureChecks(wrong,{edition:'3.0'});
+ assert.equal(byId(hints,'hp-average').result,'hint');
+ assert.equal(hints.filter(c=>c.result==='flag').length,0);
+ assert.deepEqual(checkSummary(hints),{pass:checkSummary(hints).pass,flag:0,skip:checkSummary(hints).skip,hint:1});
+ assert.throws(()=>runCreatureChecks(wrong,{edition:'4e'}),/No creature check rules/);
 });

@@ -1401,4 +1401,41 @@ First prerequisite from the independent review before Monster Manual II–V: a p
 - Schema (`src/engine/creatures.js`): `RULING_DECISIONS`, `validateRuling`, status `ruled`, record `rulings`, summary `ruled`. The preflight reports the number of rulings and of creatures awaiting review.
 - Tests: two new tests in `tests/creature-pilot.test.js` (printed values stand, a corrected line evaluated again, partial rulings, a correction that raises a new question, stale or ineffective rulings, validation); the example rulings exist only in the tests. Creature tests 14 + 10 + 13 pass; preflight passes.
 
-Data effect: none except the review reason wording (37 review, 0 ruled). Not done: the DM's decisions themselves; A1, A3–A6.
+Data effect: none except the review reason wording (37 review, 0 ruled). Full regression on `32e005a`: 866 passed / 0 failed / 10 skipped (`add-book`, no pinned toolchain), 27.8 min; `npm run build` passed. Merged as PR 36. Not done: the DM's decisions themselves; A1, A3–A6.
+
+## Creature IDs in the catalog gate and the precedence workflow (CRE-007 item A6) · 26 December 2026 (version label assigned at merge)
+
+- Catalog ID stability gate (`scripts/build/catalog-ids.mjs`): new catalog shape `creatures`; `src/rules-data/creatures/monster-manual.json` is a gated catalog, and its 269 creature IDs are recorded in `scripts/build/catalog-ids.json` (17,428 recorded IDs in total). A lost or changed creature ID now fails `npm run build` like a lost spell or class ID, before any consumer stores creature references.
+- Precedence (CRE-002): `PRECEDENCE_RULES` (`statistics-block`, `rules-text`) in `src/engine/creatures.js`; the import validation accepts only these, and the build refuses a rule it does not implement (`rules-text`), so a Monster Manual III import cannot run under the Monster Manual rule by mistake. The workflow effect of `rules-text` is defined in `ARCANUM_CREATURE_DATA.md` (proposed corrections from quoted rules or the creature's own text, confirmed by a DM ruling; called-out exceptions and interpretations excluded); it is implemented with the Monster Manual III import.
+- Tests: `tests/catalog-ids.test.js` (creature catalog: recording, a renamed creature ID fails, malformed file), `tests/creature-pilot.test.js` (unimplemented precedence stops the build, unknown rule fails validation).
+
+## Creature check rules by edition (CRE-007 item A4) · 26 December 2026 (version label assigned at merge)
+
+- `src/engine/creature-checks.js`: `CREATURE_EDITIONS`, `CHECK_RULE_SETS` (`3.5` → `dnd-3.5`), `checkModeFor(edition)`. `runCreatureChecks` takes the edition: mode `rules` for 3.5; mode `conversion-hints` for another known edition (D&D 3.0), where a disagreement with the 3.5 rules becomes a hint, never a flag; an unknown edition throws.
+- Build: selects the mode from the import file's edition, refuses an unknown edition and a classic 3.5 format with another edition, records `checkRules` (`ruleSet`, `mode`) in the creature file, adds `hints` in conversion mode and the review reason "no check rules for edition …" (such a creature is never consistent).
+- Schema: import and creature file editions must be known; the file's check mode must be the edition's; hints and flags never mix. Preflight: the import edition must equal the registered edition of the book in `src/rules-data/sourcebook-registry.json`.
+- Tests: `tests/creature-checks.test.js` (modes by edition, hints instead of flags, unknown edition), `tests/creature-pilot.test.js` (`checkRules` in the file, edition and format must fit, validation).
+- Data effect: the Monster Manual file gains `checkRules: {ruleSet: dnd-3.5, mode: rules}`; nothing else changes.
+
+## Creature data schema version 2: formats and optional second source (CRE-007 item A3, part 1) · 26 December 2026 (version label assigned at merge)
+
+- New `src/engine/creature-formats.js`: stat block formats with edition and line labels. `classic-3.5` is verified (Monster Manual p. 5 quote, the 290 pilot blocks); `classic-3.0` (Monster Manual II) and `statblock-3.5` (Monster Manual IV and V) are provisional: they list only the labels the 24 Dec 2026 review saw and cannot be built or validated until checked against the page text.
+- Schema version 2 (`src/engine/creatures.js`): `srd` becomes the optional, typed `secondSource` (`kind: srd`; differences `printed`/`secondSource`); record lines, ruling corrections and reviewed differences are validated against the file's format; a record without a second source is valid but never `consistent`. Summary keys `secondSourceMatch`, `secondSourceExplained`, `secondSourceDiffers`.
+- Build: reads only the verified `classic-3.5` format; writes schema version 2. Preflight: format validation and the format's quote.
+- Tests: `tests/creature-pilot.test.js` (formats, provisional formats refused, optional second source, consistency without second source refused, lines checked against the format).
+- Data effect: the Monster Manual file is rewritten in schema version 2 (field names only; 232 consistent, 37 review).
+
+## Structured attack damage (CRE-007 item A3, part 2) · 26 December 2026 (version label assigned at merge)
+
+- `src/engine/creature-statblock.js`: `parseDamage`, `renderDamage`, `ENERGY_TYPES`. Each attack with damage gets `damageParts`: one part per weapon, components joined by plus or and (dice with bonus and optional type, fixed amounts, alternatives, effects named in words), and a critical threat range and multiplier. A text whose parts do not render back exactly is not structured: the attack keeps its damage text and the line is reported as unparsed (unknown damage types are never guessed).
+- Round trip: attacks are rendered from `damageParts`, so the structured damage is covered by the round-trip invariant in every build and preflight.
+- Schema: `damageParts` validation (component kinds, joins, critical).
+- Result: all 808 damage texts of the Monster Manual pilot are structured; no new unparsed line; checks and statuses unchanged.
+- Tests: `tests/creature-statblock.test.js` (dice, critical, fixed, typed, alternatives, effects, several weapons, unknown types refused), `tests/creature-pilot.test.js` (every pilot damage structured, malformed parts rejected).
+
+## Structured senses and defenses (CRE-007 item A3, part 3) · 26 December 2026 (version label assigned at merge)
+
+- `src/engine/creature-statblock.js`: `parseQualities` structures the special quality entries that follow a fixed form into `senses` (blindsense, blindsight, darkvision, tremorsense with range; low-light vision, scent), `telepathy` and `defenses` (damage reduction with bypass and and/or, spell resistance, immunities, energy resistances, vulnerabilities, fast healing, regeneration, turn resistance). The entries stay as printed; an entry that starts like one of these forms but does not fit it is reported as unparsed. The build structures them again after errata (bat and spider swarm immunity, Change Shape).
+- Schema: validation of `senses`, `telepathy`, `defenses`.
+- Result: 261 creatures with senses, 68 with damage reduction, 49 with spell resistance, 76 with immunities, 36 with energy resistances. Three printing problems surface and go to DM review: Derro and Ghaele (a missing comma merges spell resistance with the next entry), Rust Monster ("Darkvision" without a range). Status: 229 consistent, 40 review.
+- Tests: `tests/creature-statblock.test.js` (every form, misfits reported), `tests/creature-pilot.test.js` (pilot values, errata, the three review cases).

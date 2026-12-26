@@ -22,7 +22,8 @@ function catalogs(){
   'src/book-classes.json':{'phb2-class-beguiler':{id:'phb2-class-beguiler',bookId:'phb2'}},
   'src/srd-classes.json':{fighter:{id:'fighter'}},
   'src/psionic-classes.json':{psion:{id:'psion'}},
-  'src/book-races.json':[{id:'races-of-stone-race-goliath',bookId:'races-of-stone'}]
+  'src/book-races.json':[{id:'races-of-stone-race-goliath',bookId:'races-of-stone'}],
+  'src/rules-data/creatures/monster-manual.json':{kind:'creature-data',bookId:'monster-manual',creatures:[{id:'monster-manual.gorgon'},{id:'monster-manual.iron-golem'}]}
  };
 }
 const recorded=current=>updatedRecord(current,null).record;
@@ -147,4 +148,16 @@ test('the book builder keeps the longest same-ID entry and reports the dropped o
  const {keptIds,report}=JSON.parse(run.stdout);
  assert.deepEqual(keptIds,['mm2-monster-golem','mm2-monster-ghoul']);
  assert.deepEqual(report,[{id:'mm2-monster-golem',kept:{name:'Golem',kind:'monster',pdfPage:120},dropped:[{name:'Golem',kind:'monster',pdfPage:118},{name:'Golem',kind:'monster',pdfPage:121}]}]);
+});
+
+test('creature records are part of the catalog ID gate: a lost or renamed creature ID fails', ()=>{
+ const current=catalogs();
+ const record=recorded(current);
+ assert.deepEqual(record.catalogs['src/rules-data/creatures/monster-manual.json'],{'creature|monster-manual':['monster-manual.gorgon','monster-manual.iron-golem']});
+ const renamed=clone(current);
+ renamed['src/rules-data/creatures/monster-manual.json'].creatures[1].id='monster-manual.golem-iron';
+ const result=checkCatalogIds(renamed,record);
+ assert.ok(result.errors.some(e=>/recorded ID monster-manual\.iron-golem \(creature, monster-manual\) is missing/.test(e)));
+ assert.ok(result.errors.some(e=>/1 new catalog ID is not recorded/.test(e)));
+ assert.deepEqual(catalogRows('creatures',{kind:'creature-import'}).problems,['Creature file is not creature data.']);
 });

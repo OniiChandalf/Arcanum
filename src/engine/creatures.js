@@ -1,10 +1,10 @@
-// Creature data schema ("monsters as data"), version 1.
+// Creature data schema ("monsters as data"), version 2.
 //
 // A creature file (kind "creature-data") is generated from a book's
 // extracted page text by an import build (scripts/creatures/) and is
 // committed as reviewed data. Each creature record keeps
 //  - the printed stat block lines with page citations (lines),
-//  - the comparison with a second source (srd),
+//  - the comparison with a second source, when there is one (secondSource),
 //  - official errata applied on top of the printed lines (errata),
 //  - the structured statistics read from the lines (statistics),
 //  - deterministic consistency checks (checks),
@@ -13,16 +13,27 @@
 // See ARCANUM_CREATURE_DATA.md for the field reference and the verification
 // path.
 
-import {CLASSIC_LABELS,SIZES,TYPES,ABILITIES,MOVEMENT_MODES,MANEUVERABILITY,AC_COMPONENTS} from './creature-statblock.js';
+import {SIZES,TYPES,ABILITIES,MOVEMENT_MODES,MANEUVERABILITY,AC_COMPONENTS,RANGED_SENSES,PLAIN_SENSES,ENERGY_TYPES} from './creature-statblock.js';
+import {CREATURE_EDITIONS,checkModeFor} from './creature-checks.js';
+import {formatLabels} from './creature-formats.js';
 
-export const CREATURE_SCHEMA_VERSION=1;
-export const LINE_LABELS=['Size and Type',...CLASSIC_LABELS];
+// Version 2 (26 Dec 2026, review item A3): the second source is optional and
+// typed (secondSource), and lines are validated against the file's format
+// (src/engine/creature-formats.js).
+export const CREATURE_SCHEMA_VERSION=2;
+export const SECOND_SOURCE_KINDS=['srd'];
 // consistent: no review reason; review: at least one review reason without a
 // DM ruling; ruled: every review reason settled by a DM ruling.
 export const CREATURE_STATUSES=['consistent','review','ruled'];
 // printed-stands keeps the printed values; corrected replaces lines of the
 // text the statistics are read from.
 export const RULING_DECISIONS=['printed-stands','corrected'];
+// The precedence rule of a book's errata (CRE-002): statistics-block (MM, MM
+// II: the statistics block supersedes the descriptive text) or rules-text
+// (MM III: the rules text is correct, the statistics block is not). Only
+// statistics-block is implemented; see ARCANUM_CREATURE_DATA.md, Precedence.
+export const PRECEDENCE_RULES=['statistics-block','rules-text'];
+export const IMPLEMENTED_PRECEDENCE=['statistics-block'];
 const DATE=/^\d{4}-\d{2}-\d{2}$/;
 export const SRD_AGREEMENTS=['match','explained','differs'];
 // srd-editorial, srd-wording and srd-defect keep the printed line;
@@ -72,6 +83,32 @@ function validateSources(list,where,errors){
  list.forEach((q,i)=>validateQuote(q,`${where} source ${i+1}`,errors));
 }
 
+// Structured attack damage (schema version 2): parts per weapon, each a list
+// of components joined by plus or and, the first with an optional critical.
+function validateDamageComponent(c,w,errors,first){
+ if(!isObj(c)){errors.push(w+': component');return;}
+ if(first!==(c.join===undefined)||(c.join!==undefined&&!['plus','and'].includes(c.join)))errors.push(w+': join');
+ const kinds=['dice','fixed','effect','alternatives'].filter(k=>c[k]!==undefined);
+ if(kinds.length!==1)errors.push(w+': exactly one of dice, fixed, effect, alternatives');
+ if(c.dice!==undefined&&!(isObj(c.dice)&&isInt(c.dice.count)&&c.dice.count>0&&isInt(c.dice.die)&&c.dice.die>0&&isInt(c.bonus)))errors.push(w+': dice');
+ if(c.fixed!==undefined&&!(isInt(c.fixed)&&c.fixed>=0))errors.push(w+': fixed');
+ if(c.effect!==undefined&&!nonEmpty(c.effect))errors.push(w+': effect');
+ if(c.type!==undefined&&!nonEmpty(c.type))errors.push(w+': type');
+ if(c.alternatives!==undefined){
+  if(!Array.isArray(c.alternatives)||c.alternatives.length<2)errors.push(w+': alternatives');
+  else for(const x of c.alternatives){if(x?.alternatives||x?.join)errors.push(w+': alternative');else validateDamageComponent({...x,join:'plus'},w,errors,false);}
+ }
+ only(c,['dice','bonus','fixed','effect','alternatives','type','footnote','join'],w,errors);
+}
+function validateDamageParts(parts,w,errors){
+ if(!Array.isArray(parts)||!parts.length){errors.push(w+': damageParts');return;}
+ for(const p of parts){
+  if(!isObj(p)||!Array.isArray(p.components)||!p.components.length){errors.push(w+': damage part');continue;}
+  only(p,['components','critical'],w+' damage part',errors);
+  p.components.forEach((c,i)=>validateDamageComponent(c,w+' damage',errors,i===0));
+  if(p.critical!==undefined&&!(isObj(p.critical)&&(p.critical.threat===undefined||(isInt(p.critical.threat)&&p.critical.threat>=2&&p.critical.threat<20))&&(p.critical.multiplier===undefined||(isInt(p.critical.multiplier)&&p.critical.multiplier>=2))&&(p.critical.threat!==undefined||p.critical.multiplier!==undefined)))errors.push(w+': critical');
+ }
+}
 function validateAttackOptions(options,where,errors){
  if(!Array.isArray(options)){errors.push(where+': not a list');return;}
  options.forEach((option,i)=>{
@@ -80,7 +117,8 @@ function validateAttackOptions(options,where,errors){
    const w=`${where} option ${i+1} attack ${j+1}`;
    if(!isObj(a)){errors.push(w+': not an object');return;}
    if('raw' in a){if(!nonEmpty(a.raw)||Object.keys(a).length!==1)errors.push(w+': raw');return;}
-   only(a,['count','weapon','bonuses','kind','damage','footnote'],w,errors);
+   only(a,['count','weapon','bonuses','kind','damage','damageParts','footnote'],w,errors);
+   if(a.damageParts!==undefined)validateDamageParts(a.damageParts,w,errors);
    if(!isInt(a.count)||a.count<1)errors.push(w+': count');
    if(!nonEmpty(a.weapon))errors.push(w+': weapon');
    if(!Array.isArray(a.bonuses)||!a.bonuses.every(isInt))errors.push(w+': bonuses');
@@ -94,7 +132,7 @@ function validateAttackOptions(options,where,errors){
 export function validateCreatureStatistics(s,where='statistics'){
  const errors=[];
  if(!isObj(s))return [where+': missing'];
- const keys=['size','type','subtypes','augmented','hitDice','initiative','speed','armorClass','baseAttack','grapple','grappleFootnote','grappleNote','attack','fullAttack','spaceReach','specialAttacks','specialQualities','saves','abilities','abilityFootnotes','skills','feats','environment','organization','challengeRating','treasure','alignment','advancement','levelAdjustment'];
+ const keys=['size','type','subtypes','augmented','hitDice','initiative','speed','armorClass','baseAttack','grapple','grappleFootnote','grappleNote','attack','fullAttack','spaceReach','specialAttacks','specialQualities','senses','telepathy','defenses','saves','abilities','abilityFootnotes','skills','feats','environment','organization','challengeRating','treasure','alignment','advancement','levelAdjustment'];
  only(s,keys,where,errors);
  if(!SIZES.includes(s.size))errors.push(where+': size');
  if(!TYPES.includes(s.type))errors.push(where+': type');
@@ -125,6 +163,18 @@ export function validateCreatureStatistics(s,where='statistics'){
  const sr=s.spaceReach;
  if(sr!==null&&(!isObj(sr)||typeof sr.space!=='number'||typeof sr.reach!=='number'||(sr.note!==undefined&&!nonEmpty(sr.note))))errors.push(where+': spaceReach');
  for(const k of ['specialAttacks','specialQualities'])if(!Array.isArray(s[k])||!s[k].every(nonEmpty))errors.push(where+': '+k);
+ // Senses and defenses (schema version 2), structured from the special qualities.
+ if(!Array.isArray(s.senses)||!s.senses.every(x=>isObj(x)&&(RANGED_SENSES.includes(x.sense)?isInt(x.range)&&x.range>0:PLAIN_SENSES.includes(x.sense)&&x.range===undefined)))errors.push(where+': senses');
+ if(!(s.telepathy===null||(isInt(s.telepathy)&&s.telepathy>0)))errors.push(where+': telepathy');
+ const d=s.defenses;
+ if(!isObj(d))errors.push(where+': defenses');
+ else{
+  only(d,['damageReduction','spellResistance','immunities','resistances','vulnerabilities','fastHealing','regeneration','turnResistance'],where+' defenses',errors);
+  if(!Array.isArray(d.damageReduction)||!d.damageReduction.every(r=>isInt(r.amount)&&r.amount>0&&Array.isArray(r.bypass)&&r.bypass.every(nonEmpty)&&(r.bypass.length>1?['and','or'].includes(r.combine):r.combine===undefined)))errors.push(where+': damageReduction');
+  for(const k of ['spellResistance','fastHealing','regeneration','turnResistance'])if(!(d[k]===null||(isInt(d[k])&&d[k]>0)))errors.push(where+': '+k);
+  for(const k of ['immunities','vulnerabilities'])if(!Array.isArray(d[k])||!d[k].every(nonEmpty))errors.push(where+': '+k);
+  if(!Array.isArray(d.resistances)||!d.resistances.every(r=>ENERGY_TYPES.includes(r.type)&&isInt(r.amount)&&r.amount>0))errors.push(where+': resistances');
+ }
  if(!isObj(s.saves)||!['fort','ref','will'].every(k=>intOrNull(s.saves[k]))||(s.saves.notes!==undefined&&!(Array.isArray(s.saves.notes)&&s.saves.notes.every(nonEmpty))))errors.push(where+': saves');
  if(!isObj(s.abilities)||Object.keys(s.abilities).length!==6||!ABILITIES.every(k=>intOrNull(s.abilities[k])))errors.push(where+': abilities');
  if(s.abilityFootnotes!==undefined&&!(Array.isArray(s.abilityFootnotes)&&s.abilityFootnotes.length&&s.abilityFootnotes.every(k=>ABILITIES.includes(k))))errors.push(where+': abilityFootnotes');
@@ -146,22 +196,25 @@ export function validateCreatureStatistics(s,where='statistics'){
 
 function validateChecks(c,where,errors){
  if(!isObj(c)){errors.push(where+': missing');return;}
- only(c,['summary','pass','flags','skipped','adjusted'],where,errors);
+ only(c,['summary','pass','flags','hints','skipped','adjusted'],where,errors);
  if(!Array.isArray(c.pass)||!c.pass.every(nonEmpty))errors.push(where+': pass');
  if(!Array.isArray(c.flags)||!c.flags.every(f=>nonEmpty(f.id)&&'expected' in f&&'actual' in f))errors.push(where+': flags');
  if(!Array.isArray(c.skipped)||!c.skipped.every(s=>nonEmpty(s.id)&&nonEmpty(s.detail)))errors.push(where+': skipped');
+ if(c.hints!==undefined&&!(Array.isArray(c.hints)&&c.hints.every(f=>nonEmpty(f.id)&&'expected' in f&&'actual' in f)))errors.push(where+': hints');
+ if(c.hints!==undefined&&c.flags?.length)errors.push(where+': conversion hints and flags do not mix');
  if(c.adjusted!==undefined&&!(Array.isArray(c.adjusted)&&c.adjusted.length&&c.adjusted.every(a=>nonEmpty(a.check)&&nonEmpty(a.adjustment)&&isInt(a.value))))errors.push(where+': adjusted');
  const sum=c.summary;
- if(!isObj(sum)||sum.pass!==c.pass?.length||sum.flag!==c.flags?.length||sum.skip!==c.skipped?.length)errors.push(where+': summary does not match the lists');
- const ids=[...(c.pass||[]),...(c.flags||[]).map(f=>f.id),...(c.skipped||[]).map(s=>s.id)];
+ if(!isObj(sum)||sum.pass!==c.pass?.length||sum.flag!==c.flags?.length||sum.skip!==c.skipped?.length||(sum.hint??0)!==(c.hints?.length??0))errors.push(where+': summary does not match the lists');
+ const ids=[...(c.pass||[]),...(c.flags||[]).map(f=>f.id),...(c.hints||[]).map(f=>f.id),...(c.skipped||[]).map(s=>s.id)];
  if(new Set(ids).size!==ids.length)errors.push(where+': a check is listed twice');
 }
 
-export function validateCreatureRecord(r,bookId){
+export function validateCreatureRecord(r,bookId,format='classic-3.5'){
  const errors=[];
+ const LINE_LABELS=formatLabels(format)||[];
  const where=r?.id||'creature';
  if(!isObj(r))return ['creature: not an object'];
- only(r,['id','name','heading','source','lines','classLevels','srd','errata','textErrata','statistics','unparsed','checks','rulings','status','reviewReasons'],where,errors);
+ only(r,['id','name','heading','source','lines','classLevels','secondSource','errata','textErrata','statistics','unparsed','checks','rulings','status','reviewReasons'],where,errors);
  if(!isStr(r.id)||!r.id.startsWith(bookId+'.')||!SLUG.test(r.id.slice(bookId.length+1)))errors.push(where+': id must be <bookId>.<slug>');
  if(!nonEmpty(r.name)||!nonEmpty(r.heading))errors.push(where+': name/heading');
  validatePageCitation(r.source,where+' source',errors);
@@ -181,13 +234,13 @@ export function validateCreatureRecord(r,bookId){
   }
  }
  if(r.classLevels!==undefined&&r.classLevels!==true)errors.push(where+': classLevels');
- const srd=r.srd;
- if(!isObj(srd)||!nonEmpty(srd.entryId)||!nonEmpty(srd.name)||!SRD_AGREEMENTS.includes(srd.agreement))errors.push(where+': srd');
- else{
+ const srd=r.secondSource;
+ if(srd!==undefined&&(!isObj(srd)||!SECOND_SOURCE_KINDS.includes(srd.kind)||!nonEmpty(srd.entryId)||!nonEmpty(srd.name)||!SRD_AGREEMENTS.includes(srd.agreement)))errors.push(where+': secondSource');
+ else if(srd!==undefined){
   const diffs=srd.differences||[];
-  if((srd.agreement==='match')!==(srd.differences===undefined))errors.push(where+': srd differences and agreement disagree');
+  if((srd.agreement==='match')!==(srd.differences===undefined))errors.push(where+': second source differences and agreement disagree');
   for(const d of diffs){
-   if(!LINE_LABELS.includes(d.line)||!strOrNull(d.monsterManual)||!strOrNull(d.srd))errors.push(where+': srd difference');
+   if(!LINE_LABELS.includes(d.line)||!strOrNull(d.printed)||!strOrNull(d.secondSource)||Object.keys(d).some(k=>!['line','printed','secondSource','classification'].includes(k)))errors.push(where+': second source difference');
    const c=d.classification;
    if(c!==undefined){
     if(!DIFFERENCE_KINDS.includes(c.kind))errors.push(where+': difference kind');
@@ -196,7 +249,7 @@ export function validateCreatureRecord(r,bookId){
    }
   }
   const explained=diffs.every(d=>d.classification);
-  if(diffs.length&&(srd.agreement==='explained')!==explained)errors.push(where+': srd agreement must be explained exactly when every difference is classified');
+  if(diffs.length&&(srd.agreement==='explained')!==explained)errors.push(where+': second source agreement must be explained exactly when every difference is classified');
  }
  if(r.errata!==undefined){
   if(!Array.isArray(r.errata)||!r.errata.length)errors.push(where+': errata');
@@ -215,12 +268,15 @@ export function validateCreatureRecord(r,bookId){
  if(r.status==='review'&&!(Array.isArray(reasons)&&reasons.length&&reasons.every(nonEmpty)))errors.push(where+': review needs reasons');
  if(r.rulings!==undefined){
   if(!Array.isArray(r.rulings)||!r.rulings.length)errors.push(where+': rulings');
-  else for(const x of r.rulings)validateRuling(x,where+' ruling '+(x?.id||''),errors,{record:true});
+  else for(const x of r.rulings)validateRuling(x,where+' ruling '+(x?.id||''),errors,{record:true,format});
  }
  if(r.status==='ruled'&&(reasons!==undefined||r.rulings===undefined))errors.push(where+': ruled needs rulings and no open review reasons');
  if(r.status==='consistent'){
   if(reasons!==undefined||r.rulings!==undefined)errors.push(where+': consistent with review reasons or rulings');
-  if(r.checks?.flags?.length||r.unparsed||srd?.agreement==='differs')errors.push(where+': consistent despite a flag, unparsed text or an unexplained SRD difference');
+  if(r.checks?.flags?.length||r.unparsed||srd?.agreement==='differs')errors.push(where+': consistent despite a flag, unparsed text or an unexplained second source difference');
+  // Until a book has another verification path (review item A1), text
+  // fidelity is shown only by the second source.
+  if(srd===undefined)errors.push(where+': consistent without a second source');
  }
  return errors;
 }
@@ -229,10 +285,18 @@ export function validateCreatureFile(file){
  const errors=[];
  if(file?.kind!=='creature-data'||file.schemaVersion!==CREATURE_SCHEMA_VERSION)return ['Unexpected creature data schema.'];
  if(!SLUG.test(file.bookId||''))errors.push('bookId');
+ if(!CREATURE_EDITIONS.includes(file.edition))errors.push('edition');
+ if(!formatLabels(file.format))errors.push('format: not a verified stat block format');
+ const mode=checkModeFor(file.edition);
+ if(!nonEmpty(file.checkRules?.ruleSet)||file.checkRules?.mode!==mode)errors.push('checkRules: rule set and the check mode of the edition ('+mode+')');
  if(!Array.isArray(file.creatures)||!file.creatures.length)return [...errors,'No creatures.'];
+ for(const r of file.creatures){
+  if(mode==='rules'&&r?.checks?.hints!==undefined)errors.push((r.id||'creature')+': conversion hints in a book checked by its own edition rules');
+  if(mode==='conversion-hints'&&(r?.checks?.flags?.length||r?.checks?.hints===undefined))errors.push((r.id||'creature')+': a book without check rules for its edition has conversion hints, not flags');
+ }
  const ids=new Set();
  for(const r of file.creatures){
-  errors.push(...validateCreatureRecord(r,file.bookId));
+  errors.push(...validateCreatureRecord(r,file.bookId,file.format));
   if(ids.has(r.id))errors.push('Duplicate creature id: '+r.id);
   ids.add(r.id);
  }
@@ -257,7 +321,8 @@ export function collectQuotes(value,path='',out=[]){
 
 // A DM ruling on review reasons of one creature: a dated campaign ruling by
 // the owner, in the form the other rules data use for campaign rulings.
-export function validateRuling(x,where,errors=[],{record=false}={}){
+export function validateRuling(x,where,errors=[],{record=false,format='classic-3.5'}={}){
+ const LINE_LABELS=formatLabels(format)||[];
  if(!isObj(x)){errors.push(where+': not an object');return errors;}
  only(x,record?['id','decision','reasons','corrections','decidedBy','decided','issue','rule']:['id','target','decision','reasons','corrections','basis','decidedBy','decided','issue','rule','sources'],where,errors);
  if(!nonEmpty(x.id))errors.push(where+': id');
@@ -282,9 +347,12 @@ const ADJUSTMENT_VALUES=['value','perHitDie','addAbility','replaceAbility'];
 export function validateCreatureImport(c){
  const errors=[];
  if(c?.kind!=='creature-import'||c.schemaVersion!==1)return ['Unexpected creature import schema.'];
+ const LINE_LABELS=formatLabels(c.format);
+ if(!LINE_LABELS)return ['Creature import format is not a verified stat block format: '+c.format];
  if(!SLUG.test(c.bookId||''))errors.push('bookId');
+ if(!CREATURE_EDITIONS.includes(c.edition))errors.push('edition: one of '+CREATURE_EDITIONS.join(', '));
  for(const k of ['creaturePages','errataPages'])if(!isInt(c[k]?.first)||!isInt(c[k]?.last)||c[k].first>c[k].last)errors.push(k);
- if(!nonEmpty(c.precedence?.rule))errors.push('precedence rule');
+ if(!PRECEDENCE_RULES.includes(c.precedence?.rule))errors.push('precedence rule: one of '+PRECEDENCE_RULES.join(', '));
  validateSources(c.precedence?.sources,'precedence',errors);
  const target=t=>isStr(t)&&t.startsWith(c.bookId+'.')&&SLUG.test(t.slice(c.bookId.length+1));
  const ids=new Set();
@@ -332,7 +400,7 @@ export function validateCreatureImport(c){
  if(c.rulings!==undefined&&!Array.isArray(c.rulings))errors.push('rulings must be a list');
  for(const r of c.rulings||[]){
   const w='ruling '+(r?.id||'');
-  validateRuling(r,w,errors);
+  validateRuling(r,w,errors,{format:c.format});
   if(ids.has(r?.id))errors.push(w+': id');
   ids.add(r?.id);
   if(!target(r?.target))errors.push(w+': target');
