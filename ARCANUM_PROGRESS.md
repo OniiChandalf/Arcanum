@@ -1458,6 +1458,8 @@ Verification of items A6, A4 and A3 (merged as PR 37): full regression on `a873a
 - Tests: `tests/creature-pilot.test.js` (accounting, removed-line reasons, facets and their validation).
 - Not done (needs the owner's PDFs): the OCR second reading, its calibration on Monster Manual I, the page review record.
 
+Verification of items A5 and A1 part 1 (merged as PR 38): full regression on `369dc6e`: 878 passed / 0 failed / 10 skipped (`add-book`, the pinned toolchain was installed only during the run), 27.6 min; `npm run build` passed (catalog IDs stable: 17,428; Worker built with 37 reference files).
+
 ## Second reading of stat block lines (CRE-007 item A1, part 2: machinery) · 26 December 2026 (version label assigned at merge)
 
 - `scripts/second-reading.py`: renders the pages of a registered PDF with the pinned toolchain (PyMuPDF 2.3 / MuPDF 1.28.7, 300 dpi, gray), runs Tesseract 5.3.4 (English data pinned by SHA-256), assigns each OCR word to the text layer line whose box holds its centre and writes `src/rules-data/second-readings/<bookId>.json` (per page: SHA-256 of the reader file's page text, per non-empty line the OCR text and its lowest word confidence). Refuses a toolchain that differs from the pin and a PDF that is not registered.
