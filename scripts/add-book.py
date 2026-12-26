@@ -1,6 +1,6 @@
 """Add one new sourcebook to the indexed catalogs without rebuilding any other book (IMP-004).
 
-    python3 scripts/add-book.py --book <registry id> --code <short code> --pdf <path> [--dry-run] [--workers N]
+    python3 scripts/add-book.py --book <registry id> --code <short code> --pdf <path> [--dry-run | --reader-only] [--workers N]
 
 Before anything is extracted:
 - the installed PyMuPDF/MuPDF, Python and Tesseract (with its English data) must
@@ -13,6 +13,12 @@ Writes (append-only; see scripts/book_append.py):
 - public/books/<id>.json         new reader file, with a `build` provenance block
 - public/book-options.json       the book's entries appended; earlier bytes unchanged
 - src/book-manifest.json         the book's record appended; earlier bytes unchanged
+With --reader-only only the reader file is written: the book's page text for the
+structured data builds (creature data, second reading), without catalog entries
+and without a manifest record, so the book is not visible in the app; the
+reader file is not declared in scripts/build/reference-inputs.json and is not
+deployed. A later run without --reader-only adds the entries and the record
+(the reader file is then unchanged, if the build code is unchanged).
 src/book-classes.json is never written: class tables found in the book are listed
 in the report for review instead (DATA-004). Page caches and the report go to
 .qa/book-build/<id>/ (not committed). --dry-run writes only there and, for a
@@ -153,9 +159,13 @@ def main(argv=None):
     parser.add_argument('--code', required=True, help='short code shown on the book card, e.g. MM3')
     parser.add_argument('--pdf', required=True, type=Path)
     parser.add_argument('--dry-run', action='store_true')
+    parser.add_argument('--reader-only', action='store_true',
+                        help='write only public/books/<id>.json: no catalog entries, no manifest record')
     parser.add_argument('--workers', type=int, default=min(8, os.cpu_count() or 1))
     parser.add_argument('--root', type=Path, default=SCRIPTS.parent, help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
+    if args.dry_run and args.reader_only:
+        raise Refused('--dry-run and --reader-only exclude each other')
     root = args.root.resolve()
     if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', args.book):
         raise Refused('--book must be a registry id (lowercase words joined by hyphens)')
@@ -204,7 +214,7 @@ def main(argv=None):
     ocr = sorted(({'pdfPage': p['pdfPage'], 'confidence': p.get('confidence')} for p in bookfile['pages'] if p['ocr']),
                  key=lambda p: (p['confidence'] is None, p['confidence'] or 0, p['pdfPage']))
     report = {'book': source['id'], 'title': source['title'], 'edition': source['edition'], 'code': args.code,
-              'dryRun': args.dry_run, 'source': actual, 'toolchain': toolchain,
+              'dryRun': args.dry_run, 'readerOnly': args.reader_only, 'source': actual, 'toolchain': toolchain,
               'counts': manifest['counts'], 'pdfPages': count, 'ocrPages': manifest['ocrPages'],
               'pageOffset': book['pageOffset'], 'ocrConfidence': ocr,
               'collapsedDuplicates': built['collapsed'],
@@ -220,6 +230,15 @@ def main(argv=None):
         appender.write_atomic(out / 'options.json', appender.dumps(options))
         appender.write_atomic(out / 'manifest.json', appender.dumps(manifest))
         report['comparison'] = compare_with_shipped(root, bookfile)
+    elif args.reader_only:
+        book_path = root / 'public/books' / (source['id'] + '.json')
+        book_action = appender.add_file(book_path.read_text(encoding='utf-8') if book_path.exists() else None, book_text)
+        if book_action != 'NOOP':
+            book_path.parent.mkdir(parents=True, exist_ok=True)
+            appender.write_atomic(book_path, book_text)
+        data = book_text.encode('utf-8')
+        report['files'].append({'path': str(book_path.relative_to(root)), 'action': book_action,
+                                'size': len(data), 'sha256': sha256_bytes(data)})
     else:
         options_path = root / 'public/book-options.json'
         manifest_path = root / 'src/book-manifest.json'
@@ -248,7 +267,7 @@ def main(argv=None):
                                     'size': len(data), 'sha256': sha256_bytes(data)})
     work.mkdir(parents=True, exist_ok=True)
     appender.write_atomic(work / 'report.json', json.dumps(report, ensure_ascii=False, indent=2) + '\n')
-    summary = {k: report[k] for k in ['book', 'dryRun', 'counts', 'pdfPages', 'ocrPages']}
+    summary = {k: report[k] for k in ['book', 'dryRun', 'readerOnly', 'counts', 'pdfPages', 'ocrPages']}
     summary['collapsedDuplicates'] = len(report['collapsedDuplicates'])
     summary['classCandidates'] = len(report['classCandidates'])
     summary['files'] = [f'{f["action"]} {f["path"]}' for f in report['files']]

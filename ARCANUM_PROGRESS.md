@@ -1512,3 +1512,14 @@ Verification of the recommended rulings (merged as PR 42): full regression on `4
 - Data: every record gains `secondReading`; 251 agree, 18 differ (SRD-covered, no review reason). Statuses unchanged (229 consistent, 40 ruled).
 - Tests: `tests/second-reading.test.js` (two passes, the calibrated normalizations and what they must not hide, validation of schema version 2, the no-second-source rule, both passes on the invented page), `tests/creature-pilot.test.js` (the committed reading and the facets).
 - Not done: the owner's or DM's sample page reviews; second readings of MM II, III and V (each needs its own calibration of the font's figures: there is no SRD to calibrate against, so the noise rate of MM I is the reference).
+
+Verification of the Monster Manual I second reading (merged as PR 43): full regression on `551017d`: 897 passed / 0 failed / 0 skipped, 27.8 min; `npm run build` passed (catalog IDs stable: 17,428; Worker built with 37 reference files; the second reading is not in the bundle).
+
+## Monster Manual III page text for the creature data (start of the MM III import) · 26 December 2026 (version label assigned at merge)
+
+- The coordinator lifted the hold on Monster Manual II–V and recommended Monster Manual III first (a 3.5 book in the classic stat block format the reader already verifies). The owner's general rule covers it.
+- `scripts/add-book.py --reader-only`: writes only `public/books/<id>.json` (page text with build provenance) for the structured data builds; no catalog entries, no manifest record, no build reference, so the book stays invisible in the app and is not deployed (owner decision C is structured data, not an indexed book; IMP-002, IMP-006 and IMP-007 stay untouched). A later full run adds entries and record and leaves the reader file unchanged.
+- SRC-009 fixed: MM III and MM V put a space glyph inside every fi/fl/ffi/ffl ligature box ("modiﬁ er"). `scripts/extract-books.py` reads page text from the character boxes and drops a space that starts before the ligature's right edge; identical text on pages without such spaces (all MM I and MM III pages checked). `scripts/second-reading.py` reads text layer lines the same way.
+- `public/books/monster-manual-iii.json`: 242 pages (PDF pp. 1, 225, 238 by OCR), printed page = PDF page. The classic reader finds 121 single-column stat blocks on pp. 8–231; 29 multi-column, 8 without a size and type line before Hit Dice, 2 non-creature blocks are not read yet.
+- Registry record updated (extracted, reader file only).
+- Tests: `tests/add-book.test.js` (reader-only build, then the full build).

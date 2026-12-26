@@ -98,6 +98,25 @@ test('a new book is added append-only with its source and toolchain recorded',{s
  assert.equal(report.ocrConfidence[0].pdfPage,4);
 });
 
+test('a reader-only build writes the reader file alone; a later full build adds the catalogs',{skip},t=>{
+ const s=scratch(t),before=s.snapshot(),run=s.run('--reader-only');
+ assert.equal(run.status,0,run.stderr);
+ // The page text for the structured data builds; the app does not see the book.
+ const book=s.read('public/books/synthetic-bestiary.json');
+ assert.equal(JSON.parse(book).pages.length,5);
+ assert.deepEqual(s.snapshot(),before);
+ const report=JSON.parse(s.read('.qa/book-build/synthetic-bestiary/report.json'));
+ assert.equal(report.readerOnly,true);
+ assert.deepEqual(report.files.map(f=>[f.action,f.path]),[['ADD','public/books/synthetic-bestiary.json']]);
+ // The full build later: the same reader file, the entries and the record appended.
+ const full=s.run();
+ assert.equal(full.status,0,full.stderr);
+ assert.equal(s.read('public/books/synthetic-bestiary.json'),book);
+ assert.deepEqual(JSON.parse(s.read('.qa/book-build/synthetic-bestiary/report.json')).files.map(f=>f.action),['NOOP','APPEND','APPEND']);
+ const both=s.run('--reader-only','--dry-run');
+ assert.equal(both.status,2);assert.match(both.stderr,/exclude each other/);
+});
+
 test('running the same build again changes nothing',{skip},t=>{
  const s=scratch(t);
  assert.equal(s.run().status,0);

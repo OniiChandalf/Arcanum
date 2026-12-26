@@ -1473,15 +1473,15 @@
       ],
       "indexed": false,
       "pages": 242,
-      "ocrPages": null,
+      "ocrPages": 3,
       "counts": {},
       "processing": {
-        "extracted": false,
+        "extracted": true,
         "structurallyValidated": false,
         "sourceVerified": "not established",
-        "mechanicallyImplemented": "none; registered ahead of the structured monster data milestone",
-        "automaticallyTested": "registry record only",
-        "integrated": "not integrated: no PDF upload, no index, no catalog entries"
+        "mechanicallyImplemented": "none; page text read for the structured creature data (CRE-007)",
+        "automaticallyTested": "reader file build (tests/add-book.test.js)",
+        "integrated": "reader file only (public/books/monster-manual-iii.json, scripts/add-book.py --reader-only, 26 Dec 2026): no catalog entries, no manifest record, not declared as a build reference, so not visible in the app and not deployed"
       },
       "errata": [
         {
@@ -1515,7 +1515,7 @@
       "editionStatus": "DECLARED",
       "registeredOn": "2026-12-25",
       "fileEvidence": "SHA-256, byte size and PDF page count were measured on the owner's PDF in the architecture review of 24 Dec 2026 (ARCANUM_MONSTER_IMPORT_REVIEW.md, 'Source facts'). The file is not in the repository and has not been uploaded to the private PDF store.",
-      "notes": "Text layer on all but 3 pages (review dry run)."
+      "notes": "Text layer on all but 3 pages (PDF pp. 1, 225 and 238 read by OCR in the reader file). The text layer puts a space glyph inside the box of every fi/fl/ffi/ffl ligature (1,654 times, \"modiﬁ er\"); the extraction drops such spaces since 26 Dec 2026 (scripts/extract-books.py, line_chars)."
     },
     {
       "id": "monster-manual-iv",
