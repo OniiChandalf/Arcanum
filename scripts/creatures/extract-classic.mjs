@@ -89,15 +89,24 @@ export function extractClassicStatBlocks(book,range={first:1,last:book.pages.len
      if(crossed)break;
      if(current)fields[current].parts=stripFooter(fields[current].parts,book.pages[pageNo-1]);
      crossed=true;pageNo++;stream=pageLines(book,pageNo);j=0;
-     // Skip running heads and page numbers until the next expected label.
-     while(j<stream.length&&!labelAt(stream[j].text))j++;
+     // Lines before the next label are running heads and page numbers,
+     // except when the field broke off mid-line ("cold iron, dark-" /
+     // "vision 60 ft., …"): then the prose lines continue it.
+     const head=[];
+     while(j<stream.length&&!labelAt(stream[j].text))head.push(stream[j++].text);
+     const last=current?fields[current].parts.at(-1)||'':'';
+     if(current&&/[-,]$/.test(last.trim()))fields[current].parts.push(...head.filter(x=>!pageNumberLine(x,book.pages[pageNo-1])&&!footerLine(x)));
      continue;
     }
     const l=stream[j],found=printedLabelAt(l.text),label=found?.label;
     if(label&&!fields[label]&&(!current||CLASSIC_LABELS.indexOf(label)>CLASSIC_LABELS.indexOf(current))){
      current=label;order.push(label);
      fields[label]={parts:[l.text.slice(found.printed.length+1).trim()],pdfPage:l.pdfPage,printed:found.printed};
-     if(label==='Level Adjustment')done=true;
+     if(label==='Level Adjustment'){
+      // The value can wrap ("+3" / "(cohort)"); the description follows.
+      while(j+1<stream.length&&(/^\(/.test(stream[j+1].text.trim())||!balanced(fields[label].parts.join(' '))))fields[label].parts.push(stream[++j].text);
+      done=true;
+     }
     }else if(current){
      // A bare label line ("Hit Dice:") or a label out of order means the
      // text layer has run into another stat block: do not read this one.

@@ -25,7 +25,7 @@ export const nameKey=s=>String(s||'').toLowerCase().replace(/[’']/g,'').replac
 // the SRD drops many of them), the multiplication sign of a critical
 // multiplier (the SRD writes x3, sometimes 3) and a doubled full stop. A
 // missing line counts as "—".
-export const lineKey=s=>String(s??'—').toLowerCase().replace(/\s+/g,'').replace(/[’‘]/g,"'").replace(/[–−]/g,'-').replace(/([a-z])-([a-z])/g,'$1$2').replace(/\/[×x]?(\d)/g,'/$1').replace(/\.{2,}/g,'.');
+export const lineKey=s=>String(s??'—').toLowerCase().replace(/\s+/g,'').replace(/[’‘]/g,"'").replace(/[–−]/g,'-').replace(/([a-z])-([a-z])/g,'$1$2').replace(/\/[×x\uf0d7]?(\d)/g,'/$1').replace(/\.{2,}/g,'.');
 const titleCase=s=>s.toLowerCase().replace(/(^|[\s,(/-])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
 const CLASS_LEVELS=/\d+(?:st|nd|rd|th)-Level/i;
 
@@ -53,6 +53,43 @@ function compareWithSrd(texts,typeLine,srd){
   if(lineKey(mm)!==lineKey(s))differences.push({line,monsterManual:mm??null,srd:s??null});
  }
  return differences;
+}
+
+// Classify one SRD difference: a reviewed entry for this creature and line,
+// or the editorial rules (SRD product identity wording). Returns null when
+// the difference is not explained.
+const CORRECTING_KINDS=new Set(['text-layer','printing']);
+export const DIFFERENCE_KINDS=['srd-editorial','srd-wording','srd-defect','text-layer','printing'];
+function removeSubtypes(text,names){
+ return text.replace(/\s*\(([^()]*)\)\s*$/,(m,inner)=>{
+  const kept=inner.split(',').map(x=>x.trim()).filter(x=>!names.includes(x));
+  return kept.length?` (${kept.join(', ')})`:'';
+ });
+}
+function classifyDifference(d,id,cmp,used){
+ const reviewed=cmp.reviewed.filter(r=>r.target===id&&r.line===d.line);
+ if(reviewed.length>1)throw Error('Several reviewed entries for one line: '+id+' '+d.line);
+ if(reviewed.length){
+  const r=reviewed[0];used.add(r);
+  if(!DIFFERENCE_KINDS.includes(r.kind))throw Error('Unknown difference kind: '+r.kind);
+  if(CORRECTING_KINDS.has(r.kind)!==(r.corrected!==undefined))throw Error('A text-layer or printing entry needs the corrected text, other kinds none: '+id+' '+d.line);
+  if(r.corrected!==undefined&&lineKey(r.corrected)!==lineKey(d.srd))throw Error('Corrected text does not equal the SRD line: '+id+' '+d.line);
+  return {kind:r.kind,note:r.note,...(r.corrected!==undefined?{corrected:r.corrected}:{})};
+ }
+ let text=d.monsterManual??'';const rules=[];
+ for(const r of cmp.editorial){
+  if(r.line!==d.line&&!r.lines?.includes(d.line))continue;
+  if(r.monsterManual){
+   if(r.monsterManual.includes(text.trim())&&new RegExp(r.srdPattern).test(String(d.srd??'').trim()))return {kind:'srd-editorial',rules:[r.id]};
+   continue;
+  }
+  let t=text;
+  if(r.removeSubtypes)t=removeSubtypes(t,r.removeSubtypes);
+  for(const [from,to] of r.replace||[])t=t.split(from).join(to);
+  if(t!==text){text=t;rules.push(r.id);}
+ }
+ if(rules.length&&lineKey(text)===lineKey(d.srd))return {kind:'srd-editorial',rules};
+ return null;
 }
 
 // Errata operations on parsed statistics. Each returns a list of changes
@@ -112,7 +149,7 @@ export function buildMonsterPilot({book,compendium,config}){
  const errataBlocks=extractClassicStatBlocks(book,config.errataPages).blocks;
  const srd=srdStatBlocks(compendium);
  const aliases=new Map(config.nameAliases.map(a=>[a.name,a.srdName]));
- const creatures=[],excluded=[],ids=new Set();
+ const creatures=[],excluded=[],ids=new Set(),usedReviewed=new Set();
  for(const s of skipped)excluded.push({name:null,pdfPage:s.pdfPage,reason:s.reason,context:s.context});
  for(const block of blocks){
   const {name:printedName,heading}=blockName(block.nameLines);
@@ -128,8 +165,16 @@ export function buildMonsterPilot({book,compendium,config}){
   const texts=textsOf(block),typeLine=joinLines(block.typeLine.raw);
   const lines={'Size and Type':{text:citationText(block.typeLine.raw)}};
   for(const label of block.order)lines[label]=lineRecord(block.fields[label],label,block.pdfPage);
-  const {creature:stats,unparsed}=parseStatBlock(texts,typeLine);
   const differences=compareWithSrd(texts,typeLine,s);
+  // Reviewed corrections (text layer, misprints) change only the text the
+  // statistics are read from; the cited lines stay as extracted.
+  const statTexts={...texts};let statTypeLine=typeLine;
+  for(const d of differences){
+   const c=classifyDifference(d,id,config.srdComparison,usedReviewed);
+   if(c)d.classification=c;
+   if(c?.corrected!==undefined){if(d.line==='Size and Type')statTypeLine=c.corrected;else statTexts[d.line]=c.corrected;}
+  }
+  const {creature:stats,unparsed}=parseStatBlock(statTexts,statTypeLine);
   const record={
    id,name,heading,
    source:{bookId:config.bookId,pdfPage:block.pdfPage,printedPage:page.printedPage,extractedPageSha256:sha(page.text)},
@@ -139,7 +184,8 @@ export function buildMonsterPilot({book,compendium,config}){
   if(extraPages.length)record.source.continuedOn=extraPages.map(p=>({pdfPage:p,printedPage:book.pages[p-1].printedPage,extractedPageSha256:sha(book.pages[p-1].text)}));
   const classLevels=CLASS_LEVELS.test(name);
   if(classLevels)record.classLevels=true;
-  record.srd={entryId:s.entryId,name:s.name,agreement:differences.length?'differs':'match'};
+  const unexplained=differences.filter(d=>!d.classification);
+  record.srd={entryId:s.entryId,name:s.name,agreement:!differences.length?'match':unexplained.length?'differs':'explained'};
   if(differences.length)record.srd.differences=differences;
   // Official errata on top of the printed (and SRD-compared) lines.
   const reasons=new Set();
@@ -157,17 +203,22 @@ export function buildMonsterPilot({book,compendium,config}){
   if(textErrata.length)record.textErrata=textErrata;
   record.statistics=stats;
   if(unparsed.length)record.unparsed=unparsed;
-  const checks=runCreatureChecks(stats,{classLevels});
-  record.checks={summary:checkSummary(checks),pass:checks.filter(c=>c.result==='pass').map(c=>c.id),flags:checks.filter(c=>c.result==='flag').map(({id,expected,actual,detail})=>({id,expected,actual,detail})),skipped:checks.filter(c=>c.result==='skip').map(({id,detail})=>({id,detail}))};
-  if(differences.length)reasons.add('SRD difference');
+  const adjustments=(config.adjustments||[]).filter(a=>a.targets.includes(id));
+  const checks=runCreatureChecks(stats,{classLevels,adjustments});
+  record.checks={summary:checkSummary(checks),pass:checks.filter(c=>c.result==='pass').map(c=>c.id),flags:checks.filter(c=>c.result==='flag').map(({id,expected,actual,detail,adjustments})=>({id,expected,actual,detail,...(adjustments?{adjustments}:{})})),skipped:checks.filter(c=>c.result==='skip').map(({id,detail})=>({id,detail}))};
+  const adjusted=checks.filter(c=>c.adjustments).flatMap(c=>c.adjustments.map(a=>({check:c.id,adjustment:a.id,value:a.value})));
+  if(adjusted.length)record.checks.adjusted=adjusted;
+  for(const d of unexplained)reasons.add(`SRD difference (${d.line})`);
   if(unparsed.length)reasons.add('unparsed text');
-  if(record.checks.flags.length)reasons.add('check flag');
+  for(const f of record.checks.flags)reasons.add(`check flag (${f.id})`);
   record.status=reasons.size?'review':'consistent';
   if(reasons.size)record.reviewReasons=[...reasons].sort();
   creatures.push(record);
  }
  for(const e of config.errata)if(!ids.has(e.target))excluded.push({name:e.target,pdfPage:null,reason:'errata target outside the pilot: '+e.id});
  for(const t of config.textErrata)for(const target of t.targets)if(!ids.has(target))excluded.push({name:target,pdfPage:null,reason:'text errata target outside the pilot: '+t.heading});
+ for(const a of config.adjustments||[])for(const target of a.targets)if(!ids.has(target))throw Error('Adjustment target outside the pilot: '+a.id+' '+target);
+ for(const r of config.srdComparison.reviewed)if(!usedReviewed.has(r))throw Error('Reviewed SRD difference that no longer occurs: '+r.target+' '+r.line);
  creatures.sort((a,b)=>a.source.pdfPage-b.source.pdfPage||(a.id<b.id?-1:1));
  const count=f=>creatures.filter(f).length;
  const summary={
@@ -177,6 +228,7 @@ export function buildMonsterPilot({book,compendium,config}){
   creatures:creatures.length,
   noSecondSource:excluded.filter(e=>/no SRD stat block/.test(e.reason)).length,
   srdMatch:count(c=>c.srd.agreement==='match'),
+  srdExplained:count(c=>c.srd.agreement==='explained'),
   srdDiffers:count(c=>c.srd.agreement==='differs'),
   errataApplied:count(c=>c.errata),
   textErrataNoted:count(c=>c.textErrata),

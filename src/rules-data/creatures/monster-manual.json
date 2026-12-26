@@ -22,16 +22,17 @@
   },
   "creatures": 266,
   "noSecondSource": 24,
-  "srdMatch": 210,
-  "srdDiffers": 56,
+  "srdMatch": 212,
+  "srdExplained": 54,
+  "srdDiffers": 0,
   "errataApplied": 21,
   "textErrataNoted": 18,
-  "consistent": 177,
-  "review": 89,
+  "consistent": 227,
+  "review": 39,
   "checks": {
-   "pass": 4735,
-   "flag": 66,
-   "skip": 170
+   "pass": 4772,
+   "flag": 39,
+   "skip": 167
   }
  },
  "creatures": [
@@ -116,12 +117,18 @@
    "srd": {
     "entryId": "monster-achaierai",
     "name": "Achaierai",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Environment",
       "monsterManual": "Infernal Battlefield of Acheron",
-      "srd": "A lawful-aligned plane"
+      "srd": "A lawful-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
      }
     ]
    },
@@ -346,10 +353,7 @@
     "flags": [],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.allip",
@@ -2402,12 +2406,18 @@
    "srd": {
     "entryId": "monster-archon",
     "name": "Trumpet Archon",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Environment",
       "monsterManual": "Seven Mounting Heavens of Celestia",
-      "srd": "A lawful good-aligned plane"
+      "srd": "A lawful good-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
      }
     ]
    },
@@ -2659,10 +2669,7 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.assassin-vine",
@@ -2986,17 +2993,25 @@
    "srd": {
     "entryId": "monster-athach",
     "name": "Athach",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Base Attack/Grapple",
       "monsterManual": "+10/+26",
-      "srd": "+10/+26 Attack:Morningstar +16 melee (3d6+8) or rock +9 ranged (2d6+8)"
+      "srd": "+10/+26 Attack:Morningstar +16 melee (3d6+8) or rock +9 ranged (2d6+8)",
+      "classification": {
+       "kind": "srd-defect",
+       "note": "The SRD table cell merges the Base Attack/Grapple and Attack rows."
+      }
      },
      {
       "line": "Attack",
       "monsterManual": "Morningstar +16 melee (3d6+8) or rock +9 ranged (2d6+8)",
-      "srd": null
+      "srd": null,
+      "classification": {
+       "kind": "srd-defect",
+       "note": "The SRD table has no separate Attack row (merged into Base Attack/Grapple)."
+      }
      }
     ]
    },
@@ -3251,10 +3266,7 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.azer",
@@ -3337,12 +3349,16 @@
    "srd": {
     "entryId": "monster-azer",
     "name": "Azer",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Armor Class",
       "monsterManual": "23 (+1 Dex, +6 natural, +4 scale mail, +2 heavy shield), touch 11, flat-footed 22",
-      "srd": "23 (+1 Dex, +6 natural, +4 scale mail, +2 heavy"
+      "srd": "23 (+1 Dex, +6 natural, +4 scale mail, +2 heavy",
+      "classification": {
+       "kind": "srd-defect",
+       "note": "The SRD line is cut off after \"+2 heavy\"."
+      }
      }
     ]
    },
@@ -3569,10 +3585,7 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.behir",
@@ -4173,7 +4186,8 @@
    },
    "status": "review",
    "reviewReasons": [
-    "check flag"
+    "check flag (attack-1-2-bonus)",
+    "check flag (attack-1-3-bonus)"
    ]
   },
   {
@@ -4529,12 +4543,18 @@
    "srd": {
     "entryId": "monster-bodak",
     "name": "Bodak",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Environment",
       "monsterManual": "Infinite Layers of the Abyss",
-      "srd": "A chaotic evil-aligned plane"
+      "srd": "A chaotic evil-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
      }
     ]
    },
@@ -4725,10 +4745,7 @@
     "flags": [],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.bugbear",
@@ -6454,8 +6471,8 @@
    },
    "checks": {
     "summary": {
-     "pass": 16,
-     "flag": 2,
+     "pass": 17,
+     "flag": 1,
      "skip": 0
     },
     "pass": [
@@ -6463,6 +6480,7 @@
      "hp-bonus",
      "hit-die",
      "base-attack",
+     "grapple",
      "ac-total",
      "ac-size",
      "ac-dex",
@@ -6478,23 +6496,24 @@
     ],
     "flags": [
      {
-      "id": "grapple",
-      "expected": 1,
-      "actual": 5,
-      "detail": "BAB 2, Str 3, size -4"
-     },
-     {
       "id": "space-reach",
       "expected": "5/5",
       "actual": "5/10",
       "detail": "Small"
      }
     ],
-    "skipped": []
+    "skipped": [],
+    "adjusted": [
+     {
+      "check": "grapple",
+      "adjustment": "choker-racial-grapple",
+      "value": 4
+     }
+    ]
    },
    "status": "review",
    "reviewReasons": [
-    "check flag"
+    "check flag (space-reach)"
    ]
   },
   {
@@ -8298,22 +8317,40 @@
    "srd": {
     "entryId": "monster-demon",
     "name": "Babau",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
       "monsterManual": "Medium Outsider (Chaotic, Extraplanar, Evil, Tanar’ri)",
-      "srd": "Medium Outsider (Chaotic, Extraplanar, Evil)"
+      "srd": "Medium Outsider (Chaotic, Extraplanar, Evil)",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "fiend-and-celestial-subtypes"
+       ]
+      }
      },
      {
       "line": "Special Attacks",
       "monsterManual": "Sneak attack +2d6, spell-like abilities, summon tanar’ri",
-      "srd": "Sneak attack +2d6, spell-like abilities, summon demon"
+      "srd": "Sneak attack +2d6, spell-like abilities, summon demon",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "summon-fiends"
+       ]
+      }
      },
      {
       "line": "Environment",
       "monsterManual": "Infinite Layers of the Abyss",
-      "srd": "A chaotic evil-aligned plane"
+      "srd": "A chaotic evil-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
      }
     ]
    },
@@ -8565,8 +8602,7 @@
    },
    "status": "review",
    "reviewReasons": [
-    "SRD difference",
-    "check flag"
+    "check flag (attack-1-2-bonus)"
    ]
   },
   {
@@ -8650,22 +8686,40 @@
    "srd": {
     "entryId": "monster-demon",
     "name": "Balor",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
       "monsterManual": "Large Outsider (Chaotic, Extraplanar, Evil, Tanar’ri)",
-      "srd": "Large Outsider (Chaotic, Extraplanar, Evil)"
+      "srd": "Large Outsider (Chaotic, Extraplanar, Evil)",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "fiend-and-celestial-subtypes"
+       ]
+      }
      },
      {
       "line": "Special Attacks",
       "monsterManual": "Death throes, entangle, spell-like abilities, summon tanar’ri, vorpal sword",
-      "srd": "Death throes, entangle, spell-like abilities, summon demon, vorpal sword"
+      "srd": "Death throes, entangle, spell-like abilities, summon demon, vorpal sword",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "summon-fiends"
+       ]
+      }
      },
      {
       "line": "Environment",
       "monsterManual": "Infinite Layers of the Abyss",
-      "srd": "A chaotic evil-aligned plane"
+      "srd": "A chaotic evil-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
      }
     ]
    },
@@ -8979,8 +9033,7 @@
    },
    "status": "review",
    "reviewReasons": [
-    "SRD difference",
-    "check flag"
+    "check flag (attack-2-1-damage)"
    ]
   },
   {
@@ -9064,12 +9117,18 @@
    "srd": {
     "entryId": "monster-demon",
     "name": "Bebilith",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Environment",
       "monsterManual": "Infinite Layers of the Abyss",
-      "srd": "A chaotic evil-aligned plane"
+      "srd": "A chaotic evil-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
      }
     ]
    },
@@ -9309,8 +9368,8 @@
    },
    "checks": {
     "summary": {
-     "pass": 20,
-     "flag": 0,
+     "pass": 19,
+     "flag": 1,
      "skip": 1
     },
     "pass": [
@@ -9318,7 +9377,6 @@
      "hp-bonus",
      "hit-die",
      "base-attack",
-     "grapple",
      "ac-total",
      "ac-size",
      "ac-dex",
@@ -9335,7 +9393,14 @@
      "attack-1-2-damage",
      "space-reach"
     ],
-    "flags": [],
+    "flags": [
+     {
+      "id": "grapple",
+      "expected": 33,
+      "actual": 29,
+      "detail": "BAB 12, Str 9, size 8, Improved Grapple +4"
+     }
+    ],
     "skipped": [
      {
       "id": "attack-2",
@@ -9345,7 +9410,7 @@
    },
    "status": "review",
    "reviewReasons": [
-    "SRD difference"
+    "check flag (grapple)"
    ]
   },
   {
@@ -9438,22 +9503,40 @@
    "srd": {
     "entryId": "monster-demon",
     "name": "Dretch",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
       "monsterManual": "Small Outsider (Chaotic, Extraplanar, Evil, Tanar’ri)",
-      "srd": "Small Outsider (Chaotic, Extraplanar, Evil)"
+      "srd": "Small Outsider (Chaotic, Extraplanar, Evil)",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "fiend-and-celestial-subtypes"
+       ]
+      }
      },
      {
       "line": "Special Attacks",
       "monsterManual": "Spell-like abilities, summon tanar’ri",
-      "srd": "Spell-like abilities, summon demon"
+      "srd": "Spell-like abilities, summon demon",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "summon-fiends"
+       ]
+      }
      },
      {
       "line": "Environment",
       "monsterManual": "Infinite Layers of the Abyss",
-      "srd": "A chaotic evil-aligned plane"
+      "srd": "A chaotic evil-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
      }
     ]
    },
@@ -9656,10 +9739,7 @@
     "flags": [],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.glabrezu",
@@ -9742,22 +9822,40 @@
    "srd": {
     "entryId": "monster-demon",
     "name": "Glabrezu",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
       "monsterManual": "Huge Outsider (Chaotic, Extraplanar, Evil, Tanar’ri)",
-      "srd": "Huge Outsider (Chaotic, Extraplanar, Evil)"
+      "srd": "Huge Outsider (Chaotic, Extraplanar, Evil)",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "fiend-and-celestial-subtypes"
+       ]
+      }
      },
      {
       "line": "Special Attacks",
       "monsterManual": "Improved grab, spell-like abilities, summon tanar’ri",
-      "srd": "Improved grab, spell-like abilities, summon demon"
+      "srd": "Improved grab, spell-like abilities, summon demon",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "summon-fiends"
+       ]
+      }
      },
      {
       "line": "Environment",
       "monsterManual": "Infinite Layers of the Abyss",
-      "srd": "A chaotic evil-aligned plane"
+      "srd": "A chaotic evil-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
      }
     ]
    },
@@ -10024,10 +10122,7 @@
     "flags": [],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.hezrou",
@@ -10110,22 +10205,40 @@
    "srd": {
     "entryId": "monster-demon",
     "name": "Hezrou",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
       "monsterManual": "Large Outsider (Chaotic, Extraplanar, Evil, Tanar’ri)",
-      "srd": "Large Outsider (Chaotic, Extraplanar, Evil)"
+      "srd": "Large Outsider (Chaotic, Extraplanar, Evil)",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "fiend-and-celestial-subtypes"
+       ]
+      }
      },
      {
       "line": "Special Attacks",
       "monsterManual": "Spell-like abilities, stench, improved grab, summon tanar’ri",
-      "srd": "Spell-like abilities, stench, improved grab, summon demon"
+      "srd": "Spell-like abilities, stench, improved grab, summon demon",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "summon-fiends"
+       ]
+      }
      },
      {
       "line": "Environment",
       "monsterManual": "Infinite Layers of the Abyss",
-      "srd": "A chaotic evil-aligned plane"
+      "srd": "A chaotic evil-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
      }
     ]
    },
@@ -10373,10 +10486,7 @@
     "flags": [],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.marilith",
@@ -10459,22 +10569,40 @@
    "srd": {
     "entryId": "monster-demon",
     "name": "Marilith",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
       "monsterManual": "Large Outsider (Chaotic, Extraplanar, Evil, Tanar’ri)",
-      "srd": "Large Outsider (Chaotic, Extraplanar, Evil)"
+      "srd": "Large Outsider (Chaotic, Extraplanar, Evil)",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "fiend-and-celestial-subtypes"
+       ]
+      }
      },
      {
       "line": "Special Attacks",
       "monsterManual": "Constrict 4d6+13, improved grab, spell-like abilities, summon tanar’ri",
-      "srd": "Constrict 4d6+13, improved grab, spell-like abilities, summon demon"
+      "srd": "Constrict 4d6+13, improved grab, spell-like abilities, summon demon",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "summon-fiends"
+       ]
+      }
      },
      {
       "line": "Environment",
       "monsterManual": "Infinite Layers of the Abyss",
-      "srd": "A chaotic evil-aligned plane"
+      "srd": "A chaotic evil-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
      }
     ]
    },
@@ -10811,7 +10939,6 @@
    },
    "status": "review",
    "reviewReasons": [
-    "SRD difference",
     "unparsed text"
    ]
   },
@@ -10896,22 +11023,40 @@
    "srd": {
     "entryId": "monster-demon",
     "name": "Nalfeshnee",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
       "monsterManual": "Huge Outsider (Chaotic, Extraplanar, Evil, Tanar’ri)",
-      "srd": "Huge Outsider (Chaotic, Extraplanar, Evil)"
+      "srd": "Huge Outsider (Chaotic, Extraplanar, Evil)",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "fiend-and-celestial-subtypes"
+       ]
+      }
      },
      {
       "line": "Special Attacks",
       "monsterManual": "Smite, spell-like abilities, summon tanar’ri",
-      "srd": "Smite, spell-like abilities, summon demon"
+      "srd": "Smite, spell-like abilities, summon demon",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "summon-fiends"
+       ]
+      }
      },
      {
       "line": "Environment",
       "monsterManual": "Infinite Layers of the Abyss",
-      "srd": "A chaotic evil-aligned plane"
+      "srd": "A chaotic evil-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
      }
     ]
    },
@@ -11187,10 +11332,7 @@
     "flags": [],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.quasit",
@@ -11273,12 +11415,18 @@
    "srd": {
     "entryId": "monster-demon",
     "name": "Quasit",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Environment",
       "monsterManual": "Infinite Layers of the Abyss",
-      "srd": "A chaotic evil-aligned plane"
+      "srd": "A chaotic evil-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
      }
     ]
    },
@@ -11517,10 +11665,7 @@
     "flags": [],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.retriever",
@@ -11603,12 +11748,18 @@
    "srd": {
     "entryId": "monster-demon",
     "name": "Retriever",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Environment",
       "monsterManual": "Infinite Layers of the Abyss",
-      "srd": "A chaotic evil-aligned plane"
+      "srd": "A chaotic evil-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
      }
     ]
    },
@@ -11812,8 +11963,7 @@
    },
    "status": "review",
    "reviewReasons": [
-    "SRD difference",
-    "check flag"
+    "check flag (hp-bonus)"
    ]
   },
   {
@@ -11897,22 +12047,40 @@
    "srd": {
     "entryId": "monster-demon",
     "name": "Succubus",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
       "monsterManual": "Medium Outsider (Chaotic, Extraplanar, Evil, Tanar’ri)",
-      "srd": "Medium Outsider (Chaotic, Extraplanar, Evil)"
+      "srd": "Medium Outsider (Chaotic, Extraplanar, Evil)",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "fiend-and-celestial-subtypes"
+       ]
+      }
      },
      {
       "line": "Special Attacks",
       "monsterManual": "Energy drain, spell-like abilities, summon tanar’ri",
-      "srd": "Energy drain, spell-like abilities, summon demon"
+      "srd": "Energy drain, spell-like abilities, summon demon",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "summon-fiends"
+       ]
+      }
      },
      {
       "line": "Environment",
       "monsterManual": "Infinite Layers of the Abyss",
-      "srd": "A chaotic evil-aligned plane"
+      "srd": "A chaotic evil-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
      }
     ]
    },
@@ -12158,10 +12326,7 @@
     "flags": [],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.vrock",
@@ -12244,22 +12409,40 @@
    "srd": {
     "entryId": "monster-demon",
     "name": "Vrock",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
       "monsterManual": "Large Outsider (Chaotic, Extraplanar, Evil, Tanar’ri)",
-      "srd": "Large Outsider (Chaotic, Extraplanar, Evil)"
+      "srd": "Large Outsider (Chaotic, Extraplanar, Evil)",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "fiend-and-celestial-subtypes"
+       ]
+      }
      },
      {
       "line": "Special Attacks",
       "monsterManual": "Dance of ruin, spell-like abilities, spores, stunning screech, summon tanar’ri",
-      "srd": "Dance of ruin, spell-like abilities, spores, stunning screech, summon demon"
+      "srd": "Dance of ruin, spell-like abilities, spores, stunning screech, summon demon",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "summon-fiends"
+       ]
+      }
      },
      {
       "line": "Environment",
       "monsterManual": "Infinite Layers of the Abyss",
-      "srd": "A chaotic evil-aligned plane"
+      "srd": "A chaotic evil-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
      }
     ]
    },
@@ -12528,10 +12711,7 @@
     "flags": [],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.derro",
@@ -12746,9 +12926,13 @@
      "dex": 14,
      "con": 13,
      "int": 10,
-     "wis": null,
-     "cha": null
+     "wis": 5,
+     "cha": 16
     },
+    "abilityFootnotes": [
+     "wis",
+     "cha"
+    ],
     "skills": [
      {
       "name": "Bluff",
@@ -12793,16 +12977,10 @@
      "note": "+2 if sane"
     }
    },
-   "unparsed": [
-    "Abilities: Wis 5*",
-    "Abilities: Cha 16*",
-    "Abilities: wis missing",
-    "Abilities: cha missing"
-   ],
    "checks": {
     "summary": {
-     "pass": 15,
-     "flag": 1,
+     "pass": 16,
+     "flag": 0,
      "skip": 2
     },
     "pass": [
@@ -12819,17 +12997,11 @@
      "initiative",
      "save-fort",
      "save-ref",
+     "save-will",
      "feat-count",
      "space-reach"
     ],
-    "flags": [
-     {
-      "id": "save-will",
-      "expected": 3,
-      "actual": 6,
-      "detail": "good base 3 at 3 HD, wis 0"
-     }
-    ],
+    "flags": [],
     "skipped": [
      {
       "id": "attack-1",
@@ -12839,13 +13011,16 @@
       "id": "attack-2",
       "detail": "manufactured or unrecognised weapon"
      }
+    ],
+    "adjusted": [
+     {
+      "check": "save-will",
+      "adjustment": "derro-madness",
+      "value": 6
+     }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "check flag",
-    "unparsed text"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.destrachan",
@@ -13200,22 +13375,40 @@
    "srd": {
     "entryId": "monster-devil",
     "name": "Barbed Devil (Hamatula)",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
       "monsterManual": "Medium Outsider (Baatezu, Evil, Extraplanar, Lawful)",
-      "srd": "Medium Outsider (Evil, Extraplanar, Lawful)"
+      "srd": "Medium Outsider (Evil, Extraplanar, Lawful)",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "fiend-and-celestial-subtypes"
+       ]
+      }
      },
      {
       "line": "Special Attacks",
       "monsterManual": "Fear, improved grab, impale 3d8+9, summon baatezu",
-      "srd": "Fear, improved grab, impale 3d8+9, summon devil"
+      "srd": "Fear, improved grab, impale 3d8+9, summon devil",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "summon-fiends"
+       ]
+      }
      },
      {
       "line": "Environment",
       "monsterManual": "Nine Hells of Baator",
-      "srd": "A lawful evil-aligned plane"
+      "srd": "A lawful evil-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
      }
     ]
    },
@@ -13420,8 +13613,8 @@
    },
    "checks": {
     "summary": {
-     "pass": 17,
-     "flag": 1,
+     "pass": 18,
+     "flag": 0,
      "skip": 0
     },
     "pass": [
@@ -13429,6 +13622,7 @@
      "hp-bonus",
      "hit-die",
      "base-attack",
+     "grapple",
      "ac-total",
      "ac-size",
      "ac-dex",
@@ -13443,21 +13637,10 @@
      "attack-1-1-damage",
      "space-reach"
     ],
-    "flags": [
-     {
-      "id": "grapple",
-      "expected": 18,
-      "actual": 22,
-      "detail": "BAB 12, Str 6, size 0"
-     }
-    ],
+    "flags": [],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference",
-    "check flag"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.bearded-devil",
@@ -13540,22 +13723,40 @@
    "srd": {
     "entryId": "monster-devil",
     "name": "Bearded Devil (Barbazu)",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
       "monsterManual": "Medium Outsider (Baatezu, Evil, Extraplanar, Lawful)",
-      "srd": "Medium Outsider (Evil, Extraplanar, Lawful)"
+      "srd": "Medium Outsider (Evil, Extraplanar, Lawful)",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "fiend-and-celestial-subtypes"
+       ]
+      }
      },
      {
       "line": "Special Attacks",
       "monsterManual": "Infernal wound, beard, battle frenzy, summon baatezu",
-      "srd": "Infernal wound, beard, battle frenzy, summon devil"
+      "srd": "Infernal wound, beard, battle frenzy, summon devil",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "summon-fiends"
+       ]
+      }
      },
      {
       "line": "Environment",
       "monsterManual": "Nine Hells of Baator",
-      "srd": "A lawful evil-aligned plane"
+      "srd": "A lawful evil-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
      }
     ]
    },
@@ -13794,10 +13995,7 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.bone-devil",
@@ -13903,22 +14101,40 @@
    "srd": {
     "entryId": "monster-devil",
     "name": "Bone Devil (Osyluth)",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
       "monsterManual": "Large Outsider (Baatezu, Evil, Extraplanar, Lawful)",
-      "srd": "Large Outsider (Evil, Extraplanar, Lawful)"
+      "srd": "Large Outsider (Evil, Extraplanar, Lawful)",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "fiend-and-celestial-subtypes"
+       ]
+      }
      },
      {
       "line": "Special Attacks",
       "monsterManual": "Spell-like abilities, fear aura, poison, summon baatezu",
-      "srd": "Spell-like abilities, fear aura, poison, summon devil"
+      "srd": "Spell-like abilities, fear aura, poison, summon devil",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "summon-fiends"
+       ]
+      }
      },
      {
       "line": "Environment",
       "monsterManual": "Nine Hells of Baator",
-      "srd": "A lawful evil-aligned plane"
+      "srd": "A lawful evil-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
      }
     ]
    },
@@ -14185,10 +14401,7 @@
     "flags": [],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.chain-devil",
@@ -14271,12 +14484,18 @@
    "srd": {
     "entryId": "monster-devil",
     "name": "Chain Devil (Kyton)",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Environment",
       "monsterManual": "Nine Hells of Baator",
-      "srd": "A lawful evil-aligned plane"
+      "srd": "A lawful evil-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
      }
     ]
    },
@@ -14481,10 +14700,7 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.erinyes",
@@ -14567,22 +14783,40 @@
    "srd": {
     "entryId": "monster-devil",
     "name": "Erinyes",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
       "monsterManual": "Medium Outsider (Baatezu, Evil, Extraplanar, Lawful)",
-      "srd": "Medium Outsider (Evil, Extraplanar, Lawful)"
+      "srd": "Medium Outsider (Evil, Extraplanar, Lawful)",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "fiend-and-celestial-subtypes"
+       ]
+      }
      },
      {
       "line": "Special Attacks",
       "monsterManual": "Entangle, spell-like abilities, summon baatezu",
-      "srd": "Entangle, spell-like abilities, summon devil"
+      "srd": "Entangle, spell-like abilities, summon devil",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "summon-fiends"
+       ]
+      }
      },
      {
       "line": "Environment",
       "monsterManual": "Nine Hells of Baator",
-      "srd": "A lawful evil-aligned plane"
+      "srd": "A lawful evil-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
      }
     ]
    },
@@ -14883,10 +15117,7 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.hellcat",
@@ -14969,12 +15200,18 @@
    "srd": {
     "entryId": "monster-devil",
     "name": "Hellcat (Bezekira)",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Environment",
       "monsterManual": "Nine Hells of Baator",
-      "srd": "A lawful evil-aligned plane"
+      "srd": "A lawful evil-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
      }
     ]
    },
@@ -15202,10 +15439,7 @@
     "flags": [],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.horned-devil",
@@ -15288,22 +15522,40 @@
    "srd": {
     "entryId": "monster-devil",
     "name": "Horned Devil (Cornugon)",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
       "monsterManual": "Large Outsider (Baatezu, Evil, Extraplanar, Lawful)",
-      "srd": "Large Outsider (Evil, Extraplanar, Lawful)"
+      "srd": "Large Outsider (Evil, Extraplanar, Lawful)",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "fiend-and-celestial-subtypes"
+       ]
+      }
      },
      {
       "line": "Special Attacks",
       "monsterManual": "Fear aura, infernal wound, spell-like abilities, stun, summon baatezu",
-      "srd": "Fear aura, infernal wound, spell-like abilities, stun, summon devil"
+      "srd": "Fear aura, infernal wound, spell-like abilities, stun, summon devil",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "summon-fiends"
+       ]
+      }
      },
      {
       "line": "Environment",
       "monsterManual": "Nine Hells of Baator",
-      "srd": "A lawful evil-aligned plane"
+      "srd": "A lawful evil-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
      }
     ]
    },
@@ -15644,10 +15896,7 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.ice-devil",
@@ -15730,22 +15979,40 @@
    "srd": {
     "entryId": "monster-devil",
     "name": "Ice Devil (Gelugon)",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
       "monsterManual": "Large Outsider (Baatezu, Evil, Extraplanar, Lawful)",
-      "srd": "Large Outsider (Evil, Extraplanar, Lawful)"
+      "srd": "Large Outsider (Evil, Extraplanar, Lawful)",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "fiend-and-celestial-subtypes"
+       ]
+      }
      },
      {
       "line": "Special Attacks",
       "monsterManual": "Fear aura, slow, spell-like abilities, summon baatezu",
-      "srd": "Fear aura, slow, spell-like abilities, summon devil"
+      "srd": "Fear aura, slow, spell-like abilities, summon devil",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "summon-fiends"
+       ]
+      }
      },
      {
       "line": "Environment",
       "monsterManual": "Nine Hells of Baator",
-      "srd": "A lawful evil-aligned plane"
+      "srd": "A lawful evil-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
      }
     ]
    },
@@ -16072,10 +16339,7 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.imp",
@@ -16158,12 +16422,18 @@
    "srd": {
     "entryId": "monster-devil",
     "name": "Imp",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Environment",
       "monsterManual": "Nine Hells of Baator",
-      "srd": "A lawful evil-aligned plane"
+      "srd": "A lawful evil-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
      }
     ]
    },
@@ -16383,10 +16653,7 @@
     "flags": [],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.pit-fiend",
@@ -16470,22 +16737,40 @@
    "srd": {
     "entryId": "monster-devil",
     "name": "Pit Fiend",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
       "monsterManual": "Large Outsider (Baatezu, Evil, Extraplanar, Lawful)",
-      "srd": "Large Outsider (Evil, Extraplanar, Lawful)"
+      "srd": "Large Outsider (Evil, Extraplanar, Lawful)",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "fiend-and-celestial-subtypes"
+       ]
+      }
      },
      {
       "line": "Special Attacks",
       "monsterManual": "Constrict 2d8+26, fear aura, improved grab, spell-like abilities, summon baatezu",
-      "srd": "Constrict 2d8+26, fear aura, improved grab, spell-like abilities, summon devil"
+      "srd": "Constrict 2d8+26, fear aura, improved grab, spell-like abilities, summon devil",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "summon-fiends"
+       ]
+      }
      },
      {
       "line": "Environment",
       "monsterManual": "Nine Hells of Baator",
-      "srd": "A lawful evil-aligned plane"
+      "srd": "A lawful evil-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
      }
     ]
    },
@@ -16810,10 +17095,7 @@
     "flags": [],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.devourer",
@@ -16896,12 +17178,17 @@
    "srd": {
     "entryId": "monster-devourer",
     "name": "Devourer",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Feats",
       "monsterManual": "Blind-Fight, Combat Casting, Expertise, Improved Initiative, Weapon Focus (claw)",
-      "srd": "Blind-Fight, Combat Casting, Combat Expertise, Improved Initiative, Weapon Focus (claw)"
+      "srd": "Blind-Fight, Combat Casting, Combat Expertise, Improved Initiative, Weapon Focus (claw)",
+      "classification": {
+       "kind": "printing",
+       "note": "\"Expertise\" is the D&D 3.0 name of Combat Expertise.",
+       "corrected": "Blind-Fight, Combat Casting, Combat Expertise, Improved Initiative, Weapon Focus (claw)"
+      }
      }
     ]
    },
@@ -17058,7 +17345,7 @@
       "bonus": false
      },
      {
-      "name": "Expertise",
+      "name": "Combat Expertise",
       "bonus": false
      },
      {
@@ -17125,10 +17412,7 @@
     "flags": [],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.digester",
@@ -18948,7 +19232,7 @@
    },
    "status": "review",
    "reviewReasons": [
-    "check flag"
+    "check flag (save-fort)"
    ]
   },
   {
@@ -21687,7 +21971,7 @@
    },
    "status": "review",
    "reviewReasons": [
-    "check flag"
+    "check flag (feat-count)"
    ]
   },
   {
@@ -24416,17 +24700,29 @@
    "srd": {
     "entryId": "monster-bralani",
     "name": "Bralani",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
       "monsterManual": "Medium Outsider (Chaotic, Eladrin, Extraplanar, Good)",
-      "srd": "Medium Outsider (Chaotic, Extraplanar, Good)"
+      "srd": "Medium Outsider (Chaotic, Extraplanar, Good)",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "fiend-and-celestial-subtypes"
+       ]
+      }
      },
      {
       "line": "Environment",
       "monsterManual": "Olympian Glades of Arborea",
-      "srd": "A chaotic good-aligned plane"
+      "srd": "A chaotic good-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
      }
     ]
    },
@@ -24728,8 +25024,7 @@
    },
    "status": "review",
    "reviewReasons": [
-    "SRD difference",
-    "check flag"
+    "check flag (attack-3-1-damage)"
    ]
   },
   {
@@ -25067,7 +25362,7 @@
      "text": "Spell-like abilities, spells, gaze"
     },
     "Special Qualities": {
-     "text": "Alternate form, damage reduction 10/evil and cold iron, dark-"
+     "text": "Alternate form, damage reduction 10/evil and cold iron, dark- vision 60 ft., immunity to electricity and petrification, low- light vision, protective aura, resistance to cold 10 and fire 10 spell resistance 28, tongues"
     },
     "Saves": {
      "text": "Fort +9, Ref +8, Will +10",
@@ -25117,22 +25412,29 @@
    "srd": {
     "entryId": "monster-ghaele",
     "name": "Ghaele",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
       "monsterManual": "Medium Outsider (Chaotic, Eladrin, Extraplanar, Good)",
-      "srd": "Medium Outsider (Chaotic, Extraplanar, Good)"
-     },
-     {
-      "line": "Special Qualities",
-      "monsterManual": "Alternate form, damage reduction 10/evil and cold iron, dark-",
-      "srd": "Alternate form, damage reduction 10/evil and cold iron, darkvision 60 ft., immunity to electricity and petrification, lowlight vision, protective aura, resistance to cold 10 and fire 10 spell resistance 28, tongues"
+      "srd": "Medium Outsider (Chaotic, Extraplanar, Good)",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "fiend-and-celestial-subtypes"
+       ]
+      }
      },
      {
       "line": "Environment",
       "monsterManual": "Olympian Glades of Arborea",
-      "srd": "A chaotic good-aligned plane"
+      "srd": "A chaotic good-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
      }
     ]
    },
@@ -25252,7 +25554,12 @@
     "specialQualities": [
      "Alternate form",
      "damage reduction 10/evil and cold iron",
-     "dark-"
+     "darkvision 60 ft.",
+     "immunity to electricity and petrification",
+     "low-light vision",
+     "protective aura",
+     "resistance to cold 10 and fire 10 spell resistance 28",
+     "tongues"
     ],
     "saves": {
      "fort": 9,
@@ -25398,10 +25705,7 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.ethereal-filcher",
@@ -27868,12 +28172,16 @@
    "srd": {
     "entryId": "monster-giant",
     "name": "Cloud Giant",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Skills",
       "monsterManual": "Climb +19, Craft (any one) +11, Diplomacy +3, Intimidate +11, Listen +15, Perform (harp) +2, Sense Motive +9, Spot +15",
-      "srd": "Climb +19, Craft (any one) +11, Diplomacy +3, Intimidate +11, Listen +15, Perform (stringed instruments) +2, Sense Motive +9, Spot +15"
+      "srd": "Climb +19, Craft (any one) +11, Diplomacy +3, Intimidate +11, Listen +15, Perform (stringed instruments) +2, Sense Motive +9, Spot +15",
+      "classification": {
+       "kind": "srd-wording",
+       "note": "The SRD has Perform (stringed instruments) for Perform (harp); a harp is a string instrument, so the bonus is the same."
+      }
      }
     ]
    },
@@ -28145,10 +28453,7 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.fire-giant",
@@ -30126,7 +30431,7 @@
    },
    "status": "review",
    "reviewReasons": [
-    "check flag"
+    "check flag (ac-flat-footed)"
    ]
   },
   {
@@ -31454,7 +31759,9 @@
    },
    "status": "review",
    "reviewReasons": [
-    "check flag"
+    "check flag (attack-1-1-bonus)",
+    "check flag (base-attack)",
+    "check flag (grapple)"
    ]
   },
   {
@@ -31722,7 +32029,7 @@
    },
    "status": "review",
    "reviewReasons": [
-    "check flag"
+    "check flag (hp-average)"
    ]
   },
   {
@@ -32649,22 +32956,16 @@
    "srd": {
     "entryId": "monster-grimlock",
     "name": "Grimlock",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
-     {
-      "line": "Attack",
-      "monsterManual": "Battleaxe +4 melee (1d8+3/×3)",
-      "srd": "Battleaxe +4 melee (1d8+3/3)"
-     },
-     {
-      "line": "Full Attack",
-      "monsterManual": "Battleaxe +4 melee (1d8+3/×3)",
-      "srd": "Battleaxe +4 melee (1d8+3/3)"
-     },
      {
       "line": "Organization",
       "monsterManual": "Gang (2–4), pack (10–20), tribe (10–60 plus 1 leader of 3rd–5th level per 10 adults), or cult (10–80 plus 1 leader of 3rd–5th level per 10 adults and 1 mind flayer or medusa)",
-      "srd": "Gang (2–4), pack (10–20), tribe (10–60 plus 1 leader of 3rd–5th level per 10 adults)."
+      "srd": "Gang (2–4), pack (10–20), tribe (10–60 plus 1 leader of 3rd–5th level per 10 adults).",
+      "classification": {
+       "kind": "srd-editorial",
+       "note": "The SRD drops the cult organization, which includes a mind flayer (product identity)."
+      }
      }
     ]
    },
@@ -32837,10 +33138,7 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.avoral",
@@ -32923,17 +33221,29 @@
    "srd": {
     "entryId": "monster-avoral",
     "name": "Avoral",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
       "monsterManual": "Medium Outsider (Extraplanar, Good, Guardinal)",
-      "srd": "Medium Outsider (Extraplanar, Good)"
+      "srd": "Medium Outsider (Extraplanar, Good)",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "fiend-and-celestial-subtypes"
+       ]
+      }
      },
      {
       "line": "Environment",
       "monsterManual": "Blessed Fields of Elysium",
-      "srd": "A good-aligned plane."
+      "srd": "A good-aligned plane.",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
      }
     ]
    },
@@ -33203,10 +33513,7 @@
     "flags": [],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.leonal",
@@ -33289,17 +33596,29 @@
    "srd": {
     "entryId": "monster-leonal",
     "name": "Leonal",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
       "monsterManual": "Medium Outsider (Extraplanar, Good, Guardinal)",
-      "srd": "Medium Outsider (Extraplanar, Good)"
+      "srd": "Medium Outsider (Extraplanar, Good)",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "fiend-and-celestial-subtypes"
+       ]
+      }
      },
      {
       "line": "Environment",
       "monsterManual": "Blessed Fields of Elysium",
-      "srd": "A good-aligned plane."
+      "srd": "A good-aligned plane.",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
      }
     ]
    },
@@ -33545,7 +33864,6 @@
    },
    "status": "review",
    "reviewReasons": [
-    "SRD difference",
     "unparsed text"
    ]
   },
@@ -34193,12 +34511,17 @@
    "srd": {
     "entryId": "monster-hag",
     "name": "Sea Hag",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
       "monsterManual": "Medium Monstrous Humanoid (A uatic)",
-      "srd": "Medium Monstrous Humanoid (Aquatic)"
+      "srd": "Medium Monstrous Humanoid (Aquatic)",
+      "classification": {
+       "kind": "text-layer",
+       "note": "The extracted text layer differs from the printed line; not compared with the page image. The letter q of Aquatic is missing.",
+       "corrected": "Medium Monstrous Humanoid (Aquatic)"
+      }
      }
     ]
    },
@@ -34209,7 +34532,7 @@
     "size": "Medium",
     "type": "monstrous humanoid",
     "subtypes": [
-     "A uatic"
+     "Aquatic"
     ],
     "augmented": null,
     "hitDice": {
@@ -34382,10 +34705,7 @@
     "flags": [],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.halfling-1st-level-warrior",
@@ -34469,12 +34789,16 @@
    "srd": {
     "entryId": "monster-halfling",
     "name": "Halfling, 1st-Level Warrior",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Organization",
       "monsterManual": "Company (2–4), squad (11–20 plus 2 3rd-level sergeants and 1 leader of 3rd–6th level), or band (30–100 plus 100 noncombatants plus 1 3rd-level sergeant per 20 adults, 5 5th-level lieutenants, 3 7th-level captains, 6–10 dogs, and 2–5 riding dogs)",
-      "srd": "Company (2–4), squad (11–20 plus 2 3rd-level sergeants and 1 leader of 3rd–6th level), or band (30–100 plus 100% noncombatants plus 1 3rd-level sergeant per 20 adults, 5 5th-level lieutenants, 3 7th-level captains, 6–10 dogs, and 2–5 riding dogs)"
+      "srd": "Company (2–4), squad (11–20 plus 2 3rd-level sergeants and 1 leader of 3rd–6th level), or band (30–100 plus 100% noncombatants plus 1 3rd-level sergeant per 20 adults, 5 5th-level lieutenants, 3 7th-level captains, 6–10 dogs, and 2–5 riding dogs)",
+      "classification": {
+       "kind": "srd-wording",
+       "note": "The SRD has \"100% noncombatants\" where the Monster Manual prints \"100 noncombatants\" (the text layer keeps percent signs elsewhere). Organization is not used by any calculation."
+      }
      }
     ]
    },
@@ -34694,10 +35018,7 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.hippogriff",
@@ -35055,12 +35376,16 @@
    "srd": {
     "entryId": "monster-hobgoblin",
     "name": "Hobgoblin, 1st-Level Warrior",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Organization",
       "monsterManual": "Gang (4–9), band (10–100 plus 50 noncombatants plus 1 3rd-level sergeant per 20 adults and 1 leader of 4th–6th level), warband (10–24), or tribe (30–300 plus 50 noncombatants plus 1 3rd-level sergeant per 20 adults, 1 or 2 lieutenants of 4th or 5th level, 1 leader of 6th–8th level, 2–4 dire wolves, and 1–4 ogres or 1–2 trolls)",
-      "srd": "Gang (4–9), band (10–100 plus 50% noncombatants plus 1 3rd-level sergeant per 20 adults and 1 leader of 4th–6th level), warband (10–24), or tribe (30–300 plus 50% noncombatants plus 1 3rd-level sergeant per 20 adults, 1 or 2 lieutenants of 4th or 5th level, 1 leader of 6th–8th level, 2–4 dire wolves, and 1–4 ogres or 1–2 trolls)"
+      "srd": "Gang (4–9), band (10–100 plus 50% noncombatants plus 1 3rd-level sergeant per 20 adults and 1 leader of 4th–6th level), warband (10–24), or tribe (30–300 plus 50% noncombatants plus 1 3rd-level sergeant per 20 adults, 1 or 2 lieutenants of 4th or 5th level, 1 leader of 6th–8th level, 2–4 dire wolves, and 1–4 ogres or 1–2 trolls)",
+      "classification": {
+       "kind": "srd-wording",
+       "note": "The SRD has \"50% noncombatants\" where the Monster Manual prints \"50 noncombatants\". Organization is not used by any calculation."
+      }
      }
     ]
    },
@@ -35269,10 +35594,7 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.homunculus",
@@ -35624,12 +35946,18 @@
    "srd": {
     "entryId": "monster-howler",
     "name": "Howler",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Environment",
       "monsterManual": "Windswept Depths of Pandemonium",
-      "srd": "A chaotic-aligned plane"
+      "srd": "A chaotic-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
      }
     ]
    },
@@ -35849,10 +36177,7 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.marut",
@@ -35935,12 +36260,18 @@
    "srd": {
     "entryId": "monster-inevitable",
     "name": "Marut",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Environment",
       "monsterManual": "Clockwork Nirvana of Mechanus",
-      "srd": "A lawful-aligned plane"
+      "srd": "A lawful-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
      }
     ]
    },
@@ -36173,10 +36504,7 @@
     "flags": [],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.invisible-stalker",
@@ -36543,12 +36871,18 @@
    "srd": {
     "entryId": "monster-inevitable",
     "name": "Zelekhut",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Environment",
       "monsterManual": "Clockwork Nirvana of Mechanus",
-      "srd": "A lawful-aligned plane"
+      "srd": "A lawful-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
      }
     ]
    },
@@ -36769,10 +37103,7 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.kobold-1st-level-warrior",
@@ -36856,12 +37187,16 @@
    "srd": {
     "entryId": "monster-kobold",
     "name": "Kobold, 1st-Level Warrior",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Organization",
       "monsterManual": "Gang (4–9), band (10–100 plus 100 noncombatants plus 1 3rd-level sergeant per 20 adults and 1 leader of 4th–6th level), warband (10–24 plus 2–4 dire weasels), tribe (40–400 plus 1 3rd-level sergeant per 20 adults, 1 or 2 lieutenants of 4th or 5th level, 1 leader of 6th–8th level, and 5–8 dire weasels)",
-      "srd": "Gang (4–9), band (10–100 plus 100% noncombatants plus 1 3rd-level sergeant per 20 adults and 1 leader of 4th–6th level), warband (10–24 plus 2–4 dire weasels), tribe (40–400 plus 1 3rd-level sergeant per 20 adults, 1 or 2 lieutenants of 4th or 5th level, 1 leader of 6th–8th level, and 5–8 dire weasels)"
+      "srd": "Gang (4–9), band (10–100 plus 100% noncombatants plus 1 3rd-level sergeant per 20 adults and 1 leader of 4th–6th level), warband (10–24 plus 2–4 dire weasels), tribe (40–400 plus 1 3rd-level sergeant per 20 adults, 1 or 2 lieutenants of 4th or 5th level, 1 leader of 6th–8th level, and 5–8 dire weasels)",
+      "classification": {
+       "kind": "srd-wording",
+       "note": "The SRD has \"100% noncombatants\" where the Monster Manual prints \"100 noncombatants\". Organization is not used by any calculation."
+      }
      }
     ]
    },
@@ -37088,10 +37423,7 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.kraken",
@@ -37174,17 +37506,27 @@
    "srd": {
     "entryId": "monster-kraken",
     "name": "Kraken",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
       "monsterManual": "Gargantuan Magical Beast (A uatic)",
-      "srd": "Gargantuan Magical Beast (Aquatic)"
+      "srd": "Gargantuan Magical Beast (Aquatic)",
+      "classification": {
+       "kind": "text-layer",
+       "note": "The extracted text layer differs from the printed line; not compared with the page image. The letter q of Aquatic is missing.",
+       "corrected": "Gargantuan Magical Beast (Aquatic)"
+      }
      },
      {
       "line": "Feats",
       "monsterManual": "Alertness, Blind-Fight, Expertise, Improved Critical (tentacle), Improved Initiative, Improved Trip, Iron Will",
-      "srd": "Alertness, Blind-Fight, Combat Expertise, Improved Critical (tentacle), Improved Initiative, Improved Trip, Iron Will"
+      "srd": "Alertness, Blind-Fight, Combat Expertise, Improved Critical (tentacle), Improved Initiative, Improved Trip, Iron Will",
+      "classification": {
+       "kind": "printing",
+       "note": "\"Expertise\" is the D&D 3.0 name of Combat Expertise.",
+       "corrected": "Alertness, Blind-Fight, Combat Expertise, Improved Critical (tentacle), Improved Initiative, Improved Trip, Iron Will"
+      }
      }
     ]
    },
@@ -37192,7 +37534,7 @@
     "size": "Gargantuan",
     "type": "magical beast",
     "subtypes": [
-     "A uatic"
+     "Aquatic"
     ],
     "augmented": null,
     "hitDice": {
@@ -37372,7 +37714,7 @@
       "bonus": false
      },
      {
-      "name": "Expertise",
+      "name": "Combat Expertise",
       "bonus": false
      },
      {
@@ -37451,10 +37793,7 @@
     "flags": [],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.krenshar",
@@ -38150,12 +38489,18 @@
    "srd": {
     "entryId": "monster-lillend",
     "name": "Lillend",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Environment",
       "monsterManual": "Heroic Domains of Ysgard",
-      "srd": "A chaos-aligned plane"
+      "srd": "A chaos-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
      }
     ]
    },
@@ -38395,10 +38740,7 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.magmin",
@@ -39696,20 +40038,13 @@
      "text": "4–6 HD (Small); 7–9 HD (Medium)"
     },
     "Level Adjustment": {
-     "text": "+3"
+     "text": "+3 (cohort)"
     }
    },
    "srd": {
     "entryId": "monster-mephit",
     "name": "Dust Mephit",
-    "agreement": "differs",
-    "differences": [
-     {
-      "line": "Level Adjustment",
-      "monsterManual": "+3",
-      "srd": "+3 (cohort)"
-     }
-    ]
+    "agreement": "match"
    },
    "statistics": {
     "size": "Small",
@@ -39898,7 +40233,8 @@
      "byClass": false
     },
     "levelAdjustment": {
-     "value": 3
+     "value": 3,
+     "note": "cohort"
     }
    },
    "checks": {
@@ -39930,10 +40266,7 @@
     "flags": [],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.earth-mephit",
@@ -42144,12 +42477,17 @@
    "srd": {
     "entryId": "monster-merfolk",
     "name": "Merfolk, 1st-Level Warrior",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
       "monsterManual": "Medium Humanoid (A uatic)",
-      "srd": "Medium Humanoid (Aquatic)"
+      "srd": "Medium Humanoid (Aquatic)",
+      "classification": {
+       "kind": "text-layer",
+       "note": "The extracted text layer differs from the printed line; not compared with the page image. The letter q of Aquatic is missing.",
+       "corrected": "Medium Humanoid (Aquatic)"
+      }
      }
     ]
    },
@@ -42157,7 +42495,7 @@
     "size": "Medium",
     "type": "humanoid",
     "subtypes": [
-     "A uatic"
+     "Aquatic"
     ],
     "augmented": null,
     "hitDice": {
@@ -42354,10 +42692,7 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.water-mephit",
@@ -42434,20 +42769,13 @@
      "text": "4–6 HD (Small); 7–9 HD (Medium)"
     },
     "Level Adjustment": {
-     "text": "+3"
+     "text": "+3 (cohort)"
     }
    },
    "srd": {
     "entryId": "monster-mephit",
     "name": "Water Mephit",
-    "agreement": "differs",
-    "differences": [
-     {
-      "line": "Level Adjustment",
-      "monsterManual": "+3",
-      "srd": "+3 (cohort)"
-     }
-    ]
+    "agreement": "match"
    },
    "statistics": {
     "size": "Small",
@@ -42635,7 +42963,8 @@
      "byClass": false
     },
     "levelAdjustment": {
-     "value": 3
+     "value": 3,
+     "note": "cohort"
     }
    },
    "checks": {
@@ -42667,10 +42996,7 @@
     "flags": [],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.mimic",
@@ -42953,7 +43279,7 @@
    },
    "status": "review",
    "reviewReasons": [
-    "check flag"
+    "check flag (ac-flat-footed)"
    ]
   },
   {
@@ -43075,7 +43401,24 @@
      ],
      "notes": []
     },
-    "armorClass": null,
+    "armorClass": {
+     "total": 14,
+     "components": [
+      {
+       "type": "size",
+       "value": -1,
+       "label": "size"
+      },
+      {
+       "type": "natural",
+       "value": 5,
+       "label": "natural"
+      }
+     ],
+     "touch": 9,
+     "flatFooted": null,
+     "note": "(see text)"
+    },
     "baseAttack": 6,
     "grapple": 14,
     "attack": [
@@ -43197,12 +43540,9 @@
      "value": 2
     }
    },
-   "unparsed": [
-    "Armor Class"
-   ],
    "checks": {
     "summary": {
-     "pass": 11,
+     "pass": 15,
      "flag": 0,
      "skip": 2
     },
@@ -43212,6 +43552,10 @@
      "hit-die",
      "base-attack",
      "grapple",
+     "ac-total",
+     "ac-size",
+     "ac-dex",
+     "ac-touch",
      "initiative",
      "save-fort",
      "save-ref",
@@ -43222,8 +43566,8 @@
     "flags": [],
     "skipped": [
      {
-      "id": "ac-total",
-      "detail": "Armor Class not read"
+      "id": "ac-flat-footed",
+      "detail": "no flat-footed value printed (see text)"
      },
      {
       "id": "attack-1",
@@ -43231,10 +43575,7 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "unparsed text"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.mohrg",
@@ -43554,7 +43895,8 @@
    },
    "status": "review",
    "reviewReasons": [
-    "check flag"
+    "check flag (ac-flat-footed)",
+    "check flag (initiative)"
    ]
   },
   {
@@ -44561,12 +44903,18 @@
    "srd": {
     "entryId": "monster-night-hag",
     "name": "Night Hag",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Environment",
       "monsterManual": "Gray Waste of Hades",
-      "srd": "A evil-aligned plane"
+      "srd": "A evil-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
      }
     ]
    },
@@ -44806,8 +45154,9 @@
    },
    "status": "review",
    "reviewReasons": [
-    "SRD difference",
-    "check flag"
+    "check flag (save-fort)",
+    "check flag (save-ref)",
+    "check flag (save-will)"
    ]
   },
   {
@@ -45406,12 +45755,13 @@
    },
    "checks": {
     "summary": {
-     "pass": 11,
-     "flag": 9,
+     "pass": 19,
+     "flag": 1,
      "skip": 0
     },
     "pass": [
      "hp-average",
+     "hp-bonus",
      "hit-die",
      "base-attack",
      "ac-total",
@@ -45420,70 +45770,71 @@
      "ac-touch",
      "ac-flat-footed",
      "initiative",
+     "save-fort",
+     "save-ref",
+     "save-will",
      "feat-count",
+     "attack-1-1-bonus",
+     "attack-1-1-damage",
+     "attack-1-2-bonus",
+     "attack-1-2-damage",
      "space-reach"
     ],
     "flags": [
-     {
-      "id": "hp-bonus",
-      "expected": 0,
-      "actual": 50,
-      "detail": "Con 0 × 25 HD"
-     },
      {
       "id": "grapple",
       "expected": 43,
       "actual": 45,
       "detail": "BAB 12, Str 19, size 12"
-     },
-     {
-      "id": "save-fort",
-      "expected": 10,
-      "actual": 12,
-      "detail": "poor base 8 at 25 HD, con 0, Great Fortitude +2"
-     },
-     {
-      "id": "save-ref",
-      "expected": 8,
-      "actual": 10,
-      "detail": "poor base 8 at 25 HD, dex 0"
-     },
-     {
-      "id": "save-will",
-      "expected": 21,
-      "actual": 23,
-      "detail": "good base 14 at 25 HD, wis 5, Iron Will +2"
-     },
-     {
-      "id": "attack-1-1-bonus",
-      "expected": 27,
-      "actual": 29,
-      "detail": "Bite: BAB 12, Str 19, size -4"
-     },
-     {
-      "id": "attack-1-1-damage",
-      "expected": 19,
-      "actual": 21,
-      "detail": "primary, Str 19"
-     },
-     {
-      "id": "attack-1-2-bonus",
-      "expected": 22,
-      "actual": 24,
-      "detail": "sting: BAB 12, Str 19, size -4, secondary -5"
-     },
-     {
-      "id": "attack-1-2-damage",
-      "expected": 9,
-      "actual": 11,
-      "detail": "secondary, 1/2 Str 19"
      }
     ],
-    "skipped": []
+    "skipped": [],
+    "adjusted": [
+     {
+      "check": "hp-bonus",
+      "adjustment": "nightshade-desecrating-aura-hit-points",
+      "value": 50
+     },
+     {
+      "check": "save-fort",
+      "adjustment": "nightshade-desecrating-aura",
+      "value": 2
+     },
+     {
+      "check": "save-ref",
+      "adjustment": "nightshade-desecrating-aura",
+      "value": 2
+     },
+     {
+      "check": "save-will",
+      "adjustment": "nightshade-desecrating-aura",
+      "value": 2
+     },
+     {
+      "check": "attack-1-1-bonus",
+      "adjustment": "nightshade-desecrating-aura",
+      "value": 2
+     },
+     {
+      "check": "attack-1-1-damage",
+      "adjustment": "nightshade-desecrating-aura",
+      "value": 2
+     },
+     {
+      "check": "attack-1-2-bonus",
+      "adjustment": "nightshade-desecrating-aura",
+      "value": 2
+     },
+     {
+      "check": "attack-1-2-damage",
+      "adjustment": "nightshade-desecrating-aura",
+      "value": 2
+     }
+    ]
    },
    "status": "review",
    "reviewReasons": [
-    "check flag"
+    "check flag (grapple)"
    ]
   },
   {
@@ -45795,12 +46146,13 @@
    },
    "checks": {
     "summary": {
-     "pass": 11,
-     "flag": 7,
+     "pass": 17,
+     "flag": 1,
      "skip": 0
     },
     "pass": [
      "hp-average",
+     "hp-bonus",
      "hit-die",
      "base-attack",
      "ac-total",
@@ -45809,58 +46161,59 @@
      "ac-touch",
      "ac-flat-footed",
      "initiative",
+     "save-fort",
+     "save-ref",
+     "save-will",
      "feat-count",
+     "attack-1-1-bonus",
+     "attack-1-1-damage",
      "space-reach"
     ],
     "flags": [
-     {
-      "id": "hp-bonus",
-      "expected": 0,
-      "actual": 42,
-      "detail": "Con 0 × 21 HD"
-     },
      {
       "id": "grapple",
       "expected": 32,
       "actual": 34,
       "detail": "BAB 10, Str 14, size 8"
-     },
-     {
-      "id": "save-fort",
-      "expected": 9,
-      "actual": 11,
-      "detail": "poor base 7 at 21 HD, con 0, Great Fortitude +2"
-     },
-     {
-      "id": "save-ref",
-      "expected": 9,
-      "actual": 11,
-      "detail": "poor base 7 at 21 HD, dex 2"
-     },
-     {
-      "id": "save-will",
-      "expected": 17,
-      "actual": 19,
-      "detail": "good base 12 at 21 HD, wis 5"
-     },
-     {
-      "id": "attack-1-1-bonus",
-      "expected": 22,
-      "actual": 24,
-      "detail": "2 slams: BAB 10, Str 14, size -2"
-     },
-     {
-      "id": "attack-1-1-damage",
-      "expected": 14,
-      "actual": 16,
-      "detail": "primary, Str 14"
      }
     ],
-    "skipped": []
+    "skipped": [],
+    "adjusted": [
+     {
+      "check": "hp-bonus",
+      "adjustment": "nightshade-desecrating-aura-hit-points",
+      "value": 42
+     },
+     {
+      "check": "save-fort",
+      "adjustment": "nightshade-desecrating-aura",
+      "value": 2
+     },
+     {
+      "check": "save-ref",
+      "adjustment": "nightshade-desecrating-aura",
+      "value": 2
+     },
+     {
+      "check": "save-will",
+      "adjustment": "nightshade-desecrating-aura",
+      "value": 2
+     },
+     {
+      "check": "attack-1-1-bonus",
+      "adjustment": "nightshade-desecrating-aura",
+      "value": 2
+     },
+     {
+      "check": "attack-1-1-damage",
+      "adjustment": "nightshade-desecrating-aura",
+      "value": 2
+     }
+    ]
    },
    "status": "review",
    "reviewReasons": [
-    "check flag"
+    "check flag (grapple)"
    ]
   },
   {
@@ -46158,12 +46511,13 @@
    },
    "checks": {
     "summary": {
-     "pass": 11,
-     "flag": 7,
+     "pass": 17,
+     "flag": 1,
      "skip": 0
     },
     "pass": [
      "hp-average",
+     "hp-bonus",
      "hit-die",
      "base-attack",
      "ac-total",
@@ -46172,58 +46526,59 @@
      "ac-touch",
      "ac-flat-footed",
      "initiative",
+     "save-fort",
+     "save-ref",
+     "save-will",
      "feat-count",
+     "attack-1-1-bonus",
+     "attack-1-1-damage",
      "space-reach"
     ],
     "flags": [
-     {
-      "id": "hp-bonus",
-      "expected": 0,
-      "actual": 34,
-      "detail": "Con 0 × 17 HD"
-     },
      {
       "id": "grapple",
       "expected": 26,
       "actual": 28,
       "detail": "BAB 8, Str 10, size 8"
-     },
-     {
-      "id": "save-fort",
-      "expected": 7,
-      "actual": 9,
-      "detail": "poor base 5 at 17 HD, con 0, Great Fortitude +2"
-     },
-     {
-      "id": "save-ref",
-      "expected": 9,
-      "actual": 11,
-      "detail": "poor base 5 at 17 HD, dex 4"
-     },
-     {
-      "id": "save-will",
-      "expected": 15,
-      "actual": 17,
-      "detail": "good base 10 at 17 HD, wis 5"
-     },
-     {
-      "id": "attack-1-1-bonus",
-      "expected": 16,
-      "actual": 18,
-      "detail": "Bite: BAB 8, Str 10, size -2"
-     },
-     {
-      "id": "attack-1-1-damage",
-      "expected": 15,
-      "actual": 17,
-      "detail": "sole natural weapon, 1-1/2 × Str 10"
      }
     ],
-    "skipped": []
+    "skipped": [],
+    "adjusted": [
+     {
+      "check": "hp-bonus",
+      "adjustment": "nightshade-desecrating-aura-hit-points",
+      "value": 34
+     },
+     {
+      "check": "save-fort",
+      "adjustment": "nightshade-desecrating-aura",
+      "value": 2
+     },
+     {
+      "check": "save-ref",
+      "adjustment": "nightshade-desecrating-aura",
+      "value": 2
+     },
+     {
+      "check": "save-will",
+      "adjustment": "nightshade-desecrating-aura",
+      "value": 2
+     },
+     {
+      "check": "attack-1-1-bonus",
+      "adjustment": "nightshade-desecrating-aura",
+      "value": 2
+     },
+     {
+      "check": "attack-1-1-damage",
+      "adjustment": "nightshade-desecrating-aura",
+      "value": 2
+     }
+    ]
    },
    "status": "review",
    "reviewReasons": [
-    "check flag"
+    "check flag (grapple)"
    ]
   },
   {
@@ -46504,8 +46859,8 @@
    },
    "checks": {
     "summary": {
-     "pass": 13,
-     "flag": 3,
+     "pass": 16,
+     "flag": 0,
      "skip": 1
     },
     "pass": [
@@ -46520,40 +46875,38 @@
      "ac-touch",
      "ac-flat-footed",
      "initiative",
+     "save-fort",
+     "save-ref",
+     "save-will",
      "feat-count",
      "space-reach"
     ],
-    "flags": [
-     {
-      "id": "save-fort",
-      "expected": 3,
-      "actual": 7,
-      "detail": "poor base 2 at 6 HD, con 1"
-     },
-     {
-      "id": "save-ref",
-      "expected": 8,
-      "actual": 12,
-      "detail": "good base 5 at 6 HD, dex 3"
-     },
-     {
-      "id": "save-will",
-      "expected": 8,
-      "actual": 12,
-      "detail": "good base 5 at 6 HD, wis 3"
-     }
-    ],
+    "flags": [],
     "skipped": [
      {
       "id": "attack-1",
       "detail": "manufactured or unrecognised weapon"
      }
+    ],
+    "adjusted": [
+     {
+      "check": "save-fort",
+      "adjustment": "nymph-unearthly-grace",
+      "value": 4
+     },
+     {
+      "check": "save-ref",
+      "adjustment": "nymph-unearthly-grace",
+      "value": 4
+     },
+     {
+      "check": "save-will",
+      "adjustment": "nymph-unearthly-grace",
+      "value": 4
+     }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "check flag"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.ogre-mage",
@@ -49565,7 +49918,8 @@
    },
    "status": "review",
    "reviewReasons": [
-    "check flag"
+    "check flag (save-fort)",
+    "check flag (save-ref)"
    ]
   },
   {
@@ -49962,12 +50316,17 @@
    "srd": {
     "entryId": "monster-planetouched",
     "name": "Tiefling, 1st-Level Warrior",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Abilities",
       "monsterManual": "Str 13, Dex 13, Con 12, Int 12, Wis 9, Cha 6 Planetouched Tiefling Aasimar",
-      "srd": "Str 13, Dex 13, Con 12, Int 12, Wis 9, Cha 6"
+      "srd": "Str 13, Dex 13, Con 12, Int 12, Wis 9, Cha 6",
+      "classification": {
+       "kind": "text-layer",
+       "note": "The page tab words at the foot of the page (Planetouched, Tiefling, Aasimar; no page number) were read into the line.",
+       "corrected": "Str 13, Dex 13, Con 12, Int 12, Wis 9, Cha 6"
+      }
      }
     ]
    },
@@ -50094,7 +50453,7 @@
      "con": 12,
      "int": 12,
      "wis": 9,
-     "cha": null
+     "cha": 6
     },
     "skills": [
      {
@@ -50135,10 +50494,6 @@
      "value": 1
     }
    },
-   "unparsed": [
-    "Abilities: Cha 6 Planetouched Tiefling Aasimar",
-    "Abilities: cha missing"
-   ],
    "checks": {
     "summary": {
      "pass": 10,
@@ -50185,11 +50540,7 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference",
-    "unparsed text"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.pseudodragon",
@@ -50597,7 +50948,8 @@
    },
    "status": "review",
    "reviewReasons": [
-    "check flag"
+    "check flag (attack-1-1-bonus)",
+    "check flag (attack-1-2-bonus)"
    ]
   },
   {
@@ -55287,7 +55639,7 @@
    },
    "status": "review",
    "reviewReasons": [
-    "check flag"
+    "check flag (feat-count)"
    ]
   },
   {
@@ -55588,7 +55940,7 @@
    },
    "status": "review",
    "reviewReasons": [
-    "check flag"
+    "check flag (ac-flat-footed)"
    ]
   },
   {
@@ -57174,7 +57526,7 @@
    },
    "status": "review",
    "reviewReasons": [
-    "check flag"
+    "check flag (ac-flat-footed)"
    ]
   },
   {
@@ -57490,7 +57842,10 @@
       }
      ]
     ],
-    "spaceReach": null,
+    "spaceReach": {
+     "space": 5,
+     "reach": 5
+    },
     "specialAttacks": [
      "Charm person"
     ],
@@ -57597,14 +57952,11 @@
      "value": 3
     }
    },
-   "unparsed": [
-    "Space/Reach"
-   ],
    "checks": {
     "summary": {
-     "pass": 15,
+     "pass": 16,
      "flag": 0,
-     "skip": 3
+     "skip": 2
     },
     "pass": [
      "hp-average",
@@ -57621,7 +57973,8 @@
      "save-fort",
      "save-ref",
      "save-will",
-     "feat-count"
+     "feat-count",
+     "space-reach"
     ],
     "flags": [],
     "skipped": [
@@ -57632,17 +57985,10 @@
      {
       "id": "attack-2",
       "detail": "manufactured or unrecognised weapon"
-     },
-     {
-      "id": "space-reach",
-      "detail": "Space/Reach not read"
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "unparsed text"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.pixie",
@@ -57725,22 +58071,29 @@
    "srd": {
     "entryId": "monster-sprite",
     "name": "Pixie",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
-     {
-      "line": "Attack",
-      "monsterManual": "Short sword +5 melee (1d4–2/19–20) or longbow +5 ranged (1d6–2/×3)",
-      "srd": "Short sword +5 melee (1d4–2/19–20) or longbow +5 ranged (1d6–2/3)"
-     },
      {
       "line": "Challenge Rating",
       "monsterManual": "4 (5 with Otto’s irresistible dance)",
-      "srd": "4 (5 with irresistible dance)"
+      "srd": "4 (5 with irresistible dance)",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "otto"
+       ]
+      }
      },
      {
       "line": "Level Adjustment",
       "monsterManual": "+4 (+6 with Otto’s irresistible dance)",
-      "srd": "+4 (+6 with irresistible dance)"
+      "srd": "+4 (+6 with irresistible dance)",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "otto"
+       ]
+      }
      }
     ]
    },
@@ -58112,7 +58465,6 @@
    },
    "status": "review",
    "reviewReasons": [
-    "SRD difference",
     "unparsed text"
    ]
   },
@@ -58692,7 +59044,8 @@
    },
    "status": "review",
    "reviewReasons": [
-    "check flag",
+    "check flag (ac-flat-footed)",
+    "check flag (ac-touch)",
     "errata interpretation"
    ]
   },
@@ -59028,12 +59381,18 @@
    "srd": {
     "entryId": "monster-swarm",
     "name": "Hellwasp Swarm",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Environment",
       "monsterManual": "Bleak Eternity of Gehenna",
-      "srd": "A evil-aligned plane"
+      "srd": "A evil-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
      }
     ]
    },
@@ -59261,10 +59620,7 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.locust-swarm",
@@ -59883,7 +60239,7 @@
    },
    "status": "review",
    "reviewReasons": [
-    "check flag",
+    "check flag (hp-average)",
     "errata skill not listed"
    ]
   },
@@ -60605,12 +60961,17 @@
    "srd": {
     "entryId": "monster-tendriculos",
     "name": "Tendriculos",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Feats",
       "monsterManual": "Alertness, Iron Will, Power Attack, Stelathy",
-      "srd": "Alertness, Iron Will, Power Attack, Stealthy"
+      "srd": "Alertness, Iron Will, Power Attack, Stealthy",
+      "classification": {
+       "kind": "printing",
+       "note": "Misprint \"Stelathy\" for Stealthy.",
+       "corrected": "Alertness, Iron Will, Power Attack, Stealthy"
+      }
      }
     ]
    },
@@ -60766,7 +61127,7 @@
       "bonus": false
      },
      {
-      "name": "Stelathy",
+      "name": "Stealthy",
       "bonus": false
      }
     ],
@@ -60828,10 +61189,7 @@
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.thoqqua",
@@ -61194,17 +61552,18 @@
    "srd": {
     "entryId": "monster-titan",
     "name": "Titan",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
-     {
-      "line": "Full Attack",
-      "monsterManual": "Gargantuan +3 adamantine warhammer +37/+32/+27/+22 melee (4d6+27/×3) or +3 javelin +22 ranged (2d6+19) or 2 slams +34 (1d8+16)",
-      "srd": "Gargantuan +3 adamantine warhammer +37/+32/+27/+22 melee (4d6+27/3) or +3 javelin +22 ranged (2d6+19) or 2 slams +34 (1d8+16)"
-     },
      {
       "line": "Environment",
       "monsterManual": "Olympian Glades of Arborea",
-      "srd": "A chaotic good-aligned plane"
+      "srd": "A chaotic good-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
      }
     ]
    },
@@ -61533,7 +61892,6 @@
    },
    "status": "review",
    "reviewReasons": [
-    "SRD difference",
     "unparsed text"
    ]
   },
@@ -62560,12 +62918,18 @@
    "srd": {
     "entryId": "monster-vargouille",
     "name": "Vargouille",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Environment",
       "monsterManual": "Tarterian Depths of Carceri",
-      "srd": "An evil-aligned plane"
+      "srd": "An evil-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
      }
     ]
    },
@@ -62833,8 +63197,7 @@
    },
    "status": "review",
    "reviewReasons": [
-    "SRD difference",
-    "check flag"
+    "check flag (ac-touch)"
    ]
   },
   {
@@ -64311,7 +64674,8 @@
    },
    "status": "review",
    "reviewReasons": [
-    "check flag"
+    "check flag (attack-1-2-damage)",
+    "check flag (attack-1-4-damage)"
    ]
   },
   {
@@ -64409,12 +64773,17 @@
    "srd": {
     "entryId": "monster-xill",
     "name": "Xill",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Feats",
       "monsterManual": "Improved Initative, MultiattackB, Multiweapon",
-      "srd": "Improved Initiative, MultiattackB, Multiweapon Fighting"
+      "srd": "Improved Initiative, MultiattackB, Multiweapon Fighting",
+      "classification": {
+       "kind": "printing",
+       "note": "Misprints \"Improved Initative\" and \"Multiweapon\" for Improved Initiative and Multiweapon Fighting.",
+       "corrected": "Improved Initiative, MultiattackB, Multiweapon Fighting"
+      }
      }
     ]
    },
@@ -64619,7 +64988,7 @@
     ],
     "feats": [
      {
-      "name": "Improved Initative",
+      "name": "Improved Initiative",
       "bonus": false
      },
      {
@@ -64627,7 +64996,7 @@
       "bonus": true
      },
      {
-      "name": "Multiweapon",
+      "name": "Multiweapon Fighting",
       "bonus": false
      }
     ],
@@ -64659,8 +65028,8 @@
    },
    "checks": {
     "summary": {
-     "pass": 16,
-     "flag": 2,
+     "pass": 17,
+     "flag": 1,
      "skip": 2
     },
     "pass": [
@@ -64674,6 +65043,7 @@
      "ac-dex",
      "ac-touch",
      "ac-flat-footed",
+     "initiative",
      "save-fort",
      "save-ref",
      "save-will",
@@ -64682,12 +65052,6 @@
      "space-reach"
     ],
     "flags": [
-     {
-      "id": "initiative",
-      "expected": 3,
-      "actual": 7,
-      "detail": "Dex 3"
-     },
      {
       "id": "attack-2-1-bonus",
       "expected": 7,
@@ -64708,8 +65072,7 @@
    },
    "status": "review",
    "reviewReasons": [
-    "SRD difference",
-    "check flag"
+    "check flag (attack-2-1-bonus)"
    ]
   },
   {
@@ -64807,12 +65170,18 @@
    "srd": {
     "entryId": "monster-yeth-hound",
     "name": "Yeth Hound",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Environment",
       "monsterManual": "Gray Waste of Hades",
-      "srd": "An evil-aligned plane"
+      "srd": "An evil-aligned plane",
+      "classification": {
+       "kind": "srd-editorial",
+       "rules": [
+        "plane-names"
+       ]
+      }
      }
     ]
    },
@@ -65007,10 +65376,7 @@
     "flags": [],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.yrthak",
@@ -74278,7 +74644,7 @@
    },
    "status": "review",
    "reviewReasons": [
-    "check flag"
+    "check flag (grapple)"
    ]
   },
   {
@@ -77171,8 +77537,9 @@
      "touch": 13,
      "flatFooted": 13
     },
-    "baseAttack": null,
-    "grapple": null,
+    "baseAttack": 2,
+    "grapple": 8,
+    "grappleFootnote": true,
     "attack": [
      [
       {
@@ -77283,19 +77650,18 @@
      "value": null
     }
    },
-   "unparsed": [
-    "Base Attack/Grapple"
-   ],
    "checks": {
     "summary": {
-     "pass": 14,
+     "pass": 19,
      "flag": 0,
-     "skip": 3
+     "skip": 1
     },
     "pass": [
      "hp-average",
      "hp-bonus",
      "hit-die",
+     "base-attack",
+     "grapple",
      "ac-total",
      "ac-size",
      "ac-dex",
@@ -77306,28 +77672,27 @@
      "save-ref",
      "save-will",
      "feat-count",
+     "attack-1-1-bonus",
+     "attack-1-2-bonus",
+     "attack-1-2-damage",
      "space-reach"
     ],
     "flags": [],
     "skipped": [
      {
-      "id": "base-attack",
-      "detail": "base attack not read"
-     },
+      "id": "attack-1-1-damage",
+      "detail": "damage not read or ranged"
+     }
+    ],
+    "adjusted": [
      {
-      "id": "grapple",
-      "detail": "no grapple bonus"
-     },
-     {
-      "id": "attack-1",
-      "detail": "inputs missing"
+      "check": "grapple",
+      "adjustment": "squid-racial-grapple",
+      "value": 4
      }
     ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "unparsed text"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.squid-giant",
@@ -77579,8 +77944,8 @@
    },
    "checks": {
     "summary": {
-     "pass": 19,
-     "flag": 1,
+     "pass": 20,
+     "flag": 0,
      "skip": 0
     },
     "pass": [
@@ -77588,6 +77953,7 @@
      "hp-bonus",
      "hit-die",
      "base-attack",
+     "grapple",
      "ac-total",
      "ac-size",
      "ac-dex",
@@ -77604,20 +77970,17 @@
      "attack-1-2-damage",
      "space-reach"
     ],
-    "flags": [
+    "flags": [],
+    "skipped": [],
+    "adjusted": [
      {
-      "id": "grapple",
-      "expected": 25,
-      "actual": 29,
-      "detail": "BAB 9, Str 8, size 8"
+      "check": "grapple",
+      "adjustment": "giant-squid-racial-grapple",
+      "value": 4
      }
-    ],
-    "skipped": []
+    ]
    },
-   "status": "review",
-   "reviewReasons": [
-    "check flag"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.tiger",
@@ -77715,12 +78078,16 @@
    "srd": {
     "entryId": "monster-tiger",
     "name": "Tiger",
-    "agreement": "differs",
+    "agreement": "explained",
     "differences": [
      {
       "line": "Feats",
       "monsterManual": "Alertness, Improved Natural Attack (bite), Improved Natural Attack (claw)",
-      "srd": "Alertness, Improved Natural Weapon (bite), and Improved Natural Weapon (claw)."
+      "srd": "Alertness, Improved Natural Weapon (bite), and Improved Natural Weapon (claw).",
+      "classification": {
+       "kind": "srd-defect",
+       "note": "The SRD names the feat \"Improved Natural Weapon\" and adds \"and\"; the Monster Manual has Improved Natural Attack."
+      }
      }
     ]
    },
@@ -77932,10 +78299,7 @@
     "flags": [],
     "skipped": []
    },
-   "status": "review",
-   "reviewReasons": [
-    "SRD difference"
-   ]
+   "status": "consistent"
   },
   {
    "id": "monster-manual.baleen-whale",

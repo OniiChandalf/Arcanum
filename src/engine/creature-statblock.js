@@ -137,7 +137,8 @@ function acComponent(label){
 }
 export function parseArmorClass(text,unparsed=[]){
  const t=text.replace(/\s+/g,' ').trim();
- const m=/^(\d+)\s*(?:\(([^()]*)\))?,?\s*touch\s+(\d+),?\s*flat-footed\s+(\d+)(.*)$/.exec(t);
+ // "flat-footed — (see text)": a creature that is never flat-footed (minotaur).
+ const m=/^(\d+)\s*(?:\(([^()]*)\))?,?\s*touch\s+(\d+),?\s*flat-footed\s+(\d+|—)(.*)$/.exec(t);
  if(!m){unparsed.push('Armor Class');return null;}
  const components=[];
  for(const part of m[2]?splitTop(m[2]):[]){
@@ -145,17 +146,19 @@ export function parseArmorClass(text,unparsed=[]){
   if(!c){unparsed.push('Armor Class component: '+part);continue;}
   components.push({type:acComponent(c[2]),value:num(c[1]),label:c[2]});
  }
- const ac={total:Number(m[1]),components,touch:Number(m[3]),flatFooted:Number(m[4])};
+ const ac={total:Number(m[1]),components,touch:Number(m[3]),flatFooted:m[4]==='—'?null:Number(m[4])};
  if(m[5].trim())ac.note=m[5].trim().replace(/^[;,]\s*/,'');
  return ac;
 }
 
 export function parseBaseAttackGrapple(text,unparsed=[]){
  const t=text.replace(/\s+/g,' ').trim().replace(/[–−]/g,'-');
- const m=/^([+-]?\d+)\s*\/\s*([+-]?\d+|—)(?:\s*\((.+)\))?$/.exec(t);
+ const m=/^([+-]?\d+)\s*\/\s*([+-]?\d+|—)(\*)?(?:\s*\((.+)\))?$/.exec(t);
  if(!m){unparsed.push('Base Attack/Grapple');return {baseAttack:null,grapple:null};}
  const out={baseAttack:num(m[1]),grapple:m[2]==='—'?null:num(m[2])};
- if(m[3])out.grappleNote=m[3];
+ // An asterisk points to a footnote in the description (squid: racial bonus).
+ if(m[3])out.grappleFootnote=true;
+ if(m[4])out.grappleNote=m[4];
  return out;
 }
 
@@ -196,7 +199,7 @@ export function parseAttackLine(text,label,unparsed=[]){
 }
 
 export function parseSpaceReach(text,unparsed=[]){
- const t=text.replace(/\s+/g,' ').trim();
+ const t=text.replace(/\s+/g,' ').trim().replace(/\.{2,}$/,'.');
  const m=/^(.+?ft\.?)\s*\/\s*(.+?ft\.?)(?:\s*\((.+)\))?$/.exec(t.replace(/ft\b(?!\.)/g,'ft.'));
  if(!m){unparsed.push('Space/Reach');return null;}
  const space=feet(m[1]),reach=feet(m[2]);
@@ -224,12 +227,15 @@ export function parseSaves(text,unparsed=[]){
  return out;
 }
 
-export function parseAbilities(text,unparsed=[]){
+// A trailing asterisk refers to a footnote in the creature's description
+// (derro: "Wis 5*, Cha 16*"); the abilities are returned in footnotes.
+export function parseAbilities(text,unparsed=[],footnotes=[]){
  const out={};
  for(const part of splitTop(text.replace(/\s+/g,' ').trim())){
-  const m=/^(Str|Dex|Con|Int|Wis|Cha)\s+(\d+|—)$/.exec(part);
+  const m=/^(Str|Dex|Con|Int|Wis|Cha)\s+(\d+|—)(\*)?$/.exec(part);
   if(!m){unparsed.push('Abilities: '+part);continue;}
   out[m[1].toLowerCase()]=m[2]==='—'?null:Number(m[2]);
+  if(m[3])footnotes.push(m[1].toLowerCase());
  }
  for(const a of ABILITIES)if(!(a in out)){unparsed.push('Abilities: '+a+' missing');out[a]=null;}
  return out;
@@ -295,7 +301,9 @@ export function parseStatBlock(texts,typeLine){
  c.specialAttacks=parseList(get('Special Attacks'));
  c.specialQualities=parseList(get('Special Qualities'));
  c.saves=parseSaves(get('Saves'),unparsed);
- c.abilities=parseAbilities(get('Abilities'),unparsed);
+ const abilityFootnotes=[];
+ c.abilities=parseAbilities(get('Abilities'),unparsed,abilityFootnotes);
+ if(abilityFootnotes.length)c.abilityFootnotes=abilityFootnotes;
  c.skills='Skills' in texts?parseSkills(get('Skills'),unparsed):null;
  c.feats='Feats' in texts?parseFeats(get('Feats')):null;
  c.environment=get('Environment').replace(/\s+/g,' ').trim();

@@ -43,7 +43,36 @@ function result(id,ok,expected,actual,detail,ruleKeys){
 }
 const skip=(id,detail,ruleKeys)=>({id,result:'skip',detail,rules:ruleKeys});
 
-// context: {classLevels: true when the block includes character class levels}
+// A reviewed adjustment states a creature-specific modifier that its own
+// description says is already included in the statistics block (a racial
+// grapple bonus, a profane bonus from an aura). It changes the expected value
+// of the named checks only; the printed values are never changed.
+const patternRe=p=>new RegExp('^'+p.split('*').map(x=>x.replace(/[.+?^${}()|[\]\\]/g,'\\$&')).join('[^ ]*')+'$');
+export function adjustmentDelta(c,a){
+ const mod=k=>abilityModifier(c.abilities?.[k]);
+ if(Number.isInteger(a.value))return a.value;
+ if(Number.isInteger(a.perHitDie))return a.perHitDie*wholeHitDice(c);
+ if(a.addAbility)return mod(a.addAbility);
+ if(a.replaceAbility)return mod(a.replaceAbility.to)-mod(a.replaceAbility.from);
+ throw Error('Adjustment without a value: '+a.id);
+}
+function applyAdjustments(c,out,adjustments){
+ for(const a of adjustments){
+  const res=a.checks.map(patternRe);
+  const hits=out.filter(r=>r.result!=='skip'&&res.some(re=>re.test(r.id)));
+  if(!hits.length)throw Error('Adjustment matches no check: '+a.id);
+  const delta=adjustmentDelta(c,a);
+  for(const r of hits){
+   if(!Number.isInteger(r.expected)||!Number.isInteger(r.actual))throw Error('Adjustment on a non-numeric check: '+a.id+' '+r.id);
+   r.expected+=delta;
+   r.result=r.expected===r.actual?'pass':'flag';
+   (r.adjustments||=[]).push({id:a.id,value:delta});
+  }
+ }
+}
+
+// context: {classLevels: true when the block includes character class levels,
+// adjustments: reviewed creature-specific modifiers (see applyAdjustments)}
 export function runCreatureChecks(c,context={}){
  const out=[];
  const size=sizeRow(c.size),featureType=c.augmented||c.type,tr=typeRow(featureType);
@@ -76,8 +105,9 @@ export function runCreatureChecks(c,context={}){
  // Grapple: base attack + Strength + special size modifier.
  if(c.baseAttack===null||c.grapple===null||!size)out.push(skip('grapple',c.grapple===null?'no grapple bonus':'inputs missing',['grapple','sizeTable']));
  else{
-  const expected=c.baseAttack+mod('str')+size.grapple;
-  out.push(result('grapple',expected===c.grapple,expected,c.grapple,`BAB ${c.baseAttack}, Str ${mod('str')}, size ${size.grapple}`,['grapple','sizeTable']));
+  const feat=featTimes(c,rules.improvedGrapple.feat)?rules.improvedGrapple.bonus:0;
+  const expected=c.baseAttack+mod('str')+size.grapple+feat;
+  out.push(result('grapple',expected===c.grapple,expected,c.grapple,`BAB ${c.baseAttack}, Str ${mod('str')}, size ${size.grapple}${feat?`, Improved Grapple +${feat}`:''}`,['grapple','sizeTable',...(feat?['improvedGrapple']:[])]));
  }
 
  // Armor Class.
@@ -100,7 +130,8 @@ export function runCreatureChecks(c,context={}){
   const touch=ac.total-sum(['armor','shield','natural']);
   out.push(result('ac-touch',touch===ac.touch,touch,ac.touch,'total without armor, shield and natural armor',['armorClass']));
   const flat=ac.total-Math.max(0,dexComp)-sum(['dodge']);
-  out.push(result('ac-flat-footed',flat===ac.flatFooted,flat,ac.flatFooted,'total without a Dexterity bonus and dodge bonuses',['armorClass']));
+  if(ac.flatFooted===null)out.push(skip('ac-flat-footed','no flat-footed value printed (see text)',['armorClass']));
+  else out.push(result('ac-flat-footed',flat===ac.flatFooted,flat,ac.flatFooted,'total without a Dexterity bonus and dodge bonuses',['armorClass']));
  }
 
  // Initiative: Dexterity modifier, +4 for Improved Initiative.
@@ -187,6 +218,7 @@ export function runCreatureChecks(c,context={}){
   const ok=c.spaceReach.space===size.space&&reaches.includes(c.spaceReach.reach);
   out.push(result('space-reach',ok,`${size.space}/${reaches.join(' or ')}`,`${c.spaceReach.space}/${c.spaceReach.reach}`,c.size,['sizeTable']));
  }
+ if(context.adjustments?.length)applyAdjustments(c,out,context.adjustments);
  return out;
 }
 

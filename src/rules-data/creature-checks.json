@@ -478,6 +478,10 @@
   "space": 10,
   "reach": 0
  },
+ "improvedGrapple": {
+  "feat": "Improved Grapple",
+  "bonus": 4
+ },
  "sources": {
   "hitPoints": [
    {
@@ -749,6 +753,16 @@
     "extractedPageSha256": "5e476c2061c43d753d7f9490238b1eb15433f3671ae8d0788ae4828a76bacb75",
     "quote": "Table 4–1: Creature Improvement by Type",
     "section": "Table 4–1"
+   }
+  ],
+  "improvedGrapple": [
+   {
+    "bookId": "player-s-handbook",
+    "pdfPage": 95,
+    "printedPage": 95,
+    "extractedPageSha256": "a658659aaad70a843d8a2b0cca2f24f21ee78e587268c4487a1480c9ba5dca7b",
+    "quote": "You also gain a +4 bonus on all grapple checks, regardless of whether you started the grapple.",
+    "section": "Improved Grapple"
    }
   ],
   "swarm": [

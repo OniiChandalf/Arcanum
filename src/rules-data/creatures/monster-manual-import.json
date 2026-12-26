@@ -948,6 +948,344 @@
    ]
   }
  ],
+ "adjustments": [
+  {
+   "id": "choker-racial-grapple",
+   "targets": [
+    "monster-manual.choker"
+   ],
+   "checks": [
+    "grapple"
+   ],
+   "value": 4,
+   "reason": "racial bonus on grapple checks",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 35,
+     "printedPage": 35,
+     "extractedPageSha256": "2d4144a64f4d56f249965ac7db1eff68f10d501400ddcd40d3bd9f94ee3f9b94",
+     "quote": "Chok- ers receive a +4 racial bonus on grapple checks, which is already included in the statistics block.",
+     "section": "Choker · Constrict"
+    }
+   ]
+  },
+  {
+   "id": "squid-racial-grapple",
+   "targets": [
+    "monster-manual.squid"
+   ],
+   "checks": [
+    "grapple"
+   ],
+   "value": 4,
+   "reason": "racial bonus on grapple checks",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 281,
+     "printedPage": 281,
+     "extractedPageSha256": "15451bb20785e3d79d8c34ae82aa997cf7e6ea42f471412963369040494454d5",
+     "quote": "*A squid has a +4 racial bonus on grapple checks.",
+     "section": "Squid · Improved Grab"
+    }
+   ]
+  },
+  {
+   "id": "giant-squid-racial-grapple",
+   "targets": [
+    "monster-manual.squid-giant"
+   ],
+   "checks": [
+    "grapple"
+   ],
+   "value": 4,
+   "reason": "racial bonus on grapple checks",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 281,
+     "printedPage": 281,
+     "extractedPageSha256": "15451bb20785e3d79d8c34ae82aa997cf7e6ea42f471412963369040494454d5",
+     "quote": "*A giant squid has a +4 racial bonus on grapple checks.",
+     "section": "Squid, Giant · Improved Grab"
+    }
+   ]
+  },
+  {
+   "id": "derro-madness",
+   "targets": [
+    "monster-manual.derro"
+   ],
+   "checks": [
+    "save-will"
+   ],
+   "replaceAbility": {
+    "from": "wis",
+    "to": "cha"
+   },
+   "reason": "madness: Charisma modifier on Will saves",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 49,
+     "printedPage": 49,
+     "extractedPageSha256": "6247e0ac91a32f7dca176643f1f20e0e2c43c1f41bccb2de907c48dc0b2e69d8",
+     "quote": "Madness (Ex): Derro use their Charisma modifier on Will saves instead of their Wisdom modifier",
+     "section": "Derro · Madness"
+    }
+   ]
+  },
+  {
+   "id": "nymph-unearthly-grace",
+   "targets": [
+    "monster-manual.nymph"
+   ],
+   "checks": [
+    "save-fort",
+    "save-ref",
+    "save-will"
+   ],
+   "addAbility": "cha",
+   "reason": "unearthly grace: Charisma modifier on all saves",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 198,
+     "printedPage": 198,
+     "extractedPageSha256": "44a4ca2b8f1d04ac789498a92d5529d078a2097c0dea9039d7179f6854bdb0c7",
+     "quote": "Unearthly Grace (Su): A nymph adds her Charisma modifier as a bonus on all her saving throws, and as a deflection bonus to her Armor Class. (The statistics block already reflects these bonuses).",
+     "section": "Nymph · Unearthly Grace"
+    }
+   ]
+  },
+  {
+   "id": "nightshade-desecrating-aura",
+   "targets": [
+    "monster-manual.nightcrawler",
+    "monster-manual.nightwalker",
+    "monster-manual.nightwing"
+   ],
+   "checks": [
+    "save-*",
+    "attack-*-bonus",
+    "attack-*-damage"
+   ],
+   "value": 2,
+   "reason": "desecrating aura: +2 profane bonus on attack rolls, damage rolls and saving throws",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 195,
+     "printedPage": 195,
+     "extractedPageSha256": "e23936f3e2761cf090e99364052f749d05ea0236d64e09a7440a71f28790a07d",
+     "quote": "All undead within 20 feet of the nightshade (including the creature itself ) gain a +2 profane bonus on attack rolls, damage rolls, and saving throws, and +2 hit points per HD. (The nightshade Hit Dice, attack, and save entries given here include these profane bonuses.)",
+     "section": "Nightshade · Desecrating Aura"
+    }
+   ],
+   "note": "The grapple bonus is not adjusted: the text names attack rolls, damage rolls and saves, but the printed grapple bonuses also include +2, so the grapple flag stays for review."
+  },
+  {
+   "id": "nightshade-desecrating-aura-hit-points",
+   "targets": [
+    "monster-manual.nightcrawler",
+    "monster-manual.nightwalker",
+    "monster-manual.nightwing"
+   ],
+   "checks": [
+    "hp-bonus"
+   ],
+   "perHitDie": 2,
+   "reason": "desecrating aura: +2 hit points per HD",
+   "sources": [
+    {
+     "bookId": "monster-manual",
+     "pdfPage": 195,
+     "printedPage": 195,
+     "extractedPageSha256": "e23936f3e2761cf090e99364052f749d05ea0236d64e09a7440a71f28790a07d",
+     "quote": "All undead within 20 feet of the nightshade (including the creature itself ) gain a +2 profane bonus on attack rolls, damage rolls, and saving throws, and +2 hit points per HD. (The nightshade Hit Dice, attack, and save entries given here include these profane bonuses.)",
+     "section": "Nightshade · Desecrating Aura"
+    }
+   ]
+  }
+ ],
+ "srdComparison": {
+  "note": "Every printed line is compared with the matching SRD stat block line after whitespace, dash, apostrophe and multiplication sign normalization. A remaining difference is either explained by an editorial rule below, classified by a reviewed entry, or sends the creature to review. Kinds: srd-editorial and srd-wording keep the printed line; srd-defect keeps the printed line because the SRD line is broken; text-layer and printing replace the line used for the statistics by the corrected text, which must equal the SRD line; the citation always stays the extracted printed text.",
+  "editorial": [
+   {
+    "id": "plane-names",
+    "line": "Environment",
+    "monsterManual": [
+     "Infernal Battlefield of Acheron",
+     "Seven Mounting Heavens of Celestia",
+     "Infinite Layers of the Abyss",
+     "Nine Hells of Baator",
+     "Olympian Glades of Arborea",
+     "Blessed Fields of Elysium",
+     "Windswept Depths of Pandemonium",
+     "Clockwork Nirvana of Mechanus",
+     "Heroic Domains of Ysgard",
+     "Gray Waste of Hades",
+     "Bleak Eternity of Gehenna",
+     "Tarterian Depths of Carceri"
+    ],
+    "srdPattern": "^An? [a-z ]+-aligned plane\\.?$",
+    "note": "The SRD replaces the names of the Outer Planes (Wizards of the Coast product identity) with the plane's alignment."
+   },
+   {
+    "id": "fiend-and-celestial-subtypes",
+    "line": "Size and Type",
+    "removeSubtypes": [
+     "Tanar’ri",
+     "Baatezu",
+     "Eladrin",
+     "Guardinal"
+    ],
+    "note": "The SRD drops the tanar’ri, baatezu, eladrin and guardinal subtypes (product identity names)."
+   },
+   {
+    "id": "summon-fiends",
+    "line": "Special Attacks",
+    "replace": [
+     [
+      "summon tanar’ri",
+      "summon demon"
+     ],
+     [
+      "summon baatezu",
+      "summon devil"
+     ]
+    ],
+    "note": "The SRD renames the summon tanar’ri and summon baatezu special attacks."
+   },
+   {
+    "id": "otto",
+    "lines": [
+     "Challenge Rating",
+     "Level Adjustment"
+    ],
+    "replace": [
+     [
+      "Otto’s irresistible dance",
+      "irresistible dance"
+     ]
+    ],
+    "note": "The SRD drops the name Otto from the spell name."
+   }
+  ],
+  "reviewed": [
+   {
+    "target": "monster-manual.athach",
+    "line": "Base Attack/Grapple",
+    "kind": "srd-defect",
+    "note": "The SRD table cell merges the Base Attack/Grapple and Attack rows."
+   },
+   {
+    "target": "monster-manual.athach",
+    "line": "Attack",
+    "kind": "srd-defect",
+    "note": "The SRD table has no separate Attack row (merged into Base Attack/Grapple)."
+   },
+   {
+    "target": "monster-manual.azer",
+    "line": "Armor Class",
+    "kind": "srd-defect",
+    "note": "The SRD line is cut off after \"+2 heavy\"."
+   },
+   {
+    "target": "monster-manual.tiger",
+    "line": "Feats",
+    "kind": "srd-defect",
+    "note": "The SRD names the feat \"Improved Natural Weapon\" and adds \"and\"; the Monster Manual has Improved Natural Attack."
+   },
+   {
+    "target": "monster-manual.grimlock",
+    "line": "Organization",
+    "kind": "srd-editorial",
+    "note": "The SRD drops the cult organization, which includes a mind flayer (product identity)."
+   },
+   {
+    "target": "monster-manual.cloud-giant",
+    "line": "Skills",
+    "kind": "srd-wording",
+    "note": "The SRD has Perform (stringed instruments) for Perform (harp); a harp is a string instrument, so the bonus is the same."
+   },
+   {
+    "target": "monster-manual.halfling-1st-level-warrior",
+    "line": "Organization",
+    "kind": "srd-wording",
+    "note": "The SRD has \"100% noncombatants\" where the Monster Manual prints \"100 noncombatants\" (the text layer keeps percent signs elsewhere). Organization is not used by any calculation."
+   },
+   {
+    "target": "monster-manual.hobgoblin-1st-level-warrior",
+    "line": "Organization",
+    "kind": "srd-wording",
+    "note": "The SRD has \"50% noncombatants\" where the Monster Manual prints \"50 noncombatants\". Organization is not used by any calculation."
+   },
+   {
+    "target": "monster-manual.kobold-1st-level-warrior",
+    "line": "Organization",
+    "kind": "srd-wording",
+    "note": "The SRD has \"100% noncombatants\" where the Monster Manual prints \"100 noncombatants\". Organization is not used by any calculation."
+   },
+   {
+    "target": "monster-manual.sea-hag",
+    "line": "Size and Type",
+    "kind": "text-layer",
+    "note": "The extracted text layer differs from the printed line; not compared with the page image. The letter q of Aquatic is missing.",
+    "corrected": "Medium Monstrous Humanoid (Aquatic)"
+   },
+   {
+    "target": "monster-manual.kraken",
+    "line": "Size and Type",
+    "kind": "text-layer",
+    "note": "The extracted text layer differs from the printed line; not compared with the page image. The letter q of Aquatic is missing.",
+    "corrected": "Gargantuan Magical Beast (Aquatic)"
+   },
+   {
+    "target": "monster-manual.merfolk-1st-level-warrior",
+    "line": "Size and Type",
+    "kind": "text-layer",
+    "note": "The extracted text layer differs from the printed line; not compared with the page image. The letter q of Aquatic is missing.",
+    "corrected": "Medium Humanoid (Aquatic)"
+   },
+   {
+    "target": "monster-manual.tiefling-1st-level-warrior",
+    "line": "Abilities",
+    "kind": "text-layer",
+    "note": "The page tab words at the foot of the page (Planetouched, Tiefling, Aasimar; no page number) were read into the line.",
+    "corrected": "Str 13, Dex 13, Con 12, Int 12, Wis 9, Cha 6"
+   },
+   {
+    "target": "monster-manual.tendriculos",
+    "line": "Feats",
+    "kind": "printing",
+    "note": "Misprint \"Stelathy\" for Stealthy.",
+    "corrected": "Alertness, Iron Will, Power Attack, Stealthy"
+   },
+   {
+    "target": "monster-manual.xill",
+    "line": "Feats",
+    "kind": "printing",
+    "note": "Misprints \"Improved Initative\" and \"Multiweapon\" for Improved Initiative and Multiweapon Fighting.",
+    "corrected": "Improved Initiative, MultiattackB, Multiweapon Fighting"
+   },
+   {
+    "target": "monster-manual.devourer",
+    "line": "Feats",
+    "kind": "printing",
+    "note": "\"Expertise\" is the D&D 3.0 name of Combat Expertise.",
+    "corrected": "Blind-Fight, Combat Casting, Combat Expertise, Improved Initiative, Weapon Focus (claw)"
+   },
+   {
+    "target": "monster-manual.kraken",
+    "line": "Feats",
+    "kind": "printing",
+    "note": "\"Expertise\" is the D&D 3.0 name of Combat Expertise.",
+    "corrected": "Alertness, Blind-Fight, Combat Expertise, Improved Critical (tentacle), Improved Initiative, Improved Trip, Iron Will"
+   }
+  ]
+ },
  "generalErrata": [
   {
    "id": "damage-reduction",
