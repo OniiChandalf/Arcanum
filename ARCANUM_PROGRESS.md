@@ -1499,6 +1499,8 @@ Verification of the owner rulings (merged as PR 41): full regression on `a5462ca
 - Result: 229 consistent, 40 ruled, 0 review; 42 rulings.
 - Tests: `tests/creature-pilot.test.js` (both authorities and their form, `recommendedBy` validation, corrected lines evaluated, statuses without the rulings).
 
+Verification of the recommended rulings (merged as PR 42): full regression on `47c8844`: 895 passed / 0 failed / 0 skipped, 24.1 min; `npm run build` passed (catalog IDs stable: 17,428; Worker built with 37 reference files).
+
 ## Second reading of Monster Manual I and its calibration (CRE-007 item A1, part 4) · 26 December 2026 (version label assigned at merge)
 
 - Run on the owner's PDF (SHA-256 a8ba647a…, matched against the registry before reading), PDF pages 8–290: 283 pages, 39,759 lines, every reader line matched to a text layer line. Committed as `src/rules-data/second-readings/monster-manual.json`. The book text stays in the private repository; OCR ran locally in the container.
