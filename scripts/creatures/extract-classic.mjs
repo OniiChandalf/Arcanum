@@ -1,0 +1,122 @@
+// Classic 3.5 stat blocks (Monster Manual, Monster Manual III) from the
+// extracted page text of a reader file (public/books/<id>.json). Pure: the
+// caller passes the parsed reader file. Only single-column stat blocks are
+// read: a "Hit Dice:" line that carries its own value. Multi-column blocks
+// (label lines without a value, values on the following lines) are reported
+// as skipped, never guessed.
+import {CLASSIC_LABELS,SIZES} from '../../src/engine/creature-statblock.js';
+
+const startsLabel=(line,label)=>line.startsWith(label+':');
+// Misprinted labels seen inside Monster Manual stat blocks (Pit Fiend "AC:",
+// Phase Spider "Special Qualitiy:"). They are read only inside a block, and
+// the printed label is kept with the field for its citation.
+export const LABEL_ALIASES={'AC':'Armor Class','Special Qualitiy':'Special Qualities'};
+const labelAt=line=>CLASSIC_LABELS.find(l=>startsLabel(line,l));
+const printedLabelAt=line=>{
+ const label=labelAt(line);
+ if(label)return {label,printed:label};
+ const alias=Object.keys(LABEL_ALIASES).find(a=>startsLabel(line,a));
+ return alias?{label:LABEL_ALIASES[alias],printed:alias}:null;
+};
+const sizeLine=line=>SIZES.some(s=>line.startsWith(s+' '));
+const balanced=s=>(s.match(/\(/g)||[]).length<=(s.match(/\)/g)||[]).length;
+const DICE_VALUE=/^(?:\d+|1\/[248])\s?d\d+/;
+// Running feet and illustration captions that the text layer places after
+// the last stat block line of a page: the page number, and before it lines in
+// capitals ("SHOCKER", "LIZARD") or short captions ("Purple worm").
+const pageNumberLine=(text,page)=>text===String(page.printedPage)||text===String(page.pdfPage);
+const footerLine=text=>/^[A-Z][A-Z ,’'()-]+$/.test(text)||/^[A-Z][a-z’'-]+(?: [A-Za-z’'-]+){0,2}$/.test(text);
+// Inside a field, a line in capitals ("ELADRIN", "WINTER WOLF") or an
+// artist credit ("Illus. by ...") is a heading or caption the text layer put
+// between two stat block lines; it and the rest of that field's lines are not
+// part of the value. The first part (the text after the label) is never cut.
+const captionLine=text=>/^[A-Z][A-Z ’'-]*[A-Z]$/.test(text)&&/[A-Z]{3}/.test(text)||/\bIllus\. by\b/.test(text);
+function stripCaptions(parts){
+ const at=parts.findIndex((p,i)=>i>0&&captionLine(p));
+ return at<0?parts:parts.slice(0,at);
+}
+function stripFooter(parts,page){
+ if(parts.length<2||!pageNumberLine(parts[parts.length-1],page))return parts;
+ let end=parts.length-1;
+ while(end>1&&footerLine(parts[end-1]))end--;
+ return parts.slice(0,end);
+}
+
+// Lines of a page with their page number; a block may continue on the next
+// page, so the walker can step across one page boundary.
+// A label broken across two lines ("Challenge" / "Rating: 7") is joined
+// into one line; the citation text is unchanged because line breaks count as
+// spaces there.
+function pageLines(book,pdfPage){
+ const page=book.pages[pdfPage-1];
+ const lines=page?page.text.split('\n').map(text=>({text:text.trim(),pdfPage})).filter(l=>l.text):[];
+ const out=[];
+ for(let i=0;i<lines.length;i++){
+  const next=lines[i+1];
+  const split=next&&CLASSIC_LABELS.find(l=>l.includes(' ')&&l.startsWith(lines[i].text+' ')&&next.text.startsWith(l.slice(lines[i].text.length+1)+':'));
+  if(split){out.push({text:lines[i].text+' '+next.text,pdfPage});i++;}
+  else out.push(lines[i]);
+ }
+ return out;
+}
+
+// range: {first, last} PDF pages to search (a block may run one page past last).
+export function extractClassicStatBlocks(book,range={first:1,last:book.pages.length}){
+ const blocks=[],skipped=[];
+ for(const page of book.pages.slice(range.first-1,range.last)){
+  const lines=pageLines(book,page.pdfPage);
+  lines.forEach((line,i)=>{
+   if(!startsLabel(line.text,'Hit Dice'))return;
+   const value=line.text.slice('Hit Dice:'.length).trim();
+   const before=lines.slice(Math.max(0,i-4),i).map(l=>l.text);
+   if(!value){skipped.push({pdfPage:page.pdfPage,reason:'multi-column stat block',context:before.slice(-2)});return;}
+   if(!DICE_VALUE.test(value)){skipped.push({pdfPage:page.pdfPage,reason:'not a creature stat block (template or rules text)',context:before.slice(-2)});return;}
+   // Size and type: walk back to the line that starts with a size word.
+   let t=i-1,typeLine=null;
+   while(t>=0&&i-t<=3){
+    const joined=lines.slice(t,i).map(l=>l.text).join(' ');
+    if(sizeLine(lines[t].text)&&balanced(joined)){typeLine={text:joined,pdfPage:page.pdfPage,firstLine:t};break;}
+    t--;
+   }
+   if(!typeLine){skipped.push({pdfPage:page.pdfPage,reason:'no size and type line before Hit Dice',context:before.slice(-2)});return;}
+   const nameLines=lines.slice(Math.max(0,typeLine.firstLine-2),typeLine.firstLine).map(l=>l.text);
+   // Field values: from each label to the next label, in printed order. The
+   // walk may continue on the next page when the block is split.
+   const fields={},order=[];
+   let current=null,j=i,pageNo=page.pdfPage,stream=lines,crossed=false,done=false,interleaved=false;
+   while(!done){
+    if(j>=stream.length){
+     if(crossed)break;
+     if(current)fields[current].parts=stripFooter(fields[current].parts,book.pages[pageNo-1]);
+     crossed=true;pageNo++;stream=pageLines(book,pageNo);j=0;
+     // Skip running heads and page numbers until the next expected label.
+     while(j<stream.length&&!labelAt(stream[j].text))j++;
+     continue;
+    }
+    const l=stream[j],found=printedLabelAt(l.text),label=found?.label;
+    if(label&&!fields[label]&&(!current||CLASSIC_LABELS.indexOf(label)>CLASSIC_LABELS.indexOf(current))){
+     current=label;order.push(label);
+     fields[label]={parts:[l.text.slice(found.printed.length+1).trim()],pdfPage:l.pdfPage,printed:found.printed};
+     if(label==='Level Adjustment')done=true;
+    }else if(current){
+     // A bare label line ("Hit Dice:") or a label out of order means the
+     // text layer has run into another stat block: do not read this one.
+     if(label||CLASSIC_LABELS.some(x=>l.text===x+':')){interleaved=true;break;}
+     fields[current].parts.push(l.text);
+    }
+    j++;
+   }
+   if(interleaved){skipped.push({pdfPage:page.pdfPage,reason:'stat block interleaved with another stat block in the text layer',context:[...nameLines,typeLine.text]});return;}
+   if(!fields['Level Adjustment']){skipped.push({pdfPage:page.pdfPage,reason:'stat block end (Level Adjustment) not found',context:[...nameLines,typeLine.text]});return;}
+   const out={};
+   for(const label of order){
+    const f=fields[label];
+    f.parts=stripCaptions(f.parts);
+    out[label]={raw:f.parts.filter(Boolean),pdfPage:f.pdfPage};
+    if(f.printed!==label)out[label].printedLabel=f.printed;
+   }
+   blocks.push({pdfPage:page.pdfPage,nameLines,typeLine:{raw:lines.slice(typeLine.firstLine,i).map(l=>l.text),pdfPage:page.pdfPage},fields:out,order});
+  });
+ }
+ return {blocks,skipped};
+}
