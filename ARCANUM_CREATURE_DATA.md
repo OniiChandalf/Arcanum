@@ -1,0 +1,81 @@
+# Creature data ("monsters as data")
+
+Status: schema version 1 and the Monster Manual pilot, 26 Dec 2026. This answers items 10–13 of `ARCANUM_MONSTER_IMPORT_REVIEW.md`. An independent review (`/mnt/project-files/reviews/PR35_CREATURE_DATA_REVIEW.md` in the project files) found the approach sound; its five merge findings (B1–B5) and recommendations R1–R6 are fixed. Its architecture items A1–A6 are prerequisites for Monster Manual II–V (CRE-007). No creature data reaches the app yet: the files live in `src/rules-data/creatures/`, are read only by the build preflight and the tests, and are not in the reference allowlist of the Worker build.
+
+## Files
+
+| File | Role |
+|---|---|
+| `src/engine/creature-statblock.js` | Parser for the classic 3.5 stat block (21 labelled lines, Monster Manual layout). |
+| `src/engine/creature-checks.js` | Deterministic consistency checks; reads `src/rules-data/creature-checks.json`. |
+| `src/rules-data/creature-checks.json` | Rules the checks use, each with page-fingerprinted quotes: Monster Manual Table 4–1 (types, p. 290) and Table 7–1 (sizes, p. 314), base saves and base attack (PHB Table 3–1, p. 22), hit points, armor class, grapple, Improved Grapple, natural attacks (Monster Manual p. 6, Rules Compendium p. 101), herbivore footnotes, swarms, feats, constructs. |
+| `src/engine/creatures.js` | Schema validation of creature records, creature files and import files; line-on-page verification. |
+| `src/engine/creature-roundtrip.js` | Round-trip invariant: renders parsed values back to text and compares them with their lines. |
+| `scripts/creatures/extract-classic.mjs` | Reads single-column stat blocks from a book's extracted page text. |
+| `scripts/creatures/srd-statblocks.mjs` | Reads the stat block tables of the bundled SRD (`public/compendium.json`). |
+| `scripts/creatures/build-monster-pilot.mjs` | Builds the creature file from the book, the SRD and the import file; `--check` compares with the committed file. |
+| `src/rules-data/creatures/monster-manual-import.json` | Reviewed import decisions: pages, precedence, errata, text errata, out-of-scope errata targets, the index of all errata headings, adjustments, SRD difference classification. |
+| `src/rules-data/creatures/monster-manual.json` | Generated creature file (do not edit by hand). |
+
+## Verification path (review item 13)
+
+Decided per the review's recommendation (owner rule of 26 Dec 2026: a recommendation is carried out unless the owner is technically needed): **generated, reviewed data files with page fingerprints**, like the other `src/rules-data/` files.
+
+1. Every creature record cites the PDF page, printed page and SHA-256 of the extracted page text it was read from (and any page the block continues on).
+2. Every printed line is kept as extracted text. The preflight checks that its words appear in order on the cited pages (contiguous except for at most two short gaps where a footer, running head or caption was removed).
+3. Every quote in the check rules and the import file must occur on its fingerprinted page.
+4. Round trip: every parsed line must render back to its text (up to spacing, commas, periods, hyphens, footnote asterisks and squares); otherwise the line is reported as unparsed and the creature goes to review.
+5. The preflight rebuilds the creature file from the book, the SRD and the import file and fails on any byte difference. A changed page, a changed import decision or a changed parser therefore shows up as a reviewable diff of the generated file.
+6. A second source: each pilot creature also has a stat block table in the bundled Revised 3.5 SRD, and every line is compared with it.
+
+## Record fields
+
+- `id` (`<bookId>.<slug>`), `name` (the SRD name), `heading` (the printed heading).
+- `source`: `bookId`, `pdfPage`, `printedPage`, `extractedPageSha256`, optional `continuedOn` (pages the block continues on).
+- `lines`: printed lines by label ("Size and Type" plus the 21 classic labels): `text`, optional `pdfPage` (when not the source page) and `printedLabel` (when the book misprints the label, for example "AC:").
+- `classLevels`: true for blocks with character class levels (type checks skipped).
+- `srd`: `entryId`, `name`, `agreement` (`match`, `explained` when every difference is classified, `differs`), `differences` (`line`, `monsterManual`, `srd`, `classification`).
+- `errata`: official errata applied on top of the printed lines (`id`, `op`, `changes` with before and after values, `lines` and `source` for replaced stat blocks, `interpretation` where the errata wording needed one, `alreadyListed` for added entries the line already had). Operations: replaced stat block, Weapon Finesse as bonus feat, weapon damage immunity, fly maneuverability, added special quality (Change Shape), replaced special attack.
+- `textErrata`: headings of errata printed as text entries. Their stat block parts are applied as `errata` operations; what remains (spell-like ability lists, ability descriptions, construction requirements) is noted for the DM and not modelled.
+- `statistics`: size, type, subtypes, augmented type, hit dice (`dice`, `bonus`, `hp`), initiative, speed modes with maneuverability (with an armor `condition` and the `base` modes where armor lowers the speed), armor class (total, typed components, touch, flat-footed or null), base attack, grapple (null for "—"), attack and full attack options (each a list of attacks: count, weapon, bonuses, kind, damage text, footnote), space and reach in feet, special attacks and qualities (an enumeration after "immunity to", "resistance to" or "vulnerability to" stays one entry), saves, abilities (null for "—"), skills, feats (with bonus-feat marker), environment, organization, challenge rating, treasure, alignment, advancement ranges (`max` null for an open-ended range such as "49+ HD"), level adjustment.
+- `unparsed`: parts the parser could not read (sends the creature to review).
+- `checks`: `summary`, `pass` (check ids), `flags` (`id`, `expected`, `actual`, `detail`), `skipped` (`id`, `detail`), `adjusted` (check, adjustment id, value).
+- `status`: `consistent` (no flag, nothing unparsed, every SRD difference explained) or `review` with `reviewReasons` naming the line or check.
+
+Damage dice are kept as printed text and are not yet structured; skills, challenge rating and level adjustment are not checked.
+
+## Checks (review item 11)
+
+Each check states expected and printed values and the rule keys it used; every rule key has quoted sources. A flag never changes a value. Checks: average hit points; bonus hit points (Constitution per Hit Die, Toughness, construct size bonus); hit die by type; base attack by type; grapple (base attack, Strength, size, Improved Grapple); armor class total, size, Dexterity, touch and flat-footed; initiative (Dexterity, Improved Initiative); Fortitude, Reflex and Will by type (good or poor progression, animal Will, humanoid any one good save, elemental by element subtype, Great Fortitude, Lightning Reflexes, Iron Will; where several sets of good saves are allowed, one set is chosen for all three saves together); feat count (1 + 1 per 3 HD, bonus feats not counted, none without Intelligence); natural attack bonuses and damage (primary, secondary at −5 or −2 with Multiattack, Weapon Finesse, Weapon Focus, 1-1/2 × Strength bonus for a sole natural attack, 1/2 for secondary attacks, a Strength penalty in full (Rules Compendium p. 101), herbivore footnote attacks secondary); space and reach by size (swarms 10 ft./0 ft.).
+
+Interpretations recorded in code: "the primary weapon or weapons is given first" is read as the leading attacks that share the first attack's bonus; an elemental with two element subtypes uses the good save of one of them, chosen jointly; manufactured weapon attacks and attacks with a footnote (other than animals) are skipped.
+
+**Adjustments** are reviewed, creature-specific modifiers that the creature's own description says are already included in its statistics block. Each cites its page and changes only the expected value of the named checks: racial grapple bonuses (choker, squid, giant squid), the nightshades' desecrating aura (+2 on attacks, damage and saves, +2 hit points per HD), the nymph's unearthly grace, the derro's madness, the phasm's resilient and the night hag's heartstone. An adjustment marked as an interpretation sends the creature to review: the nightshades' printed grapple bonuses also carry the aura's +2, which the text does not name; "A grapple check is like a melee attack roll" (PHB p. 156) supports it, and the DM rules.
+
+## Precedence (CRE-002)
+
+The import file records the precedence rule of the book's errata. For the Monster Manual: "A monster's statistics block supersedes the descriptive text" (errata p. 329). Checks compare the stat block with the general rules, not with the descriptive text, and never replace a printed value. The opposite Monster Manual III rule must be recorded in that book's import file when it is imported.
+
+## SRD differences
+
+After whitespace, dash, apostrophe and multiplication-sign normalization, a difference between the printed line and the SRD line is classified:
+
+- `srd-editorial`: the SRD replaces product identity names (Outer Plane names, tanar'ri/baatezu/eladrin/guardinal subtypes, summon tanar'ri/baatezu, Otto) or drops a product identity organization (grimlock cult with a mind flayer). Printed line kept.
+- `srd-wording`: both readings plausible and not used by a calculation (Perform (harp), "100 noncombatants" vs "100%"). Printed line kept.
+- `srd-defect`: the SRD line is broken (athach merged rows, azer armor class cut off, tiger "Improved Natural Weapon"). Printed line kept.
+- `text-layer`: the extracted text differs from the printed page (lost letter in "Aquatic", page tab words in the tiefling's abilities). The statistics use the corrected text, which must equal the SRD line; the cited line stays as extracted. Not compared with the page image.
+- `printing`: the book misprints a name ("Stelathy", "Improved Initative", "Multiweapon", the 3.0 name "Expertise"). Same handling as text-layer.
+
+A difference without a classification sends the creature to review; a reviewed entry that no longer matches a difference, or whose corrected text is not the SRD line, fails the build.
+
+## Errata coverage
+
+Every heading of the form "<creature> Monster Manual, page N" on the errata pages is listed in `errataHeadings` (38 headings) with its handling: statistics (applied), text (noted) or out of scope with a reason; the build counts the headings per page and fails on a difference. An errata or text errata target must be a pilot creature or be listed in `outOfScope` with a reason (gelatinous cube: interleaved block; lammasu: multi-column block); otherwise the build fails.
+
+## Monster Manual pilot result (review item 12)
+
+376 stat blocks found on pages 8–289; 290 single-column blocks read; 71 multi-column blocks, 9 blocks interleaved with another block in the text layer and 6 template or rules blocks not read. 269 creatures with an SRD stat block; 21 without one in the bundled SRD (excluded, listed in the file). 212 match the SRD line by line, 57 have only classified differences. Errata applied to 32 creatures (16 Weapon Finesse bonus feats, 2 replaced stat blocks, bat and spider swarm immunity, hellwasp swarm maneuverability, Change Shape for 10 creatures, the gibbering mouther's swallow whole); remaining descriptive-text errata noted for 21. **232 consistent, 37 review.** Checks: 4,829 pass, 31 flag, 173 skipped. The review cases are listed in `ARCANUM_RULES_ISSUES.md` (CRE-003). "Consistent" means no flag, nothing unparsed and every SRD difference explained; damage dice, skills, CR, LA, speed and special abilities are not checked, so it does not mean "verified".
+
+## Not covered yet
+
+Multi-column and interleaved blocks; creatures without a second source; templates; DM rulings on review cases (no place to record them yet); Monster Manual II–V, which first need the review's items A1–A6 (verification without a second source, DM rulings, schema version 2, edition-specific check rules, a generalized build, creature IDs in the catalog stability gate; CRE-007) (MM II is D&D 3.0 and needs the Accessory Update, SRC-007; MM IV needs OCR normalization, SRC-008; MM III precedence differs, CRE-002); damage dice structure, skill totals, challenge rating and level adjustment checks; special attack and quality mechanics; any use in the app (DM combat tracker, companions, summoning, wild shape).

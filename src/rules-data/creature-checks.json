@@ -1,0 +1,825 @@
+{
+ "schemaVersion": 1,
+ "kind": "creature-checks",
+ "ruleSet": "dnd-3.5",
+ "scope": "Deterministic consistency checks for creature statistics blocks (Monster Manual review item 11). Each check recomputes one listed value from the other listed values and the general rules quoted here, and reports pass, flag or not checked. A flag marks a value the general rules do not explain: an extraction error, a printing error or an exception stated in the creature's descriptive text. Checks never change a value.",
+ "sizes": [
+  {
+   "size": "Fine",
+   "acAttack": 8,
+   "grapple": -16,
+   "hide": 16,
+   "space": 0.5,
+   "reachTall": 0,
+   "reachLong": null,
+   "source": {
+    "bookId": "monster-manual",
+    "pdfPage": 314,
+    "printedPage": 314,
+    "extractedPageSha256": "5868780a2be562bdf180e0381403fdfb224e61a7e7bb334c554480928480565b",
+    "quote": "Fine +8 –16 +16 6 in. or less 1/8 lb. or less 1/2 ft. (1/100) 0 ft. (0) —",
+    "section": "Table 7–1: Creature Sizes"
+   }
+  },
+  {
+   "size": "Diminutive",
+   "acAttack": 4,
+   "grapple": -12,
+   "hide": 12,
+   "space": 1,
+   "reachTall": 0,
+   "reachLong": null,
+   "source": {
+    "bookId": "monster-manual",
+    "pdfPage": 314,
+    "printedPage": 314,
+    "extractedPageSha256": "5868780a2be562bdf180e0381403fdfb224e61a7e7bb334c554480928480565b",
+    "quote": "Diminutive +4 –12 +12 6 in.–1 ft. 1/8 lb. – 1 lb. 1 ft. (1/25) 0 ft. (0) —",
+    "section": "Table 7–1: Creature Sizes"
+   }
+  },
+  {
+   "size": "Tiny",
+   "acAttack": 2,
+   "grapple": -8,
+   "hide": 8,
+   "space": 2.5,
+   "reachTall": 0,
+   "reachLong": null,
+   "source": {
+    "bookId": "monster-manual",
+    "pdfPage": 314,
+    "printedPage": 314,
+    "extractedPageSha256": "5868780a2be562bdf180e0381403fdfb224e61a7e7bb334c554480928480565b",
+    "quote": "Tiny +2 –8 +8 1 ft.–2 ft. 1 – 8 lb. 2-1/2 ft. (1/4) 0 ft. (0) —",
+    "section": "Table 7–1: Creature Sizes"
+   }
+  },
+  {
+   "size": "Small",
+   "acAttack": 1,
+   "grapple": -4,
+   "hide": 4,
+   "space": 5,
+   "reachTall": 5,
+   "reachLong": null,
+   "source": {
+    "bookId": "monster-manual",
+    "pdfPage": 314,
+    "printedPage": 314,
+    "extractedPageSha256": "5868780a2be562bdf180e0381403fdfb224e61a7e7bb334c554480928480565b",
+    "quote": "Small +1 –4 +4 2 ft.–4 ft. 8 – 60 lb. 5 ft. (1) 5 ft. (1) —",
+    "section": "Table 7–1: Creature Sizes"
+   }
+  },
+  {
+   "size": "Medium",
+   "acAttack": 0,
+   "grapple": 0,
+   "hide": 0,
+   "space": 5,
+   "reachTall": 5,
+   "reachLong": 5,
+   "source": {
+    "bookId": "monster-manual",
+    "pdfPage": 314,
+    "printedPage": 314,
+    "extractedPageSha256": "5868780a2be562bdf180e0381403fdfb224e61a7e7bb334c554480928480565b",
+    "quote": "Medium +0 +0 +0 4 ft.–8 ft. 60 – 500 lb. 5 ft. (1) 5 ft. (1) 5 ft. (1)",
+    "section": "Table 7–1: Creature Sizes"
+   }
+  },
+  {
+   "size": "Large",
+   "acAttack": -1,
+   "grapple": 4,
+   "hide": -4,
+   "space": 10,
+   "reachTall": 10,
+   "reachLong": 5,
+   "source": {
+    "bookId": "monster-manual",
+    "pdfPage": 314,
+    "printedPage": 314,
+    "extractedPageSha256": "5868780a2be562bdf180e0381403fdfb224e61a7e7bb334c554480928480565b",
+    "quote": "Large –1 +4 –4 8 ft.–16 ft. 500 – 4,000 lb. 10 ft. (2 × 2) 10 ft. (2) 5 ft. (1)",
+    "section": "Table 7–1: Creature Sizes"
+   }
+  },
+  {
+   "size": "Huge",
+   "acAttack": -2,
+   "grapple": 8,
+   "hide": -8,
+   "space": 15,
+   "reachTall": 15,
+   "reachLong": 10,
+   "source": {
+    "bookId": "monster-manual",
+    "pdfPage": 314,
+    "printedPage": 314,
+    "extractedPageSha256": "5868780a2be562bdf180e0381403fdfb224e61a7e7bb334c554480928480565b",
+    "quote": "Huge –2 +8 –8 16 ft.–32 ft. 2 – 16 tons 15 ft. (3 × 3) 15 ft. (3) 10 ft. (2)",
+    "section": "Table 7–1: Creature Sizes"
+   }
+  },
+  {
+   "size": "Gargantuan",
+   "acAttack": -4,
+   "grapple": 12,
+   "hide": -12,
+   "space": 20,
+   "reachTall": 20,
+   "reachLong": 15,
+   "source": {
+    "bookId": "monster-manual",
+    "pdfPage": 314,
+    "printedPage": 314,
+    "extractedPageSha256": "5868780a2be562bdf180e0381403fdfb224e61a7e7bb334c554480928480565b",
+    "quote": "Gargantuan –4 +12 –12 32 ft.–64 ft. 16 – 125 tons 20 ft. (4 × 4) 20 ft. (4) 15 ft. (3)",
+    "section": "Table 7–1: Creature Sizes"
+   }
+  },
+  {
+   "size": "Colossal",
+   "acAttack": -8,
+   "grapple": 16,
+   "hide": -16,
+   "space": 30,
+   "reachTall": 30,
+   "reachLong": 20,
+   "source": {
+    "bookId": "monster-manual",
+    "pdfPage": 314,
+    "printedPage": 314,
+    "extractedPageSha256": "5868780a2be562bdf180e0381403fdfb224e61a7e7bb334c554480928480565b",
+    "quote": "Colossal –8 +16 –16 64 ft. or more 125 tons or more 30 ft.+ (6 × 6+) 30 ft.+ (6+) 20 ft.+ (4+)",
+    "section": "Table 7–1: Creature Sizes"
+   }
+  }
+ ],
+ "types": [
+  {
+   "type": "aberration",
+   "hitDie": 8,
+   "baseAttack": "three-quarters",
+   "goodSaves": [
+    "will"
+   ],
+   "source": {
+    "bookId": "monster-manual",
+    "pdfPage": 290,
+    "printedPage": 290,
+    "extractedPageSha256": "5e476c2061c43d753d7f9490238b1eb15433f3671ae8d0788ae4828a76bacb75",
+    "quote": "Aberration d8 HD ×3/4 (as cleric) Will 2 + Int mod per HD",
+    "section": "Table 4–1: Creature Improvement by Type"
+   }
+  },
+  {
+   "type": "animal",
+   "hitDie": 8,
+   "baseAttack": "three-quarters",
+   "goodSaves": [
+    "fort",
+    "ref"
+   ],
+   "optionalGoodSaves": [
+    "will"
+   ],
+   "source": {
+    "bookId": "monster-manual",
+    "pdfPage": 290,
+    "printedPage": 290,
+    "extractedPageSha256": "5e476c2061c43d753d7f9490238b1eb15433f3671ae8d0788ae4828a76bacb75",
+    "quote": "Animal d8 HD ×3/4 (as cleric) Fort, Ref (and sometimes Will) 2 + Int mod per HD",
+    "section": "Table 4–1: Creature Improvement by Type"
+   }
+  },
+  {
+   "type": "construct",
+   "hitDie": 10,
+   "baseAttack": "three-quarters",
+   "goodSaves": [],
+   "source": {
+    "bookId": "monster-manual",
+    "pdfPage": 290,
+    "printedPage": 290,
+    "extractedPageSha256": "5e476c2061c43d753d7f9490238b1eb15433f3671ae8d0788ae4828a76bacb75",
+    "quote": "Construct d10 HD ×3/4 (as cleric) — 2 + Int mod per HD**",
+    "section": "Table 4–1: Creature Improvement by Type"
+   }
+  },
+  {
+   "type": "dragon",
+   "hitDie": 12,
+   "baseAttack": "full",
+   "goodSaves": [
+    "fort",
+    "ref",
+    "will"
+   ],
+   "source": {
+    "bookId": "monster-manual",
+    "pdfPage": 290,
+    "printedPage": 290,
+    "extractedPageSha256": "5e476c2061c43d753d7f9490238b1eb15433f3671ae8d0788ae4828a76bacb75",
+    "quote": "Dragon d12 HD (as fighter) Fort, Ref, Will 6 + Int mod per HD",
+    "section": "Table 4–1: Creature Improvement by Type"
+   }
+  },
+  {
+   "type": "elemental",
+   "hitDie": 8,
+   "baseAttack": "three-quarters",
+   "goodSavesBySubtype": {
+    "Air": [
+     "ref"
+    ],
+    "Fire": [
+     "ref"
+    ],
+    "Earth": [
+     "fort"
+    ],
+    "Water": [
+     "fort"
+    ]
+   },
+   "source": {
+    "bookId": "monster-manual",
+    "pdfPage": 290,
+    "printedPage": 290,
+    "extractedPageSha256": "5e476c2061c43d753d7f9490238b1eb15433f3671ae8d0788ae4828a76bacb75",
+    "quote": "Elemental d8 HD ×3/4 (as cleric) Ref (Air, Fire), or 2 + Int mod per HD Fort (Earth, Water)",
+    "section": "Table 4–1: Creature Improvement by Type"
+   }
+  },
+  {
+   "type": "fey",
+   "hitDie": 6,
+   "baseAttack": "half",
+   "goodSaves": [
+    "ref",
+    "will"
+   ],
+   "source": {
+    "bookId": "monster-manual",
+    "pdfPage": 290,
+    "printedPage": 290,
+    "extractedPageSha256": "5e476c2061c43d753d7f9490238b1eb15433f3671ae8d0788ae4828a76bacb75",
+    "quote": "Fey d6 HD ×1/2 (as wizard) Ref, Will 6 + Int mod per HD",
+    "section": "Table 4–1: Creature Improvement by Type"
+   }
+  },
+  {
+   "type": "giant",
+   "hitDie": 8,
+   "baseAttack": "three-quarters",
+   "goodSaves": [
+    "fort"
+   ],
+   "source": {
+    "bookId": "monster-manual",
+    "pdfPage": 290,
+    "printedPage": 290,
+    "extractedPageSha256": "5e476c2061c43d753d7f9490238b1eb15433f3671ae8d0788ae4828a76bacb75",
+    "quote": "Giant d8 HD ×3/4 (as cleric) Fort 2 + Int mod per HD",
+    "section": "Table 4–1: Creature Improvement by Type"
+   }
+  },
+  {
+   "type": "humanoid",
+   "hitDie": 8,
+   "baseAttack": "three-quarters",
+   "goodSavesAnyOne": true,
+   "source": {
+    "bookId": "monster-manual",
+    "pdfPage": 290,
+    "printedPage": 290,
+    "extractedPageSha256": "5e476c2061c43d753d7f9490238b1eb15433f3671ae8d0788ae4828a76bacb75",
+    "quote": "Humanoid d8 HD ×3/4 (as cleric) Varies (any one) 2 + Int mod per HD",
+    "section": "Table 4–1: Creature Improvement by Type"
+   }
+  },
+  {
+   "type": "magical beast",
+   "hitDie": 10,
+   "baseAttack": "full",
+   "goodSaves": [
+    "fort",
+    "ref"
+   ],
+   "source": {
+    "bookId": "monster-manual",
+    "pdfPage": 290,
+    "printedPage": 290,
+    "extractedPageSha256": "5e476c2061c43d753d7f9490238b1eb15433f3671ae8d0788ae4828a76bacb75",
+    "quote": "Magical beast d10 HD (as fighter) Fort, Ref 2 + Int mod per HD",
+    "section": "Table 4–1: Creature Improvement by Type"
+   }
+  },
+  {
+   "type": "monstrous humanoid",
+   "hitDie": 8,
+   "baseAttack": "full",
+   "goodSaves": [
+    "ref",
+    "will"
+   ],
+   "source": {
+    "bookId": "monster-manual",
+    "pdfPage": 290,
+    "printedPage": 290,
+    "extractedPageSha256": "5e476c2061c43d753d7f9490238b1eb15433f3671ae8d0788ae4828a76bacb75",
+    "quote": "Monstrous humanoid d8 HD (as fighter) Ref, Will 2 + Int mod per HD",
+    "section": "Table 4–1: Creature Improvement by Type"
+   }
+  },
+  {
+   "type": "ooze",
+   "hitDie": 10,
+   "baseAttack": "three-quarters",
+   "goodSaves": [],
+   "source": {
+    "bookId": "monster-manual",
+    "pdfPage": 290,
+    "printedPage": 290,
+    "extractedPageSha256": "5e476c2061c43d753d7f9490238b1eb15433f3671ae8d0788ae4828a76bacb75",
+    "quote": "Ooze d10 HD ×3/4 (as cleric) — 2 + Int mod per HD**",
+    "section": "Table 4–1: Creature Improvement by Type"
+   }
+  },
+  {
+   "type": "outsider",
+   "hitDie": 8,
+   "baseAttack": "full",
+   "goodSaves": [
+    "fort",
+    "ref",
+    "will"
+   ],
+   "source": {
+    "bookId": "monster-manual",
+    "pdfPage": 290,
+    "printedPage": 290,
+    "extractedPageSha256": "5e476c2061c43d753d7f9490238b1eb15433f3671ae8d0788ae4828a76bacb75",
+    "quote": "Outsider d8 HD (as fighter) Fort, Ref, Will 8 + Int mod per HD",
+    "section": "Table 4–1: Creature Improvement by Type"
+   }
+  },
+  {
+   "type": "plant",
+   "hitDie": 8,
+   "baseAttack": "three-quarters",
+   "goodSaves": [
+    "fort"
+   ],
+   "source": {
+    "bookId": "monster-manual",
+    "pdfPage": 290,
+    "printedPage": 290,
+    "extractedPageSha256": "5e476c2061c43d753d7f9490238b1eb15433f3671ae8d0788ae4828a76bacb75",
+    "quote": "Plant d8 HD ×3/4 (as cleric) Fort 2 + Int mod per HD**",
+    "section": "Table 4–1: Creature Improvement by Type"
+   }
+  },
+  {
+   "type": "undead",
+   "hitDie": 12,
+   "baseAttack": "half",
+   "goodSaves": [
+    "will"
+   ],
+   "source": {
+    "bookId": "monster-manual",
+    "pdfPage": 290,
+    "printedPage": 290,
+    "extractedPageSha256": "5e476c2061c43d753d7f9490238b1eb15433f3671ae8d0788ae4828a76bacb75",
+    "quote": "Undead d12 HD ×1/2 (as wizard) Will 4 + Int mod per HD**",
+    "section": "Table 4–1: Creature Improvement by Type"
+   }
+  },
+  {
+   "type": "vermin",
+   "hitDie": 8,
+   "baseAttack": "three-quarters",
+   "goodSaves": [
+    "fort"
+   ],
+   "source": {
+    "bookId": "monster-manual",
+    "pdfPage": 290,
+    "printedPage": 290,
+    "extractedPageSha256": "5e476c2061c43d753d7f9490238b1eb15433f3671ae8d0788ae4828a76bacb75",
+    "quote": "Vermin d8 HD ×3/4 (as cleric) Fort 2 + Int mod per HD**",
+    "section": "Table 4–1: Creature Improvement by Type"
+   }
+  }
+ ],
+ "baseSaves": {
+  "good": {
+   "base": 2,
+   "divisor": 2
+  },
+  "poor": {
+   "base": 0,
+   "divisor": 3
+  }
+ },
+ "baseAttack": {
+  "full": 1,
+  "three-quarters": 0.75,
+  "half": 0.5
+ },
+ "saveFeats": {
+  "fort": "Great Fortitude",
+  "ref": "Lightning Reflexes",
+  "will": "Iron Will",
+  "bonus": 2
+ },
+ "initiativeFeat": {
+  "feat": "Improved Initiative",
+  "bonus": 4
+ },
+ "toughness": {
+  "feat": "Toughness",
+  "hitPoints": 3
+ },
+ "weaponFocus": {
+  "feat": "Weapon Focus",
+  "bonus": 1
+ },
+ "weaponFinesse": {
+  "feat": "Weapon Finesse"
+ },
+ "multiattack": {
+  "feat": "Multiattack"
+ },
+ "secondaryPenalty": {
+  "normal": -5,
+  "multiattack": -2
+ },
+ "constructBonusHitPoints": {
+  "Fine": 0,
+  "Diminutive": 0,
+  "Tiny": 0,
+  "Small": 10,
+  "Medium": 20,
+  "Large": 30,
+  "Huge": 40,
+  "Gargantuan": 60,
+  "Colossal": 80
+ },
+ "featCount": {
+  "first": 1,
+  "perHitDice": 3
+ },
+ "swarm": {
+  "space": 10,
+  "reach": 0
+ },
+ "improvedGrapple": {
+  "feat": "Improved Grapple",
+  "bonus": 4
+ },
+ "sources": {
+  "hitPoints": [
+   {
+    "bookId": "monster-manual",
+    "pdfPage": 5,
+    "printedPage": 5,
+    "extractedPageSha256": "f5bb41aadf0229113689f98593ad17e322e2f2ec448944a59879dc867312278d",
+    "quote": "A parenthetical note gives the average hit points for a creature of the indicated number of Hit Dice.",
+    "section": "Reading the Entries · Hit Dice"
+   },
+   {
+    "bookId": "player-s-handbook",
+    "pdfPage": 304,
+    "printedPage": 304,
+    "extractedPageSha256": "22c272cf230aab8cd78bee855592f17552532cb2ea26bf70a25ecc19910d54e3",
+    "quote": "round down, even if the fraction is one-half or larger.",
+    "section": "Rounding Fractions"
+   }
+  ],
+  "baseSaves": [
+   {
+    "bookId": "monster-manual",
+    "pdfPage": 291,
+    "printedPage": 291,
+    "extractedPageSha256": "04237f921a9638096adb412e5539192319935a2eee8e7b0dd2764b35d45cb5d0",
+    "quote": "Saving throw bonuses are given on Table 3–1: Base Save and Base Attack Bonuses, page 22 of the Player’s Handbook. A “good” saving throw uses the higher of the listed values.",
+    "section": "Increasing Hit Dice"
+   },
+   {
+    "bookId": "player-s-handbook",
+    "pdfPage": 22,
+    "printedPage": 22,
+    "extractedPageSha256": "d524695ed950ee3d45e6df8a28dca4093659bce52302304831faa96baba3289f",
+    "quote": "Table 3–1: Base Save and Base Attack Bonuses",
+    "section": "Table 3–1"
+   }
+  ],
+  "armorClass": [
+   {
+    "bookId": "monster-manual",
+    "pdfPage": 5,
+    "printedPage": 5,
+    "extractedPageSha256": "f5bb41aadf0229113689f98593ad17e322e2f2ec448944a59879dc867312278d",
+    "quote": "The Armor Class line gives the creature’s AC for normal combat and includes a parenthetical mention of the modifiers contribut- ing to it (usually size, Dexterity, and natural armor). The creature’s touch and flat-footed ACs follow the combat-ready AC.",
+    "section": "Reading the Entries · Armor Class"
+   },
+   {
+    "bookId": "player-s-handbook",
+    "pdfPage": 136,
+    "printedPage": 136,
+    "extractedPageSha256": "837a8cc89e94aad64b9c592c6fbeea963e7c0958491996623da8b067198a1ac3",
+    "quote": "When you are the target of a touch attack, your AC doesn’t include any armor bonus, shield bonus, or natural armor bonus.",
+    "section": "Touch Attacks"
+   },
+   {
+    "bookId": "player-s-handbook",
+    "pdfPage": 137,
+    "printedPage": 137,
+    "extractedPageSha256": "278dd188e633b2f8c5b82a8f308cd9ede4b963809c48967e273acb30dc1e0ec7",
+    "quote": "Flat-Footed: At the start of a battle, before you have had a chance to act (specifically, before your first regular turn in the initiative order), you are flat-footed. You can’t use your Dexterity bonus to AC (if any) while flat-footed.",
+    "section": "Flat-Footed"
+   },
+   {
+    "bookId": "player-s-handbook",
+    "pdfPage": 136,
+    "printedPage": 136,
+    "extractedPageSha256": "837a8cc89e94aad64b9c592c6fbeea963e7c0958491996623da8b067198a1ac3",
+    "quote": "Any situation that denies you your Dexterity bonus also denies you dodge bonuses.",
+    "section": "Dodge Bonuses"
+   }
+  ],
+  "grapple": [
+   {
+    "bookId": "monster-manual",
+    "pdfPage": 6,
+    "printedPage": 6,
+    "extractedPageSha256": "e2686f7abcdd4dbed275204a151298d8d524909226763e5ad02b200816cf80a0",
+    "quote": "The grapple bonus includes all modi- fiers that apply to the creature’s grapple checks (base attack bonus, Strength modifier, special size modifier, and any other applicable modifier, such as a racial bonus on grapple checks).",
+    "section": "Reading the Entries · Base Attack/Grapple"
+   }
+  ],
+  "attacks": [
+   {
+    "bookId": "monster-manual",
+    "pdfPage": 6,
+    "printedPage": 6,
+    "extractedPageSha256": "e2686f7abcdd4dbed275204a151298d8d524909226763e5ad02b200816cf80a0",
+    "quote": "The attack bonus given includes modifications for size and Strength (for melee attacks) or Dexter- ity (for ranged attacks). A creature with the Weapon Finesse feat can use its Dexterity modifier on melee attacks.",
+    "section": "Reading the Entries · Attack"
+   },
+   {
+    "bookId": "monster-manual",
+    "pdfPage": 6,
+    "printedPage": 6,
+    "extractedPageSha256": "e2686f7abcdd4dbed275204a151298d8d524909226763e5ad02b200816cf80a0",
+    "quote": "The remaining weapons are secondary, and attacks with them are made with a –5 penalty to the attack roll, no matter how many there are. Creatures with the Multiattack feat (see page 304) take only a –2 penalty on secondary attacks.",
+    "section": "Reading the Entries · Full Attack"
+   },
+   {
+    "bookId": "monster-manual",
+    "pdfPage": 312,
+    "printedPage": 312,
+    "extractedPageSha256": "99843cb166448178443997df1c3b8d138967ea682ecd79bf64197f593a0e5b42",
+    "quote": "The primary weapon is given in the creature’s Attack entry, and the primary weapon or weapons is given first in the creature’s Full Attack entry.",
+    "section": "Natural Weapons"
+   }
+  ],
+  "damage": [
+   {
+    "bookId": "monster-manual",
+    "pdfPage": 6,
+    "printedPage": 6,
+    "extractedPageSha256": "e2686f7abcdd4dbed275204a151298d8d524909226763e5ad02b200816cf80a0",
+    "quote": "A creature’s primary attack damage includes its full Strength modifier (1-1/2 times its Strength bonus if the attack is with the creature’s sole natural weapon) and is given first. Secondary attacks add only 1/2 the creature’s Strength bonus and are given second in the parentheses.",
+    "section": "Reading the Entries · Full Attack"
+   },
+   {
+    "bookId": "rules-compendium",
+    "pdfPage": 101,
+    "printedPage": 100,
+    "extractedPageSha256": "5b2e2b039d4752b2f605ae605317bb4972d38ec6d37dda8e883bb51e9df59b98",
+    "quote": "A Strength penalty on damage rolls applies whenever a creature uses a natural weapon, but it isn’t multiplied.",
+    "section": "Natural Weapons"
+   },
+   {
+    "bookId": "rules-compendium",
+    "pdfPage": 101,
+    "printedPage": 100,
+    "extractedPageSha256": "5b2e2b039d4752b2f605ae605317bb4972d38ec6d37dda8e883bb51e9df59b98",
+    "quote": "A creature applies 1/2 its Strength bonus to damage dealt by a secondary natural weapon (but its full Strength penalty)",
+    "section": "Natural Weapons"
+   }
+  ],
+  "initiative": [
+   {
+    "bookId": "player-s-handbook",
+    "pdfPage": 136,
+    "printedPage": 136,
+    "extractedPageSha256": "837a8cc89e94aad64b9c592c6fbeea963e7c0958491996623da8b067198a1ac3",
+    "quote": "An initiative check is a Dexterity check. Each character applies his or her Dexterity modifier to the roll.",
+    "section": "Initiative Checks"
+   },
+   {
+    "bookId": "player-s-handbook",
+    "pdfPage": 96,
+    "printedPage": 96,
+    "extractedPageSha256": "44aa003b92268d7a5e578d20ac603e76968a8a88ebb1e7f7605aa3a8a1f7d206",
+    "quote": "Benefit: You get a +4 bonus on initiative checks.",
+    "section": "Improved Initiative"
+   }
+  ],
+  "saveFeats": [
+   {
+    "bookId": "player-s-handbook",
+    "pdfPage": 94,
+    "printedPage": 94,
+    "extractedPageSha256": "12c8a8034ee7e36499576a0f1b5375f75b30ef493674054a800de3cfd916f63c",
+    "quote": "Benefit: You get a +2 bonus on all Fortitude saving throws.",
+    "section": "Great Fortitude"
+   },
+   {
+    "bookId": "player-s-handbook",
+    "pdfPage": 97,
+    "printedPage": 97,
+    "extractedPageSha256": "eef5198cf5406417e0b8e7a361f8f3159a4d968f4cbcb2df35ce04b15264b168",
+    "quote": "Benefit: You get a +2 bonus on all Will saving throws.",
+    "section": "Iron Will"
+   },
+   {
+    "bookId": "player-s-handbook",
+    "pdfPage": 97,
+    "printedPage": 97,
+    "extractedPageSha256": "eef5198cf5406417e0b8e7a361f8f3159a4d968f4cbcb2df35ce04b15264b168",
+    "quote": "Benefit: You get a +2 bonus on all Reflex saving throws.",
+    "section": "Lightning Reflexes"
+   }
+  ],
+  "toughness": [
+   {
+    "bookId": "player-s-handbook",
+    "pdfPage": 101,
+    "printedPage": 101,
+    "extractedPageSha256": "f11d6acc8ca68eae18f5b63c5c315a42acd135f7451e8d8669cf21f44d4021ef",
+    "quote": "Benefit: You gain +3 hit points. Special: A character may gain this feat multiple times. Its effects stack.",
+    "section": "Toughness"
+   }
+  ],
+  "weaponFocus": [
+   {
+    "bookId": "player-s-handbook",
+    "pdfPage": 102,
+    "printedPage": 102,
+    "extractedPageSha256": "7fb1159fcdd1c6ae58d4df8ff80662f49ed2f6c2ca92798dcd691994b931288d",
+    "quote": "You gain a +1 bonus on all attack rolls you make using the selected weapon.",
+    "section": "Weapon Focus"
+   }
+  ],
+  "feats": [
+   {
+    "bookId": "monster-manual",
+    "pdfPage": 7,
+    "printedPage": 7,
+    "extractedPageSha256": "5d5718f73e9e92e349e37a0c46af09f417c3029dc32a8a9e53c24d208c5d5918",
+    "quote": "A monster gains feats just as a character does—one for its first Hit Die, a second feat if it has at least 3 HD, and an additional feat for every additional 3 HD. (For example, a 9 HD creature is entitled to four feats.)",
+    "section": "Reading the Entries · Feats"
+   },
+   {
+    "bookId": "monster-manual",
+    "pdfPage": 7,
+    "printedPage": 7,
+    "extractedPageSha256": "5d5718f73e9e92e349e37a0c46af09f417c3029dc32a8a9e53c24d208c5d5918",
+    "quote": "Sometimes a creature has one or more bonus feats, marked with a superscript B (B).",
+    "section": "Reading the Entries · Feats"
+   },
+   {
+    "bookId": "monster-manual",
+    "pdfPage": 290,
+    "printedPage": 290,
+    "extractedPageSha256": "5e476c2061c43d753d7f9490238b1eb15433f3671ae8d0788ae4828a76bacb75",
+    "quote": "All types have a number of feats equal to 1 + 1 per 3 Hit Dice.",
+    "section": "Table 4–1"
+   },
+   {
+    "bookId": "monster-manual",
+    "pdfPage": 290,
+    "printedPage": 290,
+    "extractedPageSha256": "5e476c2061c43d753d7f9490238b1eb15433f3671ae8d0788ae4828a76bacb75",
+    "quote": "** Creatures with an Intelligence score of “—” gain no skill points or feats.",
+    "section": "Table 4–1"
+   }
+  ],
+  "nonabilities": [
+   {
+    "bookId": "monster-manual",
+    "pdfPage": 7,
+    "printedPage": 7,
+    "extractedPageSha256": "5d5718f73e9e92e349e37a0c46af09f417c3029dc32a8a9e53c24d208c5d5918",
+    "quote": "The modifier for a nonability is +0.",
+    "section": "Reading the Entries · Abilities"
+   }
+  ],
+  "constructs": [
+   {
+    "bookId": "monster-manual",
+    "pdfPage": 307,
+    "printedPage": 307,
+    "extractedPageSha256": "a706721705ebf6654a0a8ab9eba11dc5ca31a73202f1a8c59d5512f44bc88e29",
+    "quote": "It gains bonus hit points based on size, as shown on the following table.",
+    "section": "Construct Type"
+   },
+   {
+    "bookId": "monster-manual",
+    "pdfPage": 307,
+    "printedPage": 307,
+    "extractedPageSha256": "a706721705ebf6654a0a8ab9eba11dc5ca31a73202f1a8c59d5512f44bc88e29",
+    "quote": "Bonus Bonus Construct Size Hit Points Construct Size Hit Points Fine — Large 30 Diminutive — Huge 40 Tiny — Gargantuan 60 Small 10 Colossal 80 Medium 20",
+    "section": "Construct Type"
+   }
+  ],
+  "humanoidWarriors": [
+   {
+    "bookId": "monster-manual",
+    "pdfPage": 310,
+    "printedPage": 310,
+    "extractedPageSha256": "962f8432ac63d542ef0698c7caa629ac190969a05bf620a9947aba5bb747cdce",
+    "quote": "Humanoids with 1 Hit Die exchange the features of their hu- manoid Hit Die for the class features of a PC or NPC class. Human- oids of this sort are presented as 1st-level warriors, which means that they have average combat ability and poor saving throws.",
+    "section": "Humanoid Type"
+   }
+  ],
+  "sizeTable": [
+   {
+    "bookId": "monster-manual",
+    "pdfPage": 314,
+    "printedPage": 314,
+    "extractedPageSha256": "5868780a2be562bdf180e0381403fdfb224e61a7e7bb334c554480928480565b",
+    "quote": "Table 7–1: Creature Sizes Size AC/Attack Grapple Hide",
+    "section": "Table 7–1"
+   }
+  ],
+  "typeTable": [
+   {
+    "bookId": "monster-manual",
+    "pdfPage": 290,
+    "printedPage": 290,
+    "extractedPageSha256": "5e476c2061c43d753d7f9490238b1eb15433f3671ae8d0788ae4828a76bacb75",
+    "quote": "Table 4–1: Creature Improvement by Type",
+    "section": "Table 4–1"
+   }
+  ],
+  "improvedGrapple": [
+   {
+    "bookId": "player-s-handbook",
+    "pdfPage": 95,
+    "printedPage": 95,
+    "extractedPageSha256": "a658659aaad70a843d8a2b0cca2f24f21ee78e587268c4487a1480c9ba5dca7b",
+    "quote": "You also gain a +4 bonus on all grapple checks, regardless of whether you started the grapple.",
+    "section": "Improved Grapple"
+   }
+  ],
+  "swarm": [
+   {
+    "bookId": "monster-manual",
+    "pdfPage": 315,
+    "printedPage": 315,
+    "extractedPageSha256": "164a738cc413f9362cf251e4700e7a13a543c9b4abb4b8cf26e2202817cc8c59",
+    "quote": "A single swarm occupies a square (if it is made up of nonflying creatures) or a cube (of flying creatures) 10 feet on a side, but its reach is 0 feet, like its component creatures.",
+    "section": "Swarm Subtype"
+   }
+  ],
+  "herbivores": [
+   {
+    "bookId": "monster-manual",
+    "pdfPage": 268,
+    "printedPage": 268,
+    "extractedPageSha256": "394d5e86a7d7d09ea67dde308b980c80a81dbc6f0cc0e7a608437bf549cd103e",
+    "quote": "Some herbivorous animals do not normally use their natural weapons to attack. As such, their natural weapons are treated as secondary attacks. The animal’s attack and damage entries note this fact, with an explanatory footnote.",
+    "section": "Chapter 2: Animals"
+   }
+  ],
+  "primaryWeapons": [
+   {
+    "bookId": "monster-manual",
+    "pdfPage": 312,
+    "printedPage": 312,
+    "extractedPageSha256": "99843cb166448178443997df1c3b8d138967ea682ecd79bf64197f593a0e5b42",
+    "quote": "When a creature has more than one natural weapon, one of them (or sometimes a pair or set of them) is the primary weapon.",
+    "section": "Natural Weapons"
+   }
+  ],
+  "precedence": [
+   {
+    "bookId": "monster-manual",
+    "pdfPage": 329,
+    "printedPage": 329,
+    "extractedPageSha256": "803d3557bc0eeaadb30c89b18c34d9aa1157a059a32f92fcf82156d94cecb06a",
+    "quote": "A monster’s statistics block supersedes the descriptive text.",
+    "section": "Monster Manual v.3.5 Errata 2/17/06 · Errata Rule: Primary Sources"
+   }
+  ]
+ }
+}

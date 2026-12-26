@@ -1,0 +1,337 @@
+// Creature data schema ("monsters as data"), version 1.
+//
+// A creature file (kind "creature-data") is generated from a book's
+// extracted page text by an import build (scripts/creatures/) and is
+// committed as reviewed data. Each creature record keeps
+//  - the printed stat block lines with page citations (lines),
+//  - the comparison with a second source (srd),
+//  - official errata applied on top of the printed lines (errata),
+//  - the structured statistics read from the lines (statistics),
+//  - deterministic consistency checks (checks) and a status.
+// Values are never changed by a check: a flag sends the creature to review.
+// See ARCANUM_CREATURE_DATA.md for the field reference and the verification
+// path.
+
+import {CLASSIC_LABELS,SIZES,TYPES,ABILITIES,MOVEMENT_MODES,MANEUVERABILITY,AC_COMPONENTS} from './creature-statblock.js';
+
+export const CREATURE_SCHEMA_VERSION=1;
+export const LINE_LABELS=['Size and Type',...CLASSIC_LABELS];
+export const CREATURE_STATUSES=['consistent','review'];
+export const SRD_AGREEMENTS=['match','explained','differs'];
+// srd-editorial, srd-wording and srd-defect keep the printed line;
+// text-layer and printing read the statistics from the corrected text.
+export const DIFFERENCE_KINDS=['srd-editorial','srd-wording','srd-defect','text-layer','printing'];
+export const CORRECTING_KINDS=['text-layer','printing'];
+export const ERRATA_OPS=['replaceStatBlock','weaponFinesseBonusFeat','weaponDamageImmunity','flyManeuverability','addSpecialQuality','replaceSpecialAttack'];
+export const TEXT_ERRATA_OPS=['addSpecialQuality','replaceSpecialAttack'];
+export const ERRATA_HANDLING=['statistics','text','out-of-scope'];
+export const HIT_DIE_SIZES=[4,6,8,10,12];
+
+const SHA=/^[0-9a-f]{64}$/;
+const SLUG=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const isInt=Number.isInteger;
+const isStr=x=>typeof x==='string';
+const nonEmpty=x=>isStr(x)&&x.trim().length>0;
+const isObj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+const intOrNull=x=>x===null||isInt(x);
+const strOrNull=x=>x===null||isStr(x);
+const FRACTIONS=[1/8,1/4,1/2];
+const positiveCount=x=>(isInt(x)&&x>0)||FRACTIONS.includes(x);
+const CR_FRACTIONS=[2,3,4,6,8,10].map(n=>1/n);
+
+function only(obj,keys,where,errors){
+ for(const k of Object.keys(obj))if(!keys.includes(k))errors.push(`${where}: unexpected field ${k}`);
+}
+
+export function validatePageCitation(s,where,errors=[]){
+ if(!isObj(s)){errors.push(where+': citation missing');return errors;}
+ if(!SLUG.test(s.bookId||''))errors.push(where+': bookId');
+ if(!isInt(s.pdfPage)||s.pdfPage<1)errors.push(where+': pdfPage');
+ if(!(isInt(s.printedPage)||s.printedPage===null))errors.push(where+': printedPage');
+ if(!SHA.test(s.extractedPageSha256||''))errors.push(where+': extractedPageSha256');
+ return errors;
+}
+
+// A quote: a page citation plus text that must occur on that page.
+export function validateQuote(q,where,errors=[]){
+ validatePageCitation(q,where,errors);
+ if(!nonEmpty(q?.quote))errors.push(where+': quote');
+ if(q?.section!==undefined&&!nonEmpty(q.section))errors.push(where+': section');
+ return errors;
+}
+
+function validateSources(list,where,errors){
+ if(!Array.isArray(list)||!list.length){errors.push(where+': sources missing');return;}
+ list.forEach((q,i)=>validateQuote(q,`${where} source ${i+1}`,errors));
+}
+
+function validateAttackOptions(options,where,errors){
+ if(!Array.isArray(options)){errors.push(where+': not a list');return;}
+ options.forEach((option,i)=>{
+  if(!Array.isArray(option)||!option.length){errors.push(`${where} option ${i+1}: empty`);return;}
+  option.forEach((a,j)=>{
+   const w=`${where} option ${i+1} attack ${j+1}`;
+   if(!isObj(a)){errors.push(w+': not an object');return;}
+   if('raw' in a){if(!nonEmpty(a.raw)||Object.keys(a).length!==1)errors.push(w+': raw');return;}
+   only(a,['count','weapon','bonuses','kind','damage','footnote'],w,errors);
+   if(!isInt(a.count)||a.count<1)errors.push(w+': count');
+   if(!nonEmpty(a.weapon))errors.push(w+': weapon');
+   if(!Array.isArray(a.bonuses)||!a.bonuses.every(isInt))errors.push(w+': bonuses');
+   if(!nonEmpty(a.kind))errors.push(w+': kind');
+   if(!strOrNull(a.damage))errors.push(w+': damage');
+   if(a.footnote!==undefined&&a.footnote!==true)errors.push(w+': footnote');
+  });
+ });
+}
+
+export function validateCreatureStatistics(s,where='statistics'){
+ const errors=[];
+ if(!isObj(s))return [where+': missing'];
+ const keys=['size','type','subtypes','augmented','hitDice','initiative','speed','armorClass','baseAttack','grapple','grappleFootnote','grappleNote','attack','fullAttack','spaceReach','specialAttacks','specialQualities','saves','abilities','abilityFootnotes','skills','feats','environment','organization','challengeRating','treasure','alignment','advancement','levelAdjustment'];
+ only(s,keys,where,errors);
+ if(!SIZES.includes(s.size))errors.push(where+': size');
+ if(!TYPES.includes(s.type))errors.push(where+': type');
+ if(!Array.isArray(s.subtypes)||!s.subtypes.every(nonEmpty))errors.push(where+': subtypes');
+ if(s.augmented!==null&&!TYPES.includes(s.augmented))errors.push(where+': augmented');
+ const hd=s.hitDice;
+ if(hd!==null){
+  if(!isObj(hd)||!Array.isArray(hd.dice)||!hd.dice.length||!hd.dice.every(d=>positiveCount(d.count)&&HIT_DIE_SIZES.includes(d.die))||!isInt(hd.bonus)||!isInt(hd.hp)||hd.hp<1)errors.push(where+': hitDice');
+ }
+ if(!intOrNull(s.initiative))errors.push(where+': initiative');
+ if(!isObj(s.speed)||!Array.isArray(s.speed.modes)||!Array.isArray(s.speed.notes)||!s.speed.notes.every(isStr))errors.push(where+': speed');
+ else if(s.speed.condition!==undefined&&!(nonEmpty(s.speed.condition)&&Array.isArray(s.speed.base)&&s.speed.base.length))errors.push(where+': speed condition needs base speeds');
+ else for(const m of [...s.speed.modes,...(s.speed.base||[])]){
+  if(!MOVEMENT_MODES.includes(m.mode)||!isInt(m.feet)||m.feet<0)errors.push(where+': speed mode');
+  if(m.maneuverability!==undefined&&!MANEUVERABILITY.includes(m.maneuverability))errors.push(where+': maneuverability');
+  if(m.note!==undefined&&!nonEmpty(m.note))errors.push(where+': speed note');
+ }
+ const ac=s.armorClass;
+ if(ac!==null){
+  if(!isObj(ac)||!isInt(ac.total)||!isInt(ac.touch)||!intOrNull(ac.flatFooted)||!Array.isArray(ac.components))errors.push(where+': armorClass');
+  else for(const c of ac.components)if(!AC_COMPONENTS.includes(c.type)||!isInt(c.value)||!nonEmpty(c.label))errors.push(where+': armorClass component');
+ }
+ if(!intOrNull(s.baseAttack)||!intOrNull(s.grapple))errors.push(where+': baseAttack/grapple');
+ if(s.grappleFootnote!==undefined&&s.grappleFootnote!==true)errors.push(where+': grappleFootnote');
+ if(s.grappleNote!==undefined&&!nonEmpty(s.grappleNote))errors.push(where+': grappleNote');
+ validateAttackOptions(s.attack,where+'.attack',errors);
+ validateAttackOptions(s.fullAttack,where+'.fullAttack',errors);
+ const sr=s.spaceReach;
+ if(sr!==null&&(!isObj(sr)||typeof sr.space!=='number'||typeof sr.reach!=='number'||(sr.note!==undefined&&!nonEmpty(sr.note))))errors.push(where+': spaceReach');
+ for(const k of ['specialAttacks','specialQualities'])if(!Array.isArray(s[k])||!s[k].every(nonEmpty))errors.push(where+': '+k);
+ if(!isObj(s.saves)||!['fort','ref','will'].every(k=>intOrNull(s.saves[k]))||(s.saves.notes!==undefined&&!(Array.isArray(s.saves.notes)&&s.saves.notes.every(nonEmpty))))errors.push(where+': saves');
+ if(!isObj(s.abilities)||Object.keys(s.abilities).length!==6||!ABILITIES.every(k=>intOrNull(s.abilities[k])))errors.push(where+': abilities');
+ if(s.abilityFootnotes!==undefined&&!(Array.isArray(s.abilityFootnotes)&&s.abilityFootnotes.length&&s.abilityFootnotes.every(k=>ABILITIES.includes(k))))errors.push(where+': abilityFootnotes');
+ if(s.skills!==null){
+  if(!Array.isArray(s.skills))errors.push(where+': skills');
+  else for(const k of s.skills)if(!('raw' in k)&&(!nonEmpty(k.name)||!isInt(k.bonus)))errors.push(where+': skill');
+ }
+ if(s.feats!==null&&(!Array.isArray(s.feats)||!s.feats.every(f=>nonEmpty(f.name)&&typeof f.bonus==='boolean')))errors.push(where+': feats');
+ for(const k of ['environment','organization'])if(!isStr(s[k]))errors.push(where+': '+k);
+ for(const k of ['treasure','alignment'])if(!strOrNull(s[k]))errors.push(where+': '+k);
+ const cr=s.challengeRating;
+ if(cr!==null&&(!isObj(cr)||!(isInt(cr.value)&&cr.value>=0||CR_FRACTIONS.includes(cr.value))||(cr.note!==undefined&&!nonEmpty(cr.note))))errors.push(where+': challengeRating');
+ const adv=s.advancement;
+ if(!isObj(adv)||!Array.isArray(adv.ranges)||typeof adv.byClass!=='boolean'||!adv.ranges.every(r=>isInt(r.min)&&(r.max===null||(isInt(r.max)&&r.min<=r.max))&&SIZES.includes(r.size)))errors.push(where+': advancement');
+ const la=s.levelAdjustment;
+ if(la!==null&&(!isObj(la)||!intOrNull(la.value)||(la.note!==undefined&&!nonEmpty(la.note))))errors.push(where+': levelAdjustment');
+ return errors;
+}
+
+function validateChecks(c,where,errors){
+ if(!isObj(c)){errors.push(where+': missing');return;}
+ only(c,['summary','pass','flags','skipped','adjusted'],where,errors);
+ if(!Array.isArray(c.pass)||!c.pass.every(nonEmpty))errors.push(where+': pass');
+ if(!Array.isArray(c.flags)||!c.flags.every(f=>nonEmpty(f.id)&&'expected' in f&&'actual' in f))errors.push(where+': flags');
+ if(!Array.isArray(c.skipped)||!c.skipped.every(s=>nonEmpty(s.id)&&nonEmpty(s.detail)))errors.push(where+': skipped');
+ if(c.adjusted!==undefined&&!(Array.isArray(c.adjusted)&&c.adjusted.length&&c.adjusted.every(a=>nonEmpty(a.check)&&nonEmpty(a.adjustment)&&isInt(a.value))))errors.push(where+': adjusted');
+ const sum=c.summary;
+ if(!isObj(sum)||sum.pass!==c.pass?.length||sum.flag!==c.flags?.length||sum.skip!==c.skipped?.length)errors.push(where+': summary does not match the lists');
+ const ids=[...(c.pass||[]),...(c.flags||[]).map(f=>f.id),...(c.skipped||[]).map(s=>s.id)];
+ if(new Set(ids).size!==ids.length)errors.push(where+': a check is listed twice');
+}
+
+export function validateCreatureRecord(r,bookId){
+ const errors=[];
+ const where=r?.id||'creature';
+ if(!isObj(r))return ['creature: not an object'];
+ only(r,['id','name','heading','source','lines','classLevels','srd','errata','textErrata','statistics','unparsed','checks','status','reviewReasons'],where,errors);
+ if(!isStr(r.id)||!r.id.startsWith(bookId+'.')||!SLUG.test(r.id.slice(bookId.length+1)))errors.push(where+': id must be <bookId>.<slug>');
+ if(!nonEmpty(r.name)||!nonEmpty(r.heading))errors.push(where+': name/heading');
+ validatePageCitation(r.source,where+' source',errors);
+ if(r.source?.bookId!==bookId)errors.push(where+': source book');
+ if(r.source?.continuedOn!==undefined){
+  if(!Array.isArray(r.source.continuedOn)||!r.source.continuedOn.length)errors.push(where+': continuedOn');
+  else r.source.continuedOn.forEach((p,i)=>validatePageCitation({bookId,...p},`${where} continuedOn ${i+1}`,errors));
+ }
+ if(!isObj(r.lines)||!nonEmpty(r.lines['Size and Type']?.text))errors.push(where+': lines need Size and Type');
+ else{
+  const pages=new Set([r.source.pdfPage,...(r.source.continuedOn||[]).map(p=>p.pdfPage)]);
+  for(const [label,l] of Object.entries(r.lines)){
+   if(!LINE_LABELS.includes(label))errors.push(where+': unknown line '+label);
+   if(!nonEmpty(l?.text))errors.push(where+': empty line '+label);
+   if(l?.pdfPage!==undefined&&!pages.has(l.pdfPage))errors.push(where+': line page not cited: '+label);
+   if(l?.printedLabel!==undefined&&!nonEmpty(l.printedLabel))errors.push(where+': printedLabel '+label);
+  }
+ }
+ if(r.classLevels!==undefined&&r.classLevels!==true)errors.push(where+': classLevels');
+ const srd=r.srd;
+ if(!isObj(srd)||!nonEmpty(srd.entryId)||!nonEmpty(srd.name)||!SRD_AGREEMENTS.includes(srd.agreement))errors.push(where+': srd');
+ else{
+  const diffs=srd.differences||[];
+  if((srd.agreement==='match')!==(srd.differences===undefined))errors.push(where+': srd differences and agreement disagree');
+  for(const d of diffs){
+   if(!LINE_LABELS.includes(d.line)||!strOrNull(d.monsterManual)||!strOrNull(d.srd))errors.push(where+': srd difference');
+   const c=d.classification;
+   if(c!==undefined){
+    if(!DIFFERENCE_KINDS.includes(c.kind))errors.push(where+': difference kind');
+    if(CORRECTING_KINDS.includes(c.kind)!==nonEmpty(c.corrected))errors.push(where+': corrected text belongs to text-layer and printing kinds');
+    if(!nonEmpty(c.note)&&!(Array.isArray(c.rules)&&c.rules.length))errors.push(where+': classification needs a note or rules');
+   }
+  }
+  const explained=diffs.every(d=>d.classification);
+  if(diffs.length&&(srd.agreement==='explained')!==explained)errors.push(where+': srd agreement must be explained exactly when every difference is classified');
+ }
+ if(r.errata!==undefined){
+  if(!Array.isArray(r.errata)||!r.errata.length)errors.push(where+': errata');
+  else for(const e of r.errata){
+   if(!nonEmpty(e.id)||!ERRATA_OPS.includes(e.op)||!Array.isArray(e.changes)||!e.changes.length)errors.push(where+': erratum');
+   if(e.alreadyListed!==undefined&&!(Array.isArray(e.alreadyListed)&&e.alreadyListed.every(nonEmpty)))errors.push(where+': erratum alreadyListed');
+   if(e.source!==undefined)validatePageCitation(e.source,where+' erratum source',errors);
+  }
+ }
+ if(r.textErrata!==undefined&&!(Array.isArray(r.textErrata)&&r.textErrata.length&&r.textErrata.every(nonEmpty)))errors.push(where+': textErrata');
+ errors.push(...validateCreatureStatistics(r.statistics,where+' statistics'));
+ if(r.unparsed!==undefined&&!(Array.isArray(r.unparsed)&&r.unparsed.length&&r.unparsed.every(nonEmpty)))errors.push(where+': unparsed');
+ validateChecks(r.checks,where+' checks',errors);
+ if(!CREATURE_STATUSES.includes(r.status))errors.push(where+': status');
+ const reasons=r.reviewReasons;
+ if(r.status==='review'&&!(Array.isArray(reasons)&&reasons.length&&reasons.every(nonEmpty)))errors.push(where+': review needs reasons');
+ if(r.status==='consistent'){
+  if(reasons!==undefined)errors.push(where+': consistent with review reasons');
+  if(r.checks?.flags?.length||r.unparsed||srd?.agreement==='differs')errors.push(where+': consistent despite a flag, unparsed text or an unexplained SRD difference');
+ }
+ return errors;
+}
+
+export function validateCreatureFile(file){
+ const errors=[];
+ if(file?.kind!=='creature-data'||file.schemaVersion!==CREATURE_SCHEMA_VERSION)return ['Unexpected creature data schema.'];
+ if(!SLUG.test(file.bookId||''))errors.push('bookId');
+ if(!Array.isArray(file.creatures)||!file.creatures.length)return [...errors,'No creatures.'];
+ const ids=new Set();
+ for(const r of file.creatures){
+  errors.push(...validateCreatureRecord(r,file.bookId));
+  if(ids.has(r.id))errors.push('Duplicate creature id: '+r.id);
+  ids.add(r.id);
+ }
+ const s=file.summary||{};
+ const count=f=>file.creatures.filter(f).length;
+ if(s.creatures!==file.creatures.length)errors.push('Summary: creature count');
+ if(s.consistent!==count(c=>c.status==='consistent')||s.review!==count(c=>c.status==='review'))errors.push('Summary: status counts');
+ if(!Array.isArray(file.excluded))errors.push('excluded must be a list');
+ else for(const e of file.excluded)if(!nonEmpty(e.reason))errors.push('Excluded entry without reason');
+ return errors;
+}
+
+// Every object with a quote inside an import file, with its path.
+export function collectQuotes(value,path='',out=[]){
+ if(Array.isArray(value))value.forEach((v,i)=>collectQuotes(v,`${path}[${i}]`,out));
+ else if(isObj(value)){
+  if('quote' in value&&'bookId' in value)out.push({path,quote:value});
+  else for(const [k,v] of Object.entries(value))collectQuotes(v,path?`${path}.${k}`:k,out);
+ }
+ return out;
+}
+
+const ADJUSTMENT_VALUES=['value','perHitDie','addAbility','replaceAbility'];
+export function validateCreatureImport(c){
+ const errors=[];
+ if(c?.kind!=='creature-import'||c.schemaVersion!==1)return ['Unexpected creature import schema.'];
+ if(!SLUG.test(c.bookId||''))errors.push('bookId');
+ for(const k of ['creaturePages','errataPages'])if(!isInt(c[k]?.first)||!isInt(c[k]?.last)||c[k].first>c[k].last)errors.push(k);
+ if(!nonEmpty(c.precedence?.rule))errors.push('precedence rule');
+ validateSources(c.precedence?.sources,'precedence',errors);
+ const target=t=>isStr(t)&&t.startsWith(c.bookId+'.')&&SLUG.test(t.slice(c.bookId.length+1));
+ const ids=new Set();
+ for(const e of c.errata||[]){
+  if(!nonEmpty(e.id)||ids.has(e.id))errors.push('erratum id: '+e.id);
+  ids.add(e.id);
+  if(!ERRATA_OPS.includes(e.op))errors.push('erratum op: '+e.id);
+  if(!target(e.target))errors.push('erratum target: '+e.id);
+  validateSources(e.sources,'erratum '+e.id,errors);
+ }
+ for(const t of c.textErrata||[]){
+  if(!nonEmpty(t.id)||ids.has(t.id))errors.push('text erratum id: '+t.heading);
+  ids.add(t.id);
+  if(!Array.isArray(t.targets)||!t.targets.length||!t.targets.every(target))errors.push('text erratum targets: '+t.heading);
+  for(const ch of t.changes||[]){
+   if(!TEXT_ERRATA_OPS.includes(ch.op))errors.push('text erratum change: '+t.heading);
+   if(ch.op==='addSpecialQuality'&&!nonEmpty(ch.value))errors.push('text erratum value: '+t.heading);
+   if(ch.op==='replaceSpecialAttack'&&!(nonEmpty(ch.remove)&&Array.isArray(ch.add)&&ch.add.every(nonEmpty)))errors.push('text erratum replacement: '+t.heading);
+  }
+  validateSources(t.sources,'text erratum '+t.heading,errors);
+ }
+ for(const o of c.outOfScope||[])if(!target(o.target)||!nonEmpty(o.reason))errors.push('out-of-scope entry: '+o.target);
+ if(!Array.isArray(c.errataHeadings)||!c.errataHeadings.length)errors.push('errataHeadings missing');
+ else for(const h of c.errataHeadings){
+  if(!nonEmpty(h.heading)||!ERRATA_HANDLING.includes(h.handling))errors.push('errata heading: '+h.heading);
+  if(h.handling==='out-of-scope'&&!nonEmpty(h.reason))errors.push('out-of-scope errata heading without reason: '+h.heading);
+  validateSources(h.sources,'errata heading '+h.heading,errors);
+ }
+ for(const a of c.adjustments||[]){
+  const w='adjustment '+a.id;
+  if(!nonEmpty(a.id)||ids.has(a.id))errors.push(w+': id');
+  ids.add(a.id);
+  if(!Array.isArray(a.targets)||!a.targets.length||!a.targets.every(target))errors.push(w+': targets');
+  if(!Array.isArray(a.checks)||!a.checks.length||!a.checks.every(nonEmpty))errors.push(w+': checks');
+  const given=ADJUSTMENT_VALUES.filter(k=>a[k]!==undefined);
+  if(given.length!==1)errors.push(w+': exactly one of '+ADJUSTMENT_VALUES.join(', '));
+  if(a.value!==undefined&&!isInt(a.value))errors.push(w+': value');
+  if(a.perHitDie!==undefined&&!isInt(a.perHitDie))errors.push(w+': perHitDie');
+  if(a.addAbility!==undefined&&!ABILITIES.includes(a.addAbility))errors.push(w+': addAbility');
+  if(a.replaceAbility!==undefined&&!(ABILITIES.includes(a.replaceAbility.from)&&ABILITIES.includes(a.replaceAbility.to)))errors.push(w+': replaceAbility');
+  if(!nonEmpty(a.reason))errors.push(w+': reason');
+  if(a.interpretation!==undefined&&!nonEmpty(a.interpretation))errors.push(w+': interpretation');
+  validateSources(a.sources,w,errors);
+ }
+ const cmp=c.srdComparison;
+ if(!isObj(cmp)||!Array.isArray(cmp.editorial)||!Array.isArray(cmp.reviewed))errors.push('srdComparison');
+ else{
+  for(const r of cmp.editorial){
+   if(!nonEmpty(r.id)||!nonEmpty(r.note))errors.push('editorial rule: '+r.id);
+   const lines=r.lines||[r.line];
+   if(!lines.every(l=>LINE_LABELS.includes(l)))errors.push('editorial rule line: '+r.id);
+   const forms=[r.monsterManual&&r.srdPattern,r.removeSubtypes,r.replace].filter(Boolean);
+   if(!forms.length)errors.push('editorial rule without a transformation: '+r.id);
+  }
+  const seen=new Set();
+  for(const r of cmp.reviewed){
+   const key=r.target+' '+r.line;
+   if(seen.has(key))errors.push('reviewed difference twice: '+key);
+   seen.add(key);
+   if(!target(r.target)||!LINE_LABELS.includes(r.line)||!DIFFERENCE_KINDS.includes(r.kind)||!nonEmpty(r.note))errors.push('reviewed difference: '+key);
+   if(CORRECTING_KINDS.includes(r.kind)!==nonEmpty(r.corrected))errors.push('reviewed difference corrected text: '+key);
+  }
+ }
+ for(const {path,quote} of collectQuotes(c))validateQuote(quote,path,errors);
+ return errors;
+}
+
+// Printed lines are verified against the cited page text: the line's words
+// must appear in order, contiguous except for at most two short gaps where
+// a page footer, running head or caption was removed from the field.
+export const squashText=s=>String(s).replace(/’/g,"'").replace(/\s+/g,' ').trim();
+export function lineOnPages(text,pagesText,{maxGaps=2,maxGap=16}={}){
+ const words=squashText(text).split(' '),page=squashText(pagesText).split(' ');
+ for(let start=page.indexOf(words[0]);start>=0;start=page.indexOf(words[0],start+1)){
+  let at=start,gaps=0,ok=true;
+  for(let i=1;i<words.length&&ok;i++){
+   if(page[at+1]===words[i]){at++;continue;}
+   const next=page.indexOf(words[i],at+2);
+   if(next<0||next-at-1>maxGap||++gaps>maxGaps)ok=false;
+   else at=next;
+  }
+  if(ok)return true;
+ }
+ return false;
+}

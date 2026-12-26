@@ -1,0 +1,325 @@
+// Monster Manual pilot of structured creature data (architecture review
+// items 10-13). Deterministic: the same reader file, compendium and import
+// file always give the same output, which the build preflight regenerates and
+// compares with the committed src/rules-data/creatures/monster-manual.json.
+//
+//   node scripts/creatures/build-monster-pilot.mjs           write the output
+//   node scripts/creatures/build-monster-pilot.mjs --check   compare only
+import {createHash} from 'node:crypto';
+import {readFile,writeFile} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import {extractClassicStatBlocks} from './extract-classic.mjs';
+import {srdStatBlockTables} from './srd-statblocks.mjs';
+import {CLASSIC_LABELS,joinLines,citationText,parseStatBlock} from '../../src/engine/creature-statblock.js';
+import {runCreatureChecks,checkSummary} from '../../src/engine/creature-checks.js';
+import {DIFFERENCE_KINDS,CORRECTING_KINDS} from '../../src/engine/creatures.js';
+import {roundTripMismatches} from '../../src/engine/creature-roundtrip.js';
+
+export const OUTPUT='src/rules-data/creatures/monster-manual.json';
+export const CONFIG='src/rules-data/creatures/monster-manual-import.json';
+const sha=s=>createHash('sha256').update(s).digest('hex');
+const slug=s=>s.toLowerCase().replace(/[’']/g,'').replace(/\(.*?\)/g,' ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+// Name comparison ignores case, punctuation, parenthetical alternate names
+// and word order ("Dire Ape" = "Ape, Dire").
+export const nameKey=s=>String(s||'').toLowerCase().replace(/[’']/g,'').replace(/\(.*?\)/g,' ').replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(Boolean).sort().join(' ');
+// Line comparison ignores whitespace, letter case, the kind of apostrophe,
+// the dash used as a minus sign, hyphens inside words (low-light, short-bow:
+// the SRD drops many of them), the multiplication sign of a critical
+// multiplier (the SRD writes x3, sometimes 3) and a doubled full stop. A
+// missing line counts as "—".
+export const lineKey=s=>String(s??'—').toLowerCase().replace(/\s+/g,'').replace(/[’‘]/g,"'").replace(/[–−]/g,'-').replace(/([a-z])-([a-z])/g,'$1$2').replace(/\/[×x\uf0d7]?(\d)/g,'/$1').replace(/\.{2,}/g,'.');
+const titleCase=s=>s.toLowerCase().replace(/(^|[\s,(/-])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
+const CLASS_LEVELS=/\d+(?:st|nd|rd|th)-Level/i;
+
+// The creature's name: the line above the size and type line. A column
+// heading broken over two lines ("Tiefling, 1st-Level" / "Warrior") is joined.
+export function blockName(nameLines){
+ const last=nameLines[nameLines.length-1]||'',prev=nameLines[nameLines.length-2]||'';
+ if(/(?:,|-Level|-Level [A-Z][a-z-]+)$/.test(prev)&&/^[A-Z]/.test(last)&&last.length<30)return {name:prev+' '+last,heading:prev+' '+last};
+ return {name:last,heading:last};
+}
+
+function lineRecord(field,label,defaultPage){
+ const r={text:citationText(field.raw)};
+ if(field.pdfPage!==defaultPage)r.pdfPage=field.pdfPage;
+ if(field.printedLabel)r.printedLabel=field.printedLabel;
+ return r;
+}
+const textsOf=block=>Object.fromEntries(Object.entries(block.fields).map(([k,v])=>[k,joinLines(v.raw)]));
+
+function compareWithSrd(texts,typeLine,srd){
+ const differences=[];
+ const pairs=[['Size and Type',typeLine,srd.typeLine],...CLASSIC_LABELS.map(l=>[l,texts[l],srd.lines[l]])];
+ for(const [line,mm,s] of pairs){
+  if(mm===undefined&&s===undefined)continue;
+  if(lineKey(mm)!==lineKey(s))differences.push({line,monsterManual:mm??null,srd:s??null});
+ }
+ return differences;
+}
+
+// Classify one SRD difference: a reviewed entry for this creature and line,
+// or the editorial rules (SRD product identity wording). Returns null when
+// the difference is not explained.
+const CORRECTING=new Set(CORRECTING_KINDS);
+function removeSubtypes(text,names){
+ return text.replace(/\s*\(([^()]*)\)\s*$/,(m,inner)=>{
+  const kept=inner.split(',').map(x=>x.trim()).filter(x=>!names.includes(x));
+  return kept.length?` (${kept.join(', ')})`:'';
+ });
+}
+function classifyDifference(d,id,cmp,used){
+ const reviewed=cmp.reviewed.filter(r=>r.target===id&&r.line===d.line);
+ if(reviewed.length>1)throw Error('Several reviewed entries for one line: '+id+' '+d.line);
+ if(reviewed.length){
+  const r=reviewed[0];used.add(r);
+  if(!DIFFERENCE_KINDS.includes(r.kind))throw Error('Unknown difference kind: '+r.kind);
+  if(CORRECTING.has(r.kind)!==(r.corrected!==undefined))throw Error('A text-layer or printing entry needs the corrected text, other kinds none: '+id+' '+d.line);
+  if(r.corrected!==undefined&&lineKey(r.corrected)!==lineKey(d.srd))throw Error('Corrected text does not equal the SRD line: '+id+' '+d.line);
+  return {kind:r.kind,note:r.note,...(r.corrected!==undefined?{corrected:r.corrected}:{})};
+ }
+ let text=d.monsterManual??'';const rules=[];
+ for(const r of cmp.editorial){
+  if(r.line!==d.line&&!r.lines?.includes(d.line))continue;
+  if(r.monsterManual){
+   if(r.monsterManual.includes(text.trim())&&new RegExp(r.srdPattern).test(String(d.srd??'').trim()))return {kind:'srd-editorial',rules:[r.id]};
+   continue;
+  }
+  let t=text;
+  if(r.removeSubtypes)t=removeSubtypes(t,r.removeSubtypes);
+  for(const [from,to] of r.replace||[])t=t.split(from).join(to);
+  if(t!==text){text=t;rules.push(r.id);}
+ }
+ if(rules.length&&lineKey(text)===lineKey(d.srd))return {kind:'srd-editorial',rules};
+ return null;
+}
+
+// Errata printed as text entries that change a stat block line.
+function applyTextChange(stats,ch,id){
+ const changes=[],alreadyListed=[];
+ const has=(list,v)=>list.some(x=>x.toLowerCase()===v.toLowerCase());
+ if(ch.op==='addSpecialQuality'){
+  const before=[...stats.specialQualities];
+  if(has(before,ch.value))throw Error('Special quality already listed: '+id+' '+ch.value);
+  stats.specialQualities=[...before,ch.value];
+  changes.push({field:'specialQualities',before,after:stats.specialQualities});
+ }else if(ch.op==='replaceSpecialAttack'){
+  const before=[...stats.specialAttacks];
+  if(!has(before,ch.remove))throw Error('Special attack to replace not listed: '+id+' '+ch.remove);
+  let after=before.filter(x=>x.toLowerCase()!==ch.remove.toLowerCase());
+  for(const v of ch.add){if(has(after,v))alreadyListed.push(v);else after=[...after,v];}
+  stats.specialAttacks=after;
+  changes.push({field:'specialAttacks',before,after});
+ }else throw Error('Unknown text errata operation: '+ch.op);
+ return {changes,alreadyListed};
+}
+
+// Every errata heading ("<name> Monster Manual, page N") on the errata pages
+// must be listed in errataHeadings, so that no erratum is overlooked.
+const ERRATA_HEADING=/Monster Manual, pages? \d/g;
+function checkErrataHeadings(book,config){
+ const squash=t=>String(t).replace(/\s+/g,' ');
+ for(let p=config.errataPages.first;p<=config.errataPages.last;p++){
+  const printed=(squash(book.pages[p-1].text).match(ERRATA_HEADING)||[]).length;
+  const listed=(config.errataHeadings||[]).filter(h=>h.sources[0].pdfPage===p).length;
+  if(printed!==listed)throw Error(`Errata page ${p} has ${printed} headings, errataHeadings lists ${listed}`);
+ }
+ for(const h of config.errataHeadings||[])if(h.handling==='out-of-scope'&&!h.reason)throw Error('Out-of-scope errata heading without a reason: '+h.heading);
+}
+
+// Errata operations on parsed statistics. Each returns a list of changes
+// {field, before, after} or throws when the target does not look as expected.
+function applyErratum(stats,e,errataBlocks,book){
+ const changes=[];
+ if(e.op==='replaceStatBlock'){
+  const b=errataBlocks.find(x=>x.pdfPage===e.errataPdfPage&&x.nameLines.includes(e.heading));
+  if(!b)throw Error('Errata stat block not found: '+e.id);
+  const {creature,unparsed}=parseStatBlock(textsOf(b),joinLines(b.typeLine.raw));
+  if(unparsed.length)throw Error('Errata stat block not fully read: '+e.id+': '+unparsed.join('; '));
+  for(const k of Object.keys(creature))if(JSON.stringify(creature[k])!==JSON.stringify(stats[k])){changes.push({field:k,before:stats[k]??null,after:creature[k]});stats[k]=creature[k];}
+  const lines={'Size and Type':{text:citationText(b.typeLine.raw),pdfPage:b.pdfPage}};
+  for(const [label,f] of Object.entries(b.fields))lines[label]={text:citationText(f.raw),pdfPage:f.pdfPage};
+  return {changes,lines,sourcePage:{bookId:book.id??e.sources[0].bookId,pdfPage:b.pdfPage,printedPage:book.pages[b.pdfPage-1].printedPage,extractedPageSha256:sha(book.pages[b.pdfPage-1].text)}};
+ }
+ if(e.op==='weaponFinesseBonusFeat'){
+  const feats=stats.feats||[];
+  const wf=feats.find(f=>f.name==='Weapon Finesse');
+  if(!wf)throw Error('Weapon Finesse not listed: '+e.id);
+  const before=feats.map(f=>({...f}));
+  const after=feats.map(f=>f.name==='Weapon Finesse'?{...f,bonus:true}:{...f});
+  if(!after.some(f=>f.name===e.addFeat))after.push({name:e.addFeat,bonus:false});
+  after.sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0);
+  stats.feats=after;changes.push({field:'feats',before,after});
+  const notListed=[];
+  if(e.skills){
+   const skillsBefore=(stats.skills||[]).map(s=>({...s}));
+   const skillsAfter=skillsBefore.map(s=>e.skills.includes(s.name)?{...s,bonus:s.bonus+e.bonus}:{...s});
+   for(const s of e.skills)if(!skillsBefore.some(x=>x.name===s))notListed.push(s);
+   stats.skills=skillsAfter;changes.push({field:'skills',before:skillsBefore,after:skillsAfter});
+  }
+  return {changes,notListed};
+ }
+ if(e.op==='weaponDamageImmunity'){
+  const before=[...stats.specialQualities];
+  let after=before.filter(q=>!(e.replaces&&q.toLowerCase()===e.replaces));
+  if(e.replaces&&after.length===before.length)throw Error('Replaced special quality not found: '+e.id);
+  if(!after.some(q=>/immune to weapon damage/i.test(q)))after=[...after,'immune to weapon damage'];
+  stats.specialQualities=after;changes.push({field:'specialQualities',before,after});
+  return {changes};
+ }
+ if(e.op==='flyManeuverability'){
+  const before=stats.speed.modes.map(m=>({...m}));
+  const fly=stats.speed.modes.find(m=>m.mode==='fly');
+  if(!fly)throw Error('No fly speed: '+e.id);
+  fly.maneuverability=e.maneuverability;
+  changes.push({field:'speed',before,after:stats.speed.modes.map(m=>({...m}))});
+  return {changes};
+ }
+ throw Error('Unknown errata operation: '+e.op);
+}
+
+export function buildMonsterPilot({book,compendium,config}){
+ if(config?.kind!=='creature-import'||config.schemaVersion!==1)throw Error('Unsupported creature import file.');
+ const {blocks,skipped}=extractClassicStatBlocks(book,config.creaturePages);
+ const errataBlocks=extractClassicStatBlocks(book,config.errataPages).blocks;
+ const {blocks:srd,problems:srdProblems}=srdStatBlockTables(compendium);
+ checkErrataHeadings(book,config);
+ const aliases=new Map(config.nameAliases.map(a=>[a.name,a.srdName]));
+ const creatures=[],excluded=[],ids=new Set(),usedReviewed=new Set();
+ for(const s of skipped)excluded.push({name:null,pdfPage:s.pdfPage,reason:s.reason,context:s.context});
+ for(const block of blocks){
+  const {name:printedName,heading}=blockName(block.nameLines);
+  const lookup=aliases.get(printedName)??printedName;
+  const matches=srd.filter(s=>s.name&&nameKey(s.name)===nameKey(lookup));
+  if(matches.length!==1){excluded.push({name:printedName,pdfPage:block.pdfPage,reason:matches.length?'several SRD stat blocks with this name':'no SRD stat block with this name (no second source)'});continue;}
+  const s=matches[0];
+  const name=s.name;
+  const id=config.bookId+'.'+slug(name);
+  if(ids.has(id))throw Error('Duplicate creature id: '+id);
+  ids.add(id);
+  const page=book.pages[block.pdfPage-1];
+  const texts=textsOf(block),typeLine=joinLines(block.typeLine.raw);
+  const lines={'Size and Type':{text:citationText(block.typeLine.raw)}};
+  for(const label of block.order)lines[label]=lineRecord(block.fields[label],label,block.pdfPage);
+  const differences=compareWithSrd(texts,typeLine,s);
+  // Reviewed corrections (text layer, misprints) change only the text the
+  // statistics are read from; the cited lines stay as extracted.
+  const statTexts={...texts};let statTypeLine=typeLine;
+  for(const d of differences){
+   const c=classifyDifference(d,id,config.srdComparison,usedReviewed);
+   if(c)d.classification=c;
+   if(c?.corrected!==undefined){if(d.line==='Size and Type')statTypeLine=c.corrected;else statTexts[d.line]=c.corrected;}
+  }
+  const {creature:stats,unparsed}=parseStatBlock(statTexts,statTypeLine);
+  // Round-trip invariant: a parsed line that does not render back to its
+  // text lost or changed part of a value.
+  for(const m of roundTripMismatches(stats,statTexts))unparsed.push('round-trip: '+m.label);
+  const record={
+   id,name,heading,
+   source:{bookId:config.bookId,pdfPage:block.pdfPage,printedPage:page.printedPage,extractedPageSha256:sha(page.text)},
+   lines
+  };
+  const extraPages=[...new Set(Object.values(lines).map(l=>l.pdfPage).filter(Boolean))];
+  if(extraPages.length)record.source.continuedOn=extraPages.map(p=>({pdfPage:p,printedPage:book.pages[p-1].printedPage,extractedPageSha256:sha(book.pages[p-1].text)}));
+  const classLevels=CLASS_LEVELS.test(name);
+  if(classLevels)record.classLevels=true;
+  const unexplained=differences.filter(d=>!d.classification);
+  record.srd={entryId:s.entryId,name:s.name,agreement:!differences.length?'match':unexplained.length?'differs':'explained'};
+  if(differences.length)record.srd.differences=differences;
+  // Official errata on top of the printed (and SRD-compared) lines.
+  const reasons=new Set();
+  const errata=[];
+  for(const e of config.errata.filter(x=>x.target===id)){
+   const applied=applyErratum(stats,e,errataBlocks,book);
+   const entry={id:e.id,op:e.op,changes:applied.changes};
+   if(applied.lines){entry.lines=applied.lines;entry.source=applied.sourcePage;}
+   if(applied.notListed?.length){entry.skillsNotListed=applied.notListed;reasons.add('errata skill not listed');}
+   if(e.interpretation){entry.interpretation=e.interpretation;reasons.add('errata interpretation');}
+   errata.push(entry);
+  }
+  // Errata printed as text entries: their stat block parts (an added special
+  // quality, a replaced special attack) are applied; the rest is noted.
+  for(const t of config.textErrata.filter(x=>x.targets.includes(id)&&x.changes)){
+   for(const ch of t.changes){
+    const applied=applyTextChange(stats,ch,t.id);
+    errata.push({id:t.id,op:ch.op,changes:applied.changes,...(applied.alreadyListed.length?{alreadyListed:applied.alreadyListed}:{})});
+   }
+  }
+  if(errata.length)record.errata=errata;
+  const textErrata=config.textErrata.filter(t=>t.targets.includes(id)).map(t=>t.heading);
+  if(textErrata.length)record.textErrata=textErrata;
+  record.statistics=stats;
+  if(unparsed.length)record.unparsed=unparsed;
+  const adjustments=(config.adjustments||[]).filter(a=>a.targets.includes(id));
+  for(const a of adjustments)if(a.interpretation)reasons.add(`adjustment interpretation (${a.id})`);
+  const checks=runCreatureChecks(stats,{classLevels,adjustments});
+  record.checks={summary:checkSummary(checks),pass:checks.filter(c=>c.result==='pass').map(c=>c.id),flags:checks.filter(c=>c.result==='flag').map(({id,expected,actual,detail,adjustments})=>({id,expected,actual,detail,...(adjustments?{adjustments}:{})})),skipped:checks.filter(c=>c.result==='skip').map(({id,detail})=>({id,detail}))};
+  const adjusted=checks.filter(c=>c.adjustments).flatMap(c=>c.adjustments.map(a=>({check:c.id,adjustment:a.id,value:a.value})));
+  if(adjusted.length)record.checks.adjusted=adjusted;
+  for(const d of unexplained)reasons.add(`SRD difference (${d.line})`);
+  if(unparsed.length)reasons.add('unparsed text');
+  for(const f of record.checks.flags)reasons.add(`check flag (${f.id})`);
+  record.status=reasons.size?'review':'consistent';
+  if(reasons.size)record.reviewReasons=[...reasons].sort();
+  creatures.push(record);
+ }
+ // Every errata target must be a pilot creature or be listed as out of
+ // scope with a reason; an unknown target fails the build.
+ const outOfScope=new Map((config.outOfScope||[]).map(o=>[o.target,o.reason]));
+ const usedOutOfScope=new Set();
+ const target=(t,what)=>{
+  if(ids.has(t)){if(outOfScope.has(t))throw Error('Out-of-scope target is a pilot creature: '+t);return true;}
+  if(!outOfScope.has(t))throw Error('Unknown '+what+' target (not a pilot creature and not listed as out of scope): '+t);
+  usedOutOfScope.add(t);return false;
+ };
+ for(const e of config.errata)if(!target(e.target,'errata'))excluded.push({name:e.target,pdfPage:null,reason:'errata target out of scope ('+e.id+'): '+outOfScope.get(e.target)});
+ for(const t of config.textErrata)for(const x of t.targets)if(!target(x,'text errata'))excluded.push({name:x,pdfPage:null,reason:'text errata target out of scope ('+t.heading+'): '+outOfScope.get(x)});
+ for(const o of config.outOfScope||[])if(!usedOutOfScope.has(o.target))throw Error('Out-of-scope entry that no erratum targets: '+o.target);
+ for(const p of srdProblems)excluded.push({name:p.heading,pdfPage:null,reason:'SRD table not read as a stat block ('+p.entryId+'): '+p.reason});
+ for(const a of config.adjustments||[])for(const target of a.targets)if(!ids.has(target))throw Error('Adjustment target outside the pilot: '+a.id+' '+target);
+ for(const r of config.srdComparison.reviewed)if(!usedReviewed.has(r))throw Error('Reviewed SRD difference that no longer occurs: '+r.target+' '+r.line);
+ creatures.sort((a,b)=>a.source.pdfPage-b.source.pdfPage||(a.id<b.id?-1:1));
+ const count=f=>creatures.filter(f).length;
+ const summary={
+  statBlocksFound:blocks.length+skipped.length,
+  singleColumnRead:blocks.length,
+  skipped:Object.fromEntries([...new Set(skipped.map(s=>s.reason))].sort().map(r=>[r,skipped.filter(s=>s.reason===r).length])),
+  creatures:creatures.length,
+  noSecondSource:excluded.filter(e=>/no SRD stat block/.test(e.reason)).length,
+  srdMatch:count(c=>c.srd.agreement==='match'),
+  srdExplained:count(c=>c.srd.agreement==='explained'),
+  srdDiffers:count(c=>c.srd.agreement==='differs'),
+  errataApplied:count(c=>c.errata),
+  textErrataNoted:count(c=>c.textErrata),
+  consistent:count(c=>c.status==='consistent'),
+  review:count(c=>c.status==='review'),
+  checks:{pass:creatures.reduce((s,c)=>s+c.checks.summary.pass,0),flag:creatures.reduce((s,c)=>s+c.checks.summary.flag,0),skip:creatures.reduce((s,c)=>s+c.checks.summary.skip,0)}
+ };
+ return {
+  schemaVersion:1,kind:'creature-data',bookId:config.bookId,edition:config.edition,format:config.format,
+  generatedBy:'scripts/creatures/build-monster-pilot.mjs',
+  inputs:{import:CONFIG,book:'public/books/'+config.bookId+'.json',secondSource:'public/compendium.json (Revised 3.5 SRD)',checkRules:'src/rules-data/creature-checks.json'},
+  precedence:config.precedence.rule,
+  summary,creatures,excluded
+ };
+}
+
+export async function loadPilotInputs(root=new URL('../../',import.meta.url)){
+ const read=async p=>JSON.parse(await readFile(new URL(p,root),'utf8'));
+ const config=await read(CONFIG);
+ return {config,book:await read('public/books/'+config.bookId+'.json'),compendium:await read('public/compendium.json')};
+}
+export const serializePilot=data=>JSON.stringify(data,null,1)+'\n';
+
+if(process.argv[1]===fileURLToPath(import.meta.url)){
+ const root=new URL('../../',import.meta.url);
+ const data=buildMonsterPilot(await loadPilotInputs(root));
+ const text=serializePilot(data);
+ if(process.argv.includes('--check')){
+  const current=await readFile(new URL(OUTPUT,root),'utf8').catch(()=>null);
+  if(current!==text){console.error(OUTPUT+' is out of date: run node scripts/creatures/build-monster-pilot.mjs and review the diff.');process.exitCode=1;}
+  else console.log(OUTPUT+' matches its sources: '+data.summary.creatures+' creatures.');
+ }else{
+  await writeFile(new URL(OUTPUT,root),text);
+  console.log(JSON.stringify(data.summary,null,1));
+ }
+}

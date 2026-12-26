@@ -14,6 +14,8 @@ The owner should first decide which of A, B and C an "import" of Monster Manual 
 
 **Owner decision (25 Dec 2026): C, structured monster data.** The import is to deliver stat blocks as data. Per this review that needs, in order: the remaining P0 items (2 per-book append-only build, 4 registration with MM II marked 3.0), the creature schema and checks (10, 11), the Monster Manual I pilot against the SRD (12) and the verification-path decision (13), before any of MM II–V is imported. P1 items 6 and 7 (format-specific recognizers, MM IV OCR handling) are prerequisites for extracting MM II–V stat blocks. Not started here: the coordinator plans this as its own milestone.
 
+**Status 26 Dec 2026: items 10–13 done for the Monster Manual** (`ARCANUM_CREATURE_DATA.md`). Item 13 was decided as recommended (generated, reviewed data files with page fingerprints; owner rule of 26 Dec 2026 that a recommendation is carried out unless the owner is technically needed). The 3.0 parser of item 10 is not built yet (Monster Manual II). The independent review of the schema and verification path was done the same day (report `reviews/PR35_CREATURE_DATA_REVIEW.md` in the project files): approach sound, merge findings fixed; its architecture items A1–A6 must be settled before Monster Manual II–V are imported (`ARCANUM_RULES_ISSUES.md`, CRE-007).
+
 ## What was examined
 
 - The project documents: master plan, progress, rules coverage, issues, source and rulebook registries, D&D Beyond gap analysis, the earlier import audits (Version 21, 21D, 21H, 21K readiness) and the build packaging contract.
