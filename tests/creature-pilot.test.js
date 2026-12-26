@@ -16,13 +16,14 @@ test('the committed Monster Manual creature file is valid and regenerates exactl
  assert.equal(serializePilot(fresh),serializePilot(committed));
  assert.equal(committed.precedence,'statistics-block');
  assert.ok(committed.summary.creatures>=250);
- assert.equal(committed.summary.srdDiffers,0);
+ assert.equal(committed.summary.secondSourceDiffers,0);
 });
 
 test('every creature cites fingerprinted pages and has a second source', ()=>{
  for(const c of committed.creatures){
   assert.match(c.source.extractedPageSha256,/^[0-9a-f]{64}$/);
-  assert.ok(c.srd.entryId);
+  assert.ok(c.secondSource.entryId);
+  assert.equal(c.secondSource.kind,'srd');
   assert.equal(c.status==='review',Boolean(c.reviewReasons));
  }
 });
@@ -37,19 +38,19 @@ test('printed lines are verified against page text; altered text is not found', 
 
 test('fields broken across a page and wrapped level adjustments are read whole', ()=>{
  assert.match(get(committed,'Ghaele').lines['Special Qualities'].text,/dark- vision 60 ft\..*spell resistance 28, tongues$/);
- assert.equal(get(committed,'Ghaele').srd.agreement,'explained');
+ assert.equal(get(committed,'Ghaele').secondSource.agreement,'explained');
  assert.equal(get(committed,'Dust Mephit').lines['Level Adjustment'].text,'+3 (cohort)');
 });
 
 test('SRD differences: editorial rules, reviewed corrections and the statistics they feed', ()=>{
  const balor=get(committed,'Balor');
- assert.ok(balor.srd.differences.every(d=>d.classification?.kind==='srd-editorial'));
+ assert.ok(balor.secondSource.differences.every(d=>d.classification?.kind==='srd-editorial'));
  assert.ok(balor.statistics.subtypes.includes('Tanar’ri'));
  const seaHag=get(committed,'Sea Hag');
  assert.equal(seaHag.lines['Size and Type'].text,'Medium Monstrous Humanoid (A uatic)');
  assert.deepEqual(seaHag.statistics.subtypes,['Aquatic']);
  const xill=get(committed,'Xill');
- assert.equal(xill.srd.differences[0].classification.kind,'printing');
+ assert.equal(xill.secondSource.differences[0].classification.kind,'printing');
  assert.ok(xill.checks.pass.includes('initiative'));
  assert.ok(xill.statistics.feats.some(f=>f.name==='Multiweapon Fighting'));
 });
@@ -60,7 +61,7 @@ test('an unexplained SRD difference sends the creature to review; stale or wrong
  const grimlock=get(buildMonsterPilot({...inputs,config}),'Grimlock');
  assert.equal(grimlock.status,'review');
  assert.deepEqual(grimlock.reviewReasons,['SRD difference (Organization)']);
- assert.equal(grimlock.srd.agreement,'differs');
+ assert.equal(grimlock.secondSource.agreement,'differs');
  const stale=structuredClone(inputs.config);
  stale.srdComparison.reviewed.push({target:'monster-manual.owlbear',line:'Feats',kind:'srd-wording',note:'test'});
  assert.throws(()=>buildMonsterPilot({...inputs,config:stale}),/no longer occurs/);
@@ -210,4 +211,32 @@ test('the creature file names its check rules; edition and format must fit', ()=
  const hinted=structuredClone(committed);
  hinted.creatures[0].checks.hints=[];
  assert.ok(validateCreatureFile(hinted).some(e=>/conversion hints in a book checked by its own edition rules/.test(e)));
+});
+
+test('schema version 2: stat block formats, an optional typed second source', async()=>{
+ const {CREATURE_FORMATS,formatLabels,validateCreatureFormats}=await import('../src/engine/creature-formats.js');
+ assert.deepEqual(validateCreatureFormats(),[]);
+ assert.equal(committed.schemaVersion,2);
+ assert.equal(committed.format,'classic-3.5');
+ assert.equal(formatLabels('classic-3.5').length,22);
+ assert.equal(formatLabels('classic-3.0'),null,'a provisional format has no usable label set');
+ assert.equal(CREATURE_FORMATS['statblock-3.5'].status,'provisional');
+ assert.ok(validateCreatureFormats({x:{status:'verified',edition:'3.5',labels:['A'],evidence:'e'}}).some(e=>/quoted sources/.test(e)));
+ assert.ok(validateCreatureFormats({x:{status:'provisional',edition:'3.0',labels:['A'],labelsObserved:['A'],evidence:'e'}}).some(e=>/only observed labels/.test(e)));
+ // Building or validating a provisional format is refused.
+ assert.throws(()=>buildMonsterPilot({...inputs,config:{...inputs.config,format:'classic-3.0'}}),/verified classic-3.5 format/);
+ assert.match(validateCreatureImport({...inputs.config,format:'statblock-3.5'})[0],/not a verified stat block format/);
+ assert.ok(validateCreatureFile({...committed,format:'classic-3.0'}).some(e=>/format/.test(e)));
+ // A record without a second source is valid, but not consistent.
+ const gorgon=get(committed,'Gorgon'),ape=structuredClone(get(committed,'Ape'));
+ assert.equal(ape.status,'consistent');
+ delete ape.secondSource;
+ assert.ok(validateCreatureRecord(ape,'monster-manual').some(e=>/consistent without a second source/.test(e)));
+ const reviewed={...structuredClone(gorgon)};delete reviewed.secondSource;
+ assert.deepEqual(validateCreatureRecord(reviewed,'monster-manual'),[]);
+ const wrongKind=structuredClone(gorgon);wrongKind.secondSource.kind='wikipedia';
+ assert.ok(validateCreatureRecord(wrongKind,'monster-manual').some(e=>/secondSource/.test(e)));
+ // Lines are checked against the file's format.
+ const otherLine=structuredClone(gorgon);otherLine.lines['Face/Reach']={text:'5 ft. by 5 ft./5 ft.'};
+ assert.ok(validateCreatureRecord(otherLine,'monster-manual').some(e=>/unknown line Face\/Reach/.test(e)));
 });

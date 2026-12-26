@@ -1,6 +1,6 @@
 # Creature data ("monsters as data")
 
-Status: schema version 1 and the Monster Manual pilot, 26 Dec 2026. This answers items 10–13 of `ARCANUM_MONSTER_IMPORT_REVIEW.md`. An independent review (`/mnt/project-files/reviews/PR35_CREATURE_DATA_REVIEW.md` in the project files) found the approach sound; its five merge findings (B1–B5) and recommendations R1–R6 are fixed. Its architecture items A1–A6 are prerequisites for Monster Manual II–V (CRE-007). No creature data reaches the app yet: the files live in `src/rules-data/creatures/`, are read only by the build preflight and the tests, and are not in the reference allowlist of the Worker build.
+Status: schema version 2 (since 26 Dec 2026, review item A3) and the Monster Manual pilot, 26 Dec 2026. This answers items 10–13 of `ARCANUM_MONSTER_IMPORT_REVIEW.md`. An independent review (`/mnt/project-files/reviews/PR35_CREATURE_DATA_REVIEW.md` in the project files) found the approach sound; its five merge findings (B1–B5) and recommendations R1–R6 are fixed. Its architecture items A1–A6 are prerequisites for Monster Manual II–V (CRE-007). No creature data reaches the app yet: the files live in `src/rules-data/creatures/`, are read only by the build preflight and the tests, and are not in the reference allowlist of the Worker build.
 
 ## Files
 
@@ -10,6 +10,7 @@ Status: schema version 1 and the Monster Manual pilot, 26 Dec 2026. This answers
 | `src/engine/creature-checks.js` | Deterministic consistency checks; reads `src/rules-data/creature-checks.json`. |
 | `src/rules-data/creature-checks.json` | Rules the checks use, each with page-fingerprinted quotes: Monster Manual Table 4–1 (types, p. 290) and Table 7–1 (sizes, p. 314), base saves and base attack (PHB Table 3–1, p. 22), hit points, armor class, grapple, Improved Grapple, natural attacks (Monster Manual p. 6, Rules Compendium p. 101), herbivore footnotes, swarms, feats, constructs. |
 | `src/engine/creatures.js` | Schema validation of creature records, creature files and import files; line-on-page verification. |
+| `src/engine/creature-formats.js` | Stat block formats: line labels and edition per format; verified (`classic-3.5`) or provisional (`classic-3.0` of Monster Manual II, `statblock-3.5` of Monster Manual IV and V: labels seen by the 24 Dec 2026 review, to be checked against the page text before use). |
 | `src/engine/creature-roundtrip.js` | Round-trip invariant: renders parsed values back to text and compares them with their lines. |
 | `scripts/creatures/extract-classic.mjs` | Reads single-column stat blocks from a book's extracted page text. |
 | `scripts/creatures/srd-statblocks.mjs` | Reads the stat block tables of the bundled SRD (`public/compendium.json`). |
@@ -30,11 +31,14 @@ Decided per the review's recommendation (owner rule of 26 Dec 2026: a recommenda
 
 ## Record fields
 
+File level: `schemaVersion` 2, `kind` `creature-data`, `bookId`, `edition`, `format` (a verified format of `src/engine/creature-formats.js`; every line label of a record must belong to it), `precedence`, `checkRules`, `summary`, `creatures`, `excluded`.
+
+
 - `id` (`<bookId>.<slug>`, the slug of the SRD name for the Monster Manual), `name` (the SRD name), `heading` (the printed heading). Creature IDs are recorded in the catalog ID stability gate (`scripts/build/catalog-ids.json`, IMP-005): a lost or changed ID fails `npm run build` unless a reviewed retired record names it, so a later change of how IDs are derived (for example from printed names when there is no SRD name) must keep the recorded IDs.
 - `source`: `bookId`, `pdfPage`, `printedPage`, `extractedPageSha256`, optional `continuedOn` (pages the block continues on).
 - `lines`: printed lines by label ("Size and Type" plus the 21 classic labels): `text`, optional `pdfPage` (when not the source page) and `printedLabel` (when the book misprints the label, for example "AC:").
 - `classLevels`: true for blocks with character class levels (type checks skipped).
-- `srd`: `entryId`, `name`, `agreement` (`match`, `explained` when every difference is classified, `differs`), `differences` (`line`, `monsterManual`, `srd`, `classification`).
+- `secondSource` (optional since schema version 2): `kind` (`srd`), `entryId`, `name`, `agreement` (`match`, `explained` when every difference is classified, `differs`), `differences` (`line`, `printed`, `secondSource`, `classification`). A record without a second source can be valid but is never `consistent` until another verification path exists (review item A1).
 - `errata`: official errata applied on top of the printed lines (`id`, `op`, `changes` with before and after values, `lines` and `source` for replaced stat blocks, `interpretation` where the errata wording needed one, `alreadyListed` for added entries the line already had). Operations: replaced stat block, Weapon Finesse as bonus feat, weapon damage immunity, fly maneuverability, added special quality (Change Shape), replaced special attack.
 - `textErrata`: headings of errata printed as text entries. Their stat block parts are applied as `errata` operations; what remains (spell-like ability lists, ability descriptions, construction requirements) is noted for the DM and not modelled.
 - `statistics`: size, type, subtypes, augmented type, hit dice (`dice`, `bonus`, `hp`), initiative, speed modes with maneuverability (with an armor `condition` and the `base` modes where armor lowers the speed), armor class (total, typed components, touch, flat-footed or null), base attack, grapple (null for "—"), attack and full attack options (each a list of attacks: count, weapon, bonuses, kind, damage text, footnote), space and reach in feet, special attacks and qualities (an enumeration after "immunity to", "resistance to" or "vulnerability to" stays one entry), saves, abilities (null for "—"), skills, feats (with bonus-feat marker), environment, organization, challenge rating, treasure, alignment, advancement ranges (`max` null for an open-ended range such as "49+ HD"), level adjustment.

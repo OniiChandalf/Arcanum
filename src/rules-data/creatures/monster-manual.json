@@ -1,5 +1,5 @@
 {
- "schemaVersion": 1,
+ "schemaVersion": 2,
  "kind": "creature-data",
  "bookId": "monster-manual",
  "edition": "3.5",
@@ -26,9 +26,9 @@
   },
   "creatures": 269,
   "noSecondSource": 21,
-  "srdMatch": 212,
-  "srdExplained": 57,
-  "srdDiffers": 0,
+  "secondSourceMatch": 212,
+  "secondSourceExplained": 57,
+  "secondSourceDiffers": 0,
   "errataApplied": 32,
   "textErrataNoted": 21,
   "consistent": 232,
@@ -119,15 +119,16 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-achaierai",
     "name": "Achaierai",
     "agreement": "explained",
     "differences": [
      {
       "line": "Environment",
-      "monsterManual": "Infernal Battlefield of Acheron",
-      "srd": "A lawful-aligned plane",
+      "printed": "Infernal Battlefield of Acheron",
+      "secondSource": "A lawful-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -438,7 +439,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-allip",
     "name": "Allip",
     "agreement": "match"
@@ -717,7 +719,8 @@
      "text": "+8"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-angel",
     "name": "Angel, Astral Deva",
     "agreement": "match"
@@ -1107,7 +1110,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-angel",
     "name": "Angel, Planetar",
     "agreement": "match"
@@ -1506,7 +1510,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-angel",
     "name": "Angel, Solar",
     "agreement": "match"
@@ -1952,7 +1957,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-ankheg",
     "name": "Ankheg",
     "agreement": "match"
@@ -2216,7 +2222,8 @@
      "text": "+4"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-aranea",
     "name": "Aranea",
     "agreement": "match"
@@ -2515,15 +2522,16 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-archon",
     "name": "Lantern Archon",
     "agreement": "explained",
     "differences": [
      {
       "line": "Environment",
-      "monsterManual": "Seven Mounting Heavens of Celestia",
-      "srd": "A lawful good-aligned plane",
+      "printed": "Seven Mounting Heavens of Celestia",
+      "secondSource": "A lawful good-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -2806,15 +2814,16 @@
      "text": "+8"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-archon",
     "name": "Trumpet Archon",
     "agreement": "explained",
     "differences": [
      {
       "line": "Environment",
-      "monsterManual": "Seven Mounting Heavens of Celestia",
-      "srd": "A lawful good-aligned plane",
+      "printed": "Seven Mounting Heavens of Celestia",
+      "secondSource": "A lawful good-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -3146,7 +3155,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-assassin-vine",
     "name": "Assassin Vine",
     "agreement": "match"
@@ -3398,15 +3408,16 @@
      "text": "+5"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-athach",
     "name": "Athach",
     "agreement": "explained",
     "differences": [
      {
       "line": "Base Attack/Grapple",
-      "monsterManual": "+10/+26",
-      "srd": "+10/+26 Attack:Morningstar +16 melee (3d6+8) or rock +9 ranged (2d6+8)",
+      "printed": "+10/+26",
+      "secondSource": "+10/+26 Attack:Morningstar +16 melee (3d6+8) or rock +9 ranged (2d6+8)",
       "classification": {
        "kind": "srd-defect",
        "note": "The SRD table cell merges the Base Attack/Grapple and Attack rows."
@@ -3414,8 +3425,8 @@
      },
      {
       "line": "Attack",
-      "monsterManual": "Morningstar +16 melee (3d6+8) or rock +9 ranged (2d6+8)",
-      "srd": null,
+      "printed": "Morningstar +16 melee (3d6+8) or rock +9 ranged (2d6+8)",
+      "secondSource": null,
       "classification": {
        "kind": "srd-defect",
        "note": "The SRD table has no separate Attack row (merged into Base Attack/Grapple)."
@@ -3760,15 +3771,16 @@
      "text": "+4"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-azer",
     "name": "Azer",
     "agreement": "explained",
     "differences": [
      {
       "line": "Armor Class",
-      "monsterManual": "23 (+1 Dex, +6 natural, +4 scale mail, +2 heavy shield), touch 11, flat-footed 22",
-      "srd": "23 (+1 Dex, +6 natural, +4 scale mail, +2 heavy",
+      "printed": "23 (+1 Dex, +6 natural, +4 scale mail, +2 heavy shield), touch 11, flat-footed 22",
+      "secondSource": "23 (+1 Dex, +6 natural, +4 scale mail, +2 heavy",
       "classification": {
        "kind": "srd-defect",
        "note": "The SRD line is cut off after \"+2 heavy\"."
@@ -4085,7 +4097,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-behir",
     "name": "Behir",
     "agreement": "match"
@@ -4375,7 +4388,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-belker",
     "name": "Belker",
     "agreement": "match"
@@ -4688,7 +4702,8 @@
      "text": "+2 (cohort)"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-blink-dog",
     "name": "Blink Dog",
     "agreement": "match"
@@ -4960,15 +4975,16 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-bodak",
     "name": "Bodak",
     "agreement": "explained",
     "differences": [
      {
       "line": "Environment",
-      "monsterManual": "Infinite Layers of the Abyss",
-      "srd": "A chaotic evil-aligned plane",
+      "printed": "Infinite Layers of the Abyss",
+      "secondSource": "A chaotic evil-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -5245,7 +5261,8 @@
      "text": "+1"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-bugbear",
     "name": "Bugbear",
     "agreement": "match"
@@ -5539,7 +5556,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-bulette",
     "name": "Bulette",
     "agreement": "match"
@@ -5827,7 +5845,8 @@
      "text": "+2"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-centaur",
     "name": "Centaur",
     "agreement": "match"
@@ -6118,7 +6137,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-chaos-beast",
     "name": "Chaos Beast",
     "agreement": "match"
@@ -6414,7 +6434,8 @@
      "text": "+2 (cohort)"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-chimera",
     "name": "Chimera",
     "agreement": "match"
@@ -6726,7 +6747,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-choker",
     "name": "Choker",
     "agreement": "match"
@@ -7014,7 +7036,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-chuul",
     "name": "Chuul",
     "agreement": "match"
@@ -7298,7 +7321,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-cloaker",
     "name": "Cloaker",
     "agreement": "match"
@@ -7587,7 +7611,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-cockatrice",
     "name": "Cockatrice",
     "agreement": "match"
@@ -7850,7 +7875,8 @@
      "text": "+7"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-couatl",
     "name": "Couatl",
     "agreement": "match"
@@ -8202,7 +8228,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-darkmantle",
     "name": "Darkmantle",
     "agreement": "match"
@@ -8459,7 +8486,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-delver",
     "name": "Delver",
     "agreement": "match"
@@ -8757,15 +8785,16 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-demon",
     "name": "Babau",
     "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
-      "monsterManual": "Medium Outsider (Chaotic, Extraplanar, Evil, Tanar’ri)",
-      "srd": "Medium Outsider (Chaotic, Extraplanar, Evil)",
+      "printed": "Medium Outsider (Chaotic, Extraplanar, Evil, Tanar’ri)",
+      "secondSource": "Medium Outsider (Chaotic, Extraplanar, Evil)",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -8775,8 +8804,8 @@
      },
      {
       "line": "Special Attacks",
-      "monsterManual": "Sneak attack +2d6, spell-like abilities, summon tanar’ri",
-      "srd": "Sneak attack +2d6, spell-like abilities, summon demon",
+      "printed": "Sneak attack +2d6, spell-like abilities, summon tanar’ri",
+      "secondSource": "Sneak attack +2d6, spell-like abilities, summon demon",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -8786,8 +8815,8 @@
      },
      {
       "line": "Environment",
-      "monsterManual": "Infinite Layers of the Abyss",
-      "srd": "A chaotic evil-aligned plane",
+      "printed": "Infinite Layers of the Abyss",
+      "secondSource": "A chaotic evil-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -9124,15 +9153,16 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-demon",
     "name": "Balor",
     "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
-      "monsterManual": "Large Outsider (Chaotic, Extraplanar, Evil, Tanar’ri)",
-      "srd": "Large Outsider (Chaotic, Extraplanar, Evil)",
+      "printed": "Large Outsider (Chaotic, Extraplanar, Evil, Tanar’ri)",
+      "secondSource": "Large Outsider (Chaotic, Extraplanar, Evil)",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -9142,8 +9172,8 @@
      },
      {
       "line": "Special Attacks",
-      "monsterManual": "Death throes, entangle, spell-like abilities, summon tanar’ri, vorpal sword",
-      "srd": "Death throes, entangle, spell-like abilities, summon demon, vorpal sword",
+      "printed": "Death throes, entangle, spell-like abilities, summon tanar’ri, vorpal sword",
+      "secondSource": "Death throes, entangle, spell-like abilities, summon demon, vorpal sword",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -9153,8 +9183,8 @@
      },
      {
       "line": "Environment",
-      "monsterManual": "Infinite Layers of the Abyss",
-      "srd": "A chaotic evil-aligned plane",
+      "printed": "Infinite Layers of the Abyss",
+      "secondSource": "A chaotic evil-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -9553,15 +9583,16 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-demon",
     "name": "Bebilith",
     "agreement": "explained",
     "differences": [
      {
       "line": "Environment",
-      "monsterManual": "Infinite Layers of the Abyss",
-      "srd": "A chaotic evil-aligned plane",
+      "printed": "Infinite Layers of the Abyss",
+      "secondSource": "A chaotic evil-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -9939,15 +9970,16 @@
      "pdfPage": 43
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-demon",
     "name": "Dretch",
     "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
-      "monsterManual": "Small Outsider (Chaotic, Extraplanar, Evil, Tanar’ri)",
-      "srd": "Small Outsider (Chaotic, Extraplanar, Evil)",
+      "printed": "Small Outsider (Chaotic, Extraplanar, Evil, Tanar’ri)",
+      "secondSource": "Small Outsider (Chaotic, Extraplanar, Evil)",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -9957,8 +9989,8 @@
      },
      {
       "line": "Special Attacks",
-      "monsterManual": "Spell-like abilities, summon tanar’ri",
-      "srd": "Spell-like abilities, summon demon",
+      "printed": "Spell-like abilities, summon tanar’ri",
+      "secondSource": "Spell-like abilities, summon demon",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -9968,8 +10000,8 @@
      },
      {
       "line": "Environment",
-      "monsterManual": "Infinite Layers of the Abyss",
-      "srd": "A chaotic evil-aligned plane",
+      "printed": "Infinite Layers of the Abyss",
+      "secondSource": "A chaotic evil-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -10256,15 +10288,16 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-demon",
     "name": "Glabrezu",
     "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
-      "monsterManual": "Huge Outsider (Chaotic, Extraplanar, Evil, Tanar’ri)",
-      "srd": "Huge Outsider (Chaotic, Extraplanar, Evil)",
+      "printed": "Huge Outsider (Chaotic, Extraplanar, Evil, Tanar’ri)",
+      "secondSource": "Huge Outsider (Chaotic, Extraplanar, Evil)",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -10274,8 +10307,8 @@
      },
      {
       "line": "Special Attacks",
-      "monsterManual": "Improved grab, spell-like abilities, summon tanar’ri",
-      "srd": "Improved grab, spell-like abilities, summon demon",
+      "printed": "Improved grab, spell-like abilities, summon tanar’ri",
+      "secondSource": "Improved grab, spell-like abilities, summon demon",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -10285,8 +10318,8 @@
      },
      {
       "line": "Environment",
-      "monsterManual": "Infinite Layers of the Abyss",
-      "srd": "A chaotic evil-aligned plane",
+      "printed": "Infinite Layers of the Abyss",
+      "secondSource": "A chaotic evil-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -10637,15 +10670,16 @@
      "text": "+9"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-demon",
     "name": "Hezrou",
     "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
-      "monsterManual": "Large Outsider (Chaotic, Extraplanar, Evil, Tanar’ri)",
-      "srd": "Large Outsider (Chaotic, Extraplanar, Evil)",
+      "printed": "Large Outsider (Chaotic, Extraplanar, Evil, Tanar’ri)",
+      "secondSource": "Large Outsider (Chaotic, Extraplanar, Evil)",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -10655,8 +10689,8 @@
      },
      {
       "line": "Special Attacks",
-      "monsterManual": "Spell-like abilities, stench, improved grab, summon tanar’ri",
-      "srd": "Spell-like abilities, stench, improved grab, summon demon",
+      "printed": "Spell-like abilities, stench, improved grab, summon tanar’ri",
+      "secondSource": "Spell-like abilities, stench, improved grab, summon demon",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -10666,8 +10700,8 @@
      },
      {
       "line": "Environment",
-      "monsterManual": "Infinite Layers of the Abyss",
-      "srd": "A chaotic evil-aligned plane",
+      "printed": "Infinite Layers of the Abyss",
+      "secondSource": "A chaotic evil-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -10999,15 +11033,16 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-demon",
     "name": "Marilith",
     "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
-      "monsterManual": "Large Outsider (Chaotic, Extraplanar, Evil, Tanar’ri)",
-      "srd": "Large Outsider (Chaotic, Extraplanar, Evil)",
+      "printed": "Large Outsider (Chaotic, Extraplanar, Evil, Tanar’ri)",
+      "secondSource": "Large Outsider (Chaotic, Extraplanar, Evil)",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -11017,8 +11052,8 @@
      },
      {
       "line": "Special Attacks",
-      "monsterManual": "Constrict 4d6+13, improved grab, spell-like abilities, summon tanar’ri",
-      "srd": "Constrict 4d6+13, improved grab, spell-like abilities, summon demon",
+      "printed": "Constrict 4d6+13, improved grab, spell-like abilities, summon tanar’ri",
+      "secondSource": "Constrict 4d6+13, improved grab, spell-like abilities, summon demon",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -11028,8 +11063,8 @@
      },
      {
       "line": "Environment",
-      "monsterManual": "Infinite Layers of the Abyss",
-      "srd": "A chaotic evil-aligned plane",
+      "printed": "Infinite Layers of the Abyss",
+      "secondSource": "A chaotic evil-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -11451,15 +11486,16 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-demon",
     "name": "Nalfeshnee",
     "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
-      "monsterManual": "Huge Outsider (Chaotic, Extraplanar, Evil, Tanar’ri)",
-      "srd": "Huge Outsider (Chaotic, Extraplanar, Evil)",
+      "printed": "Huge Outsider (Chaotic, Extraplanar, Evil, Tanar’ri)",
+      "secondSource": "Huge Outsider (Chaotic, Extraplanar, Evil)",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -11469,8 +11505,8 @@
      },
      {
       "line": "Special Attacks",
-      "monsterManual": "Smite, spell-like abilities, summon tanar’ri",
-      "srd": "Smite, spell-like abilities, summon demon",
+      "printed": "Smite, spell-like abilities, summon tanar’ri",
+      "secondSource": "Smite, spell-like abilities, summon demon",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -11480,8 +11516,8 @@
      },
      {
       "line": "Environment",
-      "monsterManual": "Infinite Layers of the Abyss",
-      "srd": "A chaotic evil-aligned plane",
+      "printed": "Infinite Layers of the Abyss",
+      "secondSource": "A chaotic evil-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -11841,15 +11877,16 @@
      "text": "— (Improved Familiar)"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-demon",
     "name": "Quasit",
     "agreement": "explained",
     "differences": [
      {
       "line": "Environment",
-      "monsterManual": "Infinite Layers of the Abyss",
-      "srd": "A chaotic evil-aligned plane",
+      "printed": "Infinite Layers of the Abyss",
+      "secondSource": "A chaotic evil-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -12174,15 +12211,16 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-demon",
     "name": "Retriever",
     "agreement": "explained",
     "differences": [
      {
       "line": "Environment",
-      "monsterManual": "Infinite Layers of the Abyss",
-      "srd": "A chaotic evil-aligned plane",
+      "printed": "Infinite Layers of the Abyss",
+      "secondSource": "A chaotic evil-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -12473,15 +12511,16 @@
      "text": "+6"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-demon",
     "name": "Succubus",
     "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
-      "monsterManual": "Medium Outsider (Chaotic, Extraplanar, Evil, Tanar’ri)",
-      "srd": "Medium Outsider (Chaotic, Extraplanar, Evil)",
+      "printed": "Medium Outsider (Chaotic, Extraplanar, Evil, Tanar’ri)",
+      "secondSource": "Medium Outsider (Chaotic, Extraplanar, Evil)",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -12491,8 +12530,8 @@
      },
      {
       "line": "Special Attacks",
-      "monsterManual": "Energy drain, spell-like abilities, summon tanar’ri",
-      "srd": "Energy drain, spell-like abilities, summon demon",
+      "printed": "Energy drain, spell-like abilities, summon tanar’ri",
+      "secondSource": "Energy drain, spell-like abilities, summon demon",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -12502,8 +12541,8 @@
      },
      {
       "line": "Environment",
-      "monsterManual": "Infinite Layers of the Abyss",
-      "srd": "A chaotic evil-aligned plane",
+      "printed": "Infinite Layers of the Abyss",
+      "secondSource": "A chaotic evil-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -12864,15 +12903,16 @@
      "text": "+8"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-demon",
     "name": "Vrock",
     "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
-      "monsterManual": "Large Outsider (Chaotic, Extraplanar, Evil, Tanar’ri)",
-      "srd": "Large Outsider (Chaotic, Extraplanar, Evil)",
+      "printed": "Large Outsider (Chaotic, Extraplanar, Evil, Tanar’ri)",
+      "secondSource": "Large Outsider (Chaotic, Extraplanar, Evil)",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -12882,8 +12922,8 @@
      },
      {
       "line": "Special Attacks",
-      "monsterManual": "Dance of ruin, spell-like abilities, spores, stunning screech, summon tanar’ri",
-      "srd": "Dance of ruin, spell-like abilities, spores, stunning screech, summon demon",
+      "printed": "Dance of ruin, spell-like abilities, spores, stunning screech, summon tanar’ri",
+      "secondSource": "Dance of ruin, spell-like abilities, spores, stunning screech, summon demon",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -12893,8 +12933,8 @@
      },
      {
       "line": "Environment",
-      "monsterManual": "Infinite Layers of the Abyss",
-      "srd": "A chaotic evil-aligned plane",
+      "printed": "Infinite Layers of the Abyss",
+      "secondSource": "A chaotic evil-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -13247,7 +13287,8 @@
      "text": "— (+2 if sane)"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-derro",
     "name": "Derro",
     "agreement": "match"
@@ -13556,7 +13597,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-destrachan",
     "name": "Destrachan",
     "agreement": "match"
@@ -13828,15 +13870,16 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-devil",
     "name": "Barbed Devil (Hamatula)",
     "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
-      "monsterManual": "Medium Outsider (Baatezu, Evil, Extraplanar, Lawful)",
-      "srd": "Medium Outsider (Evil, Extraplanar, Lawful)",
+      "printed": "Medium Outsider (Baatezu, Evil, Extraplanar, Lawful)",
+      "secondSource": "Medium Outsider (Evil, Extraplanar, Lawful)",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -13846,8 +13889,8 @@
      },
      {
       "line": "Special Attacks",
-      "monsterManual": "Fear, improved grab, impale 3d8+9, summon baatezu",
-      "srd": "Fear, improved grab, impale 3d8+9, summon devil",
+      "printed": "Fear, improved grab, impale 3d8+9, summon baatezu",
+      "secondSource": "Fear, improved grab, impale 3d8+9, summon devil",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -13857,8 +13900,8 @@
      },
      {
       "line": "Environment",
-      "monsterManual": "Nine Hells of Baator",
-      "srd": "A lawful evil-aligned plane",
+      "printed": "Nine Hells of Baator",
+      "secondSource": "A lawful evil-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -14181,15 +14224,16 @@
      "text": "+6"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-devil",
     "name": "Bearded Devil (Barbazu)",
     "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
-      "monsterManual": "Medium Outsider (Baatezu, Evil, Extraplanar, Lawful)",
-      "srd": "Medium Outsider (Evil, Extraplanar, Lawful)",
+      "printed": "Medium Outsider (Baatezu, Evil, Extraplanar, Lawful)",
+      "secondSource": "Medium Outsider (Evil, Extraplanar, Lawful)",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -14199,8 +14243,8 @@
      },
      {
       "line": "Special Attacks",
-      "monsterManual": "Infernal wound, beard, battle frenzy, summon baatezu",
-      "srd": "Infernal wound, beard, battle frenzy, summon devil",
+      "printed": "Infernal wound, beard, battle frenzy, summon baatezu",
+      "secondSource": "Infernal wound, beard, battle frenzy, summon devil",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -14210,8 +14254,8 @@
      },
      {
       "line": "Environment",
-      "monsterManual": "Nine Hells of Baator",
-      "srd": "A lawful evil-aligned plane",
+      "printed": "Nine Hells of Baator",
+      "secondSource": "A lawful evil-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -14559,15 +14603,16 @@
      "pdfPage": 53
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-devil",
     "name": "Bone Devil (Osyluth)",
     "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
-      "monsterManual": "Large Outsider (Baatezu, Evil, Extraplanar, Lawful)",
-      "srd": "Large Outsider (Evil, Extraplanar, Lawful)",
+      "printed": "Large Outsider (Baatezu, Evil, Extraplanar, Lawful)",
+      "secondSource": "Large Outsider (Evil, Extraplanar, Lawful)",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -14577,8 +14622,8 @@
      },
      {
       "line": "Special Attacks",
-      "monsterManual": "Spell-like abilities, fear aura, poison, summon baatezu",
-      "srd": "Spell-like abilities, fear aura, poison, summon devil",
+      "printed": "Spell-like abilities, fear aura, poison, summon baatezu",
+      "secondSource": "Spell-like abilities, fear aura, poison, summon devil",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -14588,8 +14633,8 @@
      },
      {
       "line": "Environment",
-      "monsterManual": "Nine Hells of Baator",
-      "srd": "A lawful evil-aligned plane",
+      "printed": "Nine Hells of Baator",
+      "secondSource": "A lawful evil-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -14942,15 +14987,16 @@
      "text": "+6"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-devil",
     "name": "Chain Devil (Kyton)",
     "agreement": "explained",
     "differences": [
      {
       "line": "Environment",
-      "monsterManual": "Nine Hells of Baator",
-      "srd": "A lawful evil-aligned plane",
+      "printed": "Nine Hells of Baator",
+      "secondSource": "A lawful evil-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -15241,15 +15287,16 @@
      "text": "+7"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-devil",
     "name": "Erinyes",
     "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
-      "monsterManual": "Medium Outsider (Baatezu, Evil, Extraplanar, Lawful)",
-      "srd": "Medium Outsider (Evil, Extraplanar, Lawful)",
+      "printed": "Medium Outsider (Baatezu, Evil, Extraplanar, Lawful)",
+      "secondSource": "Medium Outsider (Evil, Extraplanar, Lawful)",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -15259,8 +15306,8 @@
      },
      {
       "line": "Special Attacks",
-      "monsterManual": "Entangle, spell-like abilities, summon baatezu",
-      "srd": "Entangle, spell-like abilities, summon devil",
+      "printed": "Entangle, spell-like abilities, summon baatezu",
+      "secondSource": "Entangle, spell-like abilities, summon devil",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -15270,8 +15317,8 @@
      },
      {
       "line": "Environment",
-      "monsterManual": "Nine Hells of Baator",
-      "srd": "A lawful evil-aligned plane",
+      "printed": "Nine Hells of Baator",
+      "secondSource": "A lawful evil-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -15658,15 +15705,16 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-devil",
     "name": "Hellcat (Bezekira)",
     "agreement": "explained",
     "differences": [
      {
       "line": "Environment",
-      "monsterManual": "Nine Hells of Baator",
-      "srd": "A lawful evil-aligned plane",
+      "printed": "Nine Hells of Baator",
+      "secondSource": "A lawful evil-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -15980,15 +16028,16 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-devil",
     "name": "Horned Devil (Cornugon)",
     "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
-      "monsterManual": "Large Outsider (Baatezu, Evil, Extraplanar, Lawful)",
-      "srd": "Large Outsider (Evil, Extraplanar, Lawful)",
+      "printed": "Large Outsider (Baatezu, Evil, Extraplanar, Lawful)",
+      "secondSource": "Large Outsider (Evil, Extraplanar, Lawful)",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -15998,8 +16047,8 @@
      },
      {
       "line": "Special Attacks",
-      "monsterManual": "Fear aura, infernal wound, spell-like abilities, stun, summon baatezu",
-      "srd": "Fear aura, infernal wound, spell-like abilities, stun, summon devil",
+      "printed": "Fear aura, infernal wound, spell-like abilities, stun, summon baatezu",
+      "secondSource": "Fear aura, infernal wound, spell-like abilities, stun, summon devil",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -16009,8 +16058,8 @@
      },
      {
       "line": "Environment",
-      "monsterManual": "Nine Hells of Baator",
-      "srd": "A lawful evil-aligned plane",
+      "printed": "Nine Hells of Baator",
+      "secondSource": "A lawful evil-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -16437,15 +16486,16 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-devil",
     "name": "Ice Devil (Gelugon)",
     "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
-      "monsterManual": "Large Outsider (Baatezu, Evil, Extraplanar, Lawful)",
-      "srd": "Large Outsider (Evil, Extraplanar, Lawful)",
+      "printed": "Large Outsider (Baatezu, Evil, Extraplanar, Lawful)",
+      "secondSource": "Large Outsider (Evil, Extraplanar, Lawful)",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -16455,8 +16505,8 @@
      },
      {
       "line": "Special Attacks",
-      "monsterManual": "Fear aura, slow, spell-like abilities, summon baatezu",
-      "srd": "Fear aura, slow, spell-like abilities, summon devil",
+      "printed": "Fear aura, slow, spell-like abilities, summon baatezu",
+      "secondSource": "Fear aura, slow, spell-like abilities, summon devil",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -16466,8 +16516,8 @@
      },
      {
       "line": "Environment",
-      "monsterManual": "Nine Hells of Baator",
-      "srd": "A lawful evil-aligned plane",
+      "printed": "Nine Hells of Baator",
+      "secondSource": "A lawful evil-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -16880,15 +16930,16 @@
      "text": "— (Improved Familiar)"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-devil",
     "name": "Imp",
     "agreement": "explained",
     "differences": [
      {
       "line": "Environment",
-      "monsterManual": "Nine Hells of Baator",
-      "srd": "A lawful evil-aligned plane",
+      "printed": "Nine Hells of Baator",
+      "secondSource": "A lawful evil-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -17188,15 +17239,16 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-devil",
     "name": "Lemure",
     "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
-      "monsterManual": "Medium Outsider (Baatezu, Evil, Extraplanar, Lawful)",
-      "srd": "Medium Outsider (Evil, Extraplanar, Lawful)",
+      "printed": "Medium Outsider (Baatezu, Evil, Extraplanar, Lawful)",
+      "secondSource": "Medium Outsider (Evil, Extraplanar, Lawful)",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -17206,8 +17258,8 @@
      },
      {
       "line": "Environment",
-      "monsterManual": "Nine Hells of Baator",
-      "srd": "A lawful evil-aligned plane",
+      "printed": "Nine Hells of Baator",
+      "secondSource": "A lawful evil-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -17451,15 +17503,16 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-devil",
     "name": "Pit Fiend",
     "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
-      "monsterManual": "Large Outsider (Baatezu, Evil, Extraplanar, Lawful)",
-      "srd": "Large Outsider (Evil, Extraplanar, Lawful)",
+      "printed": "Large Outsider (Baatezu, Evil, Extraplanar, Lawful)",
+      "secondSource": "Large Outsider (Evil, Extraplanar, Lawful)",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -17469,8 +17522,8 @@
      },
      {
       "line": "Special Attacks",
-      "monsterManual": "Constrict 2d8+26, fear aura, improved grab, spell-like abilities, summon baatezu",
-      "srd": "Constrict 2d8+26, fear aura, improved grab, spell-like abilities, summon devil",
+      "printed": "Constrict 2d8+26, fear aura, improved grab, spell-like abilities, summon baatezu",
+      "secondSource": "Constrict 2d8+26, fear aura, improved grab, spell-like abilities, summon devil",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -17480,8 +17533,8 @@
      },
      {
       "line": "Environment",
-      "monsterManual": "Nine Hells of Baator",
-      "srd": "A lawful evil-aligned plane",
+      "printed": "Nine Hells of Baator",
+      "secondSource": "A lawful evil-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -17892,15 +17945,16 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-devourer",
     "name": "Devourer",
     "agreement": "explained",
     "differences": [
      {
       "line": "Feats",
-      "monsterManual": "Blind-Fight, Combat Casting, Expertise, Improved Initiative, Weapon Focus (claw)",
-      "srd": "Blind-Fight, Combat Casting, Combat Expertise, Improved Initiative, Weapon Focus (claw)",
+      "printed": "Blind-Fight, Combat Casting, Expertise, Improved Initiative, Weapon Focus (claw)",
+      "secondSource": "Blind-Fight, Combat Casting, Combat Expertise, Improved Initiative, Weapon Focus (claw)",
       "classification": {
        "kind": "printing",
        "note": "\"Expertise\" is the D&D 3.0 name of Combat Expertise.",
@@ -18209,7 +18263,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-digester",
     "name": "Digester",
     "agreement": "match"
@@ -18477,7 +18532,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-dinosaur",
     "name": "Deinonychus",
     "agreement": "match"
@@ -19091,7 +19147,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-dinosaur",
     "name": "Elasmosaurus",
     "agreement": "match"
@@ -19380,7 +19437,8 @@
      "pdfPage": 61
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-dinosaur",
     "name": "Megaraptor",
     "agreement": "match"
@@ -20032,7 +20090,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-dinosaur",
     "name": "Triceratops",
     "agreement": "match"
@@ -20296,7 +20355,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-dinosaur",
     "name": "Tyrannosaurus",
     "agreement": "match"
@@ -20572,7 +20632,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-dire-animal",
     "name": "Dire Ape",
     "agreement": "match"
@@ -20849,7 +20910,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-dire-animal",
     "name": "Dire Badger",
     "agreement": "match"
@@ -21117,7 +21179,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-dire-animal",
     "name": "Dire Bat",
     "agreement": "match"
@@ -21383,7 +21446,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-dire-animal",
     "name": "Dire Bear",
     "agreement": "match"
@@ -21669,7 +21733,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-dire-animal",
     "name": "Dire Boar",
     "agreement": "match"
@@ -21940,7 +22005,8 @@
      "pdfPage": 64
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-dire-animal",
     "name": "Dire Lion",
     "agreement": "match"
@@ -22225,7 +22291,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-dire-animal",
     "name": "Dire Rat",
     "agreement": "match"
@@ -22504,7 +22571,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-dire-animal",
     "name": "Dire Shark",
     "agreement": "match"
@@ -22782,7 +22850,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-dire-animal",
     "name": "Dire Tiger",
     "agreement": "match"
@@ -23087,7 +23156,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-dire-animal",
     "name": "Dire Weasel",
     "agreement": "match"
@@ -23354,7 +23424,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-dire-animal",
     "name": "Dire Wolf",
     "agreement": "match"
@@ -23629,7 +23700,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-dire-animal",
     "name": "Dire Wolverine",
     "agreement": "match"
@@ -23906,7 +23978,8 @@
      "text": "+4"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-doppelganger",
     "name": "Doppelganger",
     "agreement": "match"
@@ -24174,7 +24247,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-dragon-turtle",
     "name": "Dragon Turtle",
     "agreement": "match"
@@ -24491,7 +24565,8 @@
      "text": "+4 (cohort)"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-dragonne",
     "name": "Dragonne",
     "agreement": "match"
@@ -24777,7 +24852,8 @@
      "text": "+4"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-drider",
     "name": "Drider",
     "agreement": "match"
@@ -25100,7 +25176,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-dryad",
     "name": "Dryad",
     "agreement": "match"
@@ -25430,15 +25507,16 @@
      "pdfPage": 94
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-bralani",
     "name": "Bralani",
     "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
-      "monsterManual": "Medium Outsider (Chaotic, Eladrin, Extraplanar, Good)",
-      "srd": "Medium Outsider (Chaotic, Extraplanar, Good)",
+      "printed": "Medium Outsider (Chaotic, Eladrin, Extraplanar, Good)",
+      "secondSource": "Medium Outsider (Chaotic, Extraplanar, Good)",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -25448,8 +25526,8 @@
      },
      {
       "line": "Environment",
-      "monsterManual": "Olympian Glades of Arborea",
-      "srd": "A chaotic good-aligned plane",
+      "printed": "Olympian Glades of Arborea",
+      "secondSource": "A chaotic good-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -25838,7 +25916,8 @@
      "text": "+2 (cohort)"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-eagle-giant",
     "name": "Eagle, Giant",
     "agreement": "match"
@@ -26142,15 +26221,16 @@
      "pdfPage": 95
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-ghaele",
     "name": "Ghaele",
     "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
-      "monsterManual": "Medium Outsider (Chaotic, Eladrin, Extraplanar, Good)",
-      "srd": "Medium Outsider (Chaotic, Extraplanar, Good)",
+      "printed": "Medium Outsider (Chaotic, Eladrin, Extraplanar, Good)",
+      "secondSource": "Medium Outsider (Chaotic, Extraplanar, Good)",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -26160,8 +26240,8 @@
      },
      {
       "line": "Environment",
-      "monsterManual": "Olympian Glades of Arborea",
-      "srd": "A chaotic good-aligned plane",
+      "printed": "Olympian Glades of Arborea",
+      "secondSource": "A chaotic good-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -26518,7 +26598,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-ethereal-filcher",
     "name": "Ethereal Filcher",
     "agreement": "match"
@@ -26775,7 +26856,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-ethereal-marauder",
     "name": "Ethereal Marauder",
     "agreement": "match"
@@ -27050,7 +27132,8 @@
      "pdfPage": 107
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-ettin",
     "name": "Ettin",
     "agreement": "match"
@@ -27350,7 +27433,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-frost-worm",
     "name": "Frost Worm",
     "agreement": "match"
@@ -27632,7 +27716,8 @@
      "text": "+5"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-gargoyle",
     "name": "Gargoyle",
     "agreement": "match"
@@ -27919,7 +28004,8 @@
      "text": "+6"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-genie",
     "name": "Djinni",
     "agreement": "match"
@@ -28240,7 +28326,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-genie",
     "name": "Efreeti",
     "agreement": "match"
@@ -28591,7 +28678,8 @@
      "text": "+5"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-genie",
     "name": "Janni",
     "agreement": "match"
@@ -28949,15 +29037,16 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-giant",
     "name": "Cloud Giant",
     "agreement": "explained",
     "differences": [
      {
       "line": "Skills",
-      "monsterManual": "Climb +19, Craft (any one) +11, Diplomacy +3, Intimidate +11, Listen +15, Perform (harp) +2, Sense Motive +9, Spot +15",
-      "srd": "Climb +19, Craft (any one) +11, Diplomacy +3, Intimidate +11, Listen +15, Perform (stringed instruments) +2, Sense Motive +9, Spot +15",
+      "printed": "Climb +19, Craft (any one) +11, Diplomacy +3, Intimidate +11, Listen +15, Perform (harp) +2, Sense Motive +9, Spot +15",
+      "secondSource": "Climb +19, Craft (any one) +11, Diplomacy +3, Intimidate +11, Listen +15, Perform (stringed instruments) +2, Sense Motive +9, Spot +15",
       "classification": {
        "kind": "srd-wording",
        "note": "The SRD has Perform (stringed instruments) for Perform (harp); a harp is a string instrument, so the bonus is the same."
@@ -29313,7 +29402,8 @@
      "text": "+4"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-giant",
     "name": "Fire Giant",
     "agreement": "match"
@@ -29660,7 +29750,8 @@
      "text": "+4"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-giant",
     "name": "Hill Giant",
     "agreement": "match"
@@ -29994,7 +30085,8 @@
      "text": "+4 (elder +6)"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-giant",
     "name": "Stone Giant",
     "agreement": "match"
@@ -30334,7 +30426,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-giant",
     "name": "Storm Giant",
     "agreement": "match"
@@ -30719,7 +30812,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-gibbering-mouther",
     "name": "Gibbering Mouther",
     "agreement": "match"
@@ -31059,7 +31153,8 @@
      "pdfPage": 127
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-girallon",
     "name": "Girallon",
     "agreement": "match"
@@ -31347,7 +31442,8 @@
      "text": "+1"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-gnoll",
     "name": "Gnoll",
     "agreement": "match"
@@ -31620,7 +31716,8 @@
     }
    },
    "classLevels": true,
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-goblin",
     "name": "Goblin, 1st-Level Warrior",
     "agreement": "match"
@@ -31919,7 +32016,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-golem",
     "name": "Clay Golem",
     "agreement": "match"
@@ -32165,7 +32263,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-golem",
     "name": "Flesh Golem",
     "agreement": "match"
@@ -32409,7 +32508,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-golem",
     "name": "Iron Golem",
     "agreement": "match"
@@ -32677,7 +32777,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-gorgon",
     "name": "Gorgon",
     "agreement": "match"
@@ -32945,7 +33046,8 @@
      "text": "+5 (cohort)"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-gray-render",
     "name": "Gray Render",
     "agreement": "match"
@@ -33225,7 +33327,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-grick",
     "name": "Grick",
     "agreement": "match"
@@ -33502,7 +33605,8 @@
      "text": "+3 (cohort)"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-griffon",
     "name": "Griffon",
     "agreement": "match"
@@ -33788,15 +33892,16 @@
      "text": "+2"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-grimlock",
     "name": "Grimlock",
     "agreement": "explained",
     "differences": [
      {
       "line": "Organization",
-      "monsterManual": "Gang (2–4), pack (10–20), tribe (10–60 plus 1 leader of 3rd–5th level per 10 adults), or cult (10–80 plus 1 leader of 3rd–5th level per 10 adults and 1 mind flayer or medusa)",
-      "srd": "Gang (2–4), pack (10–20), tribe (10–60 plus 1 leader of 3rd–5th level per 10 adults).",
+      "printed": "Gang (2–4), pack (10–20), tribe (10–60 plus 1 leader of 3rd–5th level per 10 adults), or cult (10–80 plus 1 leader of 3rd–5th level per 10 adults and 1 mind flayer or medusa)",
+      "secondSource": "Gang (2–4), pack (10–20), tribe (10–60 plus 1 leader of 3rd–5th level per 10 adults).",
       "classification": {
        "kind": "srd-editorial",
        "note": "The SRD drops the cult organization, which includes a mind flayer (product identity)."
@@ -34053,15 +34158,16 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-avoral",
     "name": "Avoral",
     "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
-      "monsterManual": "Medium Outsider (Extraplanar, Good, Guardinal)",
-      "srd": "Medium Outsider (Extraplanar, Good)",
+      "printed": "Medium Outsider (Extraplanar, Good, Guardinal)",
+      "secondSource": "Medium Outsider (Extraplanar, Good)",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -34071,8 +34177,8 @@
      },
      {
       "line": "Environment",
-      "monsterManual": "Blessed Fields of Elysium",
-      "srd": "A good-aligned plane.",
+      "printed": "Blessed Fields of Elysium",
+      "secondSource": "A good-aligned plane.",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -34428,15 +34534,16 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-leonal",
     "name": "Leonal",
     "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
-      "monsterManual": "Medium Outsider (Extraplanar, Good, Guardinal)",
-      "srd": "Medium Outsider (Extraplanar, Good)",
+      "printed": "Medium Outsider (Extraplanar, Good, Guardinal)",
+      "secondSource": "Medium Outsider (Extraplanar, Good)",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -34446,8 +34553,8 @@
      },
      {
       "line": "Environment",
-      "monsterManual": "Blessed Fields of Elysium",
-      "srd": "A good-aligned plane.",
+      "printed": "Blessed Fields of Elysium",
+      "secondSource": "A good-aligned plane.",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -34780,7 +34887,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-hag",
     "name": "Annis",
     "agreement": "match"
@@ -35071,7 +35179,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-hag",
     "name": "Green Hag",
     "agreement": "match"
@@ -35343,15 +35452,16 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-hag",
     "name": "Sea Hag",
     "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
-      "monsterManual": "Medium Monstrous Humanoid (A uatic)",
-      "srd": "Medium Monstrous Humanoid (Aquatic)",
+      "printed": "Medium Monstrous Humanoid (A uatic)",
+      "secondSource": "Medium Monstrous Humanoid (Aquatic)",
       "classification": {
        "kind": "text-layer",
        "note": "The extracted text layer differs from the printed line; not compared with the page image. The letter q of Aquatic is missing.",
@@ -35621,15 +35731,16 @@
     }
    },
    "classLevels": true,
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-halfling",
     "name": "Halfling, 1st-Level Warrior",
     "agreement": "explained",
     "differences": [
      {
       "line": "Organization",
-      "monsterManual": "Company (2–4), squad (11–20 plus 2 3rd-level sergeants and 1 leader of 3rd–6th level), or band (30–100 plus 100 noncombatants plus 1 3rd-level sergeant per 20 adults, 5 5th-level lieutenants, 3 7th-level captains, 6–10 dogs, and 2–5 riding dogs)",
-      "srd": "Company (2–4), squad (11–20 plus 2 3rd-level sergeants and 1 leader of 3rd–6th level), or band (30–100 plus 100% noncombatants plus 1 3rd-level sergeant per 20 adults, 5 5th-level lieutenants, 3 7th-level captains, 6–10 dogs, and 2–5 riding dogs)",
+      "printed": "Company (2–4), squad (11–20 plus 2 3rd-level sergeants and 1 leader of 3rd–6th level), or band (30–100 plus 100 noncombatants plus 1 3rd-level sergeant per 20 adults, 5 5th-level lieutenants, 3 7th-level captains, 6–10 dogs, and 2–5 riding dogs)",
+      "secondSource": "Company (2–4), squad (11–20 plus 2 3rd-level sergeants and 1 leader of 3rd–6th level), or band (30–100 plus 100% noncombatants plus 1 3rd-level sergeant per 20 adults, 5 5th-level lieutenants, 3 7th-level captains, 6–10 dogs, and 2–5 riding dogs)",
       "classification": {
        "kind": "srd-wording",
        "note": "The SRD has \"100% noncombatants\" where the Monster Manual prints \"100 noncombatants\" (the text layer keeps percent signs elsewhere). Organization is not used by any calculation."
@@ -35933,7 +36044,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-hippogriff",
     "name": "Hippogriff",
     "agreement": "match"
@@ -36208,15 +36320,16 @@
     }
    },
    "classLevels": true,
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-hobgoblin",
     "name": "Hobgoblin, 1st-Level Warrior",
     "agreement": "explained",
     "differences": [
      {
       "line": "Organization",
-      "monsterManual": "Gang (4–9), band (10–100 plus 50 noncombatants plus 1 3rd-level sergeant per 20 adults and 1 leader of 4th–6th level), warband (10–24), or tribe (30–300 plus 50 noncombatants plus 1 3rd-level sergeant per 20 adults, 1 or 2 lieutenants of 4th or 5th level, 1 leader of 6th–8th level, 2–4 dire wolves, and 1–4 ogres or 1–2 trolls)",
-      "srd": "Gang (4–9), band (10–100 plus 50% noncombatants plus 1 3rd-level sergeant per 20 adults and 1 leader of 4th–6th level), warband (10–24), or tribe (30–300 plus 50% noncombatants plus 1 3rd-level sergeant per 20 adults, 1 or 2 lieutenants of 4th or 5th level, 1 leader of 6th–8th level, 2–4 dire wolves, and 1–4 ogres or 1–2 trolls)",
+      "printed": "Gang (4–9), band (10–100 plus 50 noncombatants plus 1 3rd-level sergeant per 20 adults and 1 leader of 4th–6th level), warband (10–24), or tribe (30–300 plus 50 noncombatants plus 1 3rd-level sergeant per 20 adults, 1 or 2 lieutenants of 4th or 5th level, 1 leader of 6th–8th level, 2–4 dire wolves, and 1–4 ogres or 1–2 trolls)",
+      "secondSource": "Gang (4–9), band (10–100 plus 50% noncombatants plus 1 3rd-level sergeant per 20 adults and 1 leader of 4th–6th level), warband (10–24), or tribe (30–300 plus 50% noncombatants plus 1 3rd-level sergeant per 20 adults, 1 or 2 lieutenants of 4th or 5th level, 1 leader of 6th–8th level, 2–4 dire wolves, and 1–4 ogres or 1–2 trolls)",
       "classification": {
        "kind": "srd-wording",
        "note": "The SRD has \"50% noncombatants\" where the Monster Manual prints \"50 noncombatants\". Organization is not used by any calculation."
@@ -36509,7 +36622,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-homunculus",
     "name": "Homunculus",
     "agreement": "match"
@@ -36778,15 +36892,16 @@
      "pdfPage": 155
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-howler",
     "name": "Howler",
     "agreement": "explained",
     "differences": [
      {
       "line": "Environment",
-      "monsterManual": "Windswept Depths of Pandemonium",
-      "srd": "A chaotic-aligned plane",
+      "printed": "Windswept Depths of Pandemonium",
+      "secondSource": "A chaotic-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -37092,15 +37207,16 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-inevitable",
     "name": "Kolyarut",
     "agreement": "explained",
     "differences": [
      {
       "line": "Environment",
-      "monsterManual": "Clockwork Nirvana of Mechanus",
-      "srd": "A lawful-aligned plane",
+      "printed": "Clockwork Nirvana of Mechanus",
+      "secondSource": "A lawful-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -37501,15 +37617,16 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-inevitable",
     "name": "Marut",
     "agreement": "explained",
     "differences": [
      {
       "line": "Environment",
-      "monsterManual": "Clockwork Nirvana of Mechanus",
-      "srd": "A lawful-aligned plane",
+      "printed": "Clockwork Nirvana of Mechanus",
+      "secondSource": "A lawful-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -37834,7 +37951,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-invisible-stalker",
     "name": "Invisible Stalker",
     "agreement": "match"
@@ -38118,15 +38236,16 @@
      "text": "+7"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-inevitable",
     "name": "Zelekhut",
     "agreement": "explained",
     "differences": [
      {
       "line": "Environment",
-      "monsterManual": "Clockwork Nirvana of Mechanus",
-      "srd": "A lawful-aligned plane",
+      "printed": "Clockwork Nirvana of Mechanus",
+      "secondSource": "A lawful-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -38439,15 +38558,16 @@
     }
    },
    "classLevels": true,
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-kobold",
     "name": "Kobold, 1st-Level Warrior",
     "agreement": "explained",
     "differences": [
      {
       "line": "Organization",
-      "monsterManual": "Gang (4–9), band (10–100 plus 100 noncombatants plus 1 3rd-level sergeant per 20 adults and 1 leader of 4th–6th level), warband (10–24 plus 2–4 dire weasels), tribe (40–400 plus 1 3rd-level sergeant per 20 adults, 1 or 2 lieutenants of 4th or 5th level, 1 leader of 6th–8th level, and 5–8 dire weasels)",
-      "srd": "Gang (4–9), band (10–100 plus 100% noncombatants plus 1 3rd-level sergeant per 20 adults and 1 leader of 4th–6th level), warband (10–24 plus 2–4 dire weasels), tribe (40–400 plus 1 3rd-level sergeant per 20 adults, 1 or 2 lieutenants of 4th or 5th level, 1 leader of 6th–8th level, and 5–8 dire weasels)",
+      "printed": "Gang (4–9), band (10–100 plus 100 noncombatants plus 1 3rd-level sergeant per 20 adults and 1 leader of 4th–6th level), warband (10–24 plus 2–4 dire weasels), tribe (40–400 plus 1 3rd-level sergeant per 20 adults, 1 or 2 lieutenants of 4th or 5th level, 1 leader of 6th–8th level, and 5–8 dire weasels)",
+      "secondSource": "Gang (4–9), band (10–100 plus 100% noncombatants plus 1 3rd-level sergeant per 20 adults and 1 leader of 4th–6th level), warband (10–24 plus 2–4 dire weasels), tribe (40–400 plus 1 3rd-level sergeant per 20 adults, 1 or 2 lieutenants of 4th or 5th level, 1 leader of 6th–8th level, and 5–8 dire weasels)",
       "classification": {
        "kind": "srd-wording",
        "note": "The SRD has \"100% noncombatants\" where the Monster Manual prints \"100 noncombatants\". Organization is not used by any calculation."
@@ -38758,15 +38878,16 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-kraken",
     "name": "Kraken",
     "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
-      "monsterManual": "Gargantuan Magical Beast (A uatic)",
-      "srd": "Gargantuan Magical Beast (Aquatic)",
+      "printed": "Gargantuan Magical Beast (A uatic)",
+      "secondSource": "Gargantuan Magical Beast (Aquatic)",
       "classification": {
        "kind": "text-layer",
        "note": "The extracted text layer differs from the printed line; not compared with the page image. The letter q of Aquatic is missing.",
@@ -38775,8 +38896,8 @@
      },
      {
       "line": "Feats",
-      "monsterManual": "Alertness, Blind-Fight, Expertise, Improved Critical (tentacle), Improved Initiative, Improved Trip, Iron Will",
-      "srd": "Alertness, Blind-Fight, Combat Expertise, Improved Critical (tentacle), Improved Initiative, Improved Trip, Iron Will",
+      "printed": "Alertness, Blind-Fight, Expertise, Improved Critical (tentacle), Improved Initiative, Improved Trip, Iron Will",
+      "secondSource": "Alertness, Blind-Fight, Combat Expertise, Improved Critical (tentacle), Improved Initiative, Improved Trip, Iron Will",
       "classification": {
        "kind": "printing",
        "note": "\"Expertise\" is the D&D 3.0 name of Combat Expertise.",
@@ -39128,7 +39249,8 @@
      "text": "+2"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-krenshar",
     "name": "Krenshar",
     "agreement": "match"
@@ -39402,7 +39524,8 @@
      "text": "+4"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-lamia",
     "name": "Lamia",
     "agreement": "match"
@@ -39741,15 +39864,16 @@
      "text": "+6"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-lillend",
     "name": "Lillend",
     "agreement": "explained",
     "differences": [
      {
       "line": "Environment",
-      "monsterManual": "Heroic Domains of Ysgard",
-      "srd": "A chaos-aligned plane",
+      "printed": "Heroic Domains of Ysgard",
+      "secondSource": "A chaos-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -40075,7 +40199,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-magmin",
     "name": "Magmin",
     "agreement": "match"
@@ -40360,7 +40485,8 @@
      "text": "+3 (cohort)"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-manticore",
     "name": "Manticore",
     "agreement": "match"
@@ -40676,7 +40802,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-medusa",
     "name": "Medusa",
     "agreement": "match"
@@ -40991,7 +41118,8 @@
      "text": "+3 (cohort)"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-mephit",
     "name": "Air Mephit",
     "agreement": "match"
@@ -41296,7 +41424,8 @@
      "text": "+3 (cohort)"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-mephit",
     "name": "Dust Mephit",
     "agreement": "match"
@@ -41601,7 +41730,8 @@
      "text": "+3 (cohort)"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-mephit",
     "name": "Earth Mephit",
     "agreement": "match"
@@ -41907,7 +42037,8 @@
      "text": "+3 (cohort)"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-mephit",
     "name": "Fire Mephit",
     "agreement": "match"
@@ -42210,7 +42341,8 @@
      "text": "+3 (cohort)"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-mephit",
     "name": "Ice Mephit",
     "agreement": "match"
@@ -42514,7 +42646,8 @@
      "text": "+3 (cohort)"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-mephit",
     "name": "Magma Mephit",
     "agreement": "match"
@@ -42847,7 +42980,8 @@
      "text": "+3 (cohort)"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-mephit",
     "name": "Ooze Mephit",
     "agreement": "match"
@@ -43151,7 +43285,8 @@
      "text": "+3 (cohort)"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-mephit",
     "name": "Salt Mephit",
     "agreement": "match"
@@ -43452,7 +43587,8 @@
      "text": "+3 (cohort)"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-mephit",
     "name": "Steam Mephit",
     "agreement": "match"
@@ -43756,15 +43892,16 @@
     }
    },
    "classLevels": true,
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-merfolk",
     "name": "Merfolk, 1st-Level Warrior",
     "agreement": "explained",
     "differences": [
      {
       "line": "Size and Type",
-      "monsterManual": "Medium Humanoid (A uatic)",
-      "srd": "Medium Humanoid (Aquatic)",
+      "printed": "Medium Humanoid (A uatic)",
+      "secondSource": "Medium Humanoid (Aquatic)",
       "classification": {
        "kind": "text-layer",
        "note": "The extracted text layer differs from the printed line; not compared with the page image. The letter q of Aquatic is missing.",
@@ -44054,7 +44191,8 @@
      "text": "+3 (cohort)"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-mephit",
     "name": "Water Mephit",
     "agreement": "match"
@@ -44358,7 +44496,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-mimic",
     "name": "Mimic",
     "agreement": "match"
@@ -44653,7 +44792,8 @@
      "pdfPage": 189
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-minotaur",
     "name": "Minotaur",
     "agreement": "match"
@@ -44937,7 +45077,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-mohrg",
     "name": "Mohrg",
     "agreement": "match"
@@ -45259,7 +45400,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-naga",
     "name": "Dark Naga",
     "agreement": "match"
@@ -45574,7 +45716,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-naga",
     "name": "Guardian Naga",
     "agreement": "match"
@@ -45902,7 +46045,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-naga",
     "name": "Spirit Naga",
     "agreement": "match"
@@ -46182,15 +46326,16 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-night-hag",
     "name": "Night Hag",
     "agreement": "explained",
     "differences": [
      {
       "line": "Environment",
-      "monsterManual": "Gray Waste of Hades",
-      "srd": "A evil-aligned plane",
+      "printed": "Gray Waste of Hades",
+      "secondSource": "A evil-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -46534,7 +46679,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-naga",
     "name": "Water Naga",
     "agreement": "match"
@@ -46819,7 +46965,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-nightshade",
     "name": "Nightcrawler",
     "agreement": "match"
@@ -47211,7 +47358,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-nightshade",
     "name": "Nightwalker",
     "agreement": "match"
@@ -47588,7 +47736,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-nightshade",
     "name": "Nightwing",
     "agreement": "match"
@@ -47952,7 +48101,8 @@
      "text": "+7"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-nymph",
     "name": "Nymph",
     "agreement": "match"
@@ -48279,7 +48429,8 @@
      "text": "+7"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-ogre-mage",
     "name": "Ogre Mage",
     "agreement": "match"
@@ -48599,7 +48750,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-ooze",
     "name": "Gray Ooze",
     "agreement": "match"
@@ -48846,7 +48998,8 @@
      "pdfPage": 203
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-ooze",
     "name": "Ochre Jelly",
     "agreement": "match"
@@ -49095,7 +49248,8 @@
     }
    },
    "classLevels": true,
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-orc",
     "name": "Orc, 1st-Level Warrior",
     "agreement": "match"
@@ -49368,7 +49522,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-otyugh",
     "name": "Otyugh",
     "agreement": "match"
@@ -49645,7 +49800,8 @@
      "text": "+2 (cohort)"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-owl-giant",
     "name": "Owl, Giant",
     "agreement": "match"
@@ -49927,7 +50083,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-owlbear",
     "name": "Owlbear",
     "agreement": "match"
@@ -50196,7 +50353,8 @@
      "text": "+2 (cohort)"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-pegasus",
     "name": "Pegasus",
     "agreement": "match"
@@ -50475,7 +50633,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-phantom-fungus",
     "name": "Phantom Fungus",
     "agreement": "match"
@@ -50724,7 +50883,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-phase-spider",
     "name": "Phase Spider",
     "agreement": "match"
@@ -50992,7 +51152,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-phasm",
     "name": "Phasm",
     "agreement": "match"
@@ -51316,7 +51477,8 @@
     }
    },
    "classLevels": true,
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-planetouched",
     "name": "Aasimar, 1st-Level Warrior",
     "agreement": "match"
@@ -51632,15 +51794,16 @@
     }
    },
    "classLevels": true,
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-planetouched",
     "name": "Tiefling, 1st-Level Warrior",
     "agreement": "explained",
     "differences": [
      {
       "line": "Abilities",
-      "monsterManual": "Str 13, Dex 13, Con 12, Int 12, Wis 9, Cha 6 Planetouched Tiefling Aasimar",
-      "srd": "Str 13, Dex 13, Con 12, Int 12, Wis 9, Cha 6",
+      "printed": "Str 13, Dex 13, Con 12, Int 12, Wis 9, Cha 6 Planetouched Tiefling Aasimar",
+      "secondSource": "Str 13, Dex 13, Con 12, Int 12, Wis 9, Cha 6",
       "classification": {
        "kind": "text-layer",
        "note": "The page tab words at the foot of the page (Planetouched, Tiefling, Aasimar; no page number) were read into the line.",
@@ -51937,7 +52100,8 @@
      "text": "+3"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-pseudodragon",
     "name": "Pseudodragon",
     "agreement": "match"
@@ -52347,7 +52511,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-purple-worm",
     "name": "Purple Worm",
     "agreement": "match"
@@ -52658,7 +52823,8 @@
      "pdfPage": 212
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-rakshasa",
     "name": "Rakshasa",
     "agreement": "match"
@@ -52960,7 +53126,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-rast",
     "name": "Rast",
     "agreement": "match"
@@ -53258,7 +53425,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-ravid",
     "name": "Ravid",
     "agreement": "match"
@@ -53584,7 +53752,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-remorhaz",
     "name": "Remorhaz",
     "agreement": "match"
@@ -53854,7 +54023,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-roc",
     "name": "Roc",
     "agreement": "match"
@@ -54150,7 +54320,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-roper",
     "name": "Roper",
     "agreement": "match"
@@ -54456,7 +54627,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-rust-monster",
     "name": "Rust Monster",
     "agreement": "match"
@@ -54722,7 +54894,8 @@
      "text": "+2 (+3 if four-armed)"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-sahuagin",
     "name": "Sahuagin",
     "agreement": "match"
@@ -55087,7 +55260,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-sea-cat",
     "name": "Sea Cat",
     "agreement": "match"
@@ -55371,7 +55545,8 @@
      "text": "+3 (cohort)"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-shadow-mastiff",
     "name": "Shadow Mastiff",
     "agreement": "match"
@@ -55647,7 +55822,8 @@
      "text": "+6"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-shambling-mound",
     "name": "Shambling Mound",
     "agreement": "match"
@@ -55912,7 +56088,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-shield-guardian",
     "name": "Shield Guardian",
     "agreement": "match"
@@ -56178,7 +56355,8 @@
      "pdfPage": 225
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-shocker-lizard",
     "name": "Shocker Lizard",
     "agreement": "match"
@@ -56460,7 +56638,8 @@
      "text": "+3"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-skum",
     "name": "Skum",
     "agreement": "match"
@@ -56742,7 +56921,8 @@
      "text": "+5 (cohort)"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-sphinx",
     "name": "Androsphinx",
     "agreement": "match"
@@ -57042,7 +57222,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-spectre",
     "name": "Spectre",
     "agreement": "match"
@@ -57343,7 +57524,8 @@
      "text": "+3 (cohort)"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-sphinx",
     "name": "Criosphinx",
     "agreement": "match"
@@ -57627,7 +57809,8 @@
      "text": "+4 (cohort)"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-sphinx",
     "name": "Gynosphinx",
     "agreement": "match"
@@ -57923,7 +58106,8 @@
      "text": "+3 (cohort)"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-sphinx",
     "name": "Hieracosphinx",
     "agreement": "match"
@@ -58208,7 +58392,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-spider-eater",
     "name": "Spider Eater",
     "agreement": "match"
@@ -58481,7 +58666,8 @@
      "text": "+3"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-sprite",
     "name": "Grig",
     "agreement": "match"
@@ -58929,7 +59115,8 @@
      "text": "+3"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-sprite",
     "name": "Nixie",
     "agreement": "match"
@@ -59390,15 +59577,16 @@
      "text": "+4 (+6 with Otto’s irresistible dance)"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-sprite",
     "name": "Pixie",
     "agreement": "explained",
     "differences": [
      {
       "line": "Challenge Rating",
-      "monsterManual": "4 (5 with Otto’s irresistible dance)",
-      "srd": "4 (5 with irresistible dance)",
+      "printed": "4 (5 with Otto’s irresistible dance)",
+      "secondSource": "4 (5 with irresistible dance)",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -59408,8 +59596,8 @@
      },
      {
       "line": "Level Adjustment",
-      "monsterManual": "+4 (+6 with Otto’s irresistible dance)",
-      "srd": "+4 (+6 with irresistible dance)",
+      "printed": "+4 (+6 with Otto’s irresistible dance)",
+      "secondSource": "+4 (+6 with irresistible dance)",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -59886,7 +60074,8 @@
      "pdfPage": 237
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-stirge",
     "name": "Stirge",
     "agreement": "match"
@@ -60154,7 +60343,8 @@
      "pdfPage": 238
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-swarm",
     "name": "Bat Swarm",
     "agreement": "match"
@@ -60449,7 +60639,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-swarm",
     "name": "Centipede Swarm",
     "agreement": "match"
@@ -60700,15 +60891,16 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-swarm",
     "name": "Hellwasp Swarm",
     "agreement": "explained",
     "differences": [
      {
       "line": "Environment",
-      "monsterManual": "Bleak Eternity of Gehenna",
-      "srd": "A evil-aligned plane",
+      "printed": "Bleak Eternity of Gehenna",
+      "secondSource": "A evil-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -61022,7 +61214,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-swarm",
     "name": "Locust Swarm",
     "agreement": "match"
@@ -61267,7 +61460,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-swarm",
     "name": "Rat Swarm",
     "agreement": "match"
@@ -61664,7 +61858,8 @@
      "pdfPage": 240
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-swarm",
     "name": "Spider Swarm",
     "agreement": "match"
@@ -61941,7 +62136,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-tarrasque",
     "name": "Tarrasque",
     "agreement": "match"
@@ -62282,15 +62478,16 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-tendriculos",
     "name": "Tendriculos",
     "agreement": "explained",
     "differences": [
      {
       "line": "Feats",
-      "monsterManual": "Alertness, Iron Will, Power Attack, Stelathy",
-      "srd": "Alertness, Iron Will, Power Attack, Stealthy",
+      "printed": "Alertness, Iron Will, Power Attack, Stelathy",
+      "secondSource": "Alertness, Iron Will, Power Attack, Stealthy",
       "classification": {
        "kind": "printing",
        "note": "Misprint \"Stelathy\" for Stealthy.",
@@ -62593,7 +62790,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-thoqqua",
     "name": "Thoqqua",
     "agreement": "match"
@@ -62873,15 +63071,16 @@
      "pdfPage": 243
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-titan",
     "name": "Titan",
     "agreement": "explained",
     "differences": [
      {
       "line": "Environment",
-      "monsterManual": "Olympian Glades of Arborea",
-      "srd": "A chaotic good-aligned plane",
+      "printed": "Olympian Glades of Arborea",
+      "secondSource": "A chaotic good-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -63327,7 +63526,8 @@
      "text": "+2"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-triton",
     "name": "Triton",
     "agreement": "match"
@@ -63643,7 +63843,8 @@
      "text": "+2"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-troglodyte",
     "name": "Troglodyte",
     "agreement": "match"
@@ -63970,7 +64171,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-vampire-spawn",
     "name": "Vampire Spawn",
     "agreement": "match"
@@ -64269,15 +64471,16 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-vargouille",
     "name": "Vargouille",
     "agreement": "explained",
     "differences": [
      {
       "line": "Environment",
-      "monsterManual": "Tarterian Depths of Carceri",
-      "srd": "An evil-aligned plane",
+      "printed": "Tarterian Depths of Carceri",
+      "secondSource": "An evil-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -64631,7 +64834,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-wight",
     "name": "Wight",
     "agreement": "match"
@@ -64889,7 +65093,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-will-o-wisp",
     "name": "Will-O’-Wisp",
     "agreement": "match"
@@ -65186,7 +65391,8 @@
      "text": "+3 (cohort)"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-winter-wolf",
     "name": "Winter Wolf",
     "agreement": "match"
@@ -65486,7 +65692,8 @@
      "pdfPage": 257
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-worg",
     "name": "Worg",
     "agreement": "match"
@@ -65755,7 +65962,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-wyvern",
     "name": "Wyvern",
     "agreement": "match"
@@ -66122,15 +66330,16 @@
      "pdfPage": 260
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-xill",
     "name": "Xill",
     "agreement": "explained",
     "differences": [
      {
       "line": "Feats",
-      "monsterManual": "Improved Initative, MultiattackB, Multiweapon",
-      "srd": "Improved Initiative, MultiattackB, Multiweapon Fighting",
+      "printed": "Improved Initative, MultiattackB, Multiweapon",
+      "secondSource": "Improved Initiative, MultiattackB, Multiweapon Fighting",
       "classification": {
        "kind": "printing",
        "note": "Misprints \"Improved Initative\" and \"Multiweapon\" for Improved Initiative and Multiweapon Fighting.",
@@ -66519,15 +66728,16 @@
      "pdfPage": 261
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-yeth-hound",
     "name": "Yeth Hound",
     "agreement": "explained",
     "differences": [
      {
       "line": "Environment",
-      "monsterManual": "Gray Waste of Hades",
-      "srd": "An evil-aligned plane",
+      "printed": "Gray Waste of Hades",
+      "secondSource": "An evil-aligned plane",
       "classification": {
        "kind": "srd-editorial",
        "rules": [
@@ -66808,7 +67018,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-yrthak",
     "name": "Yrthak",
     "agreement": "match"
@@ -67118,7 +67329,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-ape",
     "name": "Ape",
     "agreement": "match"
@@ -67383,7 +67595,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-baboon",
     "name": "Baboon",
     "agreement": "match"
@@ -67628,7 +67841,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-badger",
     "name": "Badger",
     "agreement": "match"
@@ -67991,7 +68205,8 @@
      "pdfPage": 269
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-bat",
     "name": "Bat",
     "agreement": "match"
@@ -68211,7 +68426,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-bear-black",
     "name": "Bear, Black",
     "agreement": "match"
@@ -68471,7 +68687,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-bear-brown",
     "name": "Bear, Brown",
     "agreement": "match"
@@ -68738,7 +68955,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-bear-polar",
     "name": "Bear, Polar",
     "agreement": "match"
@@ -69037,7 +69255,8 @@
      "pdfPage": 270
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-bison",
     "name": "Bison",
     "agreement": "match"
@@ -69280,7 +69499,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-boar",
     "name": "Boar",
     "agreement": "match"
@@ -69518,7 +69738,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-camel",
     "name": "Camel",
     "agreement": "match"
@@ -69760,7 +69981,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-cat",
     "name": "Cat",
     "agreement": "match"
@@ -70119,7 +70341,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-cheetah",
     "name": "Cheetah",
     "agreement": "match"
@@ -70382,7 +70605,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-crocodile",
     "name": "Crocodile",
     "agreement": "match"
@@ -70662,7 +70886,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-crocodile-giant",
     "name": "Crocodile, Giant",
     "agreement": "match"
@@ -70951,7 +71176,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-dog",
     "name": "Dog",
     "agreement": "match"
@@ -71200,7 +71426,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-dog-riding",
     "name": "Dog, Riding",
     "agreement": "match"
@@ -71448,7 +71675,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-donkey",
     "name": "Donkey",
     "agreement": "match"
@@ -71683,7 +71911,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-eagle",
     "name": "Eagle",
     "agreement": "match"
@@ -71994,7 +72223,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-elephant",
     "name": "Elephant",
     "agreement": "match"
@@ -72270,7 +72500,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-hawk",
     "name": "Hawk",
     "agreement": "match"
@@ -72564,7 +72795,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-horse",
     "name": "Horse, Heavy",
     "agreement": "match"
@@ -72806,7 +73038,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-horse",
     "name": "Horse, Light",
     "agreement": "match"
@@ -73048,7 +73281,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-horse",
     "name": "Warhorse, Heavy",
     "agreement": "match"
@@ -73299,7 +73533,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-hyena",
     "name": "Hyena",
     "agreement": "match"
@@ -73548,7 +73783,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-leopard",
     "name": "Leopard",
     "agreement": "match"
@@ -73844,7 +74080,8 @@
      "pdfPage": 275
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-lion",
     "name": "Lion",
     "agreement": "match"
@@ -74118,7 +74355,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-horse",
     "name": "Warhorse, Light",
     "agreement": "match"
@@ -74369,7 +74607,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-lizard",
     "name": "Lizard",
     "agreement": "match"
@@ -74699,7 +74938,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-lizard-monitor",
     "name": "Lizard, Monitor",
     "agreement": "match"
@@ -74960,7 +75200,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-manta-ray",
     "name": "Manta Ray",
     "agreement": "match"
@@ -75208,7 +75449,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-monkey",
     "name": "Monkey",
     "agreement": "match"
@@ -75544,7 +75786,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-mule",
     "name": "Mule",
     "agreement": "match"
@@ -75784,7 +76027,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-octopus",
     "name": "Octopus",
     "agreement": "match"
@@ -76083,7 +76327,8 @@
      "pdfPage": 277
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-octopus-giant",
     "name": "Octopus, Giant",
     "agreement": "match"
@@ -76372,7 +76617,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-owl",
     "name": "Owl",
     "agreement": "match"
@@ -76687,7 +76933,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-pony",
     "name": "Pony",
     "agreement": "match"
@@ -76920,7 +77167,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-pony-war",
     "name": "Pony, War",
     "agreement": "match"
@@ -77151,7 +77399,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-porpoise",
     "name": "Porpoise",
     "agreement": "match"
@@ -77400,7 +77649,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-rat",
     "name": "Rat",
     "agreement": "match"
@@ -77729,7 +77979,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-raven",
     "name": "Raven",
     "agreement": "match"
@@ -78032,7 +78283,8 @@
      "pdfPage": 279
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-rhinoceros",
     "name": "Rhinoceros",
     "agreement": "match"
@@ -78283,7 +78535,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-snake",
     "name": "Constrictor Snake",
     "agreement": "match"
@@ -78555,7 +78808,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-snake",
     "name": "Constrictor Snake, Giant",
     "agreement": "match"
@@ -78840,7 +79094,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-squid",
     "name": "Squid",
     "agreement": "match"
@@ -79118,7 +79373,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-squid-giant",
     "name": "Squid, Giant",
     "agreement": "match"
@@ -79427,15 +79683,16 @@
      "pdfPage": 282
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-tiger",
     "name": "Tiger",
     "agreement": "explained",
     "differences": [
      {
       "line": "Feats",
-      "monsterManual": "Alertness, Improved Natural Attack (bite), Improved Natural Attack (claw)",
-      "srd": "Alertness, Improved Natural Weapon (bite), and Improved Natural Weapon (claw).",
+      "printed": "Alertness, Improved Natural Attack (bite), Improved Natural Attack (claw)",
+      "secondSource": "Alertness, Improved Natural Weapon (bite), and Improved Natural Weapon (claw).",
       "classification": {
        "kind": "srd-defect",
        "note": "The SRD names the feat \"Improved Natural Weapon\" and adds \"and\"; the Monster Manual has Improved Natural Attack."
@@ -79738,7 +79995,8 @@
      "pdfPage": 283
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-whale",
     "name": "Baleen Whale",
     "agreement": "match"
@@ -80004,7 +80262,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-toad",
     "name": "Toad",
     "agreement": "match"
@@ -80213,7 +80472,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-weasel",
     "name": "Weasel",
     "agreement": "match"
@@ -80546,7 +80806,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-whale",
     "name": "Cachalot Whale",
     "agreement": "match"
@@ -80827,7 +81088,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-whale",
     "name": "Orca",
     "agreement": "match"
@@ -81093,7 +81355,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-wolf",
     "name": "Wolf",
     "agreement": "match"
@@ -81354,7 +81617,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-wolverine",
     "name": "Wolverine",
     "agreement": "match"
@@ -81627,7 +81891,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-giant-bee",
     "name": "Giant Bee",
     "agreement": "match"
@@ -81872,7 +82137,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-giant-fire-beetle",
     "name": "Giant Fire Beetle",
     "agreement": "match"
@@ -82095,7 +82361,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-giant-praying-mantis",
     "name": "Giant Praying Mantis",
     "agreement": "match"
@@ -82366,7 +82633,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-giant-stag-beetle",
     "name": "Giant Stag Beetle",
     "agreement": "match"
@@ -82596,7 +82864,8 @@
      "text": "—"
     }
    },
-   "srd": {
+   "secondSource": {
+    "kind": "srd",
     "entryId": "monster-giant-wasp",
     "name": "Giant Wasp",
     "agreement": "match"

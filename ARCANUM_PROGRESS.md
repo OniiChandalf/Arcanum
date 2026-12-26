@@ -1416,3 +1416,11 @@ Data effect: none except the review reason wording (37 review, 0 ruled). Not don
 - Schema: import and creature file editions must be known; the file's check mode must be the edition's; hints and flags never mix. Preflight: the import edition must equal the registered edition of the book in `src/rules-data/sourcebook-registry.json`.
 - Tests: `tests/creature-checks.test.js` (modes by edition, hints instead of flags, unknown edition), `tests/creature-pilot.test.js` (`checkRules` in the file, edition and format must fit, validation).
 - Data effect: the Monster Manual file gains `checkRules: {ruleSet: dnd-3.5, mode: rules}`; nothing else changes.
+
+## Creature data schema version 2: formats and optional second source (CRE-007 item A3, part 1) · 26 December 2026 (version label assigned at merge)
+
+- New `src/engine/creature-formats.js`: stat block formats with edition and line labels. `classic-3.5` is verified (Monster Manual p. 5 quote, the 290 pilot blocks); `classic-3.0` (Monster Manual II) and `statblock-3.5` (Monster Manual IV and V) are provisional: they list only the labels the 24 Dec 2026 review saw and cannot be built or validated until checked against the page text.
+- Schema version 2 (`src/engine/creatures.js`): `srd` becomes the optional, typed `secondSource` (`kind: srd`; differences `printed`/`secondSource`); record lines, ruling corrections and reviewed differences are validated against the file's format; a record without a second source is valid but never `consistent`. Summary keys `secondSourceMatch`, `secondSourceExplained`, `secondSourceDiffers`.
+- Build: reads only the verified `classic-3.5` format; writes schema version 2. Preflight: format validation and the format's quote.
+- Tests: `tests/creature-pilot.test.js` (formats, provisional formats refused, optional second source, consistency without second source refused, lines checked against the format).
+- Data effect: the Monster Manual file is rewritten in schema version 2 (field names only; 232 consistent, 37 review).

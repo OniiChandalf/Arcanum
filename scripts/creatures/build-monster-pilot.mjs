@@ -12,7 +12,8 @@ import {extractClassicStatBlocks} from './extract-classic.mjs';
 import {srdStatBlockTables} from './srd-statblocks.mjs';
 import {CLASSIC_LABELS,joinLines,citationText,parseStatBlock} from '../../src/engine/creature-statblock.js';
 import {runCreatureChecks,checkSummary,checkModeFor,creatureCheckRules} from '../../src/engine/creature-checks.js';
-import {DIFFERENCE_KINDS,CORRECTING_KINDS,LINE_LABELS,IMPLEMENTED_PRECEDENCE} from '../../src/engine/creatures.js';
+import {DIFFERENCE_KINDS,CORRECTING_KINDS,IMPLEMENTED_PRECEDENCE,CREATURE_SCHEMA_VERSION} from '../../src/engine/creatures.js';
+import {formatLabels} from '../../src/engine/creature-formats.js';
 import {roundTripMismatches} from '../../src/engine/creature-roundtrip.js';
 
 export const OUTPUT='src/rules-data/creatures/monster-manual.json';
@@ -32,6 +33,7 @@ const titleCase=s=>s.toLowerCase().replace(/(^|[\s,(/-])([a-z])/g,(m,a,b)=>a+b.t
 const CLASS_LEVELS=/\d+(?:st|nd|rd|th)-Level/i;
 // The stat block line an unparsed entry belongs to ("Skills: Search 23",
 // "Armor Class", "round-trip: Speed").
+const LINE_LABELS=formatLabels('classic-3.5');
 const unparsedLine=u=>{const l=u.replace(/^round-trip: /,'').split(':')[0];return LINE_LABELS.includes(l)?l:'other';};
 
 // The creature's name: the line above the size and type line. A column
@@ -55,7 +57,7 @@ function compareWithSrd(texts,typeLine,srd){
  const pairs=[['Size and Type',typeLine,srd.typeLine],...CLASSIC_LABELS.map(l=>[l,texts[l],srd.lines[l]])];
  for(const [line,mm,s] of pairs){
   if(mm===undefined&&s===undefined)continue;
-  if(lineKey(mm)!==lineKey(s))differences.push({line,monsterManual:mm??null,srd:s??null});
+  if(lineKey(mm)!==lineKey(s))differences.push({line,printed:mm??null,secondSource:s??null});
  }
  return differences;
 }
@@ -77,14 +79,14 @@ function classifyDifference(d,id,cmp,used){
   const r=reviewed[0];used.add(r);
   if(!DIFFERENCE_KINDS.includes(r.kind))throw Error('Unknown difference kind: '+r.kind);
   if(CORRECTING.has(r.kind)!==(r.corrected!==undefined))throw Error('A text-layer or printing entry needs the corrected text, other kinds none: '+id+' '+d.line);
-  if(r.corrected!==undefined&&lineKey(r.corrected)!==lineKey(d.srd))throw Error('Corrected text does not equal the SRD line: '+id+' '+d.line);
+  if(r.corrected!==undefined&&lineKey(r.corrected)!==lineKey(d.secondSource))throw Error('Corrected text does not equal the SRD line: '+id+' '+d.line);
   return {kind:r.kind,note:r.note,...(r.corrected!==undefined?{corrected:r.corrected}:{})};
  }
- let text=d.monsterManual??'';const rules=[];
+ let text=d.printed??'';const rules=[];
  for(const r of cmp.editorial){
   if(r.line!==d.line&&!r.lines?.includes(d.line))continue;
   if(r.monsterManual){
-   if(r.monsterManual.includes(text.trim())&&new RegExp(r.srdPattern).test(String(d.srd??'').trim()))return {kind:'srd-editorial',rules:[r.id]};
+   if(r.monsterManual.includes(text.trim())&&new RegExp(r.srdPattern).test(String(d.secondSource??'').trim()))return {kind:'srd-editorial',rules:[r.id]};
    continue;
   }
   let t=text;
@@ -92,7 +94,7 @@ function classifyDifference(d,id,cmp,used){
   for(const [from,to] of r.replace||[])t=t.split(from).join(to);
   if(t!==text){text=t;rules.push(r.id);}
  }
- if(rules.length&&lineKey(text)===lineKey(d.srd))return {kind:'srd-editorial',rules};
+ if(rules.length&&lineKey(text)===lineKey(d.secondSource))return {kind:'srd-editorial',rules};
  return null;
 }
 
@@ -184,6 +186,8 @@ export function buildMonsterPilot({book,compendium,config}){
  if(config?.kind!=='creature-import'||config.schemaVersion!==1)throw Error('Unsupported creature import file.');
  // A book whose errata make the rules text win (Monster Manual III) needs the
  // precedence workflow first; it is not silently read like the Monster Manual.
+ // Only a verified stat block format can be read (src/engine/creature-formats.js).
+ if(config.format!=='classic-3.5'||!formatLabels(config.format))throw Error('This build reads only the verified classic-3.5 format: '+config.format);
  if(!IMPLEMENTED_PRECEDENCE.includes(config.precedence?.rule))throw Error('Precedence rule not implemented yet (CRE-002): '+config.precedence?.rule);
  // Check rules are selected by the book's edition (CRE-007, A4).
  const checkMode=checkModeFor(config.edition);
@@ -303,8 +307,8 @@ export function buildMonsterPilot({book,compendium,config}){
   const extraPages=[...new Set(Object.values(lines).map(l=>l.pdfPage).filter(Boolean))];
   if(extraPages.length)record.source.continuedOn=extraPages.map(p=>({pdfPage:p,printedPage:book.pages[p-1].printedPage,extractedPageSha256:sha(book.pages[p-1].text)}));
   if(classLevels)record.classLevels=true;
-  record.srd={entryId:s.entryId,name:s.name,agreement:!differences.length?'match':unexplained.length?'differs':'explained'};
-  if(differences.length)record.srd.differences=differences;
+  record.secondSource={kind:'srd',entryId:s.entryId,name:s.name,agreement:!differences.length?'match':unexplained.length?'differs':'explained'};
+  if(differences.length)record.secondSource.differences=differences;
   if(errata.length)record.errata=errata;
   const textErrata=config.textErrata.filter(t=>t.targets.includes(id)).map(t=>t.heading);
   if(textErrata.length)record.textErrata=textErrata;
@@ -343,9 +347,9 @@ export function buildMonsterPilot({book,compendium,config}){
   skipped:Object.fromEntries([...new Set(skipped.map(s=>s.reason))].sort().map(r=>[r,skipped.filter(s=>s.reason===r).length])),
   creatures:creatures.length,
   noSecondSource:excluded.filter(e=>/no SRD stat block/.test(e.reason)).length,
-  srdMatch:count(c=>c.srd.agreement==='match'),
-  srdExplained:count(c=>c.srd.agreement==='explained'),
-  srdDiffers:count(c=>c.srd.agreement==='differs'),
+  secondSourceMatch:count(c=>c.secondSource?.agreement==='match'),
+  secondSourceExplained:count(c=>c.secondSource?.agreement==='explained'),
+  secondSourceDiffers:count(c=>c.secondSource?.agreement==='differs'),
   errataApplied:count(c=>c.errata),
   textErrataNoted:count(c=>c.textErrata),
   consistent:count(c=>c.status==='consistent'),
@@ -354,7 +358,7 @@ export function buildMonsterPilot({book,compendium,config}){
   checks:{pass:creatures.reduce((s,c)=>s+c.checks.summary.pass,0),flag:creatures.reduce((s,c)=>s+c.checks.summary.flag,0),skip:creatures.reduce((s,c)=>s+c.checks.summary.skip,0)}
  };
  return {
-  schemaVersion:1,kind:'creature-data',bookId:config.bookId,edition:config.edition,format:config.format,
+  schemaVersion:CREATURE_SCHEMA_VERSION,kind:'creature-data',bookId:config.bookId,edition:config.edition,format:config.format,
   generatedBy:'scripts/creatures/build-monster-pilot.mjs',
   inputs:{import:CONFIG,book:'public/books/'+config.bookId+'.json',secondSource:'public/compendium.json (Revised 3.5 SRD)',checkRules:'src/rules-data/creature-checks.json'},
   precedence:config.precedence.rule,
