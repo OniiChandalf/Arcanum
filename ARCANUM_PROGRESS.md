@@ -1370,7 +1370,7 @@ What changed:
 
 Sources verified: Monster Manual pp. 5–7 (stat block lines), 268 (herbivores), 290 (Table 4–1), 291 (saves), 307 (constructs), 310 (humanoid warriors), 312 (natural weapons), 314 (Table 7–1), 315 (swarms), 329–334 (errata), and the creature pages quoted by adjustments (35, 49, 195, 198, 281); PHB pp. 22, 94–97, 101–102, 136–137, 304; Rules Compendium p. 101 (Strength penalty on natural weapon damage). Every quote is checked by the build preflight against its fingerprinted page.
 
-Tests: `tests/creature-statblock.test.js` (10), `tests/creature-checks.test.js` (10), `tests/creature-pilot.test.js` (9), all passing. Full regression and production build: see the pull request.
+Tests: `tests/creature-statblock.test.js` (10), `tests/creature-checks.test.js` (10), `tests/creature-pilot.test.js` (9), all passing. Full regression `node --test --test-concurrency=1 --test-timeout=1200000 tests/*.test.js` on commit `e9df9cb`: **858 passed / 0 failed / 10 skipped** (the 10 `add-book` cases skip because the pinned book toolchain is not installed here), 25.9 min. The later commits change documents and add two Rules Compendium quotes; after them the three creature test files, the preflight and `npm run build` passed again (Worker built with 37 reference files, unchanged).
 
 Not verified or not covered: text-layer corrections were taken from the SRD line, not compared with page images; 71 multi-column and 9 interleaved blocks, true dragons and 24 creatures without an SRD stat block are not read (CRE-004); damage dice, skills, CR and level adjustment are not checked (CRE-006); interpretations are listed as CRE-005. The master plan is unchanged (it holds the owner's directive, not a milestone list).
 
