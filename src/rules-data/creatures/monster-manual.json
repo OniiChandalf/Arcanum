@@ -18089,6 +18089,7 @@
       }
      },
      "source": {
+      "bookId": "monster-manual",
       "pdfPage": 331,
       "printedPage": 331,
       "extractedPageSha256": "3c160abc2c0c6905437e0335b8dec4b2913f01dfb3698f1952ec28706f28bb4c"
@@ -19006,6 +19007,7 @@
       }
      },
      "source": {
+      "bookId": "monster-manual",
       "pdfPage": 331,
       "printedPage": 331,
       "extractedPageSha256": "3c160abc2c0c6905437e0335b8dec4b2913f01dfb3698f1952ec28706f28bb4c"

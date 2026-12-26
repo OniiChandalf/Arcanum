@@ -12,6 +12,7 @@ import {extractClassicStatBlocks} from './extract-classic.mjs';
 import {srdStatBlocks} from './srd-statblocks.mjs';
 import {CLASSIC_LABELS,joinLines,citationText,parseStatBlock} from '../../src/engine/creature-statblock.js';
 import {runCreatureChecks,checkSummary} from '../../src/engine/creature-checks.js';
+import {DIFFERENCE_KINDS,CORRECTING_KINDS} from '../../src/engine/creatures.js';
 
 export const OUTPUT='src/rules-data/creatures/monster-manual.json';
 export const CONFIG='src/rules-data/creatures/monster-manual-import.json';
@@ -58,8 +59,7 @@ function compareWithSrd(texts,typeLine,srd){
 // Classify one SRD difference: a reviewed entry for this creature and line,
 // or the editorial rules (SRD product identity wording). Returns null when
 // the difference is not explained.
-const CORRECTING_KINDS=new Set(['text-layer','printing']);
-export const DIFFERENCE_KINDS=['srd-editorial','srd-wording','srd-defect','text-layer','printing'];
+const CORRECTING=new Set(CORRECTING_KINDS);
 function removeSubtypes(text,names){
  return text.replace(/\s*\(([^()]*)\)\s*$/,(m,inner)=>{
   const kept=inner.split(',').map(x=>x.trim()).filter(x=>!names.includes(x));
@@ -72,7 +72,7 @@ function classifyDifference(d,id,cmp,used){
  if(reviewed.length){
   const r=reviewed[0];used.add(r);
   if(!DIFFERENCE_KINDS.includes(r.kind))throw Error('Unknown difference kind: '+r.kind);
-  if(CORRECTING_KINDS.has(r.kind)!==(r.corrected!==undefined))throw Error('A text-layer or printing entry needs the corrected text, other kinds none: '+id+' '+d.line);
+  if(CORRECTING.has(r.kind)!==(r.corrected!==undefined))throw Error('A text-layer or printing entry needs the corrected text, other kinds none: '+id+' '+d.line);
   if(r.corrected!==undefined&&lineKey(r.corrected)!==lineKey(d.srd))throw Error('Corrected text does not equal the SRD line: '+id+' '+d.line);
   return {kind:r.kind,note:r.note,...(r.corrected!==undefined?{corrected:r.corrected}:{})};
  }
@@ -104,7 +104,7 @@ function applyErratum(stats,e,errataBlocks,book){
   for(const k of Object.keys(creature))if(JSON.stringify(creature[k])!==JSON.stringify(stats[k])){changes.push({field:k,before:stats[k]??null,after:creature[k]});stats[k]=creature[k];}
   const lines={'Size and Type':{text:citationText(b.typeLine.raw),pdfPage:b.pdfPage}};
   for(const [label,f] of Object.entries(b.fields))lines[label]={text:citationText(f.raw),pdfPage:f.pdfPage};
-  return {changes,lines,sourcePage:{pdfPage:b.pdfPage,printedPage:book.pages[b.pdfPage-1].printedPage,extractedPageSha256:sha(book.pages[b.pdfPage-1].text)}};
+  return {changes,lines,sourcePage:{bookId:book.id??e.sources[0].bookId,pdfPage:b.pdfPage,printedPage:book.pages[b.pdfPage-1].printedPage,extractedPageSha256:sha(book.pages[b.pdfPage-1].text)}};
  }
  if(e.op==='weaponFinesseBonusFeat'){
   const feats=stats.feats||[];
